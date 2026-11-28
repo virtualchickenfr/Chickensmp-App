@@ -127,7 +127,7 @@ export default function ProfileScreen({ ui }) {
      <View style={desk ? st.dLeft : null}>
       {!token ? (
         <>
-          <PageHead eyebrow="ChickenSMP" title={t('profileTitle').toUpperCase()} intro={t('profileIntro')} />
+          <PageHead title={t('profileTitle')} intro={t('profileIntro')} shot="island" />
           <Glass style={{ padding: 20 }}>
             <View style={{ gap: 12 }}>
               {[t('l1'), t('l2'), t('l3')].map((x, i) => (
@@ -310,7 +310,7 @@ const st = StyleSheet.create({
   step: { flex: 1, color: C.soft, fontFamily: F.r, fontSize: 15 },
   input: {
     marginTop: 18, marginBottom: 10, height: 60, borderRadius: 16, borderWidth: 1, borderColor: 'rgba(255,255,255,0.16)',
-    backgroundColor: 'rgba(20,20,20,0.6)', color: '#fff', fontFamily: F.x, fontSize: 26, letterSpacing: 4, textAlign: 'center',
+    backgroundColor: 'rgba(7,12,24,0.6)', color: '#fff', fontFamily: F.x, fontSize: 26, letterSpacing: 4, textAlign: 'center',
   },
   err: { color: C.red, fontFamily: F.b, fontSize: 13, textAlign: 'center', marginBottom: 10 },
   hint: { color: C.muted, fontFamily: F.r, fontSize: 13, textAlign: 'center', marginTop: 12, lineHeight: 19 },
@@ -329,7 +329,7 @@ const st = StyleSheet.create({
   label: { color: C.muted, fontFamily: F.b, fontSize: 10.5, letterSpacing: 0.8 },
   rankName: { fontFamily: F.x, fontSize: 24, marginTop: -2 },
   prefix: { color: C.soft, fontFamily: F.m, fontSize: 12.5 },
-  perkBox: { marginTop: 14, padding: 14, borderRadius: 14, backgroundColor: 'rgba(20,20,20,0.45)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)' },
+  perkBox: { marginTop: 14, padding: 14, borderRadius: 14, backgroundColor: 'rgba(7,12,24,0.45)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)' },
   perk: { color: C.soft, fontFamily: F.m, fontSize: 14 },
   badgeName: { color: '#fff', fontFamily: F.b, fontSize: 12 },
   bar: { alignSelf: 'stretch', height: 5, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.08)', marginTop: 8, marginHorizontal: 6, overflow: 'hidden' },

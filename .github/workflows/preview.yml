@@ -79,6 +79,34 @@ jobs:
           await p2.getByText('Meine Tickets / neues Ticket', { exact: true }).first().click();
           await p2.waitForTimeout(2000);
           await p2.screenshot({ path: '../shots/9-ticket-in.png', fullPage: true });
+          // scroll helper: RN web scrolls inside the biggest overflow container
+          const scrollTo = async (pg, y) => pg.evaluate((y) => {
+            const els = [...document.querySelectorAll('div')].filter((e) => { const st = getComputedStyle(e); return (st.overflowY === 'auto' || st.overflowY === 'scroll') && e.scrollHeight > e.clientHeight + 10; });
+            els.sort((a, b2) => b2.scrollHeight - a.scrollHeight);
+            if (els[0]) els[0].scrollTop = y;
+          }, y);
+          // mobile: intro frame + scrolled home
+          const m = await b.newPage({ ...devices['Pixel 7'] });
+          m.on('pageerror', e => errs.push('MOBILE: ' + e.message));
+          await m.goto('http://localhost:4000');
+          await m.waitForTimeout(900);
+          await m.screenshot({ path: '../shots/m0-intro.png' });
+          await m.waitForTimeout(3000);
+          for (const [i, y] of [[1, 0], [2, 650], [3, 1300], [4, 2000]]) { await scrollTo(m, y); await m.waitForTimeout(1500); await m.screenshot({ path: `../shots/m${i}-home.png` }); }
+          // desktop
+          const d = await b.newPage({ viewport: { width: 1440, height: 900 } });
+          d.on('pageerror', e => errs.push('DESK: ' + e.message));
+          await d.goto('http://localhost:4000');
+          await d.waitForTimeout(800);
+          await d.screenshot({ path: '../shots/d0-intro.png' });
+          await d.waitForTimeout(3600);
+          await d.screenshot({ path: '../shots/d1-home.png' });
+          for (const [i, y] of [[2, 760], [3, 1500], [4, 2300]]) { await scrollTo(d, y); await d.waitForTimeout(1700); await d.screenshot({ path: `../shots/d${i}-home.png` }); }
+          for (const [n, label] of [['d5-join', 'Join'], ['d6-store', 'Store'], ['d7-community', 'Community']]) {
+            await d.getByText(label, { exact: true }).first().click();
+            await d.waitForTimeout(2400);
+            await d.screenshot({ path: `../shots/${n}.png` });
+          }
           const fs = await import('fs');
           fs.writeFileSync('../shots/errors.txt', errs.join('\n') || 'no errors');
           await b.close();

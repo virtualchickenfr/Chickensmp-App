@@ -8,13 +8,14 @@ export const STATUS_API_BACKUP = 'https://api.mcstatus.io/v2/status/java/chicken
 export const WEBSITE = 'https://store.chickensmp.net';
 
 export const C = {
-  bg: '#141414',
-  surface: '#1e1e1e',
-  surface2: '#282828',
-  border: 'rgba(255,255,255,0.08)',
+  bg: '#070c18',
+  surface: '#0f1830',
+  surface2: '#17223f',
+  border: 'rgba(255,255,255,0.09)',
   text: '#ffffff',
-  muted: '#9a9a9a',
-  soft: '#d0d0d0',
+  muted: '#8c9bb8',
+  soft: '#c9d5ea',
+  sunset: '#ffb86b',
   blue: '#3b7bff',
   sky: '#4fb6ff',
   gold: '#f5b82e',
@@ -27,6 +28,10 @@ export const C = {
 };
 
 const EN = {
+  hPlayers: '{n} players online', hMaint: 'Maintenance – back soon', hOffline: 'Server offline right now', hCopyHint: 'Click to copy the IP',
+  worldTitle: 'The world', worldIntro: 'Path-traced renders of our spawn. Come and see it in game.',
+  shotIsland: 'Spawn island at sunset', shotWest: 'The spawn from the southwest', shotStreet: 'Main street to the towers', shotAbove: 'The whole spawn from above',
+  startTitle: 'Start here', scrollHint: 'Scroll',
   dlTitle: 'Daily reward', dlLoginFirst: 'Log in and collect free crate keys every day.', dlStreak: '{n} day streak – come back daily for better keys', dlDay: 'Day', dlClaim: 'Claim', dlGot: 'You got', dlCome: 'Next reward in', dlDeliver: 'Your keys are given to you in-game – on your next join if you are offline.',
   kPack5: 'Pack of 5:', perKey: 'per key', kMedYT: 'YouTube: 500+ subscribers, 1 video per month about ChickenSMP', kMedTT: 'TikTok: 1,000+ followers, 2 videos per month', kMedTW: 'Twitch: 100+ followers, 2 streams per month on ChickenSMP', kMedIP: 'IP chickensmp.net in description or title', kMedAct: 'Rank is removed after 30 days without content',
   otaTitle: 'Updating…', otaText: 'Getting the newest version of the app. One moment.',
@@ -101,6 +106,10 @@ const EN = {
 };
 
 const DE = {
+  hPlayers: '{n} Spieler online', hMaint: 'Wartung – bald zurück', hOffline: 'Server gerade offline', hCopyHint: 'Klicken, um die IP zu kopieren',
+  worldTitle: 'Die Welt', worldIntro: 'Path-Tracing-Renders unseres Spawns. Schau ihn dir im Spiel an.',
+  shotIsland: 'Die Spawn-Insel im Abendlicht', shotWest: 'Der Spawn von Südwesten', shotStreet: 'Hauptstraße zu den Türmen', shotAbove: 'Der ganze Spawn von oben',
+  startTitle: 'Hier starten', scrollHint: 'Scrollen',
   dlTitle: 'Tägliche Belohnung', dlLoginFirst: 'Melde dich an und hol dir jeden Tag gratis Crate-Keys.', dlStreak: '{n} Tage Serie – komm täglich wieder für bessere Keys', dlDay: 'Tag', dlClaim: 'Abholen', dlGot: 'Du hast bekommen:', dlCome: 'Nächste Belohnung in', dlDeliver: 'Deine Keys bekommst du im Spiel – beim nächsten Join, falls du offline bist.',
   kPack5: '5er-Pack:', perKey: 'pro Key', kMedYT: 'YouTube: ab 500 Abos, 1 Video pro Monat über ChickenSMP', kMedTT: 'TikTok: ab 1.000 Followern, 2 Videos pro Monat', kMedTW: 'Twitch: ab 100 Followern, 2 Streams pro Monat auf ChickenSMP', kMedIP: 'IP chickensmp.net in Beschreibung oder Titel', kMedAct: 'Nach 30 Tagen ohne Content wird der Rang entfernt',
   otaTitle: 'Update läuft…', otaText: 'Die App holt sich die neueste Version. Einen Moment.',

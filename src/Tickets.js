@@ -220,7 +220,7 @@ export default function TicketScreen({ ui, go }) {
         <Ionicons name="chevron-back" size={18} color="#fff" />
         <Text style={st.backText}>{t('back')}</Text>
       </Pressable>
-      <PageHead eyebrow="Support" title={t('tkTitle').toUpperCase()} intro={t('tkIntro')} />
+      <PageHead title={t('tkTitle')} intro={t('tkIntro')} shot="west" />
 
       <View style={desk ? { flexDirection: 'row', gap: 24, alignItems: 'flex-start' } : null}>
       <View style={desk ? { flex: 1.4 } : null}>
@@ -319,9 +319,9 @@ const st = StyleSheet.create({
   backText: { color: '#fff', fontFamily: F.b, fontSize: 13 },
   label: { color: C.muted, fontFamily: F.b, fontSize: 10.5, letterSpacing: 0.8, marginTop: 14, marginBottom: 6 },
   cats: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  cat: { width: '31.5%', alignItems: 'center', gap: 4, paddingVertical: 10, borderRadius: 14, borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)', backgroundColor: 'rgba(20,20,20,0.45)' },
+  cat: { width: '31.5%', alignItems: 'center', gap: 4, paddingVertical: 10, borderRadius: 14, borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)', backgroundColor: 'rgba(7,12,24,0.45)' },
   catText: { color: C.muted, fontFamily: F.b, fontSize: 11 },
-  input: { minHeight: 48, borderRadius: 14, borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)', backgroundColor: 'rgba(20,20,20,0.6)', color: '#fff', fontFamily: F.m, fontSize: 15, paddingHorizontal: 14 },
+  input: { minHeight: 48, borderRadius: 14, borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)', backgroundColor: 'rgba(7,12,24,0.6)', color: '#fff', fontFamily: F.m, fontSize: 15, paddingHorizontal: 14 },
   count: { color: C.muted, fontFamily: F.r, fontSize: 11, textAlign: 'right', marginTop: 4 },
   err: { color: C.red, fontFamily: F.b, fontSize: 13, textAlign: 'center', marginTop: 12 },
   hint: { color: C.muted, fontFamily: F.r, fontSize: 12.5, textAlign: 'center', marginTop: 12, lineHeight: 18 },

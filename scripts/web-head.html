@@ -1,0 +1,30 @@
+<meta name="theme-color" content="#070c18">
+<style>
+html,body{background:#070c18}
+::selection{background:rgba(59,123,255,.45);color:#fff}
+*{-webkit-tap-highlight-color:transparent}
+/* liquid glass */
+[data-glass]{backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);background-image:linear-gradient(160deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.035) 36%,rgba(255,255,255,.012) 64%,rgba(255,255,255,.055) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05),0 26px 60px -30px rgba(0,0,0,.8)}
+[data-glass]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(150,205,255,.16),transparent 62%);opacity:0;transition:opacity .5s ease}
+[data-glass]:hover::after{opacity:1}
+[data-glassbar]{backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);background:rgba(7,12,24,.58);box-shadow:inset 0 -1px 0 rgba(255,255,255,.07)}
+/* image fades */
+[data-fade=down]{background-image:linear-gradient(180deg,rgba(7,12,24,0) 0%,rgba(7,12,24,.38) 42%,rgba(7,12,24,.84) 78%,#070c18 100%)}
+[data-fade=top]{background-image:linear-gradient(0deg,rgba(7,12,24,0) 0%,rgba(7,12,24,.62) 100%)}
+[data-fade=left]{background-image:linear-gradient(90deg,rgba(7,12,24,.62) 0%,rgba(7,12,24,.25) 55%,rgba(7,12,24,0) 100%)}
+/* primary button */
+[data-btn=primary]{background-image:linear-gradient(135deg,#3b7bff 0%,#5a9dff 52%,#7cc4ff 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 16px 36px -14px rgba(59,123,255,.9);transition:filter .3s ease,box-shadow .3s ease}
+[data-btn=primary]:hover{filter:brightness(1.08) saturate(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 20px 46px -12px rgba(100,170,255,1)}
+/* gallery + tiles */
+[data-zoomimg]{transition:transform 1.6s cubic-bezier(.16,.84,.24,1)}
+[data-zoom]:hover [data-zoomimg]{transform:scale(1.07)}
+[data-lift]{transition:transform .6s cubic-bezier(.16,.84,.24,1)}
+[data-lift]:hover{transform:translateY(-6px)}
+:focus-visible{outline:2px solid #7cc4ff;outline-offset:3px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:10px;border:2px solid #070c18}::-webkit-scrollbar-track{background:transparent}
+@media (prefers-reduced-motion:reduce){[data-zoomimg],[data-lift],[data-glass]::after{transition:none}[data-zoom]:hover [data-zoomimg],[data-lift]:hover{transform:none}}
+</style>
+<script>
+/* light that follows the pointer across glass surfaces */
+document.addEventListener("pointermove",function(e){var t=e.target;var el=t&&t.closest?t.closest("[data-glass]"):null;if(!el)return;var r=el.getBoundingClientRect();el.style.setProperty("--mx",(e.clientX-r.left)+"px");el.style.setProperty("--my",(e.clientY-r.top)+"px");},{passive:true});
+</script>

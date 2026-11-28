@@ -29,8 +29,8 @@
       "output": "single",
       "name": "ChickenSMP",
       "shortName": "ChickenSMP",
-      "themeColor": "#141414",
-      "backgroundColor": "#141414",
+      "themeColor": "#070c18",
+      "backgroundColor": "#070c18",
       "favicon": "./assets/icon.png"
     },
     "runtimeVersion": "2",
