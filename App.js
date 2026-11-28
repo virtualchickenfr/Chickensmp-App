@@ -369,19 +369,6 @@ function MetaChip({ icon, text }) {
   );
 }
 
-function ScrollCue({ fade }) {
-  const { t } = useApp();
-  const v = useLoop(1400);
-  return (
-    <Animated.View pointerEvents="none" style={[styles.cue, { opacity: fade }]}>
-      <Text style={styles.cueText}>{t('scrollHint')}</Text>
-      <Animated.View style={{ transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [0, 7] }) }] }}>
-        <Ionicons name="chevron-down" size={18} color={C.soft} />
-      </Animated.View>
-    </Animated.View>
-  );
-}
-
 // Full-bleed opening shot of the home page: the spawn island render with a slow push-in,
 // parallax while scrolling and the title rising letter by letter.
 function CinemaHero({ scrollY, go, headerH }) {
@@ -438,7 +425,6 @@ function CinemaHero({ scrollY, go, headerH }) {
           </Animated.View>
         </View>
       </Animated.View>
-      {desk ? <ScrollCue fade={away} /> : null}
     </View>
   );
 }
@@ -1184,8 +1170,6 @@ const styles = StyleSheet.create({
   heroMeta: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 18 },
   metaChip: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, backgroundColor: 'rgba(7,12,24,0.38)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)' },
   metaText: { color: C.soft, fontFamily: F.m, fontSize: 12.5 },
-  cue: { position: 'absolute', bottom: 26, alignSelf: 'center', alignItems: 'center', gap: 2 },
-  cueText: { color: C.muted, fontFamily: F.m, fontSize: 12 },
 
   banner: { height: 230, borderRadius: 26, overflow: 'hidden', marginBottom: 18, backgroundColor: C.surface },
   bannerDesk: { height: 340, borderRadius: 32, marginBottom: 26 },
@@ -1332,7 +1316,7 @@ const styles = StyleSheet.create({
   memberText: { color: C.soft, fontFamily: F.r, fontSize: 12.5, textAlign: 'center', marginTop: 8, lineHeight: 18 },
 
   tabWrap: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 14, zIndex: 20, elevation: 20 },
-  tabBar: { padding: 4, borderRadius: 28, backgroundColor: WEB ? 'rgba(12,20,40,0.55)' : 'rgba(14,22,42,0.96)' },
+  tabBar: { padding: 4, borderRadius: 28, backgroundColor: WEB ? 'rgba(10,17,34,0.74)' : 'rgba(14,22,42,0.96)' },
   tabBlob: {
     position: 'absolute', top: 0, bottom: 0, left: 0, borderRadius: 22, backgroundColor: 'rgba(59,123,255,0.9)',
     shadowColor: C.blue, shadowOpacity: 0.8, shadowRadius: 16, shadowOffset: { width: 0, height: 4 }, elevation: 6,

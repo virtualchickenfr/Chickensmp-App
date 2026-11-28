@@ -24,6 +24,7 @@ jobs:
           cd build
           npx expo install expo-updates react-native-android-widget expo-constants expo-clipboard expo-status-bar expo-font @expo/vector-icons @expo-google-fonts/poppins @react-native-async-storage/async-storage react-native-safe-area-context react-dom react-native-web @expo/metro-runtime
           npx expo export --platform web --output-dir dist
+          node -e 'const fs=require("fs");const f="dist/index.html";fs.writeFileSync(f,fs.readFileSync(f,"utf8").replace("</head>",fs.readFileSync("../scripts/web-head.html","utf8")+"</head>"))'
       - name: Screenshots
         run: |
           cd build
