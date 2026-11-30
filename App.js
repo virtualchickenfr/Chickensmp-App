@@ -389,15 +389,15 @@ function HeroSide({ side, icon, bg, data, badge, title, line, hint, onPress, ani
   const { desk } = useApp();
   const left = side === 'left';
   const button = (
-    <View style={[styles.sideBtn, { backgroundColor: bg }, !desk && { width: 46, height: 46 }]} dataSet={data}>
-      <Ionicons name={icon} size={desk ? 26 : 21} color="#fff" />
+    <View style={[styles.sideBtn, { backgroundColor: bg }, !desk && { width: 42, height: 42 }]} dataSet={data}>
+      <Ionicons name={icon} size={desk ? 26 : 19} color="#fff" />
       {badge != null ? <View style={styles.sideBadge}><Text style={styles.sideBadgeText}>{badge}</Text></View> : null}
     </View>
   );
   const text = (
     <View style={[{ flexShrink: 1 }, desk && left && { alignItems: 'flex-end' }]}>
       <Text style={[styles.sideTitle, !desk && { fontSize: 17, lineHeight: 20 }]} numberOfLines={1}>{title}</Text>
-      <Text style={[styles.sideLine, !desk && { fontSize: 12.5 }]} numberOfLines={1}>{line}</Text>
+      <Text style={[styles.sideLine, !desk && { fontSize: 12, fontFamily: F.s }]} numberOfLines={1}>{line}</Text>
       {desk ? <Text style={styles.sideHint} numberOfLines={1}>{hint}</Text> : null}
     </View>
   );
