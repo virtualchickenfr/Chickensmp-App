@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Animated, Easing, Image, Linking, Pressable, RefreshControl, ScrollView,
+  Animated, Easing, Image, Linking, PanResponder, Pressable, RefreshControl, ScrollView,
   Platform, StyleSheet, Text, View, useWindowDimensions,
 } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -21,6 +21,7 @@ import OtaUpdate from './src/OtaUpdate';
 import TicketScreen from './src/Tickets';
 import DailyReward from './src/Daily';
 import { API } from './src/Profile';
+import { ISO_ANGLES, HOTSPOT_POS } from './src/island';
 
 const F = {
   r: 'Poppins_400Regular', m: 'Poppins_500Medium', s: 'Poppins_600SemiBold', b: 'Poppins_700Bold', x: 'Poppins_800ExtraBold',
@@ -132,14 +133,23 @@ function LiquidBackground() {
   );
 }
 
-/* ---------------- cinematic renders ---------------- */
-// Path-traced renders of the real Spawn1 world (Chunky), graded and compressed.
-const SHOTS = {
-  island: require('./assets/shots/island.jpg'),
-  west: require('./assets/shots/west.jpg'),
-  street: require('./assets/shots/street.jpg'),
-  above: require('./assets/shots/above.jpg'),
+/* ---------------- spawn diorama ---------------- */
+// Path-traced renders (Chunky) of the real Spawn1 island from 8 sides, transparent background.
+const ISO_IMG = {
+  0: require('./assets/iso/a0.webp'), 45: require('./assets/iso/a45.webp'), 90: require('./assets/iso/a90.webp'),
+  135: require('./assets/iso/a135.webp'), 180: require('./assets/iso/a180.webp'), 225: require('./assets/iso/a225.webp'),
+  270: require('./assets/iso/a270.webp'), 315: require('./assets/iso/a315.webp'),
 };
+const SHOTS = { island: ISO_IMG[45], street: ISO_IMG[135], west: ISO_IMG[225], above: ISO_IMG[315] };
+const ISO_RATIO = 1200 / 1920;
+const HOTSPOTS = [
+  { id: 'tower', icon: 'business', color: '#ffd36b' },
+  { id: 'rtp', icon: 'globe', color: '#7cc4ff' },
+  { id: 'kill', icon: 'skull', color: '#c58bff' },
+  { id: 'ranks', icon: 'ribbon', color: '#6be3a8' },
+  { id: 'pvp', icon: 'flash', color: '#ff7a8a' },
+];
+const HS_TEXT = { tower: ['hsTower', 'hsTowerText'], rtp: ['hsRtp', 'hsRtpText'], kill: ['hsKill', 'hsKillText'], ranks: ['hsRanks', 'hsRanksText'], pvp: ['hsPvp', 'hsPvpText'] };
 
 function useIntro(duration, delay = 0) {
   const v = useRef(new Animated.Value(REDUCED ? 1 : 0)).current;
@@ -260,25 +270,31 @@ function Eyebrow({ children, dot, center }) {
   );
 }
 
-// Page header: a cinematic render with the title set on it.
+// Page header: title on a deep banner with the spawn diorama floating on the right.
 const SHOT_KEYS = ['west', 'above', 'street', 'island'];
 function PageHead({ title, intro, shot }) {
   const { desk } = useApp();
   const key = shot || SHOT_KEYS[[...String(title || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % SHOT_KEYS.length];
-  const intro2 = useIntro(1900);
-  const drift = useLoop(24000);
-  const scale = Animated.multiply(
-    intro2.interpolate({ inputRange: [0, 1], outputRange: [1.14, 1] }),
-    drift.interpolate({ inputRange: [0, 1], outputRange: [1, 1.06] }),
-  );
+  const intro2 = useIntro(1600);
+  const bob = useLoop(3600);
   return (
-    <View style={[styles.banner, desk && styles.bannerDesk]}>
-      <Animated.View style={[StyleSheet.absoluteFill, { opacity: intro2.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }), transform: [{ scale }] }]}>
-        <Image source={SHOTS[key]} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
+    <View style={[styles.banner, desk && styles.bannerDesk]} dataSet={{ fade: 'banner' }}>
+      <View pointerEvents="none" dataSet={{ fade: 'glow' }} style={[styles.bannerGlow, desk && { right: 40, width: 520, height: 520, top: -110 }]} />
+      <Animated.View
+        pointerEvents="none"
+        style={[styles.bannerIsland, desk && styles.bannerIslandDesk, {
+          opacity: intro2,
+          transform: [
+            { translateX: intro2.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }) },
+            { translateY: bob.interpolate({ inputRange: [0, 1], outputRange: [0, -8] }) },
+          ],
+        }]}
+      >
+        <Image source={SHOTS[key]} style={{ width: '100%', height: '100%' }} resizeMode="contain" />
       </Animated.View>
-      <Fade dir="down" style={{ top: '20%' }} />
+      {desk ? null : <Fade dir="left" style={{ right: '20%' }} />}
       <View style={styles.bannerEdge} pointerEvents="none" />
-      <Animated.View style={[styles.bannerText, desk && { left: 36, bottom: 32 }, { opacity: intro2.interpolate({ inputRange: [0.25, 0.85], outputRange: [0, 1], extrapolate: 'clamp' }), transform: [{ translateY: intro2.interpolate({ inputRange: [0, 1], outputRange: [22, 0] }) }] }]}>
+      <Animated.View style={[styles.bannerText, desk && { left: 40, bottom: 36, right: '48%' }, { opacity: intro2.interpolate({ inputRange: [0.2, 0.8], outputRange: [0, 1], extrapolate: 'clamp' }), transform: [{ translateY: intro2.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) }] }]}>
         <Text style={[styles.bannerTitle, desk && styles.bannerTitleDesk]}>{title}</Text>
         {intro ? <Text style={[styles.bannerIntro, desk && { fontSize: 17, lineHeight: 26 }]}>{intro}</Text> : null}
       </Animated.View>
@@ -369,62 +385,180 @@ function MetaChip({ icon, text }) {
   );
 }
 
-// Full-bleed opening shot of the home page: the spawn island render with a slow push-in,
-// parallax while scrolling and the title rising letter by letter.
-function CinemaHero({ scrollY, go, headerH }) {
+// The spawn as a floating diorama: drag (or use the arrows) to turn it, tap a pin for what is there.
+function IslandViewer({ big }) {
+  const { t, desk } = useApp();
+  const n = ISO_ANGLES.length;
+  const [idx, setIdx] = useState(0);
+  const [prev, setPrev] = useState(null);
+  const [sel, setSel] = useState(null);
+  const idxRef = useRef(0);
+  const touched = useRef(false);
+  const fade = useRef(new Animated.Value(1)).current;
+  const bob = useLoop(3400);
+  const intro = useIntro(1600, 150);
+
+  const turn = useCallback((step) => {
+    const cur = idxRef.current;
+    const next = (cur + step + n) % n;
+    idxRef.current = next;
+    setPrev(cur);
+    setIdx(next);
+    fade.setValue(0);
+    Animated.timing(fade, { toValue: 1, duration: 520, easing: Easing.out(Easing.cubic), useNativeDriver: ND }).start();
+  }, [fade, n]);
+
+  // Turns by itself until someone touches it.
+  useEffect(() => {
+    if (REDUCED) return undefined;
+    const id = setInterval(() => { if (!touched.current) turn(1); }, 3800);
+    return () => clearInterval(id);
+  }, [turn]);
+
+  const pan = useMemo(() => {
+    let moved = 0;
+    return PanResponder.create({
+      onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > 8 && Math.abs(g.dx) > Math.abs(g.dy) * 1.4,
+      onPanResponderGrant: () => { touched.current = true; moved = 0; },
+      onPanResponderMove: (_, g) => {
+        const steps = Math.trunc((g.dx - moved) / 70);
+        if (steps !== 0) { moved += steps * 70; turn(-Math.sign(steps)); }
+      },
+      onPanResponderTerminationRequest: () => false,
+    });
+  }, [turn]);
+
+  const pick = (id) => { touched.current = true; setSel((s) => (s === id ? null : id)); };
+  const lift = bob.interpolate({ inputRange: [0, 1], outputRange: [0, big ? -12 : -7] });
+  const shadowScale = bob.interpolate({ inputRange: [0, 1], outputRange: [1, 0.9] });
+  const selHs = sel ? HOTSPOTS.find((h) => h.id === sel) : null;
+
+  return (
+    <View>
+      <View {...pan.panHandlers} dataSet={{ tilt: '1', grab: '1' }}>
+      <Animated.View style={[styles.isoStage, { opacity: intro, transform: [{ scale: intro.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }) }] }]}>
+        <View pointerEvents="none" dataSet={{ fade: 'glow' }} style={styles.isoGlow} />
+        <Animated.View pointerEvents="none" style={[styles.isoShadow, { transform: [{ scaleX: shadowScale }, { scaleY: shadowScale }] }]} dataSet={{ fade: 'shadow' }} />
+        <Animated.View style={{ width: '100%', aspectRatio: 1 / ISO_RATIO, transform: [{ translateY: lift }] }}>
+          {ISO_ANGLES.map((a, i) => (
+            <Animated.Image
+              key={a}
+              source={ISO_IMG[a]}
+              resizeMode="contain"
+              style={[StyleSheet.absoluteFill, { width: '100%', height: '100%', opacity: i === idx ? fade : i === prev ? fade.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }) : 0 }]}
+            />
+          ))}
+          <Animated.View style={[StyleSheet.absoluteFill, { opacity: fade }]} pointerEvents="box-none">
+            {HOTSPOTS.map((h) => {
+              const [x, y] = HOTSPOT_POS[h.id][idx];
+              const on = sel === h.id;
+              return (
+                <Pressable
+                  key={h.id}
+                  onPress={() => pick(h.id)}
+                  accessibilityRole="button"
+                  accessibilityLabel={t(HS_TEXT[h.id][0])}
+                  style={[styles.pin, { left: `${x * 100}%`, top: `${y * 100}%` }]}
+                  hitSlop={10}
+                >
+                  <View style={[styles.pinDot, { backgroundColor: h.color, borderColor: on ? '#fff' : 'rgba(7,12,24,0.7)' }, on && { transform: [{ scale: 1.25 }] }]}>
+                    <Ionicons name={h.icon} size={big ? 13 : 11} color="#0a1224" />
+                  </View>
+                  {(desk || on) ? (
+                    <View dataSet={{ glass: '1' }} style={[styles.pinLabel, on && { borderColor: h.color }]}>
+                      <Text style={styles.pinLabelText} numberOfLines={1}>{t(HS_TEXT[h.id][0])}</Text>
+                    </View>
+                  ) : null}
+                </Pressable>
+              );
+            })}
+          </Animated.View>
+        </Animated.View>
+      </Animated.View>
+      </View>
+
+      <View style={styles.isoBar}>
+        <Squish onPress={() => { touched.current = true; turn(-1); }} style={styles.isoArrow}>
+          <Ionicons name="chevron-back" size={18} color="#fff" />
+        </Squish>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+          <Ionicons name="hand-left-outline" size={14} color={C.muted} />
+          <Text style={styles.isoHint}>{t('dragHint')}</Text>
+        </View>
+        <Squish onPress={() => { touched.current = true; turn(1); }} style={styles.isoArrow}>
+          <Ionicons name="chevron-forward" size={18} color="#fff" />
+        </Squish>
+      </View>
+
+      <View style={styles.placeRow}>
+        {HOTSPOTS.map((h) => (
+          <Squish key={h.id} onPress={() => pick(h.id)} data={{ glass: '1' }} style={[styles.place, sel === h.id && { borderColor: h.color, backgroundColor: h.color + '22' }]}>
+            <Ionicons name={h.icon} size={14} color={h.color} />
+            <Text style={styles.placeText}>{t(HS_TEXT[h.id][0])}</Text>
+          </Squish>
+        ))}
+      </View>
+      {selHs ? (
+        <Glass style={[styles.placeCard, { borderColor: selHs.color + '88' }]}>
+          <View style={[styles.cardIcon, { backgroundColor: selHs.color + '26', width: 44, height: 44 }]}>
+            <Ionicons name={selHs.icon} size={22} color={selHs.color} />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.tileTitle}>{t(HS_TEXT[selHs.id][0])}</Text>
+            <Text style={[styles.tileSub, { lineHeight: 20 }]}>{t(HS_TEXT[selHs.id][1])}</Text>
+          </View>
+          <Pressable onPress={() => setSel(null)} hitSlop={10} accessibilityLabel="Close">
+            <Ionicons name="close" size={20} color={C.muted} />
+          </Pressable>
+        </Glass>
+      ) : null}
+    </View>
+  );
+}
+
+function IslandHero({ go, headerH }) {
   const { t, live, desk } = useApp();
-  const { height } = useWindowDimensions();
-  const H = desk ? Math.round(Math.max(660, Math.min(height, 1000))) : Math.round(Math.max(620, Math.min(height * 0.92, 800)));
-  const intro = useIntro(2800);
-  const text = useIntro(1500, 450);
-  const late = useIntro(1000, 1250);
-  const drift = useLoop(28000);
+  const text = useIntro(1500, 250);
+  const late = useIntro(1000, 1000);
   const st = live.status.state;
   const dot = st === 'online' ? C.green : st === 'maintenance' ? C.gold : st === 'offline' ? C.red : C.muted;
   const line = st === 'online' ? t('hPlayers').replace('{n}', live.status.players) : st === 'maintenance' ? t('hMaint') : st === 'offline' ? t('hOffline') : t('checking');
-  const imgScale = Animated.multiply(
-    intro.interpolate({ inputRange: [0, 1], outputRange: [1.18, 1] }),
-    drift.interpolate({ inputRange: [0, 1], outputRange: [1, 1.07] }),
-  );
-  const par = scrollY.interpolate({ inputRange: [0, H], outputRange: [0, H * 0.4], extrapolate: 'clamp' });
-  const away = scrollY.interpolate({ inputRange: [0, H * 0.55], outputRange: [1, 0], extrapolate: 'clamp' });
-  const lift = scrollY.interpolate({ inputRange: [0, H], outputRange: [0, -H * 0.2], extrapolate: 'clamp' });
   const rise = (v, d) => ({ opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [d, 0] }) }] });
+  const copy = (
+    <View style={desk ? { width: 470 } : null}>
+      <Animated.View style={[styles.heroStatus, rise(text, 14)]} dataSet={{ glass: '1' }}>
+        <Pulse color={dot} />
+        <Text style={styles.heroStatusText}>{line}</Text>
+      </Animated.View>
+      <View style={{ flexDirection: 'row' }} accessibilityRole="header" accessibilityLabel={TITLE}>
+        {TITLE.split('').map((ch, i) => {
+          const a = (i / TITLE.length) * 0.5;
+          const p = text.interpolate({ inputRange: [a, a + 0.5], outputRange: [0, 1], extrapolate: 'clamp' });
+          return (
+            <Animated.Text key={i} style={[styles.heroWord, desk && styles.heroWordDesk, { opacity: p, transform: [{ translateY: p.interpolate({ inputRange: [0, 1], outputRange: [desk ? 50 : 30, 0] }) }] }]}>{ch}</Animated.Text>
+          );
+        })}
+      </View>
+      <Animated.Text style={[styles.heroLead, desk && styles.heroLeadDesk, rise(late, 16)]}>{t('tagline')}</Animated.Text>
+      <Animated.View style={[styles.heroActions, rise(late, 20)]}>
+        <CopyBtn value={IP} label={IP} />
+        <Btn kind="ghost" icon="game-controller-outline" label={t('cardJoin')} onPress={() => go('join')} />
+      </Animated.View>
+      <Animated.View style={[styles.heroMeta, { opacity: late }]}>
+        <MetaChip icon="cube-outline" text={`${t('version')} ${VERSION}`} />
+        <MetaChip icon="phone-portrait-outline" text="Java & Bedrock" />
+      </Animated.View>
+    </View>
+  );
   return (
-    <View style={{ height: H, overflow: 'hidden' }}>
-      <Animated.View style={{ position: 'absolute', left: 0, right: 0, top: 0, height: H * 1.12, opacity: intro.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }), transform: [{ translateY: par }, { translateX: drift.interpolate({ inputRange: [0, 1], outputRange: [0, desk ? -36 : -18] }) }, { scale: imgScale }] }}>
-        <Image source={SHOTS.island} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
-      </Animated.View>
-      <Fade dir="top" style={{ bottom: undefined, height: headerH + 90 }} />
-      {desk ? <Fade dir="left" style={{ right: '42%' }} /> : null}
-      <Fade dir="down" style={{ top: desk ? '42%' : '30%' }} />
-      <Animated.View style={[styles.heroOuter, { bottom: desk ? 92 : 60 }, { opacity: away, transform: [{ translateY: lift }] }]}>
-        <View style={[styles.heroInner, desk && styles.heroInnerDesk]}>
-          <Animated.View style={[styles.heroStatus, rise(text, 14)]} dataSet={{ glass: '1' }}>
-            <Pulse color={dot} />
-            <Text style={styles.heroStatusText}>{line}</Text>
-          </Animated.View>
-          <View style={{ flexDirection: 'row' }} accessibilityRole="header" accessibilityLabel={TITLE}>
-            {TITLE.split('').map((ch, i) => {
-              const a = (i / TITLE.length) * 0.5;
-              const p = text.interpolate({ inputRange: [a, a + 0.5], outputRange: [0, 1], extrapolate: 'clamp' });
-              return (
-                <Animated.Text key={i} style={[styles.heroWord, desk && styles.heroWordDesk, { opacity: p, transform: [{ translateY: p.interpolate({ inputRange: [0, 1], outputRange: [desk ? 70 : 40, 0] }) }] }]}>{ch}</Animated.Text>
-              );
-            })}
-          </View>
-          <Animated.Text style={[styles.heroLead, desk && styles.heroLeadDesk, rise(late, 16)]}>{t('tagline')}</Animated.Text>
-          <Animated.View style={[styles.heroActions, rise(late, 20)]}>
-            <CopyBtn value={IP} label={IP} />
-            <Btn kind="ghost" icon="game-controller-outline" label={t('cardJoin')} onPress={() => go('join')} />
-          </Animated.View>
-          <Animated.View style={[styles.heroMeta, { opacity: late }]}>
-            <MetaChip icon="cube-outline" text={`${t('version')} ${VERSION}`} />
-            <MetaChip icon="phone-portrait-outline" text="Java & Bedrock" />
-            {live.discord.members ? <MetaChip icon="logo-discord" text={`${live.discord.members} ${t('members')}`} /> : null}
-          </Animated.View>
+    <View style={[styles.islandHero, { paddingTop: headerH + (desk ? 24 : 4) }]}>
+      <View style={[styles.heroInner, desk && styles.heroInnerDesk, desk && { flexDirection: 'row', alignItems: 'center', gap: 24 }]}>
+        {desk ? copy : null}
+        <View style={desk ? { flex: 1, marginRight: -40 } : { marginHorizontal: -16, marginBottom: 8 }}>
+          <IslandViewer big={desk} />
         </View>
-      </Animated.View>
+        {desk ? null : copy}
+      </View>
     </View>
   );
 }
@@ -439,50 +573,141 @@ function SectionHead({ title, intro }) {
   );
 }
 
-function ShotCard({ src, caption, style, big }) {
-  const [ref, v] = useReveal(1300);
+// Counts up to a number when it first scrolls into view.
+function CountUp({ value, style, format = (v) => Math.round(v).toLocaleString('de-DE') }) {
+  const [shown, setShown] = useState(0);
+  const ref = useRef(null);
+  useEffect(() => {
+    if (value == null) return undefined;
+    if (REDUCED) { setShown(value); return undefined; }
+    let raf; let start = null; let io;
+    const run = () => {
+      const step = (ts) => {
+        if (start == null) start = ts;
+        const k = Math.min(1, (ts - start) / 1400);
+        setShown(value * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    const el = ref.current;
+    if (WEB && el && typeof IntersectionObserver !== 'undefined' && el instanceof Element) {
+      io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { run(); io.disconnect(); } }, { threshold: 0.3 });
+      io.observe(el);
+    } else run();
+    return () => { if (io) io.disconnect(); if (raf) cancelAnimationFrame(raf); };
+  }, [value]);
+  return <Text ref={ref} style={style}>{value == null ? '–' : format(shown)}</Text>;
+}
+
+function useBoard() {
+  const [board, setBoard] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    fetch(`${API}?action=leaderboard`).then((r) => r.json()).then((j) => { if (alive) setBoard(j); }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  return board;
+}
+
+function StatsStrip({ board }) {
+  const { t, live, desk } = useApp();
+  const items = [
+    { icon: 'radio-button-on', color: C.green, value: live.status.state === 'online' ? live.status.players : null, label: t('onlineList') },
+    { icon: 'people', color: C.sky, value: board ? board.players : null, label: t('stJoined') },
+    { icon: 'logo-discord', color: '#8b96ff', value: live.discord.members ?? null, label: t('members') },
+  ].filter((it) => it.value != null);
+  if (!items.length) return null;
   return (
-    <View ref={ref} style={[styles.shot, style]} dataSet={{ zoom: '1' }}>
-      <Animated.View style={[StyleSheet.absoluteFill, { transform: [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [1.22, 1] }) }] }]}>
-        <View dataSet={{ zoomimg: '1' }} style={StyleSheet.absoluteFill}>
-          <Image source={src} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
-        </View>
-      </Animated.View>
-      <Fade dir="down" style={{ top: '55%' }} />
-      <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: C.bg, opacity: v.interpolate({ inputRange: [0, 0.7], outputRange: [1, 0], extrapolate: 'clamp' }) }]} />
-      <View style={styles.shotEdge} pointerEvents="none" />
-      <Animated.Text style={[styles.shotCap, big && { fontSize: 22, left: 26, bottom: 22 }, { opacity: v.interpolate({ inputRange: [0.5, 1], outputRange: [0, 1], extrapolate: 'clamp' }) }]}>{caption}</Animated.Text>
+    <View style={[styles.statsRow, desk && { gap: 18 }]}>
+      {items.map((it) => (
+        <Glass key={it.label} style={[styles.statCard, desk && { padding: 22 }]}>
+          <Ionicons name={it.icon} size={18} color={it.color} />
+          <CountUp value={it.value} style={[styles.statNum, desk && { fontSize: 38, lineHeight: 44 }]} />
+          <Text style={styles.statLabel}>{it.label}</Text>
+        </Glass>
+      ))}
     </View>
   );
 }
 
-function Gallery() {
+const fmtHoursTicks = (v) => { const h = (v || 0) / 72000; return h >= 1 ? `${Math.round(h).toLocaleString('de-DE')} h` : `${Math.round(h * 60)} min`; };
+const fmtMoney = (v) => {
+  const n = Number(v || 0);
+  if (n >= 1e9) return `$${(n / 1e9).toFixed(1)}B`;
+  if (n >= 1e6) return `$${(n / 1e6).toFixed(1)}M`;
+  if (n >= 1e3) return `$${(n / 1e3).toFixed(1)}K`;
+  return `$${Math.round(n)}`;
+};
+const headUrl = (p, size, body) => {
+  const id = p.uuid && !/^0{8}-0{4}-0{4}/.test(p.uuid) ? p.uuid : 'MHF_Steve';
+  return `https://mc-heads.net/${body ? 'body' : 'avatar'}/${id}/${size}`;
+};
+
+function TopPlayers({ board }) {
   const { t, desk } = useApp();
-  const { width } = useWindowDimensions();
-  if (desk) {
-    return (
-      <View style={{ flexDirection: 'row', gap: 18, height: 560 }}>
-        <ShotCard big src={SHOTS.street} caption={t('shotStreet')} style={{ flex: 1.7 }} />
-        <View style={{ flex: 1, gap: 18 }}>
-          <ShotCard src={SHOTS.west} caption={t('shotWest')} style={{ flex: 1 }} />
-          <ShotCard src={SHOTS.above} caption={t('shotAbove')} style={{ flex: 1 }} />
-        </View>
-      </View>
-    );
-  }
-  const w = Math.min(width, 560) - 32;
-  const cw = Math.round(w * 0.86);
+  const [key, setKey] = useState('playtime');
+  const bars = useRef([...Array(10)].map(() => new Animated.Value(0))).current;
+  const rows = (board && board[key]) || [];
+  const max = rows.length ? rows[0].value : 1;
+  const fmt = key === 'playtime' ? fmtHoursTicks : key === 'balance' ? fmtMoney : (v) => Math.round(v).toLocaleString('de-DE');
+  const [ref, seen] = useReveal(900);
+  useEffect(() => {
+    bars.forEach((b) => b.setValue(0));
+    Animated.stagger(70, rows.map((r, i) => Animated.timing(bars[i], { toValue: r.value / max, duration: 900, easing: Easing.out(Easing.cubic), useNativeDriver: false }))).start();
+  }, [key, board]); // eslint-disable-line react-hooks/exhaustive-deps
+  const podium = [rows[1], rows[0], rows[2]];
+  const heights = [desk ? 120 : 84, desk ? 160 : 112, desk ? 96 : 66];
+  const medal = ['#c9d5ea', '#ffd36b', '#e3a06b'];
+  const place = [2, 1, 3];
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} snapToInterval={cw + 12} decelerationRate="fast" style={{ marginHorizontal: -16 }} contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}>
-      {[['street', 'shotStreet'], ['west', 'shotWest'], ['above', 'shotAbove']].map(([k, c]) => (
-        <ShotCard key={k} src={SHOTS[k]} caption={t(c)} style={{ width: cw, height: Math.round(cw * 1.18) }} />
-      ))}
-    </ScrollView>
+    <View ref={ref}>
+      <Segmented
+        items={[{ id: 'playtime', label: t('stPlaytime') }, { id: 'playerKills', label: t('stKills') }, { id: 'balance', label: t('stBalance') }]}
+        value={key}
+        onChange={setKey}
+      />
+      {!rows.length ? <Text style={[styles.tileSub, { marginTop: 16 }]}>{board ? t('nobodyYet') : t('checking')}</Text> : (
+        <Animated.View style={[desk && { flexDirection: 'row', gap: 22, alignItems: 'flex-end' }, { opacity: seen }]}>
+          <View style={[styles.podium, desk && { flex: 1 }]}>
+            {podium.map((p, i) => (p ? (
+              <View key={p.uuid + key} style={styles.podiumCol}>
+                <Image source={{ uri: headUrl(p, desk ? 120 : 90, true) }} style={{ width: desk ? 66 : 50, height: desk ? 120 : 90 }} resizeMode="contain" />
+                <Text style={styles.podiumName} numberOfLines={1}>{p.name}</Text>
+                <Text style={[styles.podiumVal, { color: medal[i] }]}>{fmt(p.value)}</Text>
+                <View dataSet={{ glass: '1' }} style={[styles.podiumBlock, { height: heights[i], borderColor: medal[i] + '66' }]}>
+                  <Text style={[styles.podiumPlace, { color: medal[i] }]}>{place[i]}</Text>
+                </View>
+              </View>
+            ) : <View key={i} style={styles.podiumCol} />))}
+          </View>
+          <Glass style={[{ padding: 14, gap: 10, marginTop: desk ? 0 : 16 }, desk && { flex: 1.2, padding: 20 }]}>
+            {rows.slice(3).map((p, i) => (
+              <View key={p.uuid + key} style={styles.lbRow}>
+                <Text style={styles.lbPos}>{i + 4}</Text>
+                <Image source={{ uri: headUrl(p, 40) }} style={styles.lbHead} />
+                <View style={{ flex: 1 }}>
+                  <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                    <Text style={styles.lbName} numberOfLines={1}>{p.name}</Text>
+                    <Text style={styles.lbVal}>{fmt(p.value)}</Text>
+                  </View>
+                  <View style={styles.lbTrack}>
+                    <Animated.View style={[styles.lbFill, { width: bars[i + 3].interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }) }]} dataSet={{ btn: 'primary' }} />
+                  </View>
+                </View>
+              </View>
+            ))}
+            {rows.length <= 3 ? <Text style={styles.tileSub}>{t('nobodyYet')}</Text> : null}
+          </Glass>
+        </Animated.View>
+      )}
+    </View>
   );
 }
 
 function HomeScreen({ go }) {
   const { t, live, toast, desk } = useApp();
+  const board = useBoard();
   const tiles = [
     { title: t('cardJoin'), sub: t('cardJoinSub'), color: C.sky, icon: 'game-controller', onPress: () => go('join') },
     { title: t('cardRules'), sub: t('cardRulesSub'), color: C.green, icon: 'shield-checkmark', onPress: () => go('community') },
@@ -500,27 +725,30 @@ function HomeScreen({ go }) {
     </Glass>
   );
   return (
-    <View style={{ marginTop: desk ? -64 : -36 }}>
-      {desk ? (
-        <View style={[styles.dRow, { alignItems: 'flex-start' }]}>
-          <View style={{ flex: 1 }}><DailyReward ui={{ t, toast, Glass, Btn }} go={go} /></View>
-          <View style={{ flex: 1 }}>{discord}</View>
-        </View>
-      ) : (
-        <View>
-          <DailyReward ui={{ t, toast, Glass, Btn }} go={go} />
-          <View style={{ marginTop: 14 }}>{discord}</View>
-        </View>
-      )}
+    <View>
+      <StatsStrip board={board} />
+      <View style={{ marginTop: 18 }}>
+        {desk ? (
+          <View style={[styles.dRow, { alignItems: 'flex-start' }]}>
+            <View style={{ flex: 1 }}><DailyReward ui={{ t, toast, Glass, Btn }} go={go} /></View>
+            <View style={{ flex: 1 }}>{discord}</View>
+          </View>
+        ) : (
+          <View>
+            <DailyReward ui={{ t, toast, Glass, Btn }} go={go} />
+            <View style={{ marginTop: 14 }}>{discord}</View>
+          </View>
+        )}
+      </View>
       <OnlineNow />
 
-      <SectionHead title={t('worldTitle')} intro={t('worldIntro')} />
-      <Gallery />
+      <SectionHead title={t('topTitle')} intro={t('topIntro')} />
+      <TopPlayers board={board} />
 
       <SectionHead title={t('startTitle')} />
       <View style={desk ? [styles.dRow, { gap: 18 }] : { gap: 12 }}>
         {tiles.map((c) => (
-          <View key={c.title} style={desk ? { flex: 1 } : null} dataSet={{ lift: '1' }}>
+          <View key={c.title} style={desk ? { flex: 1 } : null} dataSet={{ tilt: '1' }}>
             <Squish onPress={c.onPress}>
               <Glass style={desk ? styles.dTile : styles.card}>
                 <View style={[styles.cardIcon, { backgroundColor: c.color + '22' }, desk && { width: 56, height: 56, borderRadius: 18 }]}>
@@ -1127,7 +1355,7 @@ function Shell() {
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#fff" colors={[C.blue]} progressBackgroundColor={C.surface} progressViewOffset={headerH} />}
         >
           {home ? (
-            <Animated.View style={{ opacity: fade }}><CinemaHero scrollY={scrollY} go={go} headerH={headerH} /></Animated.View>
+            <Animated.View style={{ opacity: fade }}><IslandHero go={go} headerH={headerH} /></Animated.View>
           ) : <View style={{ height: headerH + (desk ? 28 : 10) }} />}
           <View style={[styles.page, desk && styles.pageDesk]}>
             <Animated.View style={pageFade}>
@@ -1192,8 +1420,8 @@ const styles = StyleSheet.create({
   heroInnerDesk: { maxWidth: 1264, paddingHorizontal: 32 },
   heroStatus: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, backgroundColor: 'rgba(7,12,24,0.42)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)', marginBottom: 14 },
   heroStatusText: { color: '#fff', fontFamily: F.s, fontSize: 13.5 },
-  heroWord: { color: '#fff', fontFamily: F.x, fontSize: 58, lineHeight: 64, letterSpacing: -1.5, textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 24, textShadowOffset: { width: 0, height: 6 } },
-  heroWordDesk: { fontSize: 128, lineHeight: 132, letterSpacing: -4.5 },
+  heroWord: { color: '#fff', fontFamily: F.x, fontSize: 52, lineHeight: 60, letterSpacing: -1.5, textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 24, textShadowOffset: { width: 0, height: 6 } },
+  heroWordDesk: { fontSize: 92, lineHeight: 100, letterSpacing: -3.2 },
   heroLead: { color: C.soft, fontFamily: F.r, fontSize: 16, lineHeight: 25, marginTop: 10, maxWidth: 520 },
   heroLeadDesk: { fontSize: 20, lineHeight: 31, marginTop: 14, maxWidth: 560 },
   heroActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 24 },
@@ -1201,8 +1429,45 @@ const styles = StyleSheet.create({
   metaChip: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, backgroundColor: 'rgba(7,12,24,0.38)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)' },
   metaText: { color: C.soft, fontFamily: F.m, fontSize: 12.5 },
 
-  banner: { height: 230, borderRadius: 26, overflow: 'hidden', marginBottom: 18, backgroundColor: C.surface },
+  banner: { height: 230, borderRadius: 26, overflow: 'hidden', marginBottom: 18, backgroundColor: '#0c1630' },
   bannerDesk: { height: 340, borderRadius: 32, marginBottom: 26 },
+  bannerGlow: { position: 'absolute', right: -60, top: -40, width: 320, height: 320, borderRadius: 400, backgroundColor: WEB ? 'transparent' : 'rgba(59,123,255,0.16)' },
+  bannerIsland: { position: 'absolute', right: -120, top: 0, height: '115%', aspectRatio: 1.6 },
+  bannerIslandDesk: { right: -20, top: -40, height: '135%' },
+
+  islandHero: { paddingBottom: 10 },
+  isoStage: { width: '100%', alignItems: 'center', justifyContent: 'center' },
+  isoGlow: { position: 'absolute', left: '12%', right: '12%', top: '8%', bottom: '8%', borderRadius: 999, backgroundColor: WEB ? 'transparent' : 'rgba(59,123,255,0.10)' },
+  isoShadow: { position: 'absolute', left: '22%', right: '22%', bottom: '6%', height: '14%', borderRadius: 999, backgroundColor: WEB ? 'transparent' : 'rgba(0,0,0,0.25)' },
+  pin: { position: 'absolute', marginLeft: -13, marginTop: -13, flexDirection: 'row', alignItems: 'center', gap: 6, cursor: 'pointer' },
+  pinDot: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center', borderWidth: 2, shadowColor: '#000', shadowOpacity: 0.4, shadowRadius: 8, shadowOffset: { width: 0, height: 3 } },
+  pinLabel: { paddingHorizontal: 9, paddingVertical: 4, borderRadius: 999, backgroundColor: 'rgba(7,12,24,0.62)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)' },
+  pinLabelText: { color: '#fff', fontFamily: F.s, fontSize: 12 },
+  isoBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 14, marginTop: 4 },
+  isoArrow: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.08)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)', cursor: 'pointer' },
+  isoHint: { color: C.muted, fontFamily: F.m, fontSize: 12.5 },
+  placeRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8, marginTop: 12 },
+  place: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)', overflow: 'hidden' },
+  placeText: { color: C.soft, fontFamily: F.s, fontSize: 12.5 },
+  placeCard: { marginTop: 12, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 14 },
+
+  statsRow: { flexDirection: 'row', gap: 10 },
+  statCard: { flex: 1, padding: 14, gap: 2 },
+  statNum: { color: '#fff', fontFamily: F.x, fontSize: 26, lineHeight: 32, marginTop: 6, letterSpacing: -0.5 },
+  statLabel: { color: C.muted, fontFamily: F.m, fontSize: 12 },
+  podium: { flexDirection: 'row', alignItems: 'flex-end', gap: 10, marginTop: 18 },
+  podiumCol: { flex: 1, alignItems: 'center' },
+  podiumName: { color: '#fff', fontFamily: F.b, fontSize: 13.5, marginTop: 6, maxWidth: '100%' },
+  podiumVal: { fontFamily: F.s, fontSize: 12.5, marginBottom: 8 },
+  podiumBlock: { width: '100%', borderTopLeftRadius: 18, borderTopRightRadius: 18, borderWidth: 1, borderBottomWidth: 0, alignItems: 'center', paddingTop: 10, backgroundColor: 'rgba(255,255,255,0.06)', overflow: 'hidden' },
+  podiumPlace: { fontFamily: F.x, fontSize: 30 },
+  lbRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  lbPos: { width: 22, color: C.muted, fontFamily: F.b, fontSize: 14, textAlign: 'center' },
+  lbHead: { width: 34, height: 34, borderRadius: 8 },
+  lbName: { color: '#fff', fontFamily: F.s, fontSize: 14, flex: 1 },
+  lbVal: { color: C.soft, fontFamily: F.m, fontSize: 13 },
+  lbTrack: { height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.08)', marginTop: 6, overflow: 'hidden' },
+  lbFill: { height: 6, borderRadius: 3, backgroundColor: C.blue },
   bannerEdge: { ...StyleSheet.absoluteFillObject, borderRadius: 26, borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)' },
   bannerText: { position: 'absolute', left: 20, right: 20, bottom: 18 },
   bannerTitle: { color: '#fff', fontFamily: F.x, fontSize: 34, lineHeight: 40, letterSpacing: -0.8 },

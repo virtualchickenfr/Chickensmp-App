@@ -15,10 +15,10 @@ const today = new Date().toISOString().slice(0, 10);
 // images under stable names (the app bundle uses hashed ones)
 fs.mkdirSync('img', { recursive: true });
 const SHOTS = {
-  island: 'ChickenSMP spawn island at sunset (path-traced render)',
-  street: 'Main street to the towers at the ChickenSMP spawn',
-  west: 'The ChickenSMP spawn seen from the southwest',
-  above: 'The whole ChickenSMP spawn from above',
+  island: 'The ChickenSMP spawn island from the south-east (path-traced render)',
+  street: 'The ChickenSMP spawn island from the south-west',
+  west: 'The ChickenSMP spawn island from the north-west',
+  above: 'The ChickenSMP spawn island from the north-east',
 };
 for (const k of Object.keys(SHOTS)) fs.copyFileSync(path.join(process.env.SRC, 'assets/shots', `${k}.jpg`), `img/${k}.jpg`);
 fs.copyFileSync(path.join(process.env.SRC, 'assets/shots/island.jpg'), 'og.jpg');
@@ -37,7 +37,7 @@ const faq = [
   ['Is ChickenSMP free to play?', 'Yes. Ranks and crate keys in the store are optional.'],
 ];
 const nav = `<nav style="display:flex;gap:18px;flex-wrap:wrap;margin:28px 0"><a href="/">Home</a><a href="/join">How to join</a><a href="/store">Store</a><a href="/community">Community</a></nav>`;
-const hero = (k) => `<img src="/img/${k}.jpg" alt="${esc(SHOTS[k])}" width="1920" height="1080" style="width:100%;height:auto;max-height:56vh;object-fit:cover;border-radius:24px;display:block">`;
+const hero = (k) => `<img src="/img/${k}.jpg" alt="${esc(SHOTS[k])}" width="1600" height="1000" style="width:100%;height:auto;max-height:56vh;object-fit:cover;border-radius:24px;display:block">`;
 
 const pages = [
   {
@@ -54,7 +54,7 @@ const pages = [
 ${steps(['j1', 'j2', 'j3', 'j4'])}
 <p><a href="/join">Full guide for Java and Bedrock</a></p>
 <h2>The world</h2>
-${['street', 'west', 'above'].map((k) => `<figure><img src="/img/${k}.jpg" alt="${esc(SHOTS[k])}" width="1600" height="900" loading="lazy" style="width:100%;height:auto;border-radius:18px"><figcaption>${esc(SHOTS[k])}</figcaption></figure>`).join('')}`,
+${['street', 'west', 'above'].map((k) => `<figure><img src="/img/${k}.jpg" alt="${esc(SHOTS[k])}" width="1600" height="1000" loading="lazy" style="width:100%;height:auto;border-radius:18px"><figcaption>${esc(SHOTS[k])}</figcaption></figure>`).join('')}`,
   },
   {
     path: 'join',
@@ -133,7 +133,7 @@ for (const p of pages) {
     `<meta name="robots" content="${p.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">`,
     `<meta property="og:type" content="website"><meta property="og:site_name" content="ChickenSMP"><meta property="og:locale" content="en_US">`,
     `<meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${url}">`,
-    `<meta property="og:image" content="${SITE}/og.jpg"><meta property="og:image:width" content="1920"><meta property="og:image:height" content="1080"><meta property="og:image:alt" content="${esc(SHOTS.island)}">`,
+    `<meta property="og:image" content="${SITE}/og.jpg"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="1000"><meta property="og:image:alt" content="${esc(SHOTS.island)}">`,
     `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(p.title)}"><meta name="twitter:description" content="${esc(p.desc)}"><meta name="twitter:image" content="${SITE}/og.jpg">`,
     '<style>#root>main a{color:#7cc4ff;text-decoration:none}#root>main h1{color:#fff;font-size:40px;line-height:1.15;margin:28px 0 10px}#root>main h2{color:#fff;margin:34px 0 8px}#root>main h3{color:#fff;margin:18px 0 4px}#root>main figure{margin:18px 0}</style>',
     process.env.GOOGLE_VERIFY ? `<meta name="google-site-verification" content="${esc(process.env.GOOGLE_VERIFY)}">` : '',
