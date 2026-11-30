@@ -292,7 +292,7 @@ function PageHead({ title, intro, shot }) {
       >
         <Image source={SHOTS[key]} style={{ width: '100%', height: '100%' }} resizeMode="contain" />
       </Animated.View>
-      {desk ? null : <Fade dir="left" style={{ right: '20%' }} />}
+      {desk ? null : <Fade dir="down" style={{ top: '35%' }} />}
       <View style={styles.bannerEdge} pointerEvents="none" />
       <Animated.View style={[styles.bannerText, desk && { left: 40, bottom: 36, right: '48%' }, { opacity: intro2.interpolate({ inputRange: [0.2, 0.8], outputRange: [0, 1], extrapolate: 'clamp' }), transform: [{ translateY: intro2.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) }] }]}>
         <Text style={[styles.bannerTitle, desk && styles.bannerTitleDesk]}>{title}</Text>
@@ -458,14 +458,15 @@ function IslandViewer({ big }) {
                   onPress={() => pick(h.id)}
                   accessibilityRole="button"
                   accessibilityLabel={t(HS_TEXT[h.id][0])}
-                  style={[styles.pin, { left: `${x * 100}%`, top: `${y * 100}%` }]}
+                  style={[styles.pin, { left: `${x * 100}%`, top: `${y * 100}%`, zIndex: on ? 5 : 1 }]}
+                  dataSet={{ pin: '1' }}
                   hitSlop={10}
                 >
                   <View style={[styles.pinDot, { backgroundColor: h.color, borderColor: on ? '#fff' : 'rgba(7,12,24,0.7)' }, on && { transform: [{ scale: 1.25 }] }]}>
                     <Ionicons name={h.icon} size={big ? 13 : 11} color="#0a1224" />
                   </View>
-                  {(desk || on) ? (
-                    <View dataSet={{ glass: '1' }} style={[styles.pinLabel, on && { borderColor: h.color }]}>
+                  {(WEB || on) ? (
+                    <View dataSet={{ glass: '1', pinlabel: on ? 'on' : 'off' }} style={[styles.pinLabel, on && { borderColor: h.color }]}>
                       <Text style={styles.pinLabelText} numberOfLines={1}>{t(HS_TEXT[h.id][0])}</Text>
                     </View>
                   ) : null}
@@ -490,14 +491,14 @@ function IslandViewer({ big }) {
         </Squish>
       </View>
 
-      <View style={styles.placeRow}>
+      <ScrollView horizontal={!desk} scrollEnabled={!desk} showsHorizontalScrollIndicator={false} style={desk ? null : { marginHorizontal: -16 }} contentContainerStyle={[styles.placeRow, desk ? null : { flexWrap: 'nowrap', paddingHorizontal: 16 }]}>
         {HOTSPOTS.map((h) => (
           <Squish key={h.id} onPress={() => pick(h.id)} data={{ glass: '1' }} style={[styles.place, sel === h.id && { borderColor: h.color, backgroundColor: h.color + '22' }]}>
             <Ionicons name={h.icon} size={14} color={h.color} />
             <Text style={styles.placeText}>{t(HS_TEXT[h.id][0])}</Text>
           </Squish>
         ))}
-      </View>
+      </ScrollView>
       {selHs ? (
         <Glass style={[styles.placeCard, { borderColor: selHs.color + '88' }]}>
           <View style={[styles.cardIcon, { backgroundColor: selHs.color + '26', width: 44, height: 44 }]}>
@@ -554,7 +555,7 @@ function IslandHero({ go, headerH }) {
     <View style={[styles.islandHero, { paddingTop: headerH + (desk ? 24 : 4) }]}>
       <View style={[styles.heroInner, desk && styles.heroInnerDesk, desk && { flexDirection: 'row', alignItems: 'center', gap: 24 }]}>
         {desk ? copy : null}
-        <View style={desk ? { flex: 1, marginRight: -40 } : { marginHorizontal: -16, marginBottom: 8 }}>
+        <View style={desk ? { flex: 1.35, marginRight: -70 } : { marginHorizontal: -16, marginBottom: 8 }}>
           <IslandViewer big={desk} />
         </View>
         {desk ? null : copy}
@@ -612,19 +613,25 @@ function useBoard() {
 
 function StatsStrip({ board }) {
   const { t, live, desk } = useApp();
+  const st = live.status.state;
   const items = [
-    { icon: 'radio-button-on', color: C.green, value: live.status.state === 'online' ? live.status.players : null, label: t('onlineList') },
     { icon: 'people', color: C.sky, value: board ? board.players : null, label: t('stJoined') },
-    { icon: 'logo-discord', color: '#8b96ff', value: live.discord.members ?? null, label: t('members') },
-  ].filter((it) => it.value != null);
-  if (!items.length) return null;
+    st === 'online'
+      ? { icon: 'radio-button-on', color: C.green, value: live.status.players, label: t('onlineList') }
+      : { icon: 'radio-button-on', color: st === 'maintenance' ? C.gold : C.muted, text: st === 'maintenance' ? t('maintWord') : st === 'offline' ? 'Offline' : '…', label: t('onlineList') },
+    live.discord.members
+      ? { icon: 'logo-discord', color: '#8b96ff', value: live.discord.members, label: t('members') }
+      : { icon: 'cube', color: C.gold, text: VERSION, label: t('version') },
+  ];
   return (
     <View style={[styles.statsRow, desk && { gap: 18 }]}>
       {items.map((it) => (
         <Glass key={it.label} style={[styles.statCard, desk && { padding: 22 }]}>
           <Ionicons name={it.icon} size={18} color={it.color} />
-          <CountUp value={it.value} style={[styles.statNum, desk && { fontSize: 38, lineHeight: 44 }]} />
-          <Text style={styles.statLabel}>{it.label}</Text>
+          {it.text != null
+            ? <Text style={[styles.statNum, { fontSize: desk ? 30 : 18, lineHeight: desk ? 44 : 32, color: it.color === C.muted ? '#fff' : it.color }]} numberOfLines={1}>{it.text}</Text>
+            : <CountUp value={it.value} style={[styles.statNum, desk && { fontSize: 38, lineHeight: 44 }]} />}
+          <Text style={styles.statLabel} numberOfLines={1}>{it.label}</Text>
         </Glass>
       ))}
     </View>
@@ -649,12 +656,12 @@ function TopPlayers({ board }) {
   const [key, setKey] = useState('playtime');
   const bars = useRef([...Array(10)].map(() => new Animated.Value(0))).current;
   const rows = (board && board[key]) || [];
-  const max = rows.length ? rows[0].value : 1;
+  const max = rows.length > 3 ? rows[3].value : 1;
   const fmt = key === 'playtime' ? fmtHoursTicks : key === 'balance' ? fmtMoney : (v) => Math.round(v).toLocaleString('de-DE');
   const [ref, seen] = useReveal(900);
   useEffect(() => {
     bars.forEach((b) => b.setValue(0));
-    Animated.stagger(70, rows.map((r, i) => Animated.timing(bars[i], { toValue: r.value / max, duration: 900, easing: Easing.out(Easing.cubic), useNativeDriver: false }))).start();
+    Animated.stagger(70, rows.map((r, i) => Animated.timing(bars[i], { toValue: Math.min(1, r.value / max), duration: 900, easing: Easing.out(Easing.cubic), useNativeDriver: false }))).start();
   }, [key, board]); // eslint-disable-line react-hooks/exhaustive-deps
   const podium = [rows[1], rows[0], rows[2]];
   const heights = [desk ? 120 : 84, desk ? 160 : 112, desk ? 96 : 66];
@@ -1432,7 +1439,7 @@ const styles = StyleSheet.create({
   banner: { height: 230, borderRadius: 26, overflow: 'hidden', marginBottom: 18, backgroundColor: '#0c1630' },
   bannerDesk: { height: 340, borderRadius: 32, marginBottom: 26 },
   bannerGlow: { position: 'absolute', right: -60, top: -40, width: 320, height: 320, borderRadius: 400, backgroundColor: WEB ? 'transparent' : 'rgba(59,123,255,0.16)' },
-  bannerIsland: { position: 'absolute', right: -120, top: 0, height: '115%', aspectRatio: 1.6 },
+  bannerIsland: { position: 'absolute', right: -64, top: -10, height: '76%', aspectRatio: 1.6 },
   bannerIslandDesk: { right: -20, top: -40, height: '135%' },
 
   islandHero: { paddingBottom: 10 },

@@ -20,6 +20,9 @@ html,body{background:#070c18}
 [data-grab]{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 [data-grab]:active{cursor:grabbing}
 img{-webkit-user-drag:none;user-drag:none}
+[data-pinlabel]{transition:opacity .25s ease,transform .25s ease}
+[data-pinlabel=off]{opacity:0;transform:translateX(-4px);pointer-events:none}
+[data-pin]:hover [data-pinlabel]{opacity:1;transform:none}
 /* primary button */
 [data-btn=primary]{background-image:linear-gradient(135deg,#3b7bff 0%,#5a9dff 52%,#7cc4ff 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 16px 36px -14px rgba(59,123,255,.9);transition:filter .3s ease,box-shadow .3s ease}
 [data-btn=primary]:hover{filter:brightness(1.08) saturate(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 20px 46px -12px rgba(100,170,255,1)}
