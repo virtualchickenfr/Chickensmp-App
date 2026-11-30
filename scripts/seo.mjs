@@ -12,16 +12,9 @@ const IP = c.IP;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const today = new Date().toISOString().slice(0, 10);
 
-// images under stable names (the app bundle uses hashed ones)
-fs.mkdirSync('img', { recursive: true });
-const SHOTS = {
-  island: 'The ChickenSMP spawn island from the south-east (path-traced render)',
-  street: 'The ChickenSMP spawn island from the south-west',
-  west: 'The ChickenSMP spawn island from the north-west',
-  above: 'The ChickenSMP spawn island from the north-east',
-};
-for (const k of Object.keys(SHOTS)) fs.copyFileSync(path.join(process.env.SRC, 'assets/shots', `${k}.jpg`), `img/${k}.jpg`);
-fs.copyFileSync(path.join(process.env.SRC, 'assets/shots/island.jpg'), 'og.jpg');
+// social preview image under a stable name (the app bundle uses hashed ones)
+const OG_ALT = 'ChickenSMP logo – Minecraft survival server, IP chickensmp.net';
+fs.copyFileSync(path.join(process.env.SRC, 'assets/shots/og.jpg'), 'og.jpg');
 
 const steps = (keys) => `<ol>${keys.map((k) => `<li>${esc(EN[k])}</li>`).join('')}</ol>`;
 const features = [
@@ -37,32 +30,27 @@ const faq = [
   ['Is ChickenSMP free to play?', 'Yes. Ranks and crate keys in the store are optional.'],
 ];
 const nav = `<nav style="display:flex;gap:18px;flex-wrap:wrap;margin:28px 0"><a href="/">Home</a><a href="/join">How to join</a><a href="/store">Store</a><a href="/community">Community</a></nav>`;
-const hero = (k) => `<img src="/img/${k}.jpg" alt="${esc(SHOTS[k])}" width="1600" height="1000" style="width:100%;height:auto;max-height:56vh;object-fit:cover;border-radius:24px;display:block">`;
 
 const pages = [
   {
     path: '',
     title: `ChickenSMP – Minecraft Survival Server (Java & Bedrock) | IP ${IP}`,
     desc: `ChickenSMP is a Minecraft survival server for Java and Bedrock ${c.VERSION}. Build with friends, trade in the player economy, do quests and PvP. Server IP: ${IP}.`,
-    body: `${hero('island')}
-<h1>ChickenSMP – Minecraft Survival Server</h1>
+    body: `<h1>ChickenSMP – Minecraft Survival Server</h1>
 <p>${esc(EN.tagline)}</p>
 <p><strong>Server IP: ${IP}</strong> · Minecraft Java &amp; Bedrock ${esc(c.VERSION)}</p>
 <h2>What you can do on ChickenSMP</h2>
 <ul>${features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
 <h2>How to join</h2>
 ${steps(['j1', 'j2', 'j3', 'j4'])}
-<p><a href="/join">Full guide for Java and Bedrock</a></p>
-<h2>The world</h2>
-${['street', 'west', 'above'].map((k) => `<figure><img src="/img/${k}.jpg" alt="${esc(SHOTS[k])}" width="1600" height="1000" loading="lazy" style="width:100%;height:auto;border-radius:18px"><figcaption>${esc(SHOTS[k])}</figcaption></figure>`).join('')}`,
+<p><a href="/join">Full guide for Java and Bedrock</a></p>`,
   },
   {
     path: 'join',
     title: `How to join ChickenSMP – Server IP ${IP}`,
     desc: `Join ChickenSMP in a minute. Java Edition: ${IP}. Bedrock: ${IP}, port ${c.BEDROCK_PORT}. Minecraft ${c.VERSION}.`,
     faq: true,
-    body: `${hero('street')}
-<h1>How to join ChickenSMP</h1>
+    body: `<h1>How to join ChickenSMP</h1>
 <p>${esc(EN.joinIntro)}</p>
 <h2>Minecraft Java Edition</h2>
 ${steps(['j1', 'j2', 'j3', 'j4'])}
@@ -75,8 +63,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}`,
     path: 'store',
     title: 'ChickenSMP Store – Ranks and Crate Keys',
     desc: `Ranks ${c.RANKS.map((r) => r.name).join(', ')} from ${c.RANKS[0].price} and crate keys for ChickenSMP: more homes, kits, chat tags and kill effects.`,
-    body: `${hero('above')}
-<h1>ChickenSMP Store – Ranks and crate keys</h1>
+    body: `<h1>ChickenSMP Store – Ranks and crate keys</h1>
 <p>${esc(EN.storeIntro)}</p>
 <h2>Ranks</h2>
 <ul>${c.RANKS.map((r) => `<li><strong>${esc(r.name)}</strong> – ${esc(r.price)}: ${esc(EN[r.desc] || '')}</li>`).join('')}</ul>
@@ -87,8 +74,7 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}`,
     path: 'community',
     title: 'ChickenSMP Community – Rules, Team and Discord',
     desc: `Rules, staff team and Discord of the ChickenSMP Minecraft server. ${EN.discordText}`,
-    body: `${hero('west')}
-<h1>ChickenSMP Community</h1>
+    body: `<h1>ChickenSMP Community</h1>
 <p>${esc(EN.discordText)}</p>
 <h2>Rules</h2>
 <p>${esc(EN.rulesIntro)}</p>
@@ -133,7 +119,7 @@ for (const p of pages) {
     `<meta name="robots" content="${p.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">`,
     `<meta property="og:type" content="website"><meta property="og:site_name" content="ChickenSMP"><meta property="og:locale" content="en_US">`,
     `<meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${url}">`,
-    `<meta property="og:image" content="${SITE}/og.jpg"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="1000"><meta property="og:image:alt" content="${esc(SHOTS.island)}">`,
+    `<meta property="og:image" content="${SITE}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(OG_ALT)}">`,
     `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(p.title)}"><meta name="twitter:description" content="${esc(p.desc)}"><meta name="twitter:image" content="${SITE}/og.jpg">`,
     '<style>#root>main a{color:#7cc4ff;text-decoration:none}#root>main h1{color:#fff;font-size:40px;line-height:1.15;margin:28px 0 10px}#root>main h2{color:#fff;margin:34px 0 8px}#root>main h3{color:#fff;margin:18px 0 4px}#root>main figure{margin:18px 0}</style>',
     process.env.GOOGLE_VERIFY ? `<meta name="google-site-verification" content="${esc(process.env.GOOGLE_VERIFY)}">` : '',
@@ -149,8 +135,7 @@ for (const p of pages) {
 
 fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 const urls = pages.filter((p) => !p.noindex).map((p) => {
-  const imgs = (p.path ? [p.path === 'join' ? 'street' : p.path === 'store' ? 'above' : 'west'] : Object.keys(SHOTS))
-    .map((k) => `<image:image><image:loc>${SITE}/img/${k}.jpg</image:loc></image:image>`).join('');
+  const imgs = p.path ? '' : `<image:image><image:loc>${SITE}/og.jpg</image:loc></image:image>`;
   return `<url><loc>${SITE}/${p.path}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>${p.path ? '0.8' : '1.0'}</priority>${imgs}</url>`;
 });
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join('\n')}\n</urlset>\n`);

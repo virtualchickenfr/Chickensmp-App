@@ -220,7 +220,7 @@ export default function TicketScreen({ ui, go }) {
         <Ionicons name="chevron-back" size={18} color="#fff" />
         <Text style={st.backText}>{t('back')}</Text>
       </Pressable>
-      <PageHead title={t('tkTitle')} intro={t('tkIntro')} shot="west" />
+      <PageHead title={t('tkTitle')} intro={t('tkIntro')} icon="chatbubbles" />
 
       <View style={desk ? { flexDirection: 'row', gap: 24, alignItems: 'flex-start' } : null}>
       <View style={desk ? { flex: 1.4 } : null}>

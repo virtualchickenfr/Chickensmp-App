@@ -28,16 +28,8 @@ export const C = {
 };
 
 const EN = {
-  dragHint: 'Drag to turn the spawn', placesTitle: 'Places at spawn',
-  hsRtp: 'Random teleport', hsRtpText: 'Click the globe at spawn and land somewhere new in the wild.',
-  hsKill: 'Kill effects', hsKillText: 'Pick an effect for your kills or try your luck with the Mystery Roll.',
-  hsRanks: 'Rank preview', hsRanksText: 'Walk past the rank NPCs to see every perk of Hero, Elite, Titan and Prestige.',
-  hsTower: 'Spawn tower', hsTowerText: 'The landmark in the middle of spawn. You can see it from every corner.',
-  hsPvp: 'PvP area', hsPvpText: 'Outside the red line PvP is on. You can build there – placed blocks disappear after 20 minutes.',
   maintWord: 'Maintenance', stJoined: 'Players joined', topTitle: 'Top players', topIntro: 'Straight from the server, updated every few minutes.', nobodyYet: 'Nobody here yet.',
   hPlayers: '{n} players online', hMaint: 'Maintenance – back soon', hOffline: 'Server offline right now', hCopyHint: 'Click to copy the IP',
-  worldTitle: 'The world', worldIntro: 'Path-traced renders of our spawn. Come and see it in game.',
-  shotIsland: 'Spawn island at sunset', shotWest: 'The spawn from the southwest', shotStreet: 'Main street to the towers', shotAbove: 'The whole spawn from above',
   startTitle: 'Start here', scrollHint: 'Scroll',
   dlTitle: 'Daily reward', dlLoginFirst: 'Log in and collect free crate keys every day.', dlStreak: '{n} day streak – come back daily for better keys', dlDay: 'Day', dlClaim: 'Claim', dlGot: 'You got', dlCome: 'Next reward in', dlDeliver: 'Your keys are given to you in-game – on your next join if you are offline.',
   kPack5: 'Pack of 5:', perKey: 'per key', kMedYT: 'YouTube: 500+ subscribers, 1 video per month about ChickenSMP', kMedTT: 'TikTok: 1,000+ followers, 2 videos per month', kMedTW: 'Twitch: 100+ followers, 2 streams per month on ChickenSMP', kMedIP: 'IP chickensmp.net in description or title', kMedAct: 'Rank is removed after 30 days without content',
@@ -113,16 +105,8 @@ const EN = {
 };
 
 const DE = {
-  dragHint: 'Ziehen, um den Spawn zu drehen', placesTitle: 'Orte am Spawn',
-  hsRtp: 'Zufalls-Teleport', hsRtpText: 'Klick auf die Weltkugel am Spawn und du landest irgendwo neu in der Wildnis.',
-  hsKill: 'Kill-Effekte', hsKillText: 'Wähl einen Effekt für deine Kills oder versuch dein Glück beim Mystery Roll.',
-  hsRanks: 'Ränge ansehen', hsRanksText: 'Lauf an den Rang-NPCs vorbei und sieh dir alle Vorteile von Hero, Elite, Titan und Prestige an.',
-  hsTower: 'Spawn-Turm', hsTowerText: 'Das Wahrzeichen in der Mitte des Spawns. Du siehst ihn aus jeder Ecke.',
-  hsPvp: 'PvP-Bereich', hsPvpText: 'Außerhalb der roten Linie ist PvP an. Du darfst dort bauen – gesetzte Blöcke verschwinden nach 20 Minuten.',
   maintWord: 'Wartung', stJoined: 'Spieler beigetreten', topTitle: 'Top-Spieler', topIntro: 'Direkt vom Server, alle paar Minuten aktualisiert.', nobodyYet: 'Noch niemand hier.',
   hPlayers: '{n} Spieler online', hMaint: 'Wartung – bald zurück', hOffline: 'Server gerade offline', hCopyHint: 'Klicken, um die IP zu kopieren',
-  worldTitle: 'Die Welt', worldIntro: 'Path-Tracing-Renders unseres Spawns. Schau ihn dir im Spiel an.',
-  shotIsland: 'Die Spawn-Insel im Abendlicht', shotWest: 'Der Spawn von Südwesten', shotStreet: 'Hauptstraße zu den Türmen', shotAbove: 'Der ganze Spawn von oben',
   startTitle: 'Hier starten', scrollHint: 'Scrollen',
   dlTitle: 'Tägliche Belohnung', dlLoginFirst: 'Melde dich an und hol dir jeden Tag gratis Crate-Keys.', dlStreak: '{n} Tage Serie – komm täglich wieder für bessere Keys', dlDay: 'Tag', dlClaim: 'Abholen', dlGot: 'Du hast bekommen:', dlCome: 'Nächste Belohnung in', dlDeliver: 'Deine Keys bekommst du im Spiel – beim nächsten Join, falls du offline bist.',
   kPack5: '5er-Pack:', perKey: 'pro Key', kMedYT: 'YouTube: ab 500 Abos, 1 Video pro Monat über ChickenSMP', kMedTT: 'TikTok: ab 1.000 Followern, 2 Videos pro Monat', kMedTW: 'Twitch: ab 100 Followern, 2 Streams pro Monat auf ChickenSMP', kMedIP: 'IP chickensmp.net in Beschreibung oder Titel', kMedAct: 'Nach 30 Tagen ohne Content wird der Rang entfernt',

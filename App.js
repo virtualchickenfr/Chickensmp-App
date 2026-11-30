@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Animated, Easing, Image, Linking, PanResponder, Pressable, RefreshControl, ScrollView,
+  Animated, Easing, Image, Linking, Pressable, RefreshControl, ScrollView,
   Platform, StyleSheet, Text, View, useWindowDimensions,
 } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -21,7 +21,6 @@ import OtaUpdate from './src/OtaUpdate';
 import TicketScreen from './src/Tickets';
 import DailyReward from './src/Daily';
 import { API } from './src/Profile';
-import { ISO_ANGLES, HOTSPOT_POS } from './src/island';
 
 const F = {
   r: 'Poppins_400Regular', m: 'Poppins_500Medium', s: 'Poppins_600SemiBold', b: 'Poppins_700Bold', x: 'Poppins_800ExtraBold',
@@ -133,22 +132,7 @@ function LiquidBackground() {
   );
 }
 
-/* ---------------- spawn diorama ---------------- */
-// Path-traced renders (Chunky) of the real Spawn1 island from 4 corners, transparent background.
-const ISO_IMG = {
-  45: require('./assets/iso/a45.webp'), 135: require('./assets/iso/a135.webp'),
-  225: require('./assets/iso/a225.webp'), 315: require('./assets/iso/a315.webp'),
-};
-const SHOTS = { island: ISO_IMG[45], street: ISO_IMG[135], west: ISO_IMG[225], above: ISO_IMG[315] };
-const ISO_RATIO = 1200 / 1920;
-const HOTSPOTS = [
-  { id: 'tower', icon: 'business', color: '#ffd36b' },
-  { id: 'rtp', icon: 'globe', color: '#7cc4ff' },
-  { id: 'kill', icon: 'skull', color: '#c58bff' },
-  { id: 'ranks', icon: 'ribbon', color: '#6be3a8' },
-  { id: 'pvp', icon: 'flash', color: '#ff7a8a' },
-];
-const HS_TEXT = { tower: ['hsTower', 'hsTowerText'], rtp: ['hsRtp', 'hsRtpText'], kill: ['hsKill', 'hsKillText'], ranks: ['hsRanks', 'hsRanksText'], pvp: ['hsPvp', 'hsPvpText'] };
+const LOGO = require('./assets/logo.png');
 
 function useIntro(duration, delay = 0) {
   const v = useRef(new Animated.Value(REDUCED ? 1 : 0)).current;
@@ -269,31 +253,29 @@ function Eyebrow({ children, dot, center }) {
   );
 }
 
-// Page header: title on a deep banner with the spawn diorama floating on the right.
-const SHOT_KEYS = ['west', 'above', 'street', 'island'];
-function PageHead({ title, intro, shot }) {
+// Page header: title on a deep glass banner with a big glowing page icon.
+function PageHead({ title, intro, icon = 'sparkles' }) {
   const { desk } = useApp();
-  const key = shot || SHOT_KEYS[[...String(title || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % SHOT_KEYS.length];
-  const intro2 = useIntro(1600);
+  const intro2 = useIntro(1400);
   const bob = useLoop(3600);
   return (
     <View style={[styles.banner, desk && styles.bannerDesk]} dataSet={{ fade: 'banner' }}>
-      <View pointerEvents="none" dataSet={{ fade: 'glow' }} style={[styles.bannerGlow, desk && { right: 40, width: 520, height: 520, top: -110 }]} />
+      <View pointerEvents="none" dataSet={{ fade: 'glow' }} style={[styles.bannerGlow, desk && { right: 30, width: 460, height: 460, top: -90 }]} />
       <Animated.View
         pointerEvents="none"
-        style={[styles.bannerIsland, desk && styles.bannerIslandDesk, {
-          opacity: intro2,
+        style={[styles.bannerIcon, desk && styles.bannerIconDesk, {
+          opacity: intro2.interpolate({ inputRange: [0, 1], outputRange: [0, 0.9] }),
           transform: [
-            { translateX: intro2.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }) },
-            { translateY: bob.interpolate({ inputRange: [0, 1], outputRange: [0, -8] }) },
+            { translateY: bob.interpolate({ inputRange: [0, 1], outputRange: [0, -10] }) },
+            { rotate: bob.interpolate({ inputRange: [0, 1], outputRange: ['-6deg', '4deg'] }) },
+            { scale: intro2.interpolate({ inputRange: [0, 1], outputRange: [0.7, 1] }) },
           ],
         }]}
       >
-        <Image source={SHOTS[key]} style={{ width: '100%', height: '100%' }} resizeMode="contain" />
+        <Ionicons name={icon} size={desk ? 190 : 120} color="rgba(124,196,255,0.22)" />
       </Animated.View>
-      {desk ? null : <Fade dir="down" style={{ top: '35%' }} />}
       <View style={styles.bannerEdge} pointerEvents="none" />
-      <Animated.View style={[styles.bannerText, desk && { left: 40, bottom: 36, right: '48%' }, { opacity: intro2.interpolate({ inputRange: [0.2, 0.8], outputRange: [0, 1], extrapolate: 'clamp' }), transform: [{ translateY: intro2.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) }] }]}>
+      <Animated.View style={[styles.bannerText, desk && { left: 40, bottom: 36, right: '40%' }, { opacity: intro2.interpolate({ inputRange: [0.2, 0.8], outputRange: [0, 1], extrapolate: 'clamp' }), transform: [{ translateY: intro2.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) }] }]}>
         <Text style={[styles.bannerTitle, desk && styles.bannerTitleDesk]}>{title}</Text>
         {intro ? <Text style={[styles.bannerIntro, desk && { fontSize: 17, lineHeight: 26 }]}>{intro}</Text> : null}
       </Animated.View>
@@ -384,181 +366,72 @@ function MetaChip({ icon, text }) {
   );
 }
 
-// The spawn as a floating diorama: drag (or use the arrows) to turn it, tap a pin for what is there.
-function IslandViewer({ big }) {
-  const { t, desk } = useApp();
-  const n = ISO_ANGLES.length;
-  const [idx, setIdx] = useState(0);
-  const [prev, setPrev] = useState(null);
-  const [sel, setSel] = useState(null);
-  const idxRef = useRef(0);
-  const touched = useRef(false);
-  const fade = useRef(new Animated.Value(1)).current;
-  const bob = useLoop(3400);
-  const intro = useIntro(1600, 150);
-
-  const turn = useCallback((step) => {
-    const cur = idxRef.current;
-    const next = (cur + step + n) % n;
-    idxRef.current = next;
-    setPrev(cur);
-    setIdx(next);
-    fade.setValue(0);
-    Animated.timing(fade, { toValue: 1, duration: 520, easing: Easing.out(Easing.cubic), useNativeDriver: ND }).start();
-  }, [fade, n]);
-
-  // Turns by itself until someone touches it.
-  useEffect(() => {
-    if (REDUCED) return undefined;
-    const id = setInterval(() => { if (!touched.current) turn(1); }, 3800);
-    return () => clearInterval(id);
-  }, [turn]);
-
-  const pan = useMemo(() => {
-    let moved = 0;
-    return PanResponder.create({
-      onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > 8 && Math.abs(g.dx) > Math.abs(g.dy) * 1.4,
-      onPanResponderGrant: () => { touched.current = true; moved = 0; },
-      onPanResponderMove: (_, g) => {
-        const steps = Math.trunc((g.dx - moved) / 70);
-        if (steps !== 0) { moved += steps * 70; turn(-Math.sign(steps)); }
-      },
-      onPanResponderTerminationRequest: () => false,
-    });
-  }, [turn]);
-
-  const pick = (id) => { touched.current = true; setSel((s) => (s === id ? null : id)); };
-  const lift = bob.interpolate({ inputRange: [0, 1], outputRange: [0, big ? -12 : -7] });
-  const shadowScale = bob.interpolate({ inputRange: [0, 1], outputRange: [1, 0.9] });
-  const selHs = sel ? HOTSPOTS.find((h) => h.id === sel) : null;
-
+// Little pixel squares drifting up behind the hero.
+const PIXELS_BG = [
+  [0.06, 0.70, 10, '#7cc4ff', 7400], [0.14, 0.30, 6, '#3b7bff', 9100], [0.22, 0.82, 8, '#ffd36b', 8300],
+  [0.31, 0.18, 5, '#c58bff', 10200], [0.69, 0.22, 7, '#7cc4ff', 8800], [0.78, 0.74, 9, '#3b7bff', 7700],
+  [0.86, 0.36, 6, '#6be3a8', 9600], [0.93, 0.62, 8, '#c58bff', 8100], [0.47, 0.90, 6, '#7cc4ff', 9900],
+  [0.58, 0.10, 5, '#ffd36b', 10800], [0.03, 0.40, 5, '#6be3a8', 11200], [0.97, 0.14, 6, '#7cc4ff', 9400],
+];
+function DriftPixel({ x, y, size, color, dur }) {
+  const v = useLoop(dur, Math.round(dur * x) % 3000);
   return (
-    <View>
-      <View {...pan.panHandlers} dataSet={{ tilt: '1', grab: '1' }}>
-      <Animated.View style={[styles.isoStage, { opacity: intro, transform: [{ scale: intro.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }) }] }]}>
-        <View pointerEvents="none" dataSet={{ fade: 'glow' }} style={styles.isoGlow} />
-        <Animated.View pointerEvents="none" style={[styles.isoShadow, { transform: [{ scaleX: shadowScale }, { scaleY: shadowScale }] }]} dataSet={{ fade: 'shadow' }} />
-        <Animated.View style={{ width: '100%', aspectRatio: 1 / ISO_RATIO, transform: [{ translateY: lift }] }}>
-          {ISO_ANGLES.map((a, i) => (
-            <Animated.Image
-              key={a}
-              source={ISO_IMG[a]}
-              resizeMode="contain"
-              style={[StyleSheet.absoluteFill, { width: '100%', height: '100%', opacity: i === idx ? fade : i === prev ? fade.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }) : 0 }]}
-            />
-          ))}
-          <Animated.View style={[StyleSheet.absoluteFill, { opacity: fade }]} pointerEvents="box-none">
-            {HOTSPOTS.map((h) => {
-              const [x, y] = HOTSPOT_POS[h.id][idx];
-              const on = sel === h.id;
-              return (
-                <Pressable
-                  key={h.id}
-                  onPress={() => pick(h.id)}
-                  accessibilityRole="button"
-                  accessibilityLabel={t(HS_TEXT[h.id][0])}
-                  style={[styles.pin, { left: `${x * 100}%`, top: `${y * 100}%`, zIndex: on ? 5 : 1 }]}
-                  dataSet={{ pin: '1' }}
-                  hitSlop={10}
-                >
-                  <View style={[styles.pinDot, { backgroundColor: h.color, borderColor: on ? '#fff' : 'rgba(7,12,24,0.7)' }, on && { transform: [{ scale: 1.25 }] }]}>
-                    <Ionicons name={h.icon} size={big ? 13 : 11} color="#0a1224" />
-                  </View>
-                  {(WEB || on) ? (
-                    <View dataSet={{ glass: '1', pinlabel: on ? 'on' : 'off' }} style={[styles.pinLabel, on && { borderColor: h.color }]}>
-                      <Text style={styles.pinLabelText} numberOfLines={1}>{t(HS_TEXT[h.id][0])}</Text>
-                    </View>
-                  ) : null}
-                </Pressable>
-              );
-            })}
-          </Animated.View>
-        </Animated.View>
-      </Animated.View>
-      </View>
-
-      <View style={styles.isoBar}>
-        <Squish onPress={() => { touched.current = true; turn(-1); }} style={styles.isoArrow}>
-          <Ionicons name="chevron-back" size={18} color="#fff" />
-        </Squish>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-          <Ionicons name="hand-left-outline" size={14} color={C.muted} />
-          <Text style={styles.isoHint}>{t('dragHint')}</Text>
-        </View>
-        <Squish onPress={() => { touched.current = true; turn(1); }} style={styles.isoArrow}>
-          <Ionicons name="chevron-forward" size={18} color="#fff" />
-        </Squish>
-      </View>
-
-      <ScrollView horizontal={!desk} scrollEnabled={!desk} showsHorizontalScrollIndicator={false} style={desk ? null : { marginHorizontal: -16 }} contentContainerStyle={[styles.placeRow, desk ? null : { flexWrap: 'nowrap', paddingHorizontal: 16 }]}>
-        {HOTSPOTS.map((h) => (
-          <Squish key={h.id} onPress={() => pick(h.id)} data={{ glass: '1' }} style={[styles.place, sel === h.id && { borderColor: h.color, backgroundColor: h.color + '22' }]}>
-            <Ionicons name={h.icon} size={14} color={h.color} />
-            <Text style={styles.placeText}>{t(HS_TEXT[h.id][0])}</Text>
-          </Squish>
-        ))}
-      </ScrollView>
-      {selHs ? (
-        <Glass style={[styles.placeCard, { borderColor: selHs.color + '88' }]}>
-          <View style={[styles.cardIcon, { backgroundColor: selHs.color + '26', width: 44, height: 44 }]}>
-            <Ionicons name={selHs.icon} size={22} color={selHs.color} />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.tileTitle}>{t(HS_TEXT[selHs.id][0])}</Text>
-            <Text style={[styles.tileSub, { lineHeight: 20 }]}>{t(HS_TEXT[selHs.id][1])}</Text>
-          </View>
-          <Pressable onPress={() => setSel(null)} hitSlop={10} accessibilityLabel="Close">
-            <Ionicons name="close" size={20} color={C.muted} />
-          </Pressable>
-        </Glass>
-      ) : null}
-    </View>
+    <Animated.View
+      pointerEvents="none"
+      style={{
+        position: 'absolute', left: `${x * 100}%`, top: `${y * 100}%`, width: size, height: size, borderRadius: 2, backgroundColor: color,
+        opacity: v.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0.15, 0.55, 0.15] }),
+        transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [0, -38] }) }, { rotate: v.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '45deg'] }) }],
+      }}
+    />
   );
 }
 
-function IslandHero({ go, headerH }) {
+// Home opener: the big ChickenSMP logo floating in a blue glow, everything centred under it.
+function LogoHero({ go, headerH }) {
   const { t, live, desk } = useApp();
-  const text = useIntro(1500, 250);
-  const late = useIntro(1000, 1000);
+  const { width, height } = useWindowDimensions();
+  const logo = useIntro(1400, 150);
+  const text = useIntro(1100, 700);
+  const late = useIntro(900, 1100);
+  const bob = useLoop(3800);
   const st = live.status.state;
   const dot = st === 'online' ? C.green : st === 'maintenance' ? C.gold : st === 'offline' ? C.red : C.muted;
   const line = st === 'online' ? t('hPlayers').replace('{n}', live.status.players) : st === 'maintenance' ? t('hMaint') : st === 'offline' ? t('hOffline') : t('checking');
   const rise = (v, d) => ({ opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [d, 0] }) }] });
-  const copy = (
-    <View style={desk ? { width: 480, zIndex: 2 } : null}>
-      <Animated.View style={[styles.heroStatus, rise(text, 14)]} dataSet={{ glass: '1' }}>
+  const lw = Math.min(desk ? 720 : width - 40, 720);
+  const minH = desk ? Math.max(640, Math.min(height - 40, 900)) : undefined;
+  return (
+    <View style={[styles.logoHero, { paddingTop: headerH + (desk ? 40 : 24), minHeight: minH }]}>
+      {PIXELS_BG.map(([x, y, s, c, d]) => <DriftPixel key={`${x}${y}`} x={x} y={y} size={desk ? s : s * 0.8} color={c} dur={d} />)}
+      <View pointerEvents="none" dataSet={{ fade: 'glow' }} style={[styles.logoGlow, { width: lw * 1.25, height: lw * 0.8 }]} />
+      <Animated.View style={[styles.heroStatus, { alignSelf: 'center' }, rise(text, 12)]} dataSet={{ glass: '1' }}>
         <Pulse color={dot} />
         <Text style={styles.heroStatusText}>{line}</Text>
       </Animated.View>
-      <View style={{ flexDirection: 'row' }} accessibilityRole="header" accessibilityLabel={TITLE}>
-        {TITLE.split('').map((ch, i) => {
-          const a = (i / TITLE.length) * 0.5;
-          const p = text.interpolate({ inputRange: [a, a + 0.5], outputRange: [0, 1], extrapolate: 'clamp' });
-          return (
-            <Animated.Text key={i} style={[styles.heroWord, desk && styles.heroWordDesk, { opacity: p, transform: [{ translateY: p.interpolate({ inputRange: [0, 1], outputRange: [desk ? 50 : 30, 0] }) }] }]}>{ch}</Animated.Text>
-          );
-        })}
+      <View dataSet={{ tilt: '1' }} accessibilityRole="header" accessibilityLabel={TITLE}>
+        <Animated.Image
+          source={LOGO}
+          resizeMode="contain"
+          style={{
+            width: lw, height: lw * (441 / 1024),
+            opacity: logo,
+            transform: [
+              { translateY: Animated.add(logo.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }), bob.interpolate({ inputRange: [0, 1], outputRange: [0, -12] })) },
+              { scale: logo.interpolate({ inputRange: [0, 1], outputRange: [0.86, 1] }) },
+            ],
+          }}
+        />
       </View>
-      <Animated.Text style={[styles.heroLead, desk && styles.heroLeadDesk, rise(late, 16)]}>{t('tagline')}</Animated.Text>
-      <Animated.View style={[styles.heroActions, rise(late, 20)]}>
+      <Animated.Text style={[styles.heroLead, desk && styles.heroLeadDesk, { textAlign: 'center', alignSelf: 'center', marginTop: desk ? 18 : 12 }, rise(late, 16)]}>{t('tagline')}</Animated.Text>
+      <Animated.View style={[styles.heroActions, { justifyContent: 'center' }, rise(late, 20)]}>
         <CopyBtn value={IP} label={IP} />
         <Btn kind="ghost" icon="game-controller-outline" label={t('cardJoin')} onPress={() => go('join')} />
       </Animated.View>
-      <Animated.View style={[styles.heroMeta, { opacity: late }]}>
+      <Animated.View style={[styles.heroMeta, { justifyContent: 'center' }, { opacity: late }]}>
         <MetaChip icon="cube-outline" text={`${t('version')} ${VERSION}`} />
         <MetaChip icon="phone-portrait-outline" text="Java & Bedrock" />
       </Animated.View>
-    </View>
-  );
-  return (
-    <View style={[styles.islandHero, { paddingTop: headerH + (desk ? 24 : 4) }]}>
-      <View style={[styles.heroInner, desk && styles.heroInnerDesk, desk && { flexDirection: 'row', alignItems: 'center', gap: 24 }]}>
-        {desk ? copy : null}
-        <View style={desk ? { flex: 1.35, marginRight: -70 } : { marginHorizontal: -16, marginBottom: 8 }}>
-          <IslandViewer big={desk} />
-        </View>
-        {desk ? null : copy}
-      </View>
     </View>
   );
 }
@@ -879,7 +752,7 @@ function JoinScreen() {
   if (desk) {
     return (
       <View>
-        <PageHead title={t('joinTitle')} intro={t('joinIntro')} shot="street" />
+        <PageHead title={t('joinTitle')} intro={t('joinIntro')} icon="game-controller" />
         <View style={styles.dRow}>
           <EditionCard ed="java" />
           <EditionCard ed="bedrock" />
@@ -890,7 +763,7 @@ function JoinScreen() {
   }
   return (
     <View>
-      <PageHead title={t('joinTitle')} intro={t('joinIntro')} shot="street" />
+      <PageHead title={t('joinTitle')} intro={t('joinIntro')} icon="game-controller" />
       <Segmented items={[{ id: 'java', label: 'Java' }, { id: 'bedrock', label: 'Bedrock' }]} value={ed} onChange={setEd} />
       <Glass style={{ padding: 20, marginTop: 14 }}>
         <View style={styles.joinHead}>
@@ -960,7 +833,7 @@ function StoreScreen() {
   const desc = cat === 'ranks' ? t('ranksDesc') : cat === 'keys' ? t('keysDesc') : t('extrasDesc');
   return (
     <View>
-      <PageHead title={t('storeTitle')} intro={t('storeIntro')} shot="above" />
+      <PageHead title={t('storeTitle')} intro={t('storeIntro')} icon="cart" />
       <Segmented items={[{ id: 'ranks', label: t('catRanks') }, { id: 'keys', label: t('catKeys') }, { id: 'extras', label: t('catExtras') }]} value={cat} onChange={setCat} />
       <Text style={[styles.body, { textAlign: 'center', marginVertical: 14 }]}>{desc}</Text>
       <View style={desk ? styles.dGrid : { gap: 14 }}>
@@ -1037,7 +910,7 @@ function CommunityScreen({ go }) {
   if (desk) {
     return (
       <View>
-        <PageHead title={t('tabCommunity')} intro={t('discordText')} shot="west" />
+        <PageHead title={t('tabCommunity')} intro={t('discordText')} icon="people" />
         <View style={[styles.dRow, { alignItems: 'flex-start' }]}>
           <View style={{ flex: 1 }}>
             {ticketCard}
@@ -1057,7 +930,7 @@ function CommunityScreen({ go }) {
   }
   return (
     <View>
-      <PageHead title={t('tabCommunity')} intro={t('discordText')} shot="west" />
+      <PageHead title={t('tabCommunity')} intro={t('discordText')} icon="people" />
       <Squish onPress={() => go('tickets')} style={{ marginBottom: 14 }}>
         <Glass style={styles.card} accent="rgba(59,123,255,0.55)">
           <View style={[styles.cardStripe, { backgroundColor: C.blue }]} />
@@ -1361,7 +1234,7 @@ function Shell() {
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#fff" colors={[C.blue]} progressBackgroundColor={C.surface} progressViewOffset={headerH} />}
         >
           {home ? (
-            <Animated.View style={{ opacity: fade }}><IslandHero go={go} headerH={headerH} /></Animated.View>
+            <Animated.View style={{ opacity: fade }}><LogoHero go={go} headerH={headerH} /></Animated.View>
           ) : <View style={{ height: headerH + (desk ? 28 : 10) }} />}
           <View style={[styles.page, desk && styles.pageDesk]}>
             <Animated.View style={pageFade}>
@@ -1438,24 +1311,11 @@ const styles = StyleSheet.create({
   banner: { height: 230, borderRadius: 26, overflow: 'hidden', marginBottom: 18, backgroundColor: '#0c1630' },
   bannerDesk: { height: 340, borderRadius: 32, marginBottom: 26 },
   bannerGlow: { position: 'absolute', right: -60, top: -40, width: 320, height: 320, borderRadius: 400, backgroundColor: WEB ? 'transparent' : 'rgba(59,123,255,0.16)' },
-  bannerIsland: { position: 'absolute', right: -64, top: -10, height: '76%', aspectRatio: 1.6 },
-  bannerIslandDesk: { right: -20, top: -40, height: '135%' },
+  bannerIcon: { position: 'absolute', right: 10, top: 6 },
+  bannerIconDesk: { right: 90, top: 40 },
 
-  islandHero: { paddingBottom: 10 },
-  isoStage: { width: '100%', alignItems: 'center', justifyContent: 'center' },
-  isoGlow: { position: 'absolute', left: '12%', right: '12%', top: '8%', bottom: '8%', borderRadius: 999, backgroundColor: WEB ? 'transparent' : 'rgba(59,123,255,0.10)' },
-  isoShadow: { position: 'absolute', left: '22%', right: '22%', bottom: '6%', height: '14%', borderRadius: 999, backgroundColor: WEB ? 'transparent' : 'rgba(0,0,0,0.25)' },
-  pin: { position: 'absolute', marginLeft: -13, marginTop: -13, flexDirection: 'row', alignItems: 'center', gap: 6, cursor: 'pointer' },
-  pinDot: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center', borderWidth: 2, shadowColor: '#000', shadowOpacity: 0.4, shadowRadius: 8, shadowOffset: { width: 0, height: 3 } },
-  pinLabel: { paddingHorizontal: 9, paddingVertical: 4, borderRadius: 999, backgroundColor: 'rgba(7,12,24,0.62)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)' },
-  pinLabelText: { color: '#fff', fontFamily: F.s, fontSize: 12 },
-  isoBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 14, marginTop: 4 },
-  isoArrow: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.08)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)', cursor: 'pointer' },
-  isoHint: { color: C.muted, fontFamily: F.m, fontSize: 12.5 },
-  placeRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8, marginTop: 12 },
-  place: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)', overflow: 'hidden' },
-  placeText: { color: C.soft, fontFamily: F.s, fontSize: 12.5 },
-  placeCard: { marginTop: 12, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 14 },
+  logoHero: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20, paddingBottom: 40, overflow: 'hidden' },
+  logoGlow: { position: 'absolute', alignSelf: 'center', top: '18%', borderRadius: 999, backgroundColor: WEB ? 'transparent' : 'rgba(59,123,255,0.12)' },
 
   statsRow: { flexDirection: 'row', gap: 10 },
   statCard: { flex: 1, padding: 14, gap: 2 },

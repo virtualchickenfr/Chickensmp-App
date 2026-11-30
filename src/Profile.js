@@ -127,7 +127,7 @@ export default function ProfileScreen({ ui }) {
      <View style={desk ? st.dLeft : null}>
       {!token ? (
         <>
-          <PageHead title={t('profileTitle')} intro={t('profileIntro')} shot="island" />
+          <PageHead title={t('profileTitle')} intro={t('profileIntro')} icon="person" />
           <Glass style={{ padding: 20 }}>
             <View style={{ gap: 12 }}>
               {[t('l1'), t('l2'), t('l3')].map((x, i) => (
