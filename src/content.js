@@ -29,7 +29,7 @@ export const C = {
 
 const EN = {
   maintWord: 'Maintenance', stJoined: 'Players joined', topTitle: 'Top players', topIntro: 'Straight from the server, updated every few minutes.', nobodyYet: 'Nobody here yet.',
-  playNow: 'Play now', clickJoin: 'Click to join', discordCommunity: 'Join the community',
+  playNow: 'Play now', clickJoin: 'Click to join', discordCommunity: 'Join the community', discordShort: 'Join now',
   mcName: 'Server Name', mcAddr: 'Server Address', bJoinSub: 'Java and Bedrock, same address',
   bStoreSub: 'Ranks from €1.99 and crate keys', bTeam: 'Rules & team', bTeamSub: 'Eight simple rules and the people behind the server', bLive: 'Live on the server',
   tipJoin: 'Step by step', tipStore: 'Open the store', tipTop: 'Full leaderboard', tipTeam: 'Meet the team',
@@ -110,7 +110,7 @@ const EN = {
 
 const DE = {
   maintWord: 'Wartung', stJoined: 'Spieler beigetreten', topTitle: 'Top-Spieler', topIntro: 'Direkt vom Server, alle paar Minuten aktualisiert.', nobodyYet: 'Noch niemand hier.',
-  playNow: 'Jetzt spielen', clickJoin: 'Klicken zum Beitreten', discordCommunity: 'Zur Community',
+  playNow: 'Jetzt spielen', clickJoin: 'Klicken zum Beitreten', discordCommunity: 'Zur Community', discordShort: 'Beitreten',
   mcName: 'Servername', mcAddr: 'Serveradresse', bJoinSub: 'Java und Bedrock, gleiche Adresse',
   bStoreSub: 'Ränge ab 1,99 € und Crate-Keys', bTeam: 'Regeln & Team', bTeamSub: 'Acht einfache Regeln und die Leute hinter dem Server', bLive: 'Live auf dem Server',
   tipJoin: 'Schritt für Schritt', tipStore: 'Zum Shop', tipTop: 'Ganze Bestenliste', tipTeam: 'Team ansehen',

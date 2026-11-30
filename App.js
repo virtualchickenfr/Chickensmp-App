@@ -432,7 +432,7 @@ function PortalHero({ headerH }) {
     <HeroSide
       side="right" icon="logo-discord" bg={C.discord} anim={rise(sides, 14)}
       title="Discord"
-      line={live.discord.members ? `${live.discord.members.toLocaleString('de-DE')} ${t('members')}` : t('discordCommunity')}
+      line={live.discord.members ? `${live.discord.members.toLocaleString('de-DE')} ${t('members')}` : t(desk ? 'discordCommunity' : 'discordShort')}
       hint={t('clickJoin')}
       onPress={() => Linking.openURL(DISCORD)}
     />
@@ -658,7 +658,7 @@ function McJoin() {
   const fs = desk ? 21 : 17;
   return (
     <View ref={ref} dataSet={{ mcbg: '1' }} style={styles.mcScreen}>
-      <View style={[styles.mcForm, !desk && { paddingTop: 76 }]}>
+      <View style={[styles.mcForm, { paddingTop: desk ? 92 : 76 }]}>
         <Text style={[styles.mcLabel, { fontSize: fs - 3 }]}>{t('mcName')}</Text>
         <View style={styles.mcBox}><Text style={[styles.mcInput, { fontSize: fs }]} numberOfLines={1}>{name}{cursor(onName)}</Text></View>
         <Text style={[styles.mcLabel, { fontSize: fs - 3, marginTop: 12 }]}>{t('mcAddr')}</Text>
@@ -678,6 +678,7 @@ function CrownBob({ r, i, size }) {
     <Animated.View style={{ alignItems: 'center', transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [0, -8] }) }] }}>
       <Pixel name="crown" color={r.color} size={size} />
       <Text style={[styles.crownName, { color: r.color }]} numberOfLines={1}>{r.name}</Text>
+      <Text style={styles.crownPrice}>{r.price}</Text>
     </Animated.View>
   );
 }
@@ -761,8 +762,8 @@ function HomeScreen({ go }) {
   const board = useBoard();
   const lbY = useRef(0);
   const top1 = board && board.playtime && board.playtime[0];
-  const join = <Tile title={t('cardJoin')} sub={t('bJoinSub')} tip={t('tipJoin')} onPress={() => go('join')} minH={desk ? 300 : 300} style={desk ? { flex: 2 } : null}><McJoin /></Tile>;
-  const store = <Tile title={t('cardStore')} sub={t('bStoreSub')} tip={t('tipStore')} onPress={() => go('store')} minH={desk ? 300 : 220} style={desk ? { flex: 1 } : null}><StoreArt /></Tile>;
+  const join = <Tile title={t('cardJoin')} sub={t('bJoinSub')} tip={t('tipJoin')} onPress={() => go('join')} minH={desk ? 340 : 300} style={desk ? { flex: 2 } : null}><McJoin /></Tile>;
+  const store = <Tile title={t('cardStore')} sub={t('bStoreSub')} tip={t('tipStore')} onPress={() => go('store')} minH={desk ? 340 : 230} style={desk ? { flex: 1 } : null}><StoreArt /></Tile>;
   const top = <Tile title={t('topTitle')} sub={top1 ? `#1 ${top1.name} · ${fmtHoursTicks(top1.value)}` : null} tip={t('tipTop')} onPress={() => jump(lbY.current)} minH={desk ? 260 : 240} style={desk ? { flex: 1 } : null}><TopArt board={board} /></Tile>;
   const team = <Tile title={t('bTeam')} sub={t('bTeamSub')} tip={t('tipTeam')} onPress={() => go('community')} minH={desk ? 260 : 200} style={desk ? { flex: 1 } : null}><TeamArt /></Tile>;
   const liveT = <Tile title={t('bLive')} minH={desk ? 260 : 210} style={desk ? { flex: 1 } : null}><LiveArt board={board} /></Tile>;
@@ -1480,6 +1481,7 @@ const styles = StyleSheet.create({
   tileArt: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingTop: 78, paddingBottom: 22, paddingHorizontal: 16 },
   artGlow: { position: 'absolute', width: '80%', height: '70%', top: '22%', borderRadius: 999 },
   crownName: { fontFamily: F.b, fontSize: 12, marginTop: 6 },
+  crownPrice: { color: C.soft, fontFamily: F.m, fontSize: 11.5, marginTop: 1 },
   miniBlock: { alignSelf: 'stretch', marginTop: 6, borderTopLeftRadius: 10, borderTopRightRadius: 10, borderWidth: 1, borderBottomWidth: 0, backgroundColor: 'rgba(255,255,255,0.06)', alignItems: 'center', justifyContent: 'center' },
   miniPlace: { fontFamily: F.x, fontSize: 15 },
   teamHead: { width: 64, height: 64, borderRadius: 16, borderWidth: 2 },
