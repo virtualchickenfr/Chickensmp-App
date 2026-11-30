@@ -525,7 +525,7 @@ function IslandHero({ go, headerH }) {
   const line = st === 'online' ? t('hPlayers').replace('{n}', live.status.players) : st === 'maintenance' ? t('hMaint') : st === 'offline' ? t('hOffline') : t('checking');
   const rise = (v, d) => ({ opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [d, 0] }) }] });
   const copy = (
-    <View style={desk ? { width: 470 } : null}>
+    <View style={desk ? { width: 480, zIndex: 2 } : null}>
       <Animated.View style={[styles.heroStatus, rise(text, 14)]} dataSet={{ glass: '1' }}>
         <Pulse color={dot} />
         <Text style={styles.heroStatusText}>{line}</Text>
@@ -1427,7 +1427,7 @@ const styles = StyleSheet.create({
   heroStatus: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, backgroundColor: 'rgba(7,12,24,0.42)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)', marginBottom: 14 },
   heroStatusText: { color: '#fff', fontFamily: F.s, fontSize: 13.5 },
   heroWord: { color: '#fff', fontFamily: F.x, fontSize: 52, lineHeight: 60, letterSpacing: -1.5, textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 24, textShadowOffset: { width: 0, height: 6 } },
-  heroWordDesk: { fontSize: 92, lineHeight: 100, letterSpacing: -3.2 },
+  heroWordDesk: { fontSize: 84, lineHeight: 92, letterSpacing: -2.8 },
   heroLead: { color: C.soft, fontFamily: F.r, fontSize: 16, lineHeight: 25, marginTop: 10, maxWidth: 520 },
   heroLeadDesk: { fontSize: 20, lineHeight: 31, marginTop: 14, maxWidth: 560 },
   heroActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 24 },
