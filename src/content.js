@@ -29,6 +29,10 @@ export const C = {
 
 const EN = {
   maintWord: 'Maintenance', stJoined: 'Players joined', topTitle: 'Top players', topIntro: 'Straight from the server, updated every few minutes.', nobodyYet: 'Nobody here yet.',
+  playNow: 'Play now', clickJoin: 'Click to join', discordCommunity: 'Join the community',
+  mcName: 'Server Name', mcAddr: 'Server Address', bJoinSub: 'Java and Bedrock, same address',
+  bStoreSub: 'Ranks from €1.99 and crate keys', bTeam: 'Rules & team', bTeamSub: 'Eight simple rules and the people behind the server', bLive: 'Live on the server',
+  tipJoin: 'Step by step', tipStore: 'Open the store', tipTop: 'Full leaderboard', tipTeam: 'Meet the team',
   hPlayers: '{n} players online', hMaint: 'Maintenance – back soon', hOffline: 'Server offline right now', hCopyHint: 'Click to copy the IP',
   startTitle: 'Start here', scrollHint: 'Scroll',
   dlTitle: 'Daily reward', dlLoginFirst: 'Log in and collect free crate keys every day.', dlStreak: '{n} day streak – come back daily for better keys', dlDay: 'Day', dlClaim: 'Claim', dlGot: 'You got', dlCome: 'Next reward in', dlDeliver: 'Your keys are given to you in-game – on your next join if you are offline.',
@@ -106,6 +110,10 @@ const EN = {
 
 const DE = {
   maintWord: 'Wartung', stJoined: 'Spieler beigetreten', topTitle: 'Top-Spieler', topIntro: 'Direkt vom Server, alle paar Minuten aktualisiert.', nobodyYet: 'Noch niemand hier.',
+  playNow: 'Jetzt spielen', clickJoin: 'Klicken zum Beitreten', discordCommunity: 'Zur Community',
+  mcName: 'Servername', mcAddr: 'Serveradresse', bJoinSub: 'Java und Bedrock, gleiche Adresse',
+  bStoreSub: 'Ränge ab 1,99 € und Crate-Keys', bTeam: 'Regeln & Team', bTeamSub: 'Acht einfache Regeln und die Leute hinter dem Server', bLive: 'Live auf dem Server',
+  tipJoin: 'Schritt für Schritt', tipStore: 'Zum Shop', tipTop: 'Ganze Bestenliste', tipTeam: 'Team ansehen',
   hPlayers: '{n} Spieler online', hMaint: 'Wartung – bald zurück', hOffline: 'Server gerade offline', hCopyHint: 'Klicken, um die IP zu kopieren',
   startTitle: 'Hier starten', scrollHint: 'Scrollen',
   dlTitle: 'Tägliche Belohnung', dlLoginFirst: 'Melde dich an und hol dir jeden Tag gratis Crate-Keys.', dlStreak: '{n} Tage Serie – komm täglich wieder für bessere Keys', dlDay: 'Tag', dlClaim: 'Abholen', dlGot: 'Du hast bekommen:', dlCome: 'Nächste Belohnung in', dlDeliver: 'Deine Keys bekommst du im Spiel – beim nächsten Join, falls du offline bist.',

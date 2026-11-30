@@ -23,7 +23,7 @@ import DailyReward from './src/Daily';
 import { API } from './src/Profile';
 
 const F = {
-  r: 'Poppins_400Regular', m: 'Poppins_500Medium', s: 'Poppins_600SemiBold', b: 'Poppins_700Bold', x: 'Poppins_800ExtraBold',
+  r: 'Poppins_400Regular', m: 'Poppins_500Medium', s: 'Poppins_600SemiBold', b: 'Poppins_700Bold', x: 'Poppins_800ExtraBold', p: 'PixelifySans',
 };
 const WEB = Platform.OS === 'web';
 const ND = !WEB; // native driver only off the web
@@ -357,15 +357,6 @@ function OnlineNow() {
 
 const TITLE = 'ChickenSMP';
 
-function MetaChip({ icon, text }) {
-  return (
-    <View dataSet={{ glass: '1' }} style={styles.metaChip}>
-      <Ionicons name={icon} size={14} color={C.soft} />
-      <Text style={styles.metaText} numberOfLines={1}>{text}</Text>
-    </View>
-  );
-}
-
 // Little pixel squares drifting up behind the hero.
 const PIXELS_BG = [
   [0.06, 0.70, 10, '#7cc4ff', 7400], [0.14, 0.30, 6, '#3b7bff', 9100], [0.22, 0.82, 8, '#ffd36b', 8300],
@@ -387,51 +378,97 @@ function DriftPixel({ x, y, size, color, dur }) {
   );
 }
 
-// Home opener: the big ChickenSMP logo floating in a blue glow, everything centred under it.
-function LogoHero({ go, headerH }) {
-  const { t, live, desk } = useApp();
-  const { width, height } = useWindowDimensions();
-  const logo = useIntro(1400, 150);
-  const text = useIntro(1100, 700);
-  const late = useIntro(900, 1100);
+// One side of the hero (play / Discord): round button + three lines, mirrored around the logo.
+function HeroSide({ side, icon, bg, data, badge, title, line, hint, onPress, anim }) {
+  const { desk } = useApp();
+  const left = side === 'left';
+  const button = (
+    <View style={[styles.sideBtn, { backgroundColor: bg }, !desk && { width: 46, height: 46 }]} dataSet={data}>
+      <Ionicons name={icon} size={desk ? 26 : 21} color="#fff" />
+      {badge != null ? <View style={styles.sideBadge}><Text style={styles.sideBadgeText}>{badge}</Text></View> : null}
+    </View>
+  );
+  const text = (
+    <View style={[{ flexShrink: 1 }, desk && left && { alignItems: 'flex-end' }]}>
+      <Text style={[styles.sideTitle, !desk && { fontSize: 13 }]} numberOfLines={1}>{title}</Text>
+      <Text style={[styles.sideLine, !desk && { fontSize: 12 }]} numberOfLines={1}>{line}</Text>
+      {desk ? <Text style={styles.sideHint} numberOfLines={1}>{hint}</Text> : null}
+    </View>
+  );
+  return (
+    <Animated.View style={[desk ? { flex: 1, alignItems: left ? 'flex-end' : 'flex-start' } : { flex: 1 }, anim]}>
+      <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${title}: ${line}`}>
+        <View dataSet={{ side: '1' }} style={[styles.side, !desk && styles.sideMob]}>
+          {desk && left ? text : button}
+          {desk && left ? button : text}
+        </View>
+      </Pressable>
+    </Animated.View>
+  );
+}
+
+// Home opener: play button with the IP on the left, the logo in the middle, Discord on the right.
+function PortalHero({ headerH }) {
+  const { t, live, desk, toast } = useApp();
+  const { width } = useWindowDimensions();
+  const logo = useIntro(1300, 120);
+  const sides = useIntro(1000, 650);
+  const late = useIntro(900, 1000);
   const bob = useLoop(3800);
   const st = live.status.state;
-  const dot = st === 'online' ? C.green : st === 'maintenance' ? C.gold : st === 'offline' ? C.red : C.muted;
-  const line = st === 'online' ? t('hPlayers').replace('{n}', live.status.players) : st === 'maintenance' ? t('hMaint') : st === 'offline' ? t('hOffline') : t('checking');
   const rise = (v, d) => ({ opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [d, 0] }) }] });
-  const lw = Math.min(desk ? 720 : width - 40, 720);
-  const minH = desk ? Math.max(640, Math.min(height - 40, 900)) : undefined;
+  const lw = desk ? Math.min(500, width * 0.38) : Math.min(width - 48, 440);
+  const copy = async () => { await Clipboard.setStringAsync(IP); toast(t('ipCopied')); };
+  const play = (
+    <HeroSide
+      side="left" icon="play" bg={C.blue} data={{ btn: 'primary' }} anim={rise(sides, 14)}
+      badge={st === 'online' ? live.status.players : null}
+      title={t('playNow')} line={IP}
+      hint={st === 'maintenance' ? t('hMaint') : t('hCopyHint')}
+      onPress={copy}
+    />
+  );
+  const discord = (
+    <HeroSide
+      side="right" icon="logo-discord" bg={C.discord} anim={rise(sides, 14)}
+      title="Discord"
+      line={live.discord.members ? `${live.discord.members.toLocaleString('de-DE')} ${t('members')}` : t('discordCommunity')}
+      hint={t('clickJoin')}
+      onPress={() => Linking.openURL(DISCORD)}
+    />
+  );
+  const logoEl = (
+    <View dataSet={{ tilt: '1' }} accessibilityRole="header" accessibilityLabel={TITLE}>
+      <Animated.Image
+        source={LOGO}
+        resizeMode="contain"
+        style={{
+          width: lw, height: lw * (441 / 1024), opacity: logo,
+          transform: [
+            { translateY: Animated.add(logo.interpolate({ inputRange: [0, 1], outputRange: [30, 0] }), bob.interpolate({ inputRange: [0, 1], outputRange: [0, -10] })) },
+            { scale: logo.interpolate({ inputRange: [0, 1], outputRange: [0.88, 1] }) },
+          ],
+        }}
+      />
+    </View>
+  );
   return (
-    <View style={[styles.logoHero, { paddingTop: headerH + (desk ? 40 : 24), minHeight: minH }]}>
+    <View style={[styles.logoHero, { paddingTop: headerH + (desk ? 34 : 18), paddingBottom: desk ? 30 : 18 }]}>
       {PIXELS_BG.map(([x, y, s, c, d]) => <DriftPixel key={`${x}${y}`} x={x} y={y} size={desk ? s : s * 0.8} color={c} dur={d} />)}
-      <View pointerEvents="none" dataSet={{ fade: 'glow' }} style={[styles.logoGlow, { width: lw * 1.25, height: lw * 0.8 }]} />
-      <Animated.View style={[styles.heroStatus, { alignSelf: 'center' }, rise(text, 12)]} dataSet={{ glass: '1' }}>
-        <Pulse color={dot} />
-        <Text style={styles.heroStatusText}>{line}</Text>
-      </Animated.View>
-      <View dataSet={{ tilt: '1' }} accessibilityRole="header" accessibilityLabel={TITLE}>
-        <Animated.Image
-          source={LOGO}
-          resizeMode="contain"
-          style={{
-            width: lw, height: lw * (441 / 1024),
-            opacity: logo,
-            transform: [
-              { translateY: Animated.add(logo.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }), bob.interpolate({ inputRange: [0, 1], outputRange: [0, -12] })) },
-              { scale: logo.interpolate({ inputRange: [0, 1], outputRange: [0.86, 1] }) },
-            ],
-          }}
-        />
-      </View>
-      <Animated.Text style={[styles.heroLead, desk && styles.heroLeadDesk, { textAlign: 'center', alignSelf: 'center', marginTop: desk ? 18 : 12 }, rise(late, 16)]}>{t('tagline')}</Animated.Text>
-      <Animated.View style={[styles.heroActions, { justifyContent: 'center' }, rise(late, 20)]}>
-        <CopyBtn value={IP} label={IP} />
-        <Btn kind="ghost" icon="game-controller-outline" label={t('cardJoin')} onPress={() => go('join')} />
-      </Animated.View>
-      <Animated.View style={[styles.heroMeta, { justifyContent: 'center' }, { opacity: late }]}>
-        <MetaChip icon="cube-outline" text={`${t('version')} ${VERSION}`} />
-        <MetaChip icon="phone-portrait-outline" text="Java & Bedrock" />
-      </Animated.View>
+      <View pointerEvents="none" dataSet={{ fade: 'glow' }} style={[styles.logoGlow, { width: lw * 1.5, height: lw * 0.85, top: headerH }]} />
+      {desk ? (
+        <View style={styles.heroRow}>
+          {play}
+          {logoEl}
+          {discord}
+        </View>
+      ) : (
+        <View style={{ width: '100%', maxWidth: 528, alignItems: 'center' }}>
+          {logoEl}
+          <View style={{ flexDirection: 'row', gap: 10, width: '100%', marginTop: 14 }}>{play}{discord}</View>
+        </View>
+      )}
+      <Animated.Text style={[styles.heroLead, desk && { fontSize: 17, lineHeight: 27, maxWidth: 560 }, { textAlign: 'center', alignSelf: 'center', marginTop: desk ? 6 : 14 }, rise(late, 10)]}>{t('tagline')}</Animated.Text>
     </View>
   );
 }
@@ -481,33 +518,6 @@ function useBoard() {
     return () => { alive = false; };
   }, []);
   return board;
-}
-
-function StatsStrip({ board }) {
-  const { t, live, desk } = useApp();
-  const st = live.status.state;
-  const items = [
-    { icon: 'people', color: C.sky, value: board ? board.players : null, label: t('stJoined') },
-    st === 'online'
-      ? { icon: 'radio-button-on', color: C.green, value: live.status.players, label: t('onlineList') }
-      : { icon: 'radio-button-on', color: st === 'maintenance' ? C.gold : C.muted, text: st === 'maintenance' ? t(desk ? 'maintWord' : 'maintShort') : st === 'offline' ? 'Offline' : '…', label: t('onlineList') },
-    live.discord.members
-      ? { icon: 'logo-discord', color: '#8b96ff', value: live.discord.members, label: t('members') }
-      : { icon: 'cube', color: C.gold, text: VERSION, label: t('version') },
-  ];
-  return (
-    <View style={[styles.statsRow, desk && { gap: 18 }]}>
-      {items.map((it) => (
-        <Glass key={it.label} style={[styles.statCard, desk && { padding: 22 }]}>
-          <Ionicons name={it.icon} size={18} color={it.color} />
-          {it.text != null
-            ? <Text style={[styles.statNum, { fontSize: desk ? 30 : 18, lineHeight: desk ? 44 : 32, color: it.color === C.muted ? '#fff' : it.color }]} numberOfLines={1}>{it.text}</Text>
-            : <CountUp value={it.value} style={[styles.statNum, desk && { fontSize: 38, lineHeight: 44 }]} />}
-          <Text style={styles.statLabel} numberOfLines={1}>{it.label}</Text>
-        </Glass>
-      ))}
-    </View>
-  );
 }
 
 const fmtHoursTicks = (v) => { const h = (v || 0) / 72000; return h >= 1 ? `${Math.round(h).toLocaleString('de-DE')} h` : `${Math.round(h * 60)} min`; };
@@ -584,65 +594,199 @@ function TopPlayers({ board }) {
   );
 }
 
-function HomeScreen({ go }) {
-  const { t, live, toast, desk } = useApp();
-  const board = useBoard();
-  const tiles = [
-    { title: t('cardJoin'), sub: t('cardJoinSub'), color: C.sky, icon: 'game-controller', onPress: () => go('join') },
-    { title: t('cardRules'), sub: t('cardRulesSub'), color: C.green, icon: 'shield-checkmark', onPress: () => go('community') },
-    { title: t('cardStore'), sub: t('cardStoreSub'), color: C.gold, icon: 'cart', onPress: () => go('store') },
-    { title: t('cardDiscord'), sub: t('cardDiscordSub'), color: '#8b96ff', icon: 'logo-discord', onPress: () => Linking.openURL(DISCORD) },
-  ];
-  const discord = (
-    <Glass style={{ padding: 18, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-      <View style={[styles.cardIcon, { backgroundColor: 'rgba(88,101,242,0.28)' }]}><Ionicons name="logo-discord" size={26} color="#fff" /></View>
-      <View style={{ flex: 1 }}>
-        <Text style={styles.tileTitle}>Discord</Text>
-        <Text style={styles.tileSub}>{live.discord.members ?? '–'} {t('members')}, {live.discord.online ?? '–'} {t('onlineNow')}</Text>
+// Web: true once the element scrolled into view (phones: right away).
+function useInView(ref) {
+  const [seen, setSeen] = useState(!WEB);
+  useEffect(() => {
+    const el = ref.current;
+    if (!WEB || !el || typeof IntersectionObserver === 'undefined' || !(el instanceof Element)) { setSeen(true); return undefined; }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setSeen(true); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref]);
+  return seen;
+}
+
+// Big home tile: title in the corner over its own picture; on hover it lifts and shows where it leads.
+function Tile({ title, sub, tip, onPress, style, children, minH }) {
+  const { desk } = useApp();
+  const body = (
+    <View dataSet={onPress ? { glass: '1', tile: '1' } : { glass: '1' }} style={[styles.glass, styles.tile, { minHeight: minH }, !desk && { borderRadius: 24 }]}>
+      <View style={styles.glassShine} pointerEvents="none" />
+      {children}
+      <View style={styles.tileHead} pointerEvents="none">
+        <Text style={[styles.tileHeadTitle, desk && { fontSize: 22 }]}>{title}</Text>
+        {sub ? <Text style={styles.tileHeadSub} numberOfLines={2}>{sub}</Text> : null}
       </View>
-      <Btn small kind="discord" icon="logo-discord" label={t('joinDiscord')} onPress={() => Linking.openURL(DISCORD)} />
-    </Glass>
+      {WEB && tip ? (
+        <View dataSet={{ tiptag: '1' }} style={styles.tipTag} pointerEvents="none">
+          <Text style={styles.tipText}>{tip}</Text>
+          <Ionicons name="chevron-forward" size={13} color="#0b1426" />
+        </View>
+      ) : null}
+    </View>
   );
+  if (!onPress) return <View style={style}>{body}</View>;
+  return (
+    <Pressable onPress={onPress} style={style} accessibilityRole="button" accessibilityLabel={title}>{body}</Pressable>
+  );
+}
+
+// "How to join" tile: the Minecraft add-server screen, filled in by itself.
+const MC_NAME = 'ChickenSMP';
+function McJoin() {
+  const { t, toast, desk } = useApp();
+  const ref = useRef(null);
+  const seen = useInView(ref);
+  const total = MC_NAME.length + IP.length;
+  const [n, setN] = useState(REDUCED ? total : 0);
+  const [blink, setBlink] = useState(true);
+  useEffect(() => {
+    if (!seen || n >= total) return undefined;
+    const id = setTimeout(() => setN((v) => v + 1), n === 0 ? 500 : n === MC_NAME.length ? 650 : 75);
+    return () => clearTimeout(id);
+  }, [seen, n, total]);
+  useEffect(() => {
+    const id = setInterval(() => setBlink((b) => !b), 530);
+    return () => clearInterval(id);
+  }, []);
+  const name = MC_NAME.slice(0, Math.min(n, MC_NAME.length));
+  const addr = IP.slice(0, Math.max(0, n - MC_NAME.length));
+  const onName = n < MC_NAME.length;
+  const cursor = (on) => (on && blink ? '_' : ' ');
+  const copy = async () => { await Clipboard.setStringAsync(IP); toast(t('ipCopied')); };
+  const fs = desk ? 21 : 17;
+  return (
+    <View ref={ref} dataSet={{ mcbg: '1' }} style={styles.mcScreen}>
+      <View style={[styles.mcForm, !desk && { paddingTop: 76 }]}>
+        <Text style={[styles.mcLabel, { fontSize: fs - 3 }]}>{t('mcName')}</Text>
+        <View style={styles.mcBox}><Text style={[styles.mcInput, { fontSize: fs }]} numberOfLines={1}>{name}{cursor(onName)}</Text></View>
+        <Text style={[styles.mcLabel, { fontSize: fs - 3, marginTop: 12 }]}>{t('mcAddr')}</Text>
+        <View style={styles.mcBox}><Text style={[styles.mcInput, { fontSize: fs }]} numberOfLines={1}>{addr}{cursor(!onName)}</Text></View>
+        <Pressable onPress={copy} style={{ marginTop: 16 }} accessibilityRole="button" accessibilityLabel={t('copyIp')}>
+          <View dataSet={{ mcbtn: '1' }} style={styles.mcBtn}><Text style={[styles.mcBtnText, { fontSize: fs - 2 }]}>{t('copyIp')}</Text></View>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+// Store tile: the four rank crowns in their colours.
+function CrownBob({ r, i, size }) {
+  const v = useLoop(3200, i * 420);
+  return (
+    <Animated.View style={{ alignItems: 'center', transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [0, -8] }) }] }}>
+      <Pixel name="crown" color={r.color} size={size} />
+      <Text style={[styles.crownName, { color: r.color }]} numberOfLines={1}>{r.name}</Text>
+    </Animated.View>
+  );
+}
+function StoreArt() {
+  const { desk } = useApp();
+  const size = desk ? 6 : 5;
+  return (
+    <View style={styles.tileArt}>
+      <View pointerEvents="none" dataSet={{ fade: 'glow' }} style={[styles.artGlow, { backgroundColor: WEB ? 'transparent' : 'rgba(255,184,107,0.08)' }]} />
+      <View style={{ flexDirection: 'row', gap: desk ? 14 : 12, alignItems: 'flex-end' }}>
+        {RANKS.map((r, i) => <CrownBob key={r.name} r={r} i={i} size={size} />)}
+      </View>
+    </View>
+  );
+}
+
+// Top players tile: the three most active players on a small podium.
+function TopArt({ board }) {
+  const { t, desk } = useApp();
+  const rows = (board && board.playtime) || [];
+  if (!rows.length) return <View style={styles.tileArt}><Text style={styles.tileSub}>{board ? t('nobodyYet') : t('checking')}</Text></View>;
+  const order = [rows[1], rows[0], rows[2]];
+  const h = desk ? [30, 46, 20] : [26, 38, 16];
+  const col = ['#c9d5ea', '#ffd36b', '#e3a06b'];
+  return (
+    <View style={[styles.tileArt, { justifyContent: 'flex-end', paddingBottom: 0 }]}>
+      <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
+        {order.map((p, i) => (p ? (
+          <View key={p.uuid} style={{ alignItems: 'center', width: desk ? 92 : 84 }}>
+            <Image source={{ uri: headUrl(p, 100, true) }} style={{ width: desk ? 50 : 44, height: desk ? 96 : 84 }} resizeMode="contain" />
+            <Text style={styles.podiumName} numberOfLines={1}>{p.name}</Text>
+            <View style={[styles.miniBlock, { height: h[i], borderColor: col[i] + '77' }]}><Text style={[styles.miniPlace, { color: col[i] }]}>{[2, 1, 3][i]}</Text></View>
+          </View>
+        ) : <View key={i} style={{ width: desk ? 92 : 84 }} />))}
+      </View>
+    </View>
+  );
+}
+
+// Team tile: the three heads of the team.
+function TeamArt() {
+  const { desk } = useApp();
+  return (
+    <View style={styles.tileArt}>
+      <View style={{ flexDirection: 'row', gap: desk ? 16 : 12 }}>
+        {TEAM.map((m) => (
+          <View key={m.name} style={{ alignItems: 'center', width: desk ? 84 : 76 }}>
+            <Image source={{ uri: `https://mc-heads.net/avatar/${encodeURIComponent(m.name)}/96` }} style={[styles.teamHead, { borderColor: m.color }]} />
+            <Text style={[styles.crownName, { color: m.color, marginTop: 8 }]} numberOfLines={1}>{m.role}</Text>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+// Live tile: players online right now, how many joined so far, the version.
+function LiveArt({ board }) {
+  const { t, live, desk } = useApp();
+  const st = live.status.state;
+  const color = st === 'online' ? C.green : st === 'maintenance' ? C.gold : st === 'offline' ? C.red : C.muted;
+  return (
+    <View style={[styles.tileArt, { alignItems: 'flex-start', justifyContent: 'flex-end', paddingHorizontal: desk ? 24 : 20 }]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+        <Pulse color={color} />
+        {st === 'online'
+          ? <CountUp value={live.status.players} style={[styles.liveNum, !desk && { fontSize: 44, lineHeight: 50 }]} />
+          : <Text style={[styles.liveNum, { color, fontSize: desk ? 34 : 28, lineHeight: desk ? 40 : 34 }]}>{st === 'maintenance' ? t('maintWord') : st === 'offline' ? t('offline') : '…'}</Text>}
+      </View>
+      <Text style={styles.liveLabel}>{st === 'online' ? t('onlineList') : st === 'maintenance' ? t('hMaint') : t('serverOffline')}</Text>
+      <View style={styles.liveFacts}>
+        <View style={styles.liveFact}><Ionicons name="people" size={14} color={C.sky} /><CountUp value={board ? board.players : null} style={styles.liveFactNum} /><Text style={styles.liveFactText}>{t('stJoined')}</Text></View>
+        <View style={styles.liveFact}><Ionicons name="cube" size={14} color={C.gold} /><Text style={styles.liveFactNum}>{VERSION}</Text><Text style={styles.liveFactText}>Java & Bedrock</Text></View>
+      </View>
+    </View>
+  );
+}
+
+function HomeScreen({ go }) {
+  const { t, toast, desk, jump } = useApp();
+  const board = useBoard();
+  const lbY = useRef(0);
+  const top1 = board && board.playtime && board.playtime[0];
+  const join = <Tile title={t('cardJoin')} sub={t('bJoinSub')} tip={t('tipJoin')} onPress={() => go('join')} minH={desk ? 300 : 300} style={desk ? { flex: 2 } : null}><McJoin /></Tile>;
+  const store = <Tile title={t('cardStore')} sub={t('bStoreSub')} tip={t('tipStore')} onPress={() => go('store')} minH={desk ? 300 : 220} style={desk ? { flex: 1 } : null}><StoreArt /></Tile>;
+  const top = <Tile title={t('topTitle')} sub={top1 ? `#1 ${top1.name} · ${fmtHoursTicks(top1.value)}` : null} tip={t('tipTop')} onPress={() => jump(lbY.current)} minH={desk ? 260 : 240} style={desk ? { flex: 1 } : null}><TopArt board={board} /></Tile>;
+  const team = <Tile title={t('bTeam')} sub={t('bTeamSub')} tip={t('tipTeam')} onPress={() => go('community')} minH={desk ? 260 : 200} style={desk ? { flex: 1 } : null}><TeamArt /></Tile>;
+  const liveT = <Tile title={t('bLive')} minH={desk ? 260 : 210} style={desk ? { flex: 1 } : null}><LiveArt board={board} /></Tile>;
   return (
     <View>
-      <StatsStrip board={board} />
-      <View style={{ marginTop: 18 }}>
+      <View style={{ gap: desk ? 18 : 12 }}>
         {desk ? (
-          <View style={[styles.dRow, { alignItems: 'flex-start' }]}>
-            <View style={{ flex: 1 }}><DailyReward ui={{ t, toast, Glass, Btn }} go={go} /></View>
-            <View style={{ flex: 1 }}>{discord}</View>
-          </View>
+          <>
+            <View style={styles.bentoRow}>{join}{store}</View>
+            <View style={styles.bentoRow}>{top}{team}{liveT}</View>
+          </>
         ) : (
-          <View>
-            <DailyReward ui={{ t, toast, Glass, Btn }} go={go} />
-            <View style={{ marginTop: 14 }}>{discord}</View>
-          </View>
+          <>{join}{store}{liveT}{top}{team}</>
         )}
+      </View>
+
+      <View style={{ marginTop: desk ? 18 : 12 }}>
+        <DailyReward ui={{ t, toast, Glass, Btn }} go={go} />
       </View>
       <OnlineNow />
 
-      <SectionHead title={t('topTitle')} intro={t('topIntro')} />
-      <TopPlayers board={board} />
-
-      <SectionHead title={t('startTitle')} />
-      <View style={desk ? [styles.dRow, { gap: 18 }] : { gap: 12 }}>
-        {tiles.map((c) => (
-          <View key={c.title} style={desk ? { flex: 1 } : null} dataSet={{ tilt: '1' }}>
-            <Squish onPress={c.onPress}>
-              <Glass style={desk ? styles.dTile : styles.card}>
-                <View style={[styles.cardIcon, { backgroundColor: c.color + '22' }, desk && { width: 56, height: 56, borderRadius: 18 }]}>
-                  <Ionicons name={c.icon} size={desk ? 28 : 24} color={c.color} />
-                </View>
-                {desk ? <View style={{ flex: 1 }} /> : null}
-                <View style={desk ? null : { flex: 1 }}>
-                  <Text style={[styles.tileTitle, desk && { fontSize: 22 }]}>{c.title}</Text>
-                  <Text style={styles.tileSub}>{c.sub}</Text>
-                </View>
-                {desk ? null : <Ionicons name="chevron-forward" size={20} color={C.muted} />}
-              </Glass>
-            </Squish>
-          </View>
-        ))}
+      <View onLayout={(e) => { lbY.current = e.nativeEvent.layout.y; }}>
+        <SectionHead title={t('topTitle')} intro={t('topIntro')} />
+        <TopPlayers board={board} />
       </View>
     </View>
   );
@@ -1169,6 +1313,7 @@ function Shell() {
   const fade = useRef(new Animated.Value(1)).current;
   const scrollY = useRef(new Animated.Value(0)).current;
   const scrollRef = useRef(null);
+  const heroH = useRef(0);
   const live = useLiveData();
 
   useEffect(() => {
@@ -1214,7 +1359,9 @@ function Shell() {
   };
 
   const onRefresh = async () => { setRefreshing(true); await live.reload(); setRefreshing(false); };
-  const ctx = useMemo(() => ({ t, lang, toast, live, desk }), [t, lang, toast, live, desk]);
+  // Scroll to a spot on the home page (y inside the page, under the hero).
+  const jump = useCallback((y) => { scrollRef.current?.scrollTo({ y: Math.max(0, heroH.current + y - headerH - 12), animated: true }); }, [headerH]);
+  const ctx = useMemo(() => ({ t, lang, toast, live, desk, jump }), [t, lang, toast, live, desk, jump]);
   const home = tab === 'home';
   // The top bar is clear over the home render and turns into frosted glass once you scroll.
   const barOpacity = home ? scrollY.interpolate({ inputRange: [0, 120], outputRange: [0, 1], extrapolate: 'clamp' }) : 1;
@@ -1234,7 +1381,7 @@ function Shell() {
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#fff" colors={[C.blue]} progressBackgroundColor={C.surface} progressViewOffset={headerH} />}
         >
           {home ? (
-            <Animated.View style={{ opacity: fade }}><LogoHero go={go} headerH={headerH} /></Animated.View>
+            <Animated.View style={{ opacity: fade }} onLayout={(e) => { heroH.current = e.nativeEvent.layout.height; }}><PortalHero headerH={headerH} /></Animated.View>
           ) : <View style={{ height: headerH + (desk ? 28 : 10) }} />}
           <View style={[styles.page, desk && styles.pageDesk]}>
             <Animated.View style={pageFade}>
@@ -1274,7 +1421,7 @@ function Shell() {
 }
 
 export default function App() {
-  const [loaded] = useFonts({ Poppins_400Regular, Poppins_500Medium, Poppins_600SemiBold, Poppins_700Bold, Poppins_800ExtraBold });
+  const [loaded] = useFonts({ Poppins_400Regular, Poppins_500Medium, Poppins_600SemiBold, Poppins_700Bold, Poppins_800ExtraBold, PixelifySans: require('./assets/fonts/PixelifySans_400Regular.ttf') });
   if (!loaded) return <View style={{ flex: 1, backgroundColor: C.bg }} />;
   return (
     <SafeAreaProvider>
@@ -1314,6 +1461,41 @@ const styles = StyleSheet.create({
   bannerIcon: { position: 'absolute', right: 10, top: 6 },
   bannerIconDesk: { right: 90, top: 40 },
 
+  heroRow: { flexDirection: 'row', alignItems: 'center', width: '100%', maxWidth: 1200, gap: 28 },
+  side: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 22 },
+  sideMob: { gap: 10, paddingVertical: 10, paddingHorizontal: 10, backgroundColor: 'rgba(15,24,48,0.6)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)', borderRadius: 18 },
+  sideBtn: { width: 60, height: 60, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
+  sideBadge: { position: 'absolute', top: -6, right: -8, minWidth: 24, height: 20, paddingHorizontal: 6, borderRadius: 999, backgroundColor: C.green, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: C.bg },
+  sideBadgeText: { color: '#06210f', fontFamily: F.x, fontSize: 11 },
+  sideTitle: { color: '#fff', fontFamily: F.x, fontSize: 17, letterSpacing: 0.2 },
+  sideLine: { color: C.soft, fontFamily: F.s, fontSize: 14, marginTop: 1 },
+  sideHint: { color: C.muted, fontFamily: F.m, fontSize: 12, marginTop: 2 },
+  bentoRow: { flexDirection: 'row', gap: 18 },
+  tile: { flex: 1, padding: 0, borderRadius: 28, overflow: 'hidden' },
+  tileHead: { position: 'absolute', top: 0, left: 0, right: 0, paddingTop: 18, paddingHorizontal: 20 },
+  tileHeadTitle: { color: '#fff', fontFamily: F.x, fontSize: 19, letterSpacing: -0.2, textShadowColor: 'rgba(0,0,0,0.55)', textShadowRadius: 10 },
+  tileHeadSub: { color: C.soft, fontFamily: F.m, fontSize: 13, marginTop: 2, maxWidth: 420 },
+  tipTag: { position: 'absolute', top: 16, right: 16, flexDirection: 'row', alignItems: 'center', gap: 3, paddingLeft: 12, paddingRight: 8, paddingVertical: 6, borderRadius: 999, backgroundColor: '#e8f2ff' },
+  tipText: { color: '#0b1426', fontFamily: F.b, fontSize: 12 },
+  tileArt: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingTop: 78, paddingBottom: 22, paddingHorizontal: 16 },
+  artGlow: { position: 'absolute', width: '80%', height: '70%', top: '22%', borderRadius: 999 },
+  crownName: { fontFamily: F.b, fontSize: 12, marginTop: 6 },
+  miniBlock: { alignSelf: 'stretch', marginTop: 6, borderTopLeftRadius: 10, borderTopRightRadius: 10, borderWidth: 1, borderBottomWidth: 0, backgroundColor: 'rgba(255,255,255,0.06)', alignItems: 'center', justifyContent: 'center' },
+  miniPlace: { fontFamily: F.x, fontSize: 15 },
+  teamHead: { width: 64, height: 64, borderRadius: 16, borderWidth: 2 },
+  liveNum: { color: '#fff', fontFamily: F.x, fontSize: 56, lineHeight: 62, letterSpacing: -1 },
+  liveLabel: { color: C.soft, fontFamily: F.m, fontSize: 14, marginTop: 2 },
+  liveFacts: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 16 },
+  liveFact: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, backgroundColor: 'rgba(7,12,24,0.45)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)' },
+  liveFactNum: { color: '#fff', fontFamily: F.b, fontSize: 12.5 },
+  liveFactText: { color: C.muted, fontFamily: F.m, fontSize: 12 },
+  mcScreen: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#121827', paddingHorizontal: 20, paddingBottom: 22 },
+  mcForm: { width: '100%', maxWidth: 400, paddingTop: 70 },
+  mcLabel: { color: '#a0a0a0', fontFamily: F.p, marginBottom: 5 },
+  mcBox: { height: 40, backgroundColor: '#000', borderWidth: 2, borderColor: '#a0a0a0', justifyContent: 'center', paddingHorizontal: 9 },
+  mcInput: { color: '#e0e0e0', fontFamily: F.p },
+  mcBtn: { height: 40, alignItems: 'center', justifyContent: 'center', backgroundColor: '#3b4664', borderWidth: 2, borderColor: '#05070d', borderTopColor: '#7d8bb0', borderLeftColor: '#7d8bb0' },
+  mcBtnText: { color: '#fff', fontFamily: F.p, textShadowColor: '#1b1f2b', textShadowOffset: { width: 2, height: 2 }, textShadowRadius: 0 },
   logoHero: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20, paddingBottom: 40, overflow: 'hidden' },
   logoGlow: { position: 'absolute', alignSelf: 'center', top: '18%', borderRadius: 999, backgroundColor: WEB ? 'transparent' : 'rgba(59,123,255,0.12)' },
 
