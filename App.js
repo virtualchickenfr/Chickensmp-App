@@ -134,11 +134,10 @@ function LiquidBackground() {
 }
 
 /* ---------------- spawn diorama ---------------- */
-// Path-traced renders (Chunky) of the real Spawn1 island from 8 sides, transparent background.
+// Path-traced renders (Chunky) of the real Spawn1 island from 4 corners, transparent background.
 const ISO_IMG = {
-  0: require('./assets/iso/a0.webp'), 45: require('./assets/iso/a45.webp'), 90: require('./assets/iso/a90.webp'),
-  135: require('./assets/iso/a135.webp'), 180: require('./assets/iso/a180.webp'), 225: require('./assets/iso/a225.webp'),
-  270: require('./assets/iso/a270.webp'), 315: require('./assets/iso/a315.webp'),
+  45: require('./assets/iso/a45.webp'), 135: require('./assets/iso/a135.webp'),
+  225: require('./assets/iso/a225.webp'), 315: require('./assets/iso/a315.webp'),
 };
 const SHOTS = { island: ISO_IMG[45], street: ISO_IMG[135], west: ISO_IMG[225], above: ISO_IMG[315] };
 const ISO_RATIO = 1200 / 1920;
