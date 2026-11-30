@@ -24,6 +24,8 @@ h=h.replace("</head>", head+"</head>");
 fs.writeFileSync("index.html",h);
 '
 cp ../src/content.js ../content.mjs
-CONTENT="$(cd .. && pwd)/content.mjs" SRC="$(cd .. && pwd)" GOOGLE_VERIFY="${GOOGLE_VERIFY:-}" node "$(cd ../.. && pwd)/scripts/seo.mjs"
+CONTENT="$(cd .. && pwd)/content.mjs" SRC="$(cd .. && pwd)" GOOGLE_VERIFY="${GOOGLE_VERIFY:-DNRtOhqYqc6V0-c2CnfOMdaCOsFu6KpTIL8cL_SvFJc}" node "$(cd ../.. && pwd)/scripts/seo.mjs"
+# Google Search Console ownership file (property https://store.chickensmp.net/)
+echo "google-site-verification: google2eeacf3c4ce10a95.html" > google2eeacf3c4ce10a95.html
 touch .nojekyll
 cp index.html 404.html
