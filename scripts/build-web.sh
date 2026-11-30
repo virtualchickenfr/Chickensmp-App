@@ -23,5 +23,7 @@ const head=`<link rel="manifest" href="${B}/manifest.json"><link rel="apple-touc
 h=h.replace("</head>", head+"</head>");
 fs.writeFileSync("index.html",h);
 '
+cp ../src/content.js ../content.mjs
+CONTENT="$(cd .. && pwd)/content.mjs" SRC="$(cd .. && pwd)" GOOGLE_VERIFY="${GOOGLE_VERIFY:-}" node "$(cd ../.. && pwd)/scripts/seo.mjs"
 touch .nojekyll
 cp index.html 404.html

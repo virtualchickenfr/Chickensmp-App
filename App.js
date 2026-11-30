@@ -1035,12 +1035,26 @@ function DeskFooter({ go }) {
   );
 }
 
+// Web: every tab has its own URL (/join, /store, ...) so search engines can list them.
+const ROUTES = ['home', 'join', 'store', 'community', 'profile', 'tickets'];
+const pathTab = () => {
+  if (!WEB || typeof window === 'undefined') return 'home';
+  const seg = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0];
+  return ROUTES.includes(seg) ? seg : 'home';
+};
+const PAGE_TITLES = {
+  home: `ChickenSMP – Minecraft Survival Server (Java & Bedrock) | IP ${IP}`,
+  join: `How to join ChickenSMP – Server IP ${IP}`,
+  store: 'ChickenSMP Store – Ranks and Crate Keys',
+  community: 'ChickenSMP Community – Rules, Team and Discord',
+};
+
 function Shell() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const desk = WEB && width >= 900;
   const [lang, setLangState] = useState('en');
-  const [tab, setTab] = useState('home');
+  const [tab, setTab] = useState(pathTab);
   const [toastMsg, setToastMsg] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
   const [headerH, setHeaderH] = useState(desk ? 78 : 64);
@@ -1066,8 +1080,24 @@ function Shell() {
     ]).start();
   }, [toastAnim]);
 
+  useEffect(() => {
+    if (!WEB) return undefined;
+    const onPop = () => { setTab(pathTab()); scrollRef.current?.scrollTo({ y: 0, animated: false }); scrollY.setValue(0); };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [scrollY]);
+  useEffect(() => {
+    if (!WEB || typeof document === 'undefined') return;
+    const own = { profile: t('profileTitle'), tickets: t('tkTitle') };
+    document.title = PAGE_TITLES[tab] || `${own[tab] || 'ChickenSMP'} – ChickenSMP`;
+  }, [tab, t]);
+
   const go = (id) => {
     if (id === tab) return;
+    if (WEB) {
+      const url = id === 'home' ? '/' : `/${id}`;
+      if (window.location.pathname !== url) window.history.pushState({ tab: id }, '', url);
+    }
     Animated.timing(fade, { toValue: 0, duration: 140, easing: Easing.in(Easing.quad), useNativeDriver: ND }).start(() => {
       setTab(id);
       scrollRef.current?.scrollTo({ y: 0, animated: false });
