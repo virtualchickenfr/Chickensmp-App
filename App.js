@@ -490,7 +490,7 @@ function StatsStrip({ board }) {
     { icon: 'people', color: C.sky, value: board ? board.players : null, label: t('stJoined') },
     st === 'online'
       ? { icon: 'radio-button-on', color: C.green, value: live.status.players, label: t('onlineList') }
-      : { icon: 'radio-button-on', color: st === 'maintenance' ? C.gold : C.muted, text: st === 'maintenance' ? t('maintWord') : st === 'offline' ? 'Offline' : '…', label: t('onlineList') },
+      : { icon: 'radio-button-on', color: st === 'maintenance' ? C.gold : C.muted, text: st === 'maintenance' ? t(desk ? 'maintWord' : 'maintShort') : st === 'offline' ? 'Offline' : '…', label: t('onlineList') },
     live.discord.members
       ? { icon: 'logo-discord', color: '#8b96ff', value: live.discord.members, label: t('members') }
       : { icon: 'cube', color: C.gold, text: VERSION, label: t('version') },
