@@ -23,7 +23,7 @@ import DailyReward from './src/Daily';
 import { API } from './src/Profile';
 
 const F = {
-  r: 'Poppins_400Regular', m: 'Poppins_500Medium', s: 'Poppins_600SemiBold', b: 'Poppins_700Bold', x: 'Poppins_800ExtraBold', p: 'PixelifySans',
+  r: 'Poppins_400Regular', m: 'Poppins_500Medium', s: 'Poppins_600SemiBold', b: 'Poppins_700Bold', x: 'Poppins_800ExtraBold', p: 'PixelifySans', d: 'LilitaOne',
 };
 const WEB = Platform.OS === 'web';
 const ND = !WEB; // native driver only off the web
@@ -180,13 +180,19 @@ function useReveal(duration = 1200) {
 function Fade({ dir = 'down', style }) {
   if (WEB) return <View pointerEvents="none" dataSet={{ fade: dir }} style={[StyleSheet.absoluteFill, style]} />;
   const n = 12;
+  // alpha per band from top (0) to bottom (1)
+  const prof = {
+    down: (t) => Math.pow(t, 1.7),
+    top: (t) => Math.pow(1 - t, 1.5) * 0.6,
+    left: (t) => Math.pow(1 - t, 1.5) * 0.6,
+    hero: (t) => (t < 0.3 ? 0.72 - t * 1.4 : t < 0.62 ? 0.3 + (t - 0.3) * 0.4 : 0.43 + Math.pow((t - 0.62) / 0.38, 1.6) * 0.57),
+    shot: (t) => (t < 0.4 ? 0.7 * (1 - t / 0.4) : t > 0.7 ? (t - 0.7) * 1.2 : 0),
+  }[dir] || ((t) => t);
   return (
     <View pointerEvents="none" style={[StyleSheet.absoluteFill, { flexDirection: dir === 'left' ? 'row' : 'column' }, style]}>
-      {Array.from({ length: n }).map((_, i) => {
-        const k = dir === 'down' ? (i + 1) / n : (n - i) / n;
-        const a = dir === 'down' ? Math.pow(k, 1.7) : Math.pow(k, 1.5) * 0.6;
-        return <View key={i} style={{ flex: 1, backgroundColor: `rgba(7,12,24,${a.toFixed(3)})` }} />;
-      })}
+      {Array.from({ length: n }).map((_, i) => (
+        <View key={i} style={{ flex: 1, backgroundColor: `rgba(7,12,24,${Math.max(0, Math.min(1, prof((i + 0.5) / n))).toFixed(3)})` }} />
+      ))}
     </View>
   );
 }
@@ -390,8 +396,8 @@ function HeroSide({ side, icon, bg, data, badge, title, line, hint, onPress, ani
   );
   const text = (
     <View style={[{ flexShrink: 1 }, desk && left && { alignItems: 'flex-end' }]}>
-      <Text style={[styles.sideTitle, !desk && { fontSize: 13 }]} numberOfLines={1}>{title}</Text>
-      <Text style={[styles.sideLine, !desk && { fontSize: 12 }]} numberOfLines={1}>{line}</Text>
+      <Text style={[styles.sideTitle, !desk && { fontSize: 17, lineHeight: 20 }]} numberOfLines={1}>{title}</Text>
+      <Text style={[styles.sideLine, !desk && { fontSize: 12.5 }]} numberOfLines={1}>{line}</Text>
       {desk ? <Text style={styles.sideHint} numberOfLines={1}>{hint}</Text> : null}
     </View>
   );
@@ -407,17 +413,21 @@ function HeroSide({ side, icon, bg, data, badge, title, line, hint, onPress, ani
   );
 }
 
-// Home opener: play button with the IP on the left, the logo in the middle, Discord on the right.
+// Home opener: a real in-game screenshot of the spawn, play button with the IP on the left,
+// the logo in the middle, Discord on the right, the headline under it.
+const SPAWN_SUNRISE = require('./assets/shots/spawn-sunrise.jpg');
+const SPAWN_AVENUE = require('./assets/shots/spawn-avenue.jpg');
 function PortalHero({ headerH }) {
   const { t, live, desk, toast } = useApp();
   const { width } = useWindowDimensions();
-  const logo = useIntro(1300, 120);
-  const sides = useIntro(1000, 650);
+  const bg = useIntro(1800, 0);
+  const logo = useIntro(1300, 250);
+  const sides = useIntro(1000, 750);
   const late = useIntro(900, 1000);
   const bob = useLoop(3800);
   const st = live.status.state;
   const rise = (v, d) => ({ opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [d, 0] }) }] });
-  const lw = desk ? Math.min(500, width * 0.38) : Math.min(width - 48, 440);
+  const lw = desk ? Math.min(480, width * 0.36) : Math.min(width - 56, 420);
   const copy = async () => { await Clipboard.setStringAsync(IP); toast(t('ipCopied')); };
   const play = (
     <HeroSide
@@ -452,10 +462,22 @@ function PortalHero({ headerH }) {
       />
     </View>
   );
+  const words = (
+    <Animated.View style={[{ alignItems: 'center', paddingHorizontal: 8 }, rise(late, 12)]}>
+      <Text style={[styles.heroHead, desk && styles.heroHeadDesk]}>{t('heroHead')}</Text>
+      <Text style={[styles.heroSub, desk && styles.heroSubDesk]}>{t('heroSub')}</Text>
+    </Animated.View>
+  );
   return (
-    <View style={[styles.logoHero, { paddingTop: headerH + (desk ? 34 : 18), paddingBottom: desk ? 30 : 18 }]}>
-      {PIXELS_BG.map(([x, y, s, c, d]) => <DriftPixel key={`${x}${y}`} x={x} y={y} size={desk ? s : s * 0.8} color={c} dur={d} />)}
-      <View pointerEvents="none" dataSet={{ fade: 'glow' }} style={[styles.logoGlow, { width: lw * 1.5, height: lw * 0.85, top: headerH }]} />
+    <View style={[styles.logoHero, { paddingTop: headerH + (desk ? 46 : 22), paddingBottom: desk ? 90 : 46, minHeight: desk ? 600 : undefined }]}>
+      <Animated.Image
+        source={SPAWN_SUNRISE}
+        resizeMode="cover"
+        accessibilityLabel={t('spawnAlt')}
+        style={[StyleSheet.absoluteFill, { width: '100%', height: '100%', opacity: bg, transform: [{ scale: bg.interpolate({ inputRange: [0, 1], outputRange: [1.08, 1] }) }] }]}
+      />
+      <Fade dir="hero" />
+      <View pointerEvents="none" dataSet={{ fade: 'shadow' }} style={[styles.logoGlow, { width: lw * 1.6, height: lw * 0.9, top: headerH + 10, backgroundColor: WEB ? 'transparent' : 'rgba(7,12,24,0.25)' }]} />
       {desk ? (
         <View style={styles.heroRow}>
           {play}
@@ -463,12 +485,10 @@ function PortalHero({ headerH }) {
           {discord}
         </View>
       ) : (
-        <View style={{ width: '100%', maxWidth: 528, alignItems: 'center' }}>
-          {logoEl}
-          <View style={{ flexDirection: 'row', gap: 10, width: '100%', marginTop: 14 }}>{play}{discord}</View>
-        </View>
+        <View style={{ width: '100%', maxWidth: 528, alignItems: 'center' }}>{logoEl}</View>
       )}
-      <Animated.Text style={[styles.heroLead, desk && { fontSize: 17, lineHeight: 27, maxWidth: 560 }, { textAlign: 'center', alignSelf: 'center', marginTop: desk ? 6 : 14 }, rise(late, 10)]}>{t('tagline')}</Animated.Text>
+      <View style={{ marginTop: desk ? 8 : 14, width: '100%', alignItems: 'center' }}>{words}</View>
+      {desk ? null : <View style={{ flexDirection: 'row', gap: 10, width: '100%', maxWidth: 528, marginTop: 20 }}>{play}{discord}</View>}
     </View>
   );
 }
@@ -608,10 +628,16 @@ function useInView(ref) {
 }
 
 // Big home tile: title in the corner over its own picture; on hover it lifts and shows where it leads.
-function Tile({ title, sub, tip, onPress, style, children, minH }) {
+function Tile({ title, sub, tip, onPress, style, children, minH, photo }) {
   const { desk } = useApp();
   const body = (
-    <View dataSet={onPress ? { glass: '1', tile: '1' } : { glass: '1' }} style={[styles.glass, styles.tile, { minHeight: minH }, !desk && { borderRadius: 24 }]}>
+    <View dataSet={onPress ? { glass: '1', tile: '1', zoom: photo ? '1' : undefined } : { glass: '1' }} style={[styles.glass, styles.tile, { minHeight: minH }, !desk && { borderRadius: 24 }]}>
+      {photo ? (
+        <View style={StyleSheet.absoluteFill} pointerEvents="none">
+          <Image source={photo} resizeMode="cover" dataSet={{ zoomimg: '1' }} style={{ width: '100%', height: '100%' }} />
+          <Fade dir="shot" />
+        </View>
+      ) : null}
       <View style={styles.glassShine} pointerEvents="none" />
       {children}
       <View style={styles.tileHead} pointerEvents="none">
@@ -766,17 +792,19 @@ function HomeScreen({ go }) {
   const store = <Tile title={t('cardStore')} sub={t('bStoreSub')} tip={t('tipStore')} onPress={() => go('store')} minH={desk ? 340 : 230} style={desk ? { flex: 1 } : null}><StoreArt /></Tile>;
   const top = <Tile title={t('topTitle')} sub={top1 ? `#1 ${top1.name} · ${fmtHoursTicks(top1.value)}` : null} tip={t('tipTop')} onPress={() => jump(lbY.current)} minH={desk ? 260 : 240} style={desk ? { flex: 1 } : null}><TopArt board={board} /></Tile>;
   const team = <Tile title={t('bTeam')} sub={t('bTeamSub')} tip={t('tipTeam')} onPress={() => go('community')} minH={desk ? 260 : 200} style={desk ? { flex: 1 } : null}><TeamArt /></Tile>;
-  const liveT = <Tile title={t('bLive')} minH={desk ? 260 : 210} style={desk ? { flex: 1 } : null}><LiveArt board={board} /></Tile>;
+  const liveT = <Tile title={t('bLive')} minH={desk ? 300 : 210} style={desk ? { flex: 1 } : null}><LiveArt board={board} /></Tile>;
+  const spawn = <Tile title={t('bSpawn')} sub={t('bSpawnSub')} tip={t('tipSpawn')} onPress={() => go('join')} photo={SPAWN_AVENUE} minH={desk ? 300 : 220} style={desk ? { flex: 2 } : null} />;
   return (
     <View>
       <View style={{ gap: desk ? 18 : 12 }}>
         {desk ? (
           <>
             <View style={styles.bentoRow}>{join}{store}</View>
-            <View style={styles.bentoRow}>{top}{team}{liveT}</View>
+            <View style={styles.bentoRow}>{spawn}{liveT}</View>
+            <View style={styles.bentoRow}>{top}{team}</View>
           </>
         ) : (
-          <>{join}{store}{liveT}{top}{team}</>
+          <>{join}{spawn}{store}{liveT}{top}{team}</>
         )}
       </View>
 
@@ -1422,7 +1450,7 @@ function Shell() {
 }
 
 export default function App() {
-  const [loaded] = useFonts({ Poppins_400Regular, Poppins_500Medium, Poppins_600SemiBold, Poppins_700Bold, Poppins_800ExtraBold, PixelifySans: require('./assets/fonts/PixelifySans_400Regular.ttf') });
+  const [loaded] = useFonts({ Poppins_400Regular, Poppins_500Medium, Poppins_600SemiBold, Poppins_700Bold, Poppins_800ExtraBold, PixelifySans: require('./assets/fonts/PixelifySans_400Regular.ttf'), LilitaOne: require('./assets/fonts/LilitaOne_400Regular.ttf') });
   if (!loaded) return <View style={{ flex: 1, backgroundColor: C.bg }} />;
   return (
     <SafeAreaProvider>
@@ -1462,19 +1490,23 @@ const styles = StyleSheet.create({
   bannerIcon: { position: 'absolute', right: 10, top: 6 },
   bannerIconDesk: { right: 90, top: 40 },
 
+  heroHead: { color: '#fff', fontFamily: F.d, fontSize: 30, lineHeight: 35, textAlign: 'center', letterSpacing: 0.4, textShadowColor: 'rgba(0,0,0,0.65)', textShadowRadius: 18 },
+  heroHeadDesk: { fontSize: 50, lineHeight: 56 },
+  heroSub: { color: '#e4ecfb', fontFamily: F.m, fontSize: 15, lineHeight: 23, textAlign: 'center', marginTop: 8, maxWidth: 520, textShadowColor: 'rgba(0,0,0,0.7)', textShadowRadius: 12 },
+  heroSubDesk: { fontSize: 18, lineHeight: 28, marginTop: 10, maxWidth: 600 },
   heroRow: { flexDirection: 'row', alignItems: 'center', width: '100%', maxWidth: 1200, gap: 28 },
   side: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 22 },
   sideMob: { gap: 10, paddingVertical: 10, paddingHorizontal: 10, backgroundColor: 'rgba(15,24,48,0.6)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)', borderRadius: 18 },
   sideBtn: { width: 60, height: 60, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
   sideBadge: { position: 'absolute', top: -6, right: -8, minWidth: 24, height: 20, paddingHorizontal: 6, borderRadius: 999, backgroundColor: C.green, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: C.bg },
   sideBadgeText: { color: '#06210f', fontFamily: F.x, fontSize: 11 },
-  sideTitle: { color: '#fff', fontFamily: F.x, fontSize: 17, letterSpacing: 0.2 },
-  sideLine: { color: C.soft, fontFamily: F.s, fontSize: 14, marginTop: 1 },
-  sideHint: { color: C.muted, fontFamily: F.m, fontSize: 12, marginTop: 2 },
+  sideTitle: { color: '#fff', fontFamily: F.d, fontSize: 22, lineHeight: 26, letterSpacing: 0.3, textShadowColor: 'rgba(0,0,0,0.6)', textShadowRadius: 12 },
+  sideLine: { color: '#fff', fontFamily: F.b, fontSize: 15, marginTop: 1, textShadowColor: 'rgba(0,0,0,0.6)', textShadowRadius: 10 },
+  sideHint: { color: '#c9d5ea', fontFamily: F.m, fontSize: 12.5, marginTop: 2, textShadowColor: 'rgba(0,0,0,0.6)', textShadowRadius: 8 },
   bentoRow: { flexDirection: 'row', gap: 18 },
   tile: { flex: 1, padding: 0, borderRadius: 28, overflow: 'hidden' },
   tileHead: { position: 'absolute', top: 0, left: 0, right: 0, paddingTop: 18, paddingHorizontal: 20 },
-  tileHeadTitle: { color: '#fff', fontFamily: F.x, fontSize: 19, letterSpacing: -0.2, textShadowColor: 'rgba(0,0,0,0.55)', textShadowRadius: 10 },
+  tileHeadTitle: { color: '#fff', fontFamily: F.d, fontSize: 22, lineHeight: 27, letterSpacing: 0.3, textShadowColor: 'rgba(0,0,0,0.55)', textShadowRadius: 10 },
   tileHeadSub: { color: C.soft, fontFamily: F.m, fontSize: 13, marginTop: 2, maxWidth: 420 },
   tipTag: { position: 'absolute', top: 16, right: 16, flexDirection: 'row', alignItems: 'center', gap: 3, paddingLeft: 12, paddingRight: 8, paddingVertical: 6, borderRadius: 999, backgroundColor: '#e8f2ff' },
   tipText: { color: '#0b1426', fontFamily: F.b, fontSize: 12 },
@@ -1485,7 +1517,7 @@ const styles = StyleSheet.create({
   miniBlock: { alignSelf: 'stretch', marginTop: 6, borderTopLeftRadius: 10, borderTopRightRadius: 10, borderWidth: 1, borderBottomWidth: 0, backgroundColor: 'rgba(255,255,255,0.06)', alignItems: 'center', justifyContent: 'center' },
   miniPlace: { fontFamily: F.x, fontSize: 15 },
   teamHead: { width: 64, height: 64, borderRadius: 16, borderWidth: 2 },
-  liveNum: { color: '#fff', fontFamily: F.x, fontSize: 56, lineHeight: 62, letterSpacing: -1 },
+  liveNum: { color: '#fff', fontFamily: F.d, fontSize: 60, lineHeight: 66, letterSpacing: 0.5 },
   liveLabel: { color: C.soft, fontFamily: F.m, fontSize: 14, marginTop: 2 },
   liveFacts: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 16 },
   liveFact: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, backgroundColor: 'rgba(7,12,24,0.45)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)' },
@@ -1510,7 +1542,7 @@ const styles = StyleSheet.create({
   podiumName: { color: '#fff', fontFamily: F.b, fontSize: 13.5, marginTop: 6, maxWidth: '100%' },
   podiumVal: { fontFamily: F.s, fontSize: 12.5, marginBottom: 8 },
   podiumBlock: { width: '100%', borderTopLeftRadius: 18, borderTopRightRadius: 18, borderWidth: 1, borderBottomWidth: 0, alignItems: 'center', paddingTop: 10, backgroundColor: 'rgba(255,255,255,0.06)', overflow: 'hidden' },
-  podiumPlace: { fontFamily: F.x, fontSize: 30 },
+  podiumPlace: { fontFamily: F.d, fontSize: 34 },
   lbRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   lbPos: { width: 22, color: C.muted, fontFamily: F.b, fontSize: 14, textAlign: 'center' },
   lbHead: { width: 34, height: 34, borderRadius: 8 },
@@ -1520,11 +1552,11 @@ const styles = StyleSheet.create({
   lbFill: { height: 6, borderRadius: 3, backgroundColor: C.blue },
   bannerEdge: { ...StyleSheet.absoluteFillObject, borderRadius: 26, borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)' },
   bannerText: { position: 'absolute', left: 20, right: 20, bottom: 18 },
-  bannerTitle: { color: '#fff', fontFamily: F.x, fontSize: 34, lineHeight: 40, letterSpacing: -0.8 },
+  bannerTitle: { color: '#fff', fontFamily: F.d, fontSize: 38, lineHeight: 44, letterSpacing: 0.3 },
   bannerTitleDesk: { fontSize: 60, lineHeight: 64, letterSpacing: -2 },
   bannerIntro: { color: C.soft, fontFamily: F.r, fontSize: 14.5, lineHeight: 22, marginTop: 4, maxWidth: 560 },
 
-  secTitle: { color: '#fff', fontFamily: F.x, fontSize: 28, lineHeight: 34, letterSpacing: -0.6 },
+  secTitle: { color: '#fff', fontFamily: F.d, fontSize: 32, lineHeight: 38, letterSpacing: 0.3 },
   secTitleDesk: { fontSize: 46, lineHeight: 52, letterSpacing: -1.6 },
   secIntro: { color: C.muted, fontFamily: F.r, fontSize: 15, lineHeight: 23, marginTop: 4, maxWidth: 600 },
   shot: { borderRadius: 26, overflow: 'hidden', backgroundColor: C.surface },
@@ -1543,7 +1575,7 @@ const styles = StyleSheet.create({
   dGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 20 },
   dGrid3: { width: '31.8%' },
   dGrid4: { width: '23.4%' },
-  dSection: { color: '#fff', fontFamily: F.x, fontSize: 40, lineHeight: 46, letterSpacing: -1.2, marginTop: 48, marginBottom: 14 },
+  dSection: { color: '#fff', fontFamily: F.d, fontSize: 44, lineHeight: 50, letterSpacing: 0.3, marginTop: 48, marginBottom: 14 },
   dFooter: { flexDirection: 'row', gap: 32, marginTop: 56, paddingTop: 28, borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.08)' },
   dFootLink: { color: C.soft, fontFamily: F.m, fontSize: 14 },
   glass: {
@@ -1596,7 +1628,7 @@ const styles = StyleSheet.create({
   card: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 20, paddingLeft: 24, paddingRight: 16 },
   cardStripe: { position: 'absolute', left: 0, top: '28%', bottom: '28%', width: 6, borderTopRightRadius: 4, borderBottomRightRadius: 4 },
   cardIcon: { width: 52, height: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
-  cardTitle: { color: '#fff', fontFamily: F.x, fontSize: 20 },
+  cardTitle: { color: '#fff', fontFamily: F.d, fontSize: 23, letterSpacing: 0.3 },
   cardSub: { fontFamily: F.b, fontSize: 13 },
 
   pageTitle: { color: '#fff', fontFamily: F.x, fontSize: 34, textAlign: 'center', marginTop: 4 },
@@ -1634,7 +1666,7 @@ const styles = StyleSheet.create({
   },
   badgeText: { color: '#fff', fontFamily: F.x, fontSize: 10.5, letterSpacing: 0.5 },
   pkgMedia: { height: 96, alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
-  pkgName: { color: '#fff', fontFamily: F.x, fontSize: 21 },
+  pkgName: { color: '#fff', fontFamily: F.d, fontSize: 25, letterSpacing: 0.3 },
   pkgTag: { fontFamily: F.x, fontSize: 12, letterSpacing: 0.6, marginTop: 2 },
   pkgPrice: { flexDirection: 'row', alignItems: 'baseline', gap: 6, marginTop: 6 },
   pkgPriceMain: { color: C.sky, fontFamily: F.x, fontSize: 20 },

@@ -29,6 +29,8 @@ export const C = {
 
 const EN = {
   maintWord: 'Maintenance', stJoined: 'Players joined', topTitle: 'Top players', topIntro: 'Straight from the server, updated every few minutes.', nobodyYet: 'Nobody here yet.',
+  heroHead: 'A survival server to play together', heroSub: 'Build with friends, trade, explore and make the world your own.',
+  bSpawn: 'The spawn', bSpawnSub: 'A real screenshot from the server', tipSpawn: 'Join now', spawnAlt: 'ChickenSMP spawn at sunrise, in-game screenshot',
   playNow: 'Play now', clickJoin: 'Click to join', discordCommunity: 'Join the community', discordShort: 'Join now',
   mcName: 'Server Name', mcAddr: 'Server Address', bJoinSub: 'Java and Bedrock, same address',
   bStoreSub: 'Ranks from €1.99 and crate keys', bTeam: 'Rules & team', bTeamSub: 'Eight simple rules and the people behind the server', bLive: 'Live on the server',
@@ -110,6 +112,8 @@ const EN = {
 
 const DE = {
   maintWord: 'Wartung', stJoined: 'Spieler beigetreten', topTitle: 'Top-Spieler', topIntro: 'Direkt vom Server, alle paar Minuten aktualisiert.', nobodyYet: 'Noch niemand hier.',
+  heroHead: 'Ein Survival-Server zum gemeinsamen Spielen', heroSub: 'Bau mit Freunden, handle, erkunde und mach die Welt zu deiner.',
+  bSpawn: 'Der Spawn', bSpawnSub: 'Ein echter Screenshot vom Server', tipSpawn: 'Jetzt joinen', spawnAlt: 'ChickenSMP-Spawn bei Sonnenaufgang, Screenshot im Spiel',
   playNow: 'Jetzt spielen', clickJoin: 'Klicken zum Beitreten', discordCommunity: 'Zur Community', discordShort: 'Beitreten',
   mcName: 'Servername', mcAddr: 'Serveradresse', bJoinSub: 'Java und Bedrock, gleiche Adresse',
   bStoreSub: 'Ränge ab 1,99 € und Crate-Keys', bTeam: 'Regeln & Team', bTeamSub: 'Acht einfache Regeln und die Leute hinter dem Server', bLive: 'Live auf dem Server',
