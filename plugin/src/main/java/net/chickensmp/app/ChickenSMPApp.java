@@ -148,7 +148,8 @@ public final class ChickenSMPApp extends JavaPlugin implements Listener {
     private void pollInbox() {
         JsonObject body = new JsonObject();
         body.addProperty("action", "inbox");
-        postForJson(body).thenAccept(res -> {
+        String url = getConfig().getString("login-api-url", apiUrl.replaceAll("/mc$", "/login") + "?action=inbox");
+        postForJson(body, url).thenAccept(res -> {
             if (res == null || !res.has("items")) return;
             JsonArray items = res.getAsJsonArray("items");
             if (items.size() == 0) return;
@@ -406,8 +407,12 @@ public final class ChickenSMPApp extends JavaPlugin implements Listener {
     /* ---------- http ---------- */
 
     private CompletableFuture<JsonObject> postForJson(JsonObject body) {
+        return postForJson(body, apiUrl);
+    }
+
+    private CompletableFuture<JsonObject> postForJson(JsonObject body, String url) {
         body.addProperty("secret", secret);
-        HttpRequest req = HttpRequest.newBuilder(URI.create(apiUrl))
+        HttpRequest req = HttpRequest.newBuilder(URI.create(url))
                 .timeout(Duration.ofSeconds(20))
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(gson.toJson(body)))

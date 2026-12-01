@@ -1,6 +1,6 @@
 // Used by the ChickenSMP app: login with in-game code, profile, logout, leaderboards, online list, tickets.
 import crypto from 'node:crypto';
-import { getJson, putJson, delPath, sha, readBody, listPlayers, cmd } from './_store.js';
+import { getJson, putJson, delPath, sha, readBody, listPlayers } from './_store.js';
 
 function cors(res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -175,50 +175,20 @@ async function dailyState(uuid) {
   return { c, today, claimedToday, streak, nextIndex };
 }
 
-const STAFF_GROUPS = ['owner', 'dev', 'manager', 'admin', 'sr.mod', 'mod', 'helper', 'jr.helper', 'socialmedia'];
-const CODE_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-
 export default async function handler(req, res) {
   cors(res);
   if (req.method === 'OPTIONS') return res.status(204).end();
   const action = String((req.query && req.query.action) || '');
 
-  // Step 1 of the name login: the player types their name, the server shows them a code in game.
-  // Staff accounts can't use this; they log in with /app only.
-  if (action === 'loginStart' && req.method === 'POST') {
-    const name = String(readBody(req).name || '').trim();
-    if (!/^\.?[A-Za-z0-9_]{2,16}$/.test(name)) return res.status(400).json({ error: 'name' });
-    const ok = await cmd('SET', `rl/login/${sha(name.toLowerCase())}`, '1', 'EX', '30', 'NX');
-    if (!ok) return res.status(429).json({ error: 'wait' });
-    const p = (await listPlayers()).find((x) => x && x.name && x.name.toLowerCase() === name.toLowerCase());
-    if (!p) return res.status(404).json({ error: 'unknown' });
-    const groups = [p.rank, ...(p.groups || [])].filter(Boolean).map((g) => String(g).toLowerCase());
-    if (groups.some((g) => STAFF_GROUPS.includes(g))) return res.status(403).json({ error: 'staff' });
-    let code = '';
-    const bytes = crypto.randomBytes(6);
-    for (const b of bytes) code += CODE_ABC[b % CODE_ABC.length];
-    await putJson(`codes/${sha(code)}.json`, { uuid: p.uuid, name: p.name, via: 'name', exp: Date.now() + 10 * 60 * 1000 }, { ex: 600 });
-    await cmd('RPUSH', 'inbox', JSON.stringify({ type: 'code', uuid: p.uuid, name: p.name, code }));
-    return res.json({ ok: true, name: p.name });
-  }
-
   if (action === 'login' && req.method === 'POST') {
-    const body = readBody(req);
-    const code = String(body.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const code = String(readBody(req).code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (code.length < 6) return res.status(400).json({ error: 'invalid' });
     const key = `codes/${sha(code)}.json`;
     const c = await getJson(key);
     if (!c || !c.exp || c.exp < Date.now()) return res.status(400).json({ error: 'invalid' });
-    // A code from the name login only works together with that name.
-    if (c.via === 'name' && String(body.name || '').toLowerCase() !== String(c.name).toLowerCase()) return res.status(400).json({ error: 'invalid' });
     await delPath(key);
     const token = crypto.randomBytes(32).toString('hex');
     await putJson(`tokens/${sha(token)}.json`, { uuid: c.uuid, name: c.name, createdAt: Date.now() });
-    // First login = verified: the server gives the Verified tag.
-    try {
-      const first = await cmd('SET', `verified/${c.uuid}`, String(Date.now()), 'NX');
-      if (first) await cmd('RPUSH', 'inbox', JSON.stringify({ type: 'verify', uuid: c.uuid, name: c.name }));
-    } catch { /* tag can be given later */ }
     return res.json({ token, uuid: c.uuid, name: c.name });
   }
 

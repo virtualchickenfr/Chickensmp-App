@@ -6,6 +6,7 @@ import { C, DISCORD, EXTRAS, RANKS } from './content';
 import DailyReward from './Daily';
 
 export const API = 'https://store.chickensmp.net/api/app';
+const LOGIN_API = 'https://store.chickensmp.net/api/login';
 const TOKEN_KEY = 'csmp-token';
 
 const F = { r: 'Poppins_400Regular', m: 'Poppins_500Medium', b: 'Poppins_700Bold', x: 'Poppins_800ExtraBold' };
@@ -85,7 +86,7 @@ export default function ProfileScreen({ ui }) {
     if (!/^\.?[A-Za-z0-9_]{2,16}$/.test(n)) { setErr(t('nameBad')); return; }
     setBusy(true); setErr('');
     try {
-      const r = await fetch(`${API}?action=loginStart`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: n }) });
+      const r = await fetch(`${LOGIN_API}?action=start`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: n }) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) {
         setErr(t({ staff: 'nameStaff', unknown: 'nameUnknown', wait: 'nameWait' }[d.error] || 'nameBad'));
@@ -100,7 +101,7 @@ export default function ProfileScreen({ ui }) {
     if (c.length < (step === 'app' ? 8 : 6)) { setErr(t(step === 'app' ? 'codeShort' : 'codeShort6')); return; }
     setBusy(true); setErr('');
     try {
-      const r = await fetch(`${API}?action=login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(step === 'app' ? { code: c } : { code: c, name: sentTo }) });
+      const r = await fetch(`${LOGIN_API}?action=code`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(step === 'app' ? { code: c } : { code: c, name: sentTo }) });
       const d = await r.json();
       if (!r.ok || !d.token) { setErr(t('codeInvalid')); setBusy(false); return; }
       await AsyncStorage.setItem(TOKEN_KEY, d.token);
