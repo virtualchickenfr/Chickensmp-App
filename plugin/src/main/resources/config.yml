@@ -6,3 +6,8 @@ secret: ""
 sync-minutes: 5
 # Command used to give daily-login rewards from the app ({player}, {key}, {amount})
 reward-command: "keymanager add {player} {key} {amount}"
+# Run once when a player logs in to the website/app for the first time ({player}, {uuid})
+verify-commands:
+  - "lp user {player} permission set economycore.tag.verified true"
+# Players in this world are still logging in (ChickenSMPAuth) and get no website codes
+limbo-world: "chickenauth_limbo"

@@ -56,6 +56,9 @@ export default function ProfileScreen({ ui }) {
   const [ready, setReady] = useState(false);
   const [me, setMe] = useState(null);
   const [code, setCode] = useState('');
+  const [name, setName] = useState('');
+  const [step, setStep] = useState('name'); // name -> code; 'app' = code from /app (staff)
+  const [sentTo, setSentTo] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [board, setBoard] = useState(null);
@@ -77,12 +80,27 @@ export default function ProfileScreen({ ui }) {
     fetch(`${API}?action=leaderboard`).then((r) => r.json()).then(setBoard).catch(() => {});
   }, [loadMe]);
 
-  const login = async () => {
-    const c = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
-    if (c.length < 8) { setErr(t('codeShort')); return; }
+  const sendCode = async () => {
+    const n = name.trim();
+    if (!/^\.?[A-Za-z0-9_]{2,16}$/.test(n)) { setErr(t('nameBad')); return; }
     setBusy(true); setErr('');
     try {
-      const r = await fetch(`${API}?action=login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: c }) });
+      const r = await fetch(`${API}?action=loginStart`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: n }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        setErr(t({ staff: 'nameStaff', unknown: 'nameUnknown', wait: 'nameWait' }[d.error] || 'nameBad'));
+        if (d.error === 'staff') setStep('app');
+      } else { setSentTo(d.name || n); setStep('code'); setCode(''); }
+    } catch (e) { setErr(t('noConnection')); }
+    setBusy(false);
+  };
+
+  const login = async () => {
+    const c = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (c.length < (step === 'app' ? 8 : 6)) { setErr(t(step === 'app' ? 'codeShort' : 'codeShort6')); return; }
+    setBusy(true); setErr('');
+    try {
+      const r = await fetch(`${API}?action=login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(step === 'app' ? { code: c } : { code: c, name: sentTo }) });
       const d = await r.json();
       if (!r.ok || !d.token) { setErr(t('codeInvalid')); setBusy(false); return; }
       await AsyncStorage.setItem(TOKEN_KEY, d.token);
@@ -130,17 +148,33 @@ export default function ProfileScreen({ ui }) {
           <PageHead title={t('profileTitle')} intro={t('profileIntro')} icon="person" />
           <Glass style={{ padding: 20 }}>
             <View style={{ gap: 12 }}>
-              {[t('l1'), t('l2'), t('l3')].map((x, i) => (
+              {(step === 'app' ? [t('l1'), t('l2'), t('l3')] : [t('n1'), t('n2'), t('n3')]).map((x, i) => (
                 <View key={i} style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
                   <View style={st.num}><Text style={st.numText}>{i + 1}</Text></View>
                   <Text style={st.step}>{x}</Text>
                 </View>
               ))}
             </View>
+            {step === 'name' ? (
+              <TextInput
+                value={name}
+                onChangeText={(v) => { setName(v); setErr(''); }}
+                placeholder={t('namePh')}
+                placeholderTextColor="rgba(255,255,255,0.3)"
+                autoCapitalize="none"
+                autoCorrect={false}
+                maxLength={17}
+                style={[st.input, err ? { borderColor: C.red } : null]}
+                onSubmitEditing={sendCode}
+                returnKeyType="send"
+              />
+            ) : (
+            <>
+            {step === 'code' ? <Text style={st.hint}>{t('codeSentTo').replace('{name}', sentTo)}</Text> : null}
             <TextInput
               value={code}
               onChangeText={(v) => { setCode(v.toUpperCase()); setErr(''); }}
-              placeholder="XXXX-XXXX"
+              placeholder={step === 'app' ? 'XXXX-XXXX' : 'XXXXXX'}
               placeholderTextColor="rgba(255,255,255,0.3)"
               autoCapitalize="characters"
               autoCorrect={false}
@@ -149,9 +183,16 @@ export default function ProfileScreen({ ui }) {
               onSubmitEditing={login}
               returnKeyType="go"
             />
+            </>
+            )}
             {err ? <Text style={st.err}>{err}</Text> : null}
-            <Btn icon={busy ? null : 'log-in'} label={busy ? '…' : t('login')} onPress={login} />
+            {step === 'name'
+              ? <Btn icon={busy ? null : 'paper-plane'} label={busy ? '…' : t('sendCode')} onPress={sendCode} />
+              : <Btn icon={busy ? null : 'log-in'} label={busy ? '…' : t('login')} onPress={login} />}
             <Text style={st.hint}>{t('loginHint')}</Text>
+            <Pressable onPress={() => { setErr(''); setCode(''); setStep(step === 'name' ? 'app' : 'name'); }}>
+              <Text style={{ color: C.sky, fontFamily: F.b, fontSize: 13, marginTop: 10 }}>{step === 'name' ? t('useAppCode') : t('useName')}</Text>
+            </Pressable>
           </Glass>
         </>
       ) : (

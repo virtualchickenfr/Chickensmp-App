@@ -45,10 +45,13 @@ public final class ChickenSMPApp extends JavaPlugin implements Listener {
     private String apiUrl;
     private String secret;
     private volatile String lastStatus = "not connected yet";
+    private int inboxTick = 0;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        getConfig().options().copyDefaults(true);
+        saveConfig();
         apiUrl = getConfig().getString("api-url", "https://store.chickensmp.net/api/mc");
         secret = getConfig().getString("secret", "");
         if (secret == null || secret.length() < 32) {
@@ -69,6 +72,11 @@ public final class ChickenSMPApp extends JavaPlugin implements Listener {
         Bukkit.getScheduler().runTaskTimer(this, this::syncOnline, 20L * 30, period);
         // Daily-login rewards claimed in the app: check every minute for online players.
         Bukkit.getScheduler().runTaskTimer(this, this::deliverRewards, 20L * 20, 20L * 60);
+        // Login codes from the website + Verified tags: every 15 s while someone is online, else every 2 min.
+        Bukkit.getScheduler().runTaskTimer(this, () -> {
+            inboxTick++;
+            if (!Bukkit.getOnlinePlayers().isEmpty() || inboxTick % 8 == 0) pollInbox();
+        }, 20L * 10, 20L * 15);
         // Send everyone who ever joined once, a little after startup, in small batches.
         Bukkit.getScheduler().runTaskLater(this, this::syncAllOffline, 20L * 60);
     }
@@ -133,6 +141,58 @@ public final class ChickenSMPApp extends JavaPlugin implements Listener {
             player.sendMessage(Component.empty());
         }));
         return true;
+    }
+
+    /* ---------- website login codes + verified tag ---------- */
+
+    private void pollInbox() {
+        JsonObject body = new JsonObject();
+        body.addProperty("action", "inbox");
+        postForJson(body).thenAccept(res -> {
+            if (res == null || !res.has("items")) return;
+            JsonArray items = res.getAsJsonArray("items");
+            if (items.size() == 0) return;
+            Bukkit.getScheduler().runTask(this, () -> {
+                for (var el : items) {
+                    try { handleInbox(el.getAsJsonObject()); } catch (Exception ex) { getLogger().warning("Inbox item failed: " + ex.getMessage()); }
+                }
+            });
+        });
+    }
+
+    private void handleInbox(JsonObject it) {
+        String type = it.get("type").getAsString();
+        UUID uuid = UUID.fromString(it.get("uuid").getAsString());
+        String name = it.get("name").getAsString().replaceAll("[^.A-Za-z0-9_]", "");
+        Player p = Bukkit.getPlayer(uuid);
+        if (type.equals("code")) {
+            if (p == null) return; // not online: the website tells them to join first
+            if (p.hasPermission("chickensmp.app.codeonly")) {
+                p.sendMessage(Component.text("Someone tried to log in to the website as you. Staff accounts only log in with /app.", NamedTextColor.RED));
+                return;
+            }
+            if (p.getWorld().getName().equalsIgnoreCase(getConfig().getString("limbo-world", "chickenauth_limbo"))) {
+                p.sendMessage(Component.text("Log in on the server first, then request a new code on the website.", NamedTextColor.RED));
+                return;
+            }
+            String code = it.get("code").getAsString().replaceAll("[^A-Z0-9]", "");
+            p.sendMessage(Component.empty());
+            p.sendMessage(Component.text("ChickenSMP Website", NamedTextColor.AQUA, TextDecoration.BOLD));
+            p.sendMessage(Component.text("Your login code: ", NamedTextColor.GRAY)
+                    .append(Component.text(code, NamedTextColor.GREEN, TextDecoration.BOLD)
+                            .clickEvent(ClickEvent.copyToClipboard(code))
+                            .hoverEvent(HoverEvent.showText(Component.text("Click to copy")))));
+            p.sendMessage(Component.text("Enter it on the website. Valid for 10 minutes. Didn't ask for it? Ignore this message.", NamedTextColor.GRAY));
+            p.sendMessage(Component.empty());
+        } else if (type.equals("verify")) {
+            for (String c : getConfig().getStringList("verify-commands")) {
+                String cmd = c.replace("{player}", name).replace("{uuid}", uuid.toString());
+                if (!Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd)) getLogger().warning("Verify command failed: " + cmd);
+            }
+            getLogger().info("Verified " + name + " (website login).");
+            if (p != null) p.sendMessage(Component.text("✔ ", NamedTextColor.GREEN, TextDecoration.BOLD)
+                    .append(Component.text("Your account is verified. Pick the Verified tag in /tags.", NamedTextColor.GRAY)));
+        }
     }
 
     /* ---------- rewards ---------- */

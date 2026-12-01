@@ -7,7 +7,7 @@ const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TO
 
 export const sha = (s) => crypto.createHash('sha256').update(String(s)).digest('hex');
 
-async function cmd(...args) {
+export async function cmd(...args) {
   if (!URL_ || !TOKEN) throw new Error('redis not configured');
   const r = await fetch(URL_, {
     method: 'POST',

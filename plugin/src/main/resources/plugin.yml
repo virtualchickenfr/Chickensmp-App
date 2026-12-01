@@ -16,3 +16,6 @@ commands:
 permissions:
   chickensmp.app.admin:
     default: op
+  chickensmp.app.codeonly:
+    description: Staff - can only log in to the website with /app, not with the name login
+    default: false

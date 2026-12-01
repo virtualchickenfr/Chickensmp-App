@@ -1,5 +1,5 @@
 // Called by the ChickenSMP server plugin (outbound only, shared secret).
-import { getJson, putJson, putPlayers, sha, readBody } from './_store.js';
+import { getJson, putJson, putPlayers, sha, readBody, cmd } from './_store.js';
 
 let secretHash = null; // cached per warm instance to save Redis commands
 
@@ -56,6 +56,14 @@ export default async function handler(req, res) {
     if (code.length < 6 || !UUID.test(String(b.uuid))) return res.status(400).json({ error: 'bad' });
     await putJson(`codes/${sha(code)}.json`, { uuid: String(b.uuid).toLowerCase(), name: String(b.name || ''), exp: Date.now() + 10 * 60 * 1000 }, { ex: 600 });
     return res.json({ ok: true });
+  }
+
+  // Login codes to show in game and accounts to mark as verified (queued by app.js).
+  if (b.action === 'inbox') {
+    let items = [];
+    try { items = (await cmd('LPOP', 'inbox', '50')) || []; } catch { items = []; }
+    const out = items.map((x) => { try { return JSON.parse(x); } catch { return null; } }).filter(Boolean);
+    return res.json({ ok: true, items: out });
   }
 
   if (b.action === 'stats') {
