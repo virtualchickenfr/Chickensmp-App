@@ -26,7 +26,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Transformation;
-import org.joml.AxisAngle4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -127,7 +126,7 @@ final class StockHolo implements CommandExecutor {
         if (tick % 20 == 0) {
             spin += (float) (Math.PI * 2 / 3);
             Transformation tr = item.getTransformation();
-            item.setTransformation(new Transformation(tr.getTranslation(), new AxisAngle4f(spin, 0, 1, 0), tr.getScale(), new Quaternionf()));
+            item.setTransformation(new Transformation(tr.getTranslation(), new Quaternionf().rotateY(spin), tr.getScale(), new Quaternionf()));
             item.setInterpolationDelay(0);
             item.setInterpolationDuration(20);
         }
