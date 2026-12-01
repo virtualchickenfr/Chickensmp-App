@@ -172,3 +172,15 @@ xray-alerts:
   # Ores above this height are ignored (except ancient debris).
   max-y: 32
   alert-cooldown-minutes: 5
+
+# Floating board that cycles through all ores of ChickenSMPStocks with live prices.
+# Place it with /stockholo set (where you stand) or /stockholo set <world> <x> <y> <z>.
+stock-hologram:
+  enabled: true
+  # seconds each ore is shown
+  seconds: 6
+  location:
+    world: ""
+    x: 0
+    y: 0
+    z: 0

@@ -20,7 +20,14 @@ commands:
     usage: /staff
     permission: chickensmp.acplus.staff
     aliases: [staffmode, sm]
+  stockholo:
+    description: Place or remove the stock market hologram.
+    usage: /stockholo set [world x y z] | remove | reload
+    permission: chickensmp.acplus.stockholo
 permissions:
+  chickensmp.acplus.stockholo:
+    description: Place or remove the stock market hologram
+    default: op
   chickensmp.acplus.chat.spaced:
     description: Empty line above and below your chat messages.
     default: false

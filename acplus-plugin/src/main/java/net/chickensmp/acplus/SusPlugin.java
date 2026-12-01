@@ -57,6 +57,8 @@ public final class SusPlugin extends JavaPlugin implements Listener, CommandExec
     private String webhook, webhookName;
     private BanFx banFx;
 
+    private StockHolo stockHolo;
+
     @Override
     public void onEnable() {
         saveDefaultConfig();
@@ -79,6 +81,9 @@ public final class SusPlugin extends JavaPlugin implements Listener, CommandExec
         getServer().getPluginManager().registerEvents(new ChatSpacing(), this);
         getServer().getPluginManager().registerEvents(new JoinMenu(this), this);
         getServer().getPluginManager().registerEvents(new ViewDistance(this), this);
+        stockHolo = new StockHolo(this);
+        getCommand("stockholo").setExecutor(stockHolo);
+        stockHolo.start();
 
         banFx = new BanFx(this);
         getServer().getPluginManager().registerEvents(banFx, this);
@@ -108,6 +113,7 @@ public final class SusPlugin extends JavaPlugin implements Listener, CommandExec
 
     @Override
     public void onDisable() {
+        if (stockHolo != null) stockHolo.stop();
         if (hammer != null) hammer.shutdown();
         if (staff != null) staff.shutdown();
         if (arena != null) arena.shutdown();
@@ -307,6 +313,7 @@ public final class SusPlugin extends JavaPlugin implements Listener, CommandExec
                 hammer.load();
                 arena.load();
                 xray.load();
+                stockHolo.start();
                 hook.tryHook();
                 hook.tryHookGrim();
                 send(s, "reloaded", Map.of());
