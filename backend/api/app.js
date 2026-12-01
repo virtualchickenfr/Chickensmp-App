@@ -24,7 +24,7 @@ const CATS = {
   other: { label: 'Other', color: 0x9a9a9a },
 };
 const clip = (v, n) => String(v || '').replace(/\s+$/g, '').slice(0, n);
-const noPing = (v) => v.replace(/@(everyone|here)/gi, '@​$1');
+const noPing = (v) => v.replace(/@(everyone|here)/gi, '@\u200B$1');
 
 async function sendToDiscord(t, player) {
   const raw = String(process.env.DISCORD_TICKET_WEBHOOK || '');
