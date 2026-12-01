@@ -359,45 +359,48 @@ function StatusLine() {
 function HomeHero({ headerH }) {
   const { t, desk } = useApp();
   const { width, height } = useWindowDimensions();
-  const show = useIntro(700, 0);
-  const fadeIn = { opacity: show };
+  const bg = useIntro(1400, 250);
+  const a1 = useIntro(650, 450), a2 = useIntro(650, 580), a3 = useIntro(650, 700), a4 = useIntro(650, 820);
+  const rise = (v) => ({ opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [14, 0] }) }] });
+  const fadeIn = rise(a1);
+  const bgStyle = { opacity: bg, transform: [{ scale: bg.interpolate({ inputRange: [0, 1], outputRange: [1.05, 1] }) }] };
   if (!desk) {
     const lw = Math.min(width - 64, 360);
     return (
       <View>
         <View style={{ height: headerH + 230, overflow: 'hidden', justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 18 }}>
-          <Image source={SPAWN_AVENUE} resizeMode="cover" accessibilityLabel={t('spawnAlt')} style={StyleSheet.absoluteFill} />
+          <Animated.Image source={SPAWN_AVENUE} resizeMode="cover" accessibilityLabel={t('spawnAlt')} style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }, bgStyle]} />
           <Fade dir="hero" />
           <Animated.Image source={LOGO} resizeMode="contain" accessibilityLabel={TITLE} style={[{ width: lw, height: lw * (441 / 1024) }, fadeIn]} />
         </View>
-        <Animated.View style={[{ paddingHorizontal: 20, paddingTop: 8 }, fadeIn]}>
-          <Text style={styles.heroHead}>{t('heroHead')}</Text>
-          <Text style={styles.heroSub}>{t('heroSub')}</Text>
-          <View style={{ gap: 10, marginTop: 18 }}>
+        <View style={{ paddingHorizontal: 20, paddingTop: 8 }}>
+          <Animated.Text style={[styles.heroHead, rise(a2)]}>{t('heroHead')}</Animated.Text>
+          <Animated.Text style={[styles.heroSub, rise(a2)]}>{t('heroSub')}</Animated.Text>
+          <Animated.View style={[{ gap: 10, marginTop: 18 }, rise(a3)]}>
             <CopyBtn value={IP} label={IP} />
             <Btn kind="discord" icon="logo-discord" label={t('joinDiscord')} onPress={() => Linking.openURL(DISCORD)} />
-          </View>
-          <StatusLine />
-        </Animated.View>
+          </Animated.View>
+          <Animated.View style={rise(a4)}><StatusLine /></Animated.View>
+        </View>
       </View>
     );
   }
   const h = Math.max(560, Math.min(height * 0.78, 760));
   return (
     <View style={{ height: h, overflow: 'hidden', justifyContent: 'center' }}>
-      <Image source={SPAWN_AVENUE} resizeMode="cover" accessibilityLabel={t('spawnAlt')} style={StyleSheet.absoluteFill} />
+      <Animated.Image source={SPAWN_AVENUE} resizeMode="cover" accessibilityLabel={t('spawnAlt')} style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }, bgStyle]} />
       <Fade dir="left" />
       <Fade dir="hero" />
-      <Animated.View style={[styles.hInner, { paddingTop: headerH }, fadeIn]}>
-        <Image source={LOGO} resizeMode="contain" accessibilityLabel={TITLE} style={{ width: 340, height: 340 * (441 / 1024), marginLeft: -8 }} />
-        <Text style={[styles.heroHead, styles.heroHeadDesk]}>{t('heroHead')}</Text>
-        <Text style={[styles.heroSub, styles.heroSubDesk]}>{t('heroSub')}</Text>
-        <View style={{ flexDirection: 'row', gap: 12, marginTop: 26 }}>
+      <View style={[styles.hInner, { paddingTop: headerH }]}>
+        <Animated.Image source={LOGO} resizeMode="contain" accessibilityLabel={TITLE} style={[{ width: 340, height: 340 * (441 / 1024), marginLeft: -8 }, fadeIn]} />
+        <Animated.Text style={[styles.heroHead, styles.heroHeadDesk, rise(a2)]}>{t('heroHead')}</Animated.Text>
+        <Animated.Text style={[styles.heroSub, styles.heroSubDesk, rise(a2)]}>{t('heroSub')}</Animated.Text>
+        <Animated.View style={[{ flexDirection: 'row', gap: 12, marginTop: 26 }, rise(a3)]}>
           <CopyBtn value={IP} label={IP} />
           <Btn kind="discord" icon="logo-discord" label={t('joinDiscord')} onPress={() => Linking.openURL(DISCORD)} />
-        </View>
-        <StatusLine />
-      </Animated.View>
+        </Animated.View>
+        <Animated.View style={rise(a4)}><StatusLine /></Animated.View>
+      </View>
     </View>
   );
 }
@@ -1271,6 +1274,13 @@ function Shell() {
 
 export default function App() {
   const [loaded] = useFonts({ Poppins_400Regular, Poppins_500Medium, Poppins_600SemiBold, Poppins_700Bold, Poppins_800ExtraBold, PixelifySans: require('./assets/fonts/PixelifySans_400Regular.ttf'), LilitaOne: require('./assets/fonts/LilitaOne_400Regular.ttf') });
+  useEffect(() => {
+    if (!WEB || !loaded || typeof document === 'undefined') return;
+    const b = document.getElementById('boot');
+    if (!b) return;
+    const id = setTimeout(() => { b.classList.add('done'); setTimeout(() => b.remove(), 500); }, 120);
+    return () => clearTimeout(id);
+  }, [loaded]);
   if (!loaded) return <View style={{ flex: 1, backgroundColor: C.bg }} />;
   return (
     <SafeAreaProvider>

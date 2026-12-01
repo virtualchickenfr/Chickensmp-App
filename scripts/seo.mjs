@@ -15,6 +15,10 @@ const today = new Date().toISOString().slice(0, 10);
 // social preview image under a stable name (the app bundle uses hashed ones)
 const OG_ALT = 'ChickenSMP logo – Minecraft survival server, IP chickensmp.net';
 fs.copyFileSync(path.join(process.env.SRC, 'assets/shots/og.jpg'), 'og.jpg');
+fs.copyFileSync(path.join(process.env.SRC, 'assets/logo.png'), 'boot-logo.png');
+// Clean loading screen while the app starts; the app fades it out. Crawlers still get the text in #root.
+const BOOT = '<div id="boot" aria-hidden="true"><img src="/boot-logo.png" alt="" width="260" height="112"><div class="bar"><i></i></div></div>';
+const BOOT_CSS = '<script>document.documentElement.classList.add("js")</script><style>.js #root>main{visibility:hidden}#boot{position:fixed;inset:0;z-index:9999;background:#111419;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:opacity .45s ease}#boot.done{opacity:0;pointer-events:none}#boot img{width:260px;height:auto;animation:bootIn .6s cubic-bezier(.2,.8,.2,1) both}#boot .bar{width:140px;height:3px;border-radius:3px;background:#232833;overflow:hidden}#boot .bar i{display:block;width:40%;height:100%;background:#00a4fc;border-radius:3px;animation:bootBar 1.1s ease-in-out infinite}@keyframes bootIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes bootBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@media (prefers-reduced-motion:reduce){#boot img,#boot .bar i{animation:none}}</style>';
 
 const steps = (keys) => `<ol>${keys.map((k) => `<li>${esc(EN[k])}</li>`).join('')}</ol>`;
 const features = [
@@ -122,11 +126,12 @@ for (const p of pages) {
     `<meta property="og:image" content="${SITE}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(OG_ALT)}">`,
     `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(p.title)}"><meta name="twitter:description" content="${esc(p.desc)}"><meta name="twitter:image" content="${SITE}/og.jpg">`,
     '<style>#root>main a{color:#7cc4ff;text-decoration:none}#root>main h1{color:#fff;font-size:40px;line-height:1.15;margin:28px 0 10px}#root>main h2{color:#fff;margin:34px 0 8px}#root>main h3{color:#fff;margin:18px 0 4px}#root>main figure{margin:18px 0}</style>',
+    BOOT_CSS,
     process.env.GOOGLE_VERIFY ? `<meta name="google-site-verification" content="${esc(process.env.GOOGLE_VERIFY)}">` : '',
     ld(p),
   ].join('');
   const body = `<main style="max-width:760px;margin:0 auto;padding:88px 20px 60px;font-family:Poppins,system-ui,sans-serif;color:#c9d5ea;line-height:1.6">${p.body}${nav}<p style="font-size:13px;color:#8c9bb8">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p></main>`;
-  const html = base.replace('</head>', `${head}</head>`).replace(/<noscript>[^<]*<\/noscript>/, '').replace(/<div id="root"><\/div>/, `<div id="root">${body}</div>`);
+  const html = base.replace('</head>', `${head}</head>`).replace(/<noscript>[^<]*<\/noscript>/, '').replace(/<div id="root"><\/div>/, `${BOOT}<div id="root">${body}</div>`);
   if (!html.includes(body)) throw new Error('root div not found in index.html');
   const file = p.path ? `${p.path}/index.html` : 'index.html';
   fs.mkdirSync(path.dirname(file), { recursive: true });
