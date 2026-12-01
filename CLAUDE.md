@@ -93,7 +93,8 @@ Results go to branches because artifacts can't be downloaded from the cloud cont
 - `api/app.js`: login, me, logout, online, discord, daily, tickets, ticket (POST create / GET one with messages), reply, close, leaderboard. Tickets that couldn't be delivered to Discord don't count towards the 3-per-30-min limit. `api/mc.js`: plugin-only endpoints (IP allowlist + TOFU secret).
 - Daily rewards: 7-day streak, Europe/Berlin day boundary, delivered in game with `keymanager add {player} {key} {amount}`.
 
-## Ticket chat (website/app ↔ Discord) – code done, NOT live yet
+## Ticket chat (website/app ↔ Discord) – LIVE since 2026-12-01 20:47 (end-to-end test with a real ticket still pending)
+- 2026-12-01: owner reset the bot token and saved it himself as Vercel env `DISCORD_BOT_TOKEN` (Secret, Production); backend deployed with the repo `app.js` (ticket chat) + `login.js` as `dpl_6oQYUu5fGkqx6TDZ1dR1iKp1QKv8` (mc.js/_store.js/ota.js/web.js reused by sha from the live deployment – the live mc.js differs from the repo copy).
 - Design: one **Discord forum post per ticket**, read/written by a bot via REST (no gateway). Staff answer in the post; player sees it in the app/website and replies there (bot posts an embed with footer "Reply from the website / app"). Closing the post in Discord (archive/lock) = ticket closed; player can also close.
 - Forum channel created: **`🎫・ᴛɪᴄᴋᴇᴛ-ᴄʜᴀᴛ`** (id `1570532188393312366`), category SUPPORT, private (SR Moderator, Moderator, Helper, JR. Helper), tags: Support, Bug, Player report, Purchase / rank, Ban appeal, Other (names match `CATS` labels).
 - Backend code is committed in `backend/api/app.js` but the **live deployment is older** (it has the webhook fallback, logging and the rate-limit fix, but not the chat endpoints). Deploy all backend files after setup.
