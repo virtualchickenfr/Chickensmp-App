@@ -74,10 +74,11 @@ jobs:
           mv server.log server2.log; : > server.in
           (tail -f server.in | java -Xmx2G -jar paper.jar --nogui > server.log 2>&1 &)
           for i in $(seq 1 150); do grep -q 'Done (' server.log && break; sleep 2; done
+          echo "forceload add 0 0" >> server.in; sleep 2
           echo "stockholo set world 0 -58 0" >> server.in; sleep 16
           echo "stockholo reload" >> server.in; sleep 4
           echo "data get entity @e[type=minecraft:text_display,limit=1] text" >> server.in; sleep 3
-          grep -a "stock\|Stock\|ORE MARKET" server.log | tail -8
+          tail -12 server.log
           grep -q "Stock hologram placed" server.log
           grep -qE "Stock hologram reloaded \([1-9]" server.log
           grep -q "ORE MARKET" server.log
