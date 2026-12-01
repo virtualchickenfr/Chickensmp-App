@@ -274,7 +274,7 @@ export default function ProfileScreen({ ui }) {
         {!board ? <ActivityIndicator color="#fff" style={{ margin: 18 }} /> : list.length === 0 ? (
           <Text style={[st.hint, { margin: 16 }]}>{t('boardEmpty')}</Text>
         ) : list.map((p, i) => (
-          <View key={p.uuid} style={[st.row, me && me.uuid === p.uuid && { backgroundColor: 'rgba(59,123,255,0.16)' }]}>
+          <View key={p.uuid} style={[st.row, me && me.uuid === p.uuid && { backgroundColor: 'rgba(0,164,252,0.16)' }]}>
             <Text style={[st.rank, i < 3 && { color: [C.gold, '#d0d0d0', '#cd7f32'][i] }]}>{i + 1}</Text>
             <Image source={{ uri: `https://mc-heads.net/avatar/${p.uuid}/40` }} style={st.head} />
             <Text style={st.rowName} numberOfLines={1}>{p.name}</Text>
@@ -310,7 +310,7 @@ const st = StyleSheet.create({
   step: { flex: 1, color: C.soft, fontFamily: F.r, fontSize: 15 },
   input: {
     marginTop: 18, marginBottom: 10, height: 60, borderRadius: 16, borderWidth: 1, borderColor: 'rgba(255,255,255,0.16)',
-    backgroundColor: 'rgba(7,12,24,0.6)', color: '#fff', fontFamily: F.x, fontSize: 26, letterSpacing: 4, textAlign: 'center',
+    backgroundColor: 'rgba(17,20,25,0.6)', color: '#fff', fontFamily: F.x, fontSize: 26, letterSpacing: 4, textAlign: 'center',
   },
   err: { color: C.red, fontFamily: F.b, fontSize: 13, textAlign: 'center', marginBottom: 10 },
   hint: { color: C.muted, fontFamily: F.r, fontSize: 13, textAlign: 'center', marginTop: 12, lineHeight: 19 },
@@ -329,7 +329,7 @@ const st = StyleSheet.create({
   label: { color: C.muted, fontFamily: F.b, fontSize: 10.5, letterSpacing: 0.8 },
   rankName: { fontFamily: F.x, fontSize: 24, marginTop: -2 },
   prefix: { color: C.soft, fontFamily: F.m, fontSize: 12.5 },
-  perkBox: { marginTop: 14, padding: 14, borderRadius: 14, backgroundColor: 'rgba(7,12,24,0.45)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)' },
+  perkBox: { marginTop: 14, padding: 14, borderRadius: 14, backgroundColor: 'rgba(17,20,25,0.45)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)' },
   perk: { color: C.soft, fontFamily: F.m, fontSize: 14 },
   badgeName: { color: '#fff', fontFamily: F.b, fontSize: 12 },
   bar: { alignSelf: 'stretch', height: 5, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.08)', marginTop: 8, marginHorizontal: 6, overflow: 'hidden' },

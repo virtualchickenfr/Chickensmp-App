@@ -28,10 +28,10 @@ const F = {
 const WEB = Platform.OS === 'web';
 const ND = !WEB; // native driver only off the web
 const REDUCED = WEB && typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const GLASS = WEB ? 'rgba(255,255,255,0.06)' : 'rgba(18,28,54,0.66)';
-const GLASS_STRONG = WEB ? 'rgba(255,255,255,0.10)' : 'rgba(26,38,70,0.78)';
-const EDGE = 'rgba(255,255,255,0.14)';
-const SHINE = 'rgba(255,255,255,0.28)';
+const GLASS = C.surface;
+const GLASS_STRONG = C.surface2;
+const EDGE = C.border;
+const SHINE = 'transparent';
 
 /* ---------------- app state ---------------- */
 const Ctx = createContext(null);
@@ -118,18 +118,7 @@ function Blob({ src, size, x, y, dur, delay, opacity }) {
 }
 
 function LiquidBackground() {
-  const { width, height } = useWindowDimensions();
-  const s = Math.max(width, 360) * 1.1;
-  return (
-    <View style={[StyleSheet.absoluteFill, { overflow: 'hidden' }]} pointerEvents="none">
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: C.bg }]} />
-      <Blob src={BLOBS.blue} size={s} x={-s * 0.45} y={-s * 0.35} dur={9000} delay={0} opacity={0.55} />
-      <Blob src={BLOBS.purple} size={s * 0.9} x={width - s * 0.5} y={height * 0.18} dur={11000} delay={800} opacity={0.4} />
-      <Blob src={BLOBS.sky} size={s * 0.8} x={-s * 0.3} y={height * 0.55} dur={10000} delay={1600} opacity={0.38} />
-      <Blob src={BLOBS.green} size={s * 0.6} x={width - s * 0.35} y={height * 0.78} dur={12000} delay={400} opacity={0.18} />
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(7,12,24,0.5)' }]} />
-    </View>
-  );
+  return <View style={[StyleSheet.absoluteFill, { backgroundColor: C.bg }]} pointerEvents="none" />;
 }
 
 const LOGO = require('./assets/logo.png');
@@ -184,14 +173,15 @@ function Fade({ dir = 'down', style }) {
   const prof = {
     down: (t) => Math.pow(t, 1.7),
     top: (t) => Math.pow(1 - t, 1.5) * 0.6,
-    left: (t) => Math.pow(1 - t, 1.5) * 0.6,
+    left: (t) => 0.92 - t * 0.9,
+    band: (t) => 0.9 - t * 0.7,
     hero: (t) => (t < 0.3 ? 0.72 - t * 1.4 : t < 0.62 ? 0.3 + (t - 0.3) * 0.4 : 0.43 + Math.pow((t - 0.62) / 0.38, 1.6) * 0.57),
     shot: (t) => (t < 0.4 ? 0.7 * (1 - t / 0.4) : t > 0.7 ? (t - 0.7) * 1.2 : 0),
   }[dir] || ((t) => t);
   return (
-    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { flexDirection: dir === 'left' ? 'row' : 'column' }, style]}>
+    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { flexDirection: dir === 'left' || dir === 'band' ? 'row' : 'column' }, style]}>
       {Array.from({ length: n }).map((_, i) => (
-        <View key={i} style={{ flex: 1, backgroundColor: `rgba(7,12,24,${Math.max(0, Math.min(1, prof((i + 0.5) / n))).toFixed(3)})` }} />
+        <View key={i} style={{ flex: 1, backgroundColor: `rgba(17,20,25,${Math.max(0, Math.min(1, prof((i + 0.5) / n))).toFixed(3)})` }} />
       ))}
     </View>
   );
@@ -210,8 +200,7 @@ function Pulse({ color }) {
 /* ---------------- building blocks ---------------- */
 function Glass({ style, children, strong, accent }) {
   return (
-    <View dataSet={{ glass: '1' }} style={[styles.glass, strong && { backgroundColor: GLASS_STRONG }, accent && { borderColor: accent }, style]}>
-      <View style={styles.glassShine} pointerEvents="none" />
+    <View style={[styles.glass, strong && { backgroundColor: GLASS_STRONG }, accent && { borderColor: accent }, style]}>
       {children}
     </View>
   );
@@ -219,19 +208,20 @@ function Glass({ style, children, strong, accent }) {
 
 function Squish({ onPress, style, children, disabled, data }) {
   const s = useRef(new Animated.Value(1)).current;
-  const to = (v) => Animated.spring(s, { toValue: v, useNativeDriver: true, speed: 30, bounciness: 12 }).start();
+  const to = (v) => Animated.timing(s, { toValue: v, duration: 90, useNativeDriver: ND }).start();
   return (
-    <Pressable onPress={onPress} disabled={disabled} onPressIn={() => to(0.95)} onPressOut={() => to(1)}>
+    <Pressable onPress={onPress} disabled={disabled} onPressIn={() => to(0.97)} onPressOut={() => to(1)}>
       <Animated.View dataSet={data} style={[style, { transform: [{ scale: s }] }]}>{children}</Animated.View>
     </Pressable>
   );
 }
 
+const BTN_EDGE = { primary: '#0073b3', discord: '#3b45b8', done: '#1d9a41', ghost: '#171a20', yellow: '#b9a400' };
 function Btn({ label, icon, kind = 'primary', onPress, small, style }) {
-  const bg = kind === 'primary' ? C.blue : kind === 'discord' ? C.discord : kind === 'done' ? C.green : GLASS_STRONG;
-  const fg = kind === 'done' ? '#06210f' : '#fff';
+  const bg = kind === 'primary' ? C.blue : kind === 'discord' ? C.discord : kind === 'done' ? C.green : kind === 'yellow' ? C.yellow : C.surface2;
+  const fg = kind === 'done' || kind === 'yellow' ? '#14170f' : '#fff';
   return (
-    <Squish onPress={onPress} data={kind === 'primary' ? { btn: 'primary' } : kind === 'ghost' ? { glass: '1' } : undefined} style={[styles.btn, small && styles.btnSm, { backgroundColor: bg }, kind === 'ghost' && { borderWidth: 1, borderColor: EDGE }, kind !== 'ghost' && styles.btnGlow, kind !== 'ghost' && { shadowColor: bg }, style]}>
+    <Squish onPress={onPress} data={{ btn: kind }} style={[styles.btn, small && styles.btnSm, { backgroundColor: bg, borderBottomColor: BTN_EDGE[kind] || '#171a20' }, kind === 'ghost' && { borderWidth: 1, borderColor: C.border, borderBottomWidth: 4, borderBottomColor: '#171a20' }, style]}>
       {icon ? <Ionicons name={icon} size={small ? 16 : 19} color={fg} /> : null}
       <Text style={[styles.btnText, small && { fontSize: 14 }, { color: fg }]} numberOfLines={1}>{label}</Text>
     </Squish>
@@ -259,32 +249,17 @@ function Eyebrow({ children, dot, center }) {
   );
 }
 
-// Page header: title on a deep glass banner with a big glowing page icon.
-function PageHead({ title, intro, icon = 'sparkles' }) {
+// Page header: the page title over a darkened screenshot of the spawn.
+function PageHead({ title, intro }) {
   const { desk } = useApp();
-  const intro2 = useIntro(1400);
-  const bob = useLoop(3600);
   return (
-    <View style={[styles.banner, desk && styles.bannerDesk]} dataSet={{ fade: 'banner' }}>
-      <View pointerEvents="none" dataSet={{ fade: 'glow' }} style={[styles.bannerGlow, desk && { right: 30, width: 460, height: 460, top: -90 }]} />
-      <Animated.View
-        pointerEvents="none"
-        style={[styles.bannerIcon, desk && styles.bannerIconDesk, {
-          opacity: intro2.interpolate({ inputRange: [0, 1], outputRange: [0, 0.9] }),
-          transform: [
-            { translateY: bob.interpolate({ inputRange: [0, 1], outputRange: [0, -10] }) },
-            { rotate: bob.interpolate({ inputRange: [0, 1], outputRange: ['-6deg', '4deg'] }) },
-            { scale: intro2.interpolate({ inputRange: [0, 1], outputRange: [0.7, 1] }) },
-          ],
-        }]}
-      >
-        <Ionicons name={icon} size={desk ? 190 : 120} color="rgba(124,196,255,0.22)" />
-      </Animated.View>
-      <View style={styles.bannerEdge} pointerEvents="none" />
-      <Animated.View style={[styles.bannerText, desk && { left: 40, bottom: 36, right: '40%' }, { opacity: intro2.interpolate({ inputRange: [0.2, 0.8], outputRange: [0, 1], extrapolate: 'clamp' }), transform: [{ translateY: intro2.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) }] }]}>
+    <View style={[styles.banner, desk && styles.bannerDesk]}>
+      <Image source={SPAWN_SUNRISE} resizeMode="cover" style={StyleSheet.absoluteFill} />
+      <Fade dir="band" />
+      <View style={[styles.bannerText, desk && { left: 40, bottom: 34, right: '35%' }]}>
         <Text style={[styles.bannerTitle, desk && styles.bannerTitleDesk]}>{title}</Text>
         {intro ? <Text style={[styles.bannerIntro, desk && { fontSize: 17, lineHeight: 26 }]}>{intro}</Text> : null}
-      </Animated.View>
+      </View>
     </View>
   );
 }
@@ -363,132 +338,66 @@ function OnlineNow() {
 
 const TITLE = 'ChickenSMP';
 
-// Little pixel squares drifting up behind the hero.
-const PIXELS_BG = [
-  [0.06, 0.70, 10, '#7cc4ff', 7400], [0.14, 0.30, 6, '#3b7bff', 9100], [0.22, 0.82, 8, '#ffd36b', 8300],
-  [0.31, 0.18, 5, '#c58bff', 10200], [0.69, 0.22, 7, '#7cc4ff', 8800], [0.78, 0.74, 9, '#3b7bff', 7700],
-  [0.86, 0.36, 6, '#6be3a8', 9600], [0.93, 0.62, 8, '#c58bff', 8100], [0.47, 0.90, 6, '#7cc4ff', 9900],
-  [0.58, 0.10, 5, '#ffd36b', 10800], [0.03, 0.40, 5, '#6be3a8', 11200], [0.97, 0.14, 6, '#7cc4ff', 9400],
-];
-function DriftPixel({ x, y, size, color, dur }) {
-  const v = useLoop(dur, Math.round(dur * x) % 3000);
-  return (
-    <Animated.View
-      pointerEvents="none"
-      style={{
-        position: 'absolute', left: `${x * 100}%`, top: `${y * 100}%`, width: size, height: size, borderRadius: 2, backgroundColor: color,
-        opacity: v.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0.15, 0.55, 0.15] }),
-        transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [0, -38] }) }, { rotate: v.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '45deg'] }) }],
-      }}
-    />
-  );
-}
-
-// One side of the hero (play / Discord): round button + three lines, mirrored around the logo.
-function HeroSide({ side, icon, bg, data, badge, title, line, hint, onPress, anim }) {
-  const { desk } = useApp();
-  const left = side === 'left';
-  const button = (
-    <View style={[styles.sideBtn, { backgroundColor: bg }, !desk && { width: 42, height: 42 }]} dataSet={data}>
-      <Ionicons name={icon} size={desk ? 26 : 19} color="#fff" />
-      {badge != null ? <View style={styles.sideBadge}><Text style={styles.sideBadgeText}>{badge}</Text></View> : null}
-    </View>
-  );
-  const text = (
-    <View style={[{ flexShrink: 1 }, desk && left && { alignItems: 'flex-end' }]}>
-      <Text style={[styles.sideTitle, !desk && { fontSize: 17, lineHeight: 20 }]} numberOfLines={1}>{title}</Text>
-      <Text style={[styles.sideLine, !desk && { fontSize: 12, fontFamily: F.s }]} numberOfLines={1}>{line}</Text>
-      {desk ? <Text style={styles.sideHint} numberOfLines={1}>{hint}</Text> : null}
-    </View>
-  );
-  return (
-    <Animated.View style={[desk ? { flex: 1, alignItems: left ? 'flex-end' : 'flex-start' } : { flex: 1 }, anim]}>
-      <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${title}: ${line}`}>
-        <View dataSet={{ side: '1' }} style={[styles.side, !desk && styles.sideMob]}>
-          {desk && left ? text : button}
-          {desk && left ? button : text}
-        </View>
-      </Pressable>
-    </Animated.View>
-  );
-}
-
-// Home opener: a real in-game screenshot of the spawn, play button with the IP on the left,
-// the logo in the middle, Discord on the right, the headline under it.
+// Home opener: an in-game screenshot of the spawn, the logo, one line about the server,
+// the IP to copy and Discord. Left-aligned on desktop, stacked on phones.
 const SPAWN_SUNRISE = require('./assets/shots/spawn-sunrise.jpg');
 const SPAWN_AVENUE = require('./assets/shots/spawn-avenue.jpg');
-function PortalHero({ headerH }) {
-  const { t, live, desk, toast } = useApp();
-  const { width } = useWindowDimensions();
-  const bg = useIntro(1800, 0);
-  const logo = useIntro(1300, 250);
-  const sides = useIntro(1000, 750);
-  const late = useIntro(900, 1000);
-  const bob = useLoop(3800);
+function StatusLine() {
+  const { t, live } = useApp();
   const st = live.status.state;
-  const rise = (v, d) => ({ opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [d, 0] }) }] });
-  const lw = desk ? Math.min(480, width * 0.36) : Math.min(width - 56, 420);
-  const copy = async () => { await Clipboard.setStringAsync(IP); toast(t('ipCopied')); };
-  const play = (
-    <HeroSide
-      side="left" icon="play" bg={C.blue} data={{ btn: 'primary' }} anim={rise(sides, 14)}
-      badge={st === 'online' ? live.status.players : null}
-      title={t('playNow')} line={IP}
-      hint={st === 'maintenance' ? t('hMaint') : t('hCopyHint')}
-      onPress={copy}
-    />
-  );
-  const discord = (
-    <HeroSide
-      side="right" icon="logo-discord" bg={C.discord} anim={rise(sides, 14)}
-      title="Discord"
-      line={live.discord.members ? `${live.discord.members.toLocaleString('de-DE')} ${t('members')}` : t(desk ? 'discordCommunity' : 'discordShort')}
-      hint={t('clickJoin')}
-      onPress={() => Linking.openURL(DISCORD)}
-    />
-  );
-  const logoEl = (
-    <View dataSet={{ tilt: '1' }} accessibilityRole="header" accessibilityLabel={TITLE}>
-      <Animated.Image
-        source={LOGO}
-        resizeMode="contain"
-        style={{
-          width: lw, height: lw * (441 / 1024), opacity: logo,
-          transform: [
-            { translateY: Animated.add(logo.interpolate({ inputRange: [0, 1], outputRange: [30, 0] }), bob.interpolate({ inputRange: [0, 1], outputRange: [0, -10] })) },
-            { scale: logo.interpolate({ inputRange: [0, 1], outputRange: [0.88, 1] }) },
-          ],
-        }}
-      />
+  const color = st === 'online' ? C.green : st === 'maintenance' ? C.gold : st === 'offline' ? C.red : C.muted;
+  const text = st === 'online' ? t('hPlayers').replace('{n}', live.status.players) : st === 'maintenance' ? t('hMaint') : st === 'offline' ? t('hOffline') : t('checking');
+  return (
+    <View style={styles.statusLine}>
+      <Pulse color={color} />
+      <Text style={[styles.stLineText, { color: st === 'online' ? '#fff' : color }]}>{text}</Text>
+      <Text style={styles.statusSep}>|</Text>
+      <Text style={styles.statusMuted}>Java & Bedrock {VERSION}</Text>
     </View>
   );
-  const words = (
-    <Animated.View style={[{ alignItems: 'center', paddingHorizontal: 8 }, rise(late, 12)]}>
-      <Text style={[styles.heroHead, desk && styles.heroHeadDesk]}>{t('heroHead')}</Text>
-      <Text style={[styles.heroSub, desk && styles.heroSubDesk]}>{t('heroSub')}</Text>
-    </Animated.View>
-  );
-  return (
-    <View style={[styles.logoHero, { paddingTop: headerH + (desk ? 46 : 22), paddingBottom: desk ? 90 : 46, minHeight: desk ? 600 : undefined }]}>
-      <Animated.Image
-        source={SPAWN_SUNRISE}
-        resizeMode="cover"
-        accessibilityLabel={t('spawnAlt')}
-        style={[StyleSheet.absoluteFill, { width: '100%', height: '100%', opacity: bg, transform: [{ scale: bg.interpolate({ inputRange: [0, 1], outputRange: [1.08, 1] }) }] }]}
-      />
-      <Fade dir="hero" />
-      <View pointerEvents="none" dataSet={{ fade: 'shadow' }} style={[styles.logoGlow, { width: lw * 1.6, height: lw * 0.9, top: headerH + 10, backgroundColor: WEB ? 'transparent' : 'rgba(7,12,24,0.25)' }]} />
-      {desk ? (
-        <View style={styles.heroRow}>
-          {play}
-          {logoEl}
-          {discord}
+}
+function HomeHero({ headerH }) {
+  const { t, desk } = useApp();
+  const { width, height } = useWindowDimensions();
+  const show = useIntro(700, 0);
+  const fadeIn = { opacity: show };
+  if (!desk) {
+    const lw = Math.min(width - 64, 360);
+    return (
+      <View>
+        <View style={{ height: headerH + 230, overflow: 'hidden', justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 18 }}>
+          <Image source={SPAWN_AVENUE} resizeMode="cover" accessibilityLabel={t('spawnAlt')} style={StyleSheet.absoluteFill} />
+          <Fade dir="hero" />
+          <Animated.Image source={LOGO} resizeMode="contain" accessibilityLabel={TITLE} style={[{ width: lw, height: lw * (441 / 1024) }, fadeIn]} />
         </View>
-      ) : (
-        <View style={{ width: '100%', maxWidth: 528, alignItems: 'center' }}>{logoEl}</View>
-      )}
-      <View style={{ marginTop: desk ? 8 : 14, width: '100%', alignItems: 'center' }}>{words}</View>
-      {desk ? null : <View style={{ flexDirection: 'row', gap: 10, width: '100%', maxWidth: 528, marginTop: 20 }}>{play}{discord}</View>}
+        <Animated.View style={[{ paddingHorizontal: 20, paddingTop: 8 }, fadeIn]}>
+          <Text style={styles.heroHead}>{t('heroHead')}</Text>
+          <Text style={styles.heroSub}>{t('heroSub')}</Text>
+          <View style={{ gap: 10, marginTop: 18 }}>
+            <CopyBtn value={IP} label={IP} />
+            <Btn kind="discord" icon="logo-discord" label={t('joinDiscord')} onPress={() => Linking.openURL(DISCORD)} />
+          </View>
+          <StatusLine />
+        </Animated.View>
+      </View>
+    );
+  }
+  const h = Math.max(560, Math.min(height * 0.78, 760));
+  return (
+    <View style={{ height: h, overflow: 'hidden', justifyContent: 'center' }}>
+      <Image source={SPAWN_AVENUE} resizeMode="cover" accessibilityLabel={t('spawnAlt')} style={StyleSheet.absoluteFill} />
+      <Fade dir="left" />
+      <Fade dir="hero" />
+      <Animated.View style={[styles.hInner, { paddingTop: headerH }, fadeIn]}>
+        <Image source={LOGO} resizeMode="contain" accessibilityLabel={TITLE} style={{ width: 340, height: 340 * (441 / 1024), marginLeft: -8 }} />
+        <Text style={[styles.heroHead, styles.heroHeadDesk]}>{t('heroHead')}</Text>
+        <Text style={[styles.heroSub, styles.heroSubDesk]}>{t('heroSub')}</Text>
+        <View style={{ flexDirection: 'row', gap: 12, marginTop: 26 }}>
+          <CopyBtn value={IP} label={IP} />
+          <Btn kind="discord" icon="logo-discord" label={t('joinDiscord')} onPress={() => Linking.openURL(DISCORD)} />
+        </View>
+        <StatusLine />
+      </Animated.View>
     </View>
   );
 }
@@ -614,208 +523,124 @@ function TopPlayers({ board }) {
   );
 }
 
-// Web: true once the element scrolled into view (phones: right away).
-function useInView(ref) {
-  const [seen, setSeen] = useState(!WEB);
-  useEffect(() => {
-    const el = ref.current;
-    if (!WEB || !el || typeof IntersectionObserver === 'undefined' || !(el instanceof Element)) { setSeen(true); return undefined; }
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setSeen(true); io.disconnect(); } }, { threshold: 0.35 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [ref]);
-  return seen;
-}
-
-// Big home tile: title in the corner over its own picture; on hover it lifts and shows where it leads.
-function Tile({ title, sub, tip, onPress, style, children, minH, photo }) {
-  const { desk } = useApp();
-  const body = (
-    <View dataSet={onPress ? { glass: '1', tile: '1', zoom: photo ? '1' : undefined } : { glass: '1' }} style={[styles.glass, styles.tile, { minHeight: minH }, !desk && { borderRadius: 24 }]}>
-      {photo ? (
-        <View style={StyleSheet.absoluteFill} pointerEvents="none">
-          <Image source={photo} resizeMode="cover" dataSet={{ zoomimg: '1' }} style={{ width: '100%', height: '100%' }} />
-          <Fade dir="shot" />
-        </View>
-      ) : null}
-      <View style={styles.glassShine} pointerEvents="none" />
-      {children}
-      <View style={styles.tileHead} pointerEvents="none">
-        <Text style={[styles.tileHeadTitle, desk && { fontSize: 22 }]}>{title}</Text>
-        {sub ? <Text style={styles.tileHeadSub} numberOfLines={2}>{sub}</Text> : null}
-      </View>
-      {WEB && tip ? (
-        <View dataSet={{ tiptag: '1' }} style={styles.tipTag} pointerEvents="none">
-          <Text style={styles.tipText}>{tip}</Text>
-          <Ionicons name="chevron-forward" size={13} color="#0b1426" />
-        </View>
-      ) : null}
-    </View>
-  );
-  if (!onPress) return <View style={style}>{body}</View>;
-  return (
-    <Pressable onPress={onPress} style={style} accessibilityRole="button" accessibilityLabel={title}>{body}</Pressable>
-  );
-}
-
-// "How to join" tile: the Minecraft add-server screen, filled in by itself.
+// The Minecraft "Add server" screen, filled in, as a picture of step 2.
 const MC_NAME = 'ChickenSMP';
 function McJoin() {
-  const { t, toast, desk } = useApp();
-  const ref = useRef(null);
-  const seen = useInView(ref);
-  const total = MC_NAME.length + IP.length;
-  const [n, setN] = useState(REDUCED ? total : 0);
-  const [blink, setBlink] = useState(true);
-  useEffect(() => {
-    if (!seen || n >= total) return undefined;
-    const id = setTimeout(() => setN((v) => v + 1), n === 0 ? 500 : n === MC_NAME.length ? 650 : 75);
-    return () => clearTimeout(id);
-  }, [seen, n, total]);
-  useEffect(() => {
-    const id = setInterval(() => setBlink((b) => !b), 530);
-    return () => clearInterval(id);
-  }, []);
-  const name = MC_NAME.slice(0, Math.min(n, MC_NAME.length));
-  const addr = IP.slice(0, Math.max(0, n - MC_NAME.length));
-  const onName = n < MC_NAME.length;
-  const cursor = (on) => (on && blink ? '_' : ' ');
-  const copy = async () => { await Clipboard.setStringAsync(IP); toast(t('ipCopied')); };
-  const fs = desk ? 21 : 17;
-  return (
-    <View ref={ref} dataSet={{ mcbg: '1' }} style={styles.mcScreen}>
-      <View style={[styles.mcForm, { paddingTop: desk ? 92 : 76 }]}>
-        <Text style={[styles.mcLabel, { fontSize: fs - 3 }]}>{t('mcName')}</Text>
-        <View style={styles.mcBox}><Text style={[styles.mcInput, { fontSize: fs }]} numberOfLines={1}>{name}{cursor(onName)}</Text></View>
-        <Text style={[styles.mcLabel, { fontSize: fs - 3, marginTop: 12 }]}>{t('mcAddr')}</Text>
-        <View style={styles.mcBox}><Text style={[styles.mcInput, { fontSize: fs }]} numberOfLines={1}>{addr}{cursor(!onName)}</Text></View>
-        <Pressable onPress={copy} style={{ marginTop: 16 }} accessibilityRole="button" accessibilityLabel={t('copyIp')}>
-          <View dataSet={{ mcbtn: '1' }} style={styles.mcBtn}><Text style={[styles.mcBtnText, { fontSize: fs - 2 }]}>{t('copyIp')}</Text></View>
-        </Pressable>
-      </View>
-    </View>
-  );
-}
-
-// Store tile: the four rank crowns in their colours.
-function CrownBob({ r, i, size }) {
-  const v = useLoop(3200, i * 420);
-  return (
-    <Animated.View style={{ alignItems: 'center', transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [0, -8] }) }] }}>
-      <Pixel name="crown" color={r.color} size={size} />
-      <Text style={[styles.crownName, { color: r.color }]} numberOfLines={1}>{r.name}</Text>
-      <Text style={styles.crownPrice}>{r.price}</Text>
-    </Animated.View>
-  );
-}
-function StoreArt() {
-  const { desk } = useApp();
-  const size = desk ? 6 : 5;
-  return (
-    <View style={styles.tileArt}>
-      <View pointerEvents="none" dataSet={{ fade: 'glow' }} style={[styles.artGlow, { backgroundColor: WEB ? 'transparent' : 'rgba(255,184,107,0.08)' }]} />
-      <View style={{ flexDirection: 'row', gap: desk ? 14 : 12, alignItems: 'flex-end' }}>
-        {RANKS.map((r, i) => <CrownBob key={r.name} r={r} i={i} size={size} />)}
-      </View>
-    </View>
-  );
-}
-
-// Top players tile: the three most active players on a small podium.
-function TopArt({ board }) {
   const { t, desk } = useApp();
-  const rows = (board && board.playtime) || [];
-  if (!rows.length) return <View style={styles.tileArt}><Text style={styles.tileSub}>{board ? t('nobodyYet') : t('checking')}</Text></View>;
-  const order = [rows[1], rows[0], rows[2]];
-  const h = desk ? [30, 46, 20] : [26, 38, 16];
-  const col = ['#c9d5ea', '#ffd36b', '#e3a06b'];
+  const fs = desk ? 20 : 17;
   return (
-    <View style={[styles.tileArt, { justifyContent: 'flex-end', paddingBottom: 0 }]}>
-      <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
-        {order.map((p, i) => (p ? (
-          <View key={p.uuid} style={{ alignItems: 'center', width: desk ? 92 : 84 }}>
-            <Image source={{ uri: headUrl(p, 100, true) }} style={{ width: desk ? 50 : 44, height: desk ? 96 : 84 }} resizeMode="contain" />
-            <Text style={styles.podiumName} numberOfLines={1}>{p.name}</Text>
-            <View style={[styles.miniBlock, { height: h[i], borderColor: col[i] + '77' }]}><Text style={[styles.miniPlace, { color: col[i] }]}>{[2, 1, 3][i]}</Text></View>
-          </View>
-        ) : <View key={i} style={{ width: desk ? 92 : 84 }} />))}
+    <View dataSet={{ mcbg: '1' }} style={styles.mcScreen}>
+      <View style={styles.mcForm}>
+        <Text style={[styles.mcTitle, { fontSize: fs }]}>{t('mcEdit')}</Text>
+        <Text style={[styles.mcLabel, { fontSize: fs - 3 }]}>{t('mcName')}</Text>
+        <View style={styles.mcBox}><Text style={[styles.mcInput, { fontSize: fs }]} numberOfLines={1}>{MC_NAME}</Text></View>
+        <Text style={[styles.mcLabel, { fontSize: fs - 3, marginTop: 12 }]}>{t('mcAddr')}</Text>
+        <View style={styles.mcBox}><Text style={[styles.mcInput, { fontSize: fs }]} numberOfLines={1}>{IP}</Text></View>
+        <View style={[styles.mcBtn, { marginTop: 16 }]}><Text style={[styles.mcBtnText, { fontSize: fs - 2 }]}>{t('mcDone')}</Text></View>
       </View>
     </View>
   );
 }
 
-// Team tile: the three heads of the team.
-function TeamArt() {
-  const { desk } = useApp();
+function JoinSection({ go }) {
+  const { t, desk } = useApp();
+  const steps = [['s1t', 's1d'], ['s2t', 's2d'], ['s3t', 's3d']];
   return (
-    <View style={styles.tileArt}>
-      <View style={{ flexDirection: 'row', gap: desk ? 16 : 12 }}>
-        {TEAM.map((m) => (
-          <View key={m.name} style={{ alignItems: 'center', width: desk ? 84 : 76 }}>
-            <Image source={{ uri: `https://mc-heads.net/avatar/${encodeURIComponent(m.name)}/96` }} style={[styles.teamHead, { borderColor: m.color }]} />
-            <Text style={[styles.crownName, { color: m.color, marginTop: 8 }]} numberOfLines={1}>{m.role}</Text>
+    <View>
+      <SectionHead title={t('joinTitle')} intro={t('homeJoinIntro')} />
+      <View style={[desk && { flexDirection: 'row', gap: 28, alignItems: 'stretch' }]}>
+        <View style={[{ gap: 18 }, desk && { flex: 1, justifyContent: 'center' }]}>
+          {steps.map(([a, b], i) => (
+            <View key={a} style={styles.stepRow}>
+              <View style={styles.stepBox}><Text style={styles.stepBoxText}>{i + 1}</Text></View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.stepTitle}>{t(a)}</Text>
+                <Text style={styles.homeStepText}>{t(b).replace('{ip}', IP).replace('{port}', BEDROCK_PORT)}</Text>
+              </View>
+            </View>
+          ))}
+          <View style={{ flexDirection: 'row', marginTop: 4 }}>
+            <Btn small kind="ghost" icon="book-outline" label={t('fullGuide')} onPress={() => go('join')} />
           </View>
-        ))}
+        </View>
+        <View style={[{ marginTop: desk ? 0 : 22 }, desk && { flex: 1.1 }]}><McJoin /></View>
       </View>
     </View>
   );
 }
 
-// Live tile: players online right now, how many joined so far, the version.
-function LiveArt({ board }) {
-  const { t, live, desk } = useApp();
-  const st = live.status.state;
-  const color = st === 'online' ? C.green : st === 'maintenance' ? C.gold : st === 'offline' ? C.red : C.muted;
+function RankCard({ r, go }) {
+  const { t, desk } = useApp();
   return (
-    <View style={[styles.tileArt, { alignItems: 'flex-start', justifyContent: 'flex-end', paddingHorizontal: desk ? 24 : 20 }]}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <Pulse color={color} />
-        {st === 'online'
-          ? <CountUp value={live.status.players} style={[styles.liveNum, !desk && { fontSize: 44, lineHeight: 50 }]} />
-          : <Text style={[styles.liveNum, { color, fontSize: desk ? 34 : 28, lineHeight: desk ? 40 : 34 }]}>{st === 'maintenance' ? t('maintWord') : st === 'offline' ? t('offline') : '…'}</Text>}
+    <Pressable onPress={() => go('store')} style={desk ? { flex: 1 } : { width: '100%' }} accessibilityRole="button" accessibilityLabel={`${r.name} ${r.price}`}>
+      <View dataSet={{ card: '1' }} style={[styles.rankCard, { borderTopColor: r.color }]}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+          <Text style={[styles.rankName, { color: r.color }]}>{r.name}</Text>
+          <Pixel name="crown" color={r.color} size={3} />
+        </View>
+        <Text style={styles.rankPrice}>{r.price} <Text style={styles.rankPer}>{t('once')}</Text></Text>
+        <View style={{ gap: 7, marginTop: 14 }}>
+          {r.perks.slice(0, 4).map((k) => (
+            <View key={k} style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
+              <Ionicons name="checkmark" size={15} color={r.color} style={{ marginTop: 2 }} />
+              <Text style={styles.rankPerk}>{t(k)}</Text>
+            </View>
+          ))}
+        </View>
       </View>
-      <Text style={styles.liveLabel}>{st === 'online' ? t('onlineList') : st === 'maintenance' ? t('hMaint') : t('serverOffline')}</Text>
-      <View style={styles.liveFacts}>
-        <View style={styles.liveFact}><Ionicons name="people" size={14} color={C.sky} /><CountUp value={board ? board.players : null} style={styles.liveFactNum} /><Text style={styles.liveFactText}>{t('stJoined')}</Text></View>
-        <View style={styles.liveFact}><Ionicons name="cube" size={14} color={C.gold} /><Text style={styles.liveFactNum}>{VERSION}</Text><Text style={styles.liveFactText}>Java & Bedrock</Text></View>
+    </Pressable>
+  );
+}
+
+function RanksSection({ go }) {
+  const { t, desk } = useApp();
+  return (
+    <View>
+      <SectionHead title={t('catRanks')} intro={t('ranksDesc')} />
+      <View style={desk ? { flexDirection: 'row', gap: 16 } : { gap: 12 }}>
+        {RANKS.map((r) => <RankCard key={r.name} r={r} go={go} />)}
+      </View>
+      <View style={{ flexDirection: 'row', marginTop: 16 }}>
+        <Btn small kind="ghost" icon="cart-outline" label={t('seeStore')} onPress={() => go('store')} />
+      </View>
+    </View>
+  );
+}
+
+function DiscordBand({ go }) {
+  const { t, desk, live } = useApp();
+  const m = live.discord.members;
+  return (
+    <View style={[styles.band, desk && { minHeight: 300 }]}>
+      <Image source={SPAWN_SUNRISE} resizeMode="cover" style={StyleSheet.absoluteFill} />
+      <Fade dir="band" />
+      <View style={[styles.bandInner, desk && { padding: 44 }]}>
+        <Text style={[styles.bandTitle, desk && { fontSize: 42, lineHeight: 46 }]}>{t('bandTitle')}</Text>
+        <Text style={styles.bandText}>{t('bandText')}{m ? ` ${m.toLocaleString('de-DE')} ${t('members')}.` : ''}</Text>
+        <View style={[{ gap: 10, marginTop: 20 }, desk && { flexDirection: 'row' }]}>
+          <Btn kind="discord" icon="logo-discord" label={t('joinDiscord')} onPress={() => Linking.openURL(DISCORD)} />
+          <Btn kind="ghost" icon="shield-checkmark-outline" label={t('cardRules')} onPress={() => go('community')} />
+        </View>
       </View>
     </View>
   );
 }
 
 function HomeScreen({ go }) {
-  const { t, toast, desk, jump } = useApp();
+  const { t, toast, desk } = useApp();
   const board = useBoard();
-  const lbY = useRef(0);
-  const top1 = board && board.playtime && board.playtime[0];
-  const join = <Tile title={t('cardJoin')} sub={t('bJoinSub')} tip={t('tipJoin')} onPress={() => go('join')} minH={desk ? 340 : 300} style={desk ? { flex: 2 } : null}><McJoin /></Tile>;
-  const store = <Tile title={t('cardStore')} sub={t('bStoreSub')} tip={t('tipStore')} onPress={() => go('store')} minH={desk ? 340 : 230} style={desk ? { flex: 1 } : null}><StoreArt /></Tile>;
-  const top = <Tile title={t('topTitle')} sub={top1 ? `#1 ${top1.name} · ${fmtHoursTicks(top1.value)}` : null} tip={t('tipTop')} onPress={() => jump(lbY.current)} minH={desk ? 260 : 240} style={desk ? { flex: 1 } : null}><TopArt board={board} /></Tile>;
-  const team = <Tile title={t('bTeam')} sub={t('bTeamSub')} tip={t('tipTeam')} onPress={() => go('community')} minH={desk ? 260 : 200} style={desk ? { flex: 1 } : null}><TeamArt /></Tile>;
-  const liveT = <Tile title={t('bLive')} minH={desk ? 300 : 210} style={desk ? { flex: 1 } : null}><LiveArt board={board} /></Tile>;
-  const spawn = <Tile title={t('bSpawn')} sub={t('bSpawnSub')} tip={t('tipSpawn')} onPress={() => go('join')} photo={SPAWN_AVENUE} minH={desk ? 300 : 220} style={desk ? { flex: 2 } : null} />;
   return (
     <View>
-      <View style={{ gap: desk ? 18 : 12 }}>
-        {desk ? (
-          <>
-            <View style={styles.bentoRow}>{join}{store}</View>
-            <View style={styles.bentoRow}>{spawn}{liveT}</View>
-            <View style={styles.bentoRow}>{top}{team}</View>
-          </>
-        ) : (
-          <>{join}{spawn}{store}{liveT}{top}{team}</>
-        )}
-      </View>
-
-      <View style={{ marginTop: desk ? 18 : 12 }}>
+      <JoinSection go={go} />
+      <RanksSection go={go} />
+      <View style={{ marginTop: desk ? 56 : 36 }}>
         <DailyReward ui={{ t, toast, Glass, Btn }} go={go} />
       </View>
       <OnlineNow />
-
-      <View onLayout={(e) => { lbY.current = e.nativeEvent.layout.y; }}>
-        <SectionHead title={t('topTitle')} intro={t('topIntro')} />
-        <TopPlayers board={board} />
+      <SectionHead title={t('topTitle')} intro={t('topIntro')} />
+      <TopPlayers board={board} />
+      <View style={{ marginTop: desk ? 64 : 40 }}>
+        <DiscordBand go={go} />
       </View>
     </View>
   );
@@ -1026,9 +851,9 @@ function CommunityScreen({ go }) {
   const d = live.discord;
   const ticketCard = (
     <Squish onPress={() => go('tickets')} style={{ marginBottom: 14 }}>
-      <Glass style={styles.card} accent="rgba(59,123,255,0.55)">
+      <Glass style={styles.card} accent="rgba(0,164,252,0.55)">
         <View style={[styles.cardStripe, { backgroundColor: C.blue }]} />
-        <View style={[styles.cardIcon, { backgroundColor: 'rgba(59,123,255,0.22)' }]}>
+        <View style={[styles.cardIcon, { backgroundColor: 'rgba(0,164,252,0.22)' }]}>
           <Ionicons name="chatbubble-ellipses" size={26} color={C.sky} />
         </View>
         <View style={{ flex: 1 }}>
@@ -1105,9 +930,9 @@ function CommunityScreen({ go }) {
     <View>
       <PageHead title={t('tabCommunity')} intro={t('discordText')} icon="people" />
       <Squish onPress={() => go('tickets')} style={{ marginBottom: 14 }}>
-        <Glass style={styles.card} accent="rgba(59,123,255,0.55)">
+        <Glass style={styles.card} accent="rgba(0,164,252,0.55)">
           <View style={[styles.cardStripe, { backgroundColor: C.blue }]} />
-          <View style={[styles.cardIcon, { backgroundColor: 'rgba(59,123,255,0.22)' }]}>
+          <View style={[styles.cardIcon, { backgroundColor: 'rgba(0,164,252,0.22)' }]}>
             <Ionicons name="chatbubble-ellipses" size={26} color={C.sky} />
           </View>
           <View style={{ flex: 1 }}>
@@ -1410,7 +1235,7 @@ function Shell() {
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#fff" colors={[C.blue]} progressBackgroundColor={C.surface} progressViewOffset={headerH} />}
         >
           {home ? (
-            <Animated.View style={{ opacity: fade }} onLayout={(e) => { heroH.current = e.nativeEvent.layout.height; }}><PortalHero headerH={headerH} /></Animated.View>
+            <Animated.View style={{ opacity: fade }} onLayout={(e) => { heroH.current = e.nativeEvent.layout.height; }}><HomeHero headerH={headerH} /></Animated.View>
           ) : <View style={{ height: headerH + (desk ? 28 : 10) }} />}
           <View style={[styles.page, desk && styles.pageDesk]}>
             <Animated.View style={pageFade}>
@@ -1465,7 +1290,7 @@ const styles = StyleSheet.create({
   page: { width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 16 },
   pageDesk: { maxWidth: 1264, paddingHorizontal: 32 },
   topBar: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 30, elevation: 30 },
-  topBarBg: { backgroundColor: WEB ? 'transparent' : 'rgba(7,12,24,0.94)', borderBottomWidth: WEB ? 0 : 1, borderBottomColor: 'rgba(255,255,255,0.06)' },
+  topBarBg: { backgroundColor: C.bg, borderBottomWidth: 1, borderBottomColor: C.border },
   topBarInner: { width: '100%', maxWidth: 560, alignSelf: 'center' },
   dHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 32, paddingVertical: 14 },
   dNav: { flexDirection: 'row', gap: 2, padding: 4, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.06)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)', overflow: 'hidden' },
@@ -1473,7 +1298,7 @@ const styles = StyleSheet.create({
   heroOuter: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
   heroInner: { width: '100%', maxWidth: 560, paddingHorizontal: 20 },
   heroInnerDesk: { maxWidth: 1264, paddingHorizontal: 32 },
-  heroStatus: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, backgroundColor: 'rgba(7,12,24,0.42)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)', marginBottom: 14 },
+  heroStatus: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, backgroundColor: 'rgba(17,20,25,0.42)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)', marginBottom: 14 },
   heroStatusText: { color: '#fff', fontFamily: F.s, fontSize: 13.5 },
   heroWord: { color: '#fff', fontFamily: F.x, fontSize: 52, lineHeight: 60, letterSpacing: -1.5, textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 24, textShadowOffset: { width: 0, height: 6 } },
   heroWordDesk: { fontSize: 84, lineHeight: 92, letterSpacing: -2.8 },
@@ -1481,19 +1306,39 @@ const styles = StyleSheet.create({
   heroLeadDesk: { fontSize: 20, lineHeight: 31, marginTop: 14, maxWidth: 560 },
   heroActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 24 },
   heroMeta: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 18 },
-  metaChip: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, backgroundColor: 'rgba(7,12,24,0.38)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)' },
+  metaChip: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, backgroundColor: 'rgba(17,20,25,0.38)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)' },
   metaText: { color: C.soft, fontFamily: F.m, fontSize: 12.5 },
 
-  banner: { height: 230, borderRadius: 26, overflow: 'hidden', marginBottom: 18, backgroundColor: '#0c1630' },
-  bannerDesk: { height: 340, borderRadius: 32, marginBottom: 26 },
-  bannerGlow: { position: 'absolute', right: -60, top: -40, width: 320, height: 320, borderRadius: 400, backgroundColor: WEB ? 'transparent' : 'rgba(59,123,255,0.16)' },
+  banner: { height: 190, borderRadius: 12, overflow: 'hidden', marginBottom: 18, backgroundColor: C.surface },
+  bannerDesk: { height: 250, borderRadius: 14, marginBottom: 26 },
+  bannerGlow: { position: 'absolute', right: -60, top: -40, width: 320, height: 320, borderRadius: 400, backgroundColor: WEB ? 'transparent' : 'rgba(0,164,252,0.16)' },
   bannerIcon: { position: 'absolute', right: 10, top: 6 },
   bannerIconDesk: { right: 90, top: 40 },
 
-  heroHead: { color: '#fff', fontFamily: F.d, fontSize: 30, lineHeight: 35, textAlign: 'center', letterSpacing: 0.4, textShadowColor: 'rgba(0,0,0,0.65)', textShadowRadius: 18 },
-  heroHeadDesk: { fontSize: 50, lineHeight: 56 },
-  heroSub: { color: '#e4ecfb', fontFamily: F.m, fontSize: 15, lineHeight: 23, textAlign: 'center', marginTop: 8, maxWidth: 520, textShadowColor: 'rgba(0,0,0,0.7)', textShadowRadius: 12 },
-  heroSubDesk: { fontSize: 18, lineHeight: 28, marginTop: 10, maxWidth: 600 },
+  heroHead: { color: '#fff', fontFamily: F.d, fontSize: 32, lineHeight: 37, letterSpacing: 0.3 },
+  heroHeadDesk: { fontSize: 58, lineHeight: 62, marginTop: 18, maxWidth: 620, textShadowColor: 'rgba(0,0,0,0.5)', textShadowRadius: 14 },
+  heroSub: { color: C.soft, fontFamily: F.r, fontSize: 16, lineHeight: 24, marginTop: 8, maxWidth: 520 },
+  heroSubDesk: { color: '#e6eaf0', fontSize: 19, lineHeight: 29, marginTop: 12, maxWidth: 520, textShadowColor: 'rgba(0,0,0,0.6)', textShadowRadius: 10 },
+  hInner: { width: '100%', maxWidth: 1264, alignSelf: 'center', paddingHorizontal: 32 },
+  statusLine: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 18, flexWrap: 'wrap' },
+  stLineText: { fontFamily: F.s, fontSize: 14 },
+  statusSep: { color: '#4a5363', fontFamily: F.r, fontSize: 14 },
+  statusMuted: { color: C.soft, fontFamily: F.m, fontSize: 14 },
+  stepRow: { flexDirection: 'row', gap: 16, alignItems: 'flex-start' },
+  stepBox: { width: 40, height: 40, borderRadius: 8, backgroundColor: C.surface2, borderWidth: 1, borderColor: C.border, borderBottomWidth: 3, borderBottomColor: '#171a20', alignItems: 'center', justifyContent: 'center' },
+  stepBoxText: { color: C.yellow, fontFamily: F.d, fontSize: 21 },
+  stepTitle: { color: '#fff', fontFamily: F.b, fontSize: 17 },
+  homeStepText: { color: C.soft, fontFamily: F.r, fontSize: 15, lineHeight: 23, marginTop: 2 },
+  rankCard: { backgroundColor: C.surface, borderRadius: 10, borderWidth: 1, borderColor: C.border, borderTopWidth: 4, padding: 18, minHeight: 230 },
+  rankName: { fontFamily: F.d, fontSize: 28, lineHeight: 32 },
+  rankPrice: { color: C.yellow, fontFamily: F.b, fontSize: 20, marginTop: 4 },
+  rankPer: { color: C.muted, fontFamily: F.m, fontSize: 13 },
+  rankPerk: { color: C.soft, fontFamily: F.r, fontSize: 14, lineHeight: 20, flex: 1 },
+  band: { borderRadius: 14, overflow: 'hidden', backgroundColor: C.surface, justifyContent: 'center' },
+  bandInner: { padding: 22, maxWidth: 640 },
+  bandTitle: { color: '#fff', fontFamily: F.d, fontSize: 30, lineHeight: 34 },
+  bandText: { color: '#dde3ec', fontFamily: F.r, fontSize: 16, lineHeight: 24, marginTop: 8 },
+  mcTitle: { color: '#fff', fontFamily: F.p, textAlign: 'center', marginBottom: 14 },
   heroRow: { flexDirection: 'row', alignItems: 'center', width: '100%', maxWidth: 1200, gap: 28 },
   side: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 22 },
   sideMob: { gap: 10, paddingVertical: 10, paddingHorizontal: 10, backgroundColor: 'rgba(15,24,48,0.6)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)', borderRadius: 18 },
@@ -1520,18 +1365,18 @@ const styles = StyleSheet.create({
   liveNum: { color: '#fff', fontFamily: F.d, fontSize: 60, lineHeight: 66, letterSpacing: 0.5 },
   liveLabel: { color: C.soft, fontFamily: F.m, fontSize: 14, marginTop: 2 },
   liveFacts: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 16 },
-  liveFact: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, backgroundColor: 'rgba(7,12,24,0.45)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)' },
+  liveFact: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, backgroundColor: 'rgba(17,20,25,0.45)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)' },
   liveFactNum: { color: '#fff', fontFamily: F.b, fontSize: 12.5 },
   liveFactText: { color: C.muted, fontFamily: F.m, fontSize: 12 },
-  mcScreen: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#121827', paddingHorizontal: 20, paddingBottom: 22 },
-  mcForm: { width: '100%', maxWidth: 400, paddingTop: 70 },
+  mcScreen: { flex: 1, minHeight: 320, alignItems: 'center', justifyContent: 'center', backgroundColor: '#121827', borderRadius: 10, overflow: 'hidden', paddingHorizontal: 20, paddingVertical: 26, borderWidth: 1, borderColor: C.border },
+  mcForm: { width: '100%', maxWidth: 400 },
   mcLabel: { color: '#a0a0a0', fontFamily: F.p, marginBottom: 5 },
   mcBox: { height: 40, backgroundColor: '#000', borderWidth: 2, borderColor: '#a0a0a0', justifyContent: 'center', paddingHorizontal: 9 },
   mcInput: { color: '#e0e0e0', fontFamily: F.p },
   mcBtn: { height: 40, alignItems: 'center', justifyContent: 'center', backgroundColor: '#3b4664', borderWidth: 2, borderColor: '#05070d', borderTopColor: '#7d8bb0', borderLeftColor: '#7d8bb0' },
   mcBtnText: { color: '#fff', fontFamily: F.p, textShadowColor: '#1b1f2b', textShadowOffset: { width: 2, height: 2 }, textShadowRadius: 0 },
   logoHero: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20, paddingBottom: 40, overflow: 'hidden' },
-  logoGlow: { position: 'absolute', alignSelf: 'center', top: '18%', borderRadius: 999, backgroundColor: WEB ? 'transparent' : 'rgba(59,123,255,0.12)' },
+  logoGlow: { position: 'absolute', alignSelf: 'center', top: '18%', borderRadius: 999, backgroundColor: WEB ? 'transparent' : 'rgba(0,164,252,0.12)' },
 
   statsRow: { flexDirection: 'row', gap: 10 },
   statCard: { flex: 1, padding: 14, gap: 2 },
@@ -1553,11 +1398,11 @@ const styles = StyleSheet.create({
   bannerEdge: { ...StyleSheet.absoluteFillObject, borderRadius: 26, borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)' },
   bannerText: { position: 'absolute', left: 20, right: 20, bottom: 18 },
   bannerTitle: { color: '#fff', fontFamily: F.d, fontSize: 38, lineHeight: 44, letterSpacing: 0.3 },
-  bannerTitleDesk: { fontSize: 60, lineHeight: 64, letterSpacing: -2 },
+  bannerTitleDesk: { fontSize: 52, lineHeight: 58 },
   bannerIntro: { color: C.soft, fontFamily: F.r, fontSize: 14.5, lineHeight: 22, marginTop: 4, maxWidth: 560 },
 
   secTitle: { color: '#fff', fontFamily: F.d, fontSize: 32, lineHeight: 38, letterSpacing: 0.3 },
-  secTitleDesk: { fontSize: 46, lineHeight: 52, letterSpacing: -1.6 },
+  secTitleDesk: { fontSize: 42, lineHeight: 48 },
   secIntro: { color: C.muted, fontFamily: F.r, fontSize: 15, lineHeight: 23, marginTop: 4, maxWidth: 600 },
   shot: { borderRadius: 26, overflow: 'hidden', backgroundColor: C.surface },
   shotEdge: { ...StyleSheet.absoluteFillObject, borderRadius: 26, borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)' },
@@ -1579,15 +1424,15 @@ const styles = StyleSheet.create({
   dFooter: { flexDirection: 'row', gap: 32, marginTop: 56, paddingTop: 28, borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.08)' },
   dFootLink: { color: C.soft, fontFamily: F.m, fontSize: 14 },
   glass: {
-    backgroundColor: GLASS, borderRadius: 24, borderWidth: 1, borderColor: EDGE, overflow: 'hidden',
+    backgroundColor: C.surface, borderRadius: 12, borderWidth: 1, borderColor: C.border, overflow: 'hidden',
   },
   glassShine: {
     position: 'absolute', top: 0, left: 18, right: 18, height: 1, backgroundColor: SHINE,
   },
   btn: {
-    minHeight: 52, paddingHorizontal: 22, borderRadius: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10,
+    minHeight: 50, paddingHorizontal: 22, borderRadius: 8, borderBottomWidth: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10,
   },
-  btnSm: { minHeight: 42, paddingHorizontal: 14, borderRadius: 12, gap: 7 },
+  btnSm: { minHeight: 40, paddingHorizontal: 14, borderRadius: 7, borderBottomWidth: 3, gap: 7 },
   btnGlow: { shadowOpacity: 0.6, shadowRadius: 18, shadowOffset: { width: 0, height: 10 }, elevation: 6 },
   btnText: { color: '#fff', fontFamily: F.b, fontSize: 16 },
 
@@ -1599,10 +1444,10 @@ const styles = StyleSheet.create({
 
   eyebrow: {
     alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 5,
-    borderRadius: 999, borderWidth: 1, borderColor: 'rgba(79,182,255,0.4)', backgroundColor: 'rgba(7,12,24,0.45)', marginBottom: 10,
+    borderRadius: 999, borderWidth: 1, borderColor: 'rgba(79,182,255,0.4)', backgroundColor: 'rgba(17,20,25,0.45)', marginBottom: 10,
   },
   eyebrowDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: C.green },
-  eyebrowText: { color: C.sky, fontFamily: F.b, fontSize: 11, letterSpacing: 0.8, textTransform: 'uppercase' },
+  eyebrowText: { color: C.sky, fontFamily: F.s, fontSize: 12.5 },
   heroTitle: { color: '#fff', fontFamily: F.x, fontSize: 40, lineHeight: 44 },
   heroText: { color: C.soft, fontFamily: F.r, fontSize: 16, lineHeight: 24, marginTop: 12 },
 
@@ -1620,7 +1465,7 @@ const styles = StyleSheet.create({
   seasonBar: { position: 'absolute', bottom: 0, alignSelf: 'center', width: 80, height: 6, borderTopLeftRadius: 6, borderTopRightRadius: 6, backgroundColor: C.green },
   statusPill: {
     flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 14, paddingHorizontal: 12, paddingVertical: 6,
-    borderRadius: 999, backgroundColor: 'rgba(7,12,24,0.45)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)',
+    borderRadius: 999, backgroundColor: 'rgba(17,20,25,0.45)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)',
   },
   statusDot: { width: 9, height: 9, borderRadius: 5 },
   statusText: { color: '#fff', fontFamily: F.s, fontSize: 13 },
@@ -1637,20 +1482,19 @@ const styles = StyleSheet.create({
   body: { color: C.soft, fontFamily: F.r, fontSize: 14, lineHeight: 21 },
   note: { color: C.muted, fontFamily: F.r, fontSize: 13, lineHeight: 19, marginTop: 14 },
 
-  segment: { padding: 4, borderRadius: 16 },
+  segment: { padding: 4, borderRadius: 10 },
   segmentPill: {
-    position: 'absolute', top: 0, bottom: 0, left: 0, borderRadius: 12, backgroundColor: C.blue,
-    shadowColor: C.blue, shadowOpacity: 0.7, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 4,
+    position: 'absolute', top: 0, bottom: 0, left: 0, borderRadius: 7, backgroundColor: C.blue,
   },
   segmentItem: { flex: 1, alignItems: 'center', paddingVertical: 11 },
-  segmentText: { color: C.muted, fontFamily: F.b, fontSize: 14, textTransform: 'uppercase' },
+  segmentText: { color: C.muted, fontFamily: F.s, fontSize: 14 },
 
   joinHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14, gap: 8 },
-  chip: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: 'rgba(59,123,255,0.18)' },
+  chip: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: 'rgba(0,164,252,0.18)' },
   chipText: { color: C.sky, fontFamily: F.b, fontSize: 11 },
   field: {
     flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, paddingLeft: 16, borderRadius: 14,
-    borderWidth: 1, borderColor: C.border, backgroundColor: 'rgba(7,12,24,0.5)',
+    borderWidth: 1, borderColor: C.border, backgroundColor: 'rgba(17,20,25,0.5)',
   },
   fieldLabel: { color: C.muted, fontFamily: F.b, fontSize: 10.5, letterSpacing: 0.8 },
   fieldValue: { color: '#fff', fontFamily: F.b, fontSize: 18 },
@@ -1671,7 +1515,7 @@ const styles = StyleSheet.create({
   pkgPrice: { flexDirection: 'row', alignItems: 'baseline', gap: 6, marginTop: 6 },
   pkgPriceMain: { color: C.sky, fontFamily: F.x, fontSize: 20 },
   pkgPer: { color: C.muted, fontFamily: F.s, fontSize: 13 },
-  perks: { gap: 8, marginTop: 14, padding: 14, borderRadius: 14, backgroundColor: 'rgba(7,12,24,0.42)', borderWidth: 1, borderColor: C.border },
+  perks: { gap: 8, marginTop: 14, padding: 14, borderRadius: 14, backgroundColor: 'rgba(17,20,25,0.42)', borderWidth: 1, borderColor: C.border },
   perkDot: { width: 8, height: 8, borderRadius: 2 },
   perkText: { color: C.soft, fontFamily: F.m, fontSize: 14 },
   pkgActions: { flexDirection: 'row', gap: 10, marginTop: 16, alignSelf: 'stretch' },
@@ -1693,10 +1537,9 @@ const styles = StyleSheet.create({
   memberText: { color: C.soft, fontFamily: F.r, fontSize: 12.5, textAlign: 'center', marginTop: 8, lineHeight: 18 },
 
   tabWrap: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 14, zIndex: 20, elevation: 20 },
-  tabBar: { padding: 4, borderRadius: 28, backgroundColor: WEB ? 'rgba(10,17,34,0.74)' : 'rgba(14,22,42,0.96)' },
+  tabBar: { padding: 4, borderRadius: 14, backgroundColor: '#15181e', borderWidth: 1, borderColor: C.border },
   tabBlob: {
-    position: 'absolute', top: 0, bottom: 0, left: 0, borderRadius: 22, backgroundColor: 'rgba(59,123,255,0.9)',
-    shadowColor: C.blue, shadowOpacity: 0.8, shadowRadius: 16, shadowOffset: { width: 0, height: 4 }, elevation: 6,
+    position: 'absolute', top: 0, bottom: 0, left: 0, borderRadius: 10, backgroundColor: C.blue,
   },
   tabItem: { flex: 1, alignItems: 'center', paddingVertical: 9, gap: 2 },
   tabLabel: { color: C.muted, fontFamily: F.b, fontSize: 10 },

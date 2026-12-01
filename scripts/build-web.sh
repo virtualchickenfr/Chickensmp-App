@@ -12,7 +12,7 @@ npx expo export --platform web --output-dir dist
 cd dist
 cp ../assets/apple-touch-icon.png ../assets/icon-192.png ../assets/icon-512.png .
 cat > manifest.json <<JSON
-{"name":"ChickenSMP","short_name":"ChickenSMP","start_url":"$BASE/","scope":"$BASE/","display":"standalone","orientation":"portrait","background_color":"#070c18","theme_color":"#070c18",
+{"name":"ChickenSMP","short_name":"ChickenSMP","start_url":"$BASE/","scope":"$BASE/","display":"standalone","orientation":"portrait","background_color":"#111419","theme_color":"#111419",
  "icons":[{"src":"$BASE/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"$BASE/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
 JSON
 HEADFILE="$(cd ../.. && pwd)/scripts/web-head.html" BASE="$BASE" node -e '

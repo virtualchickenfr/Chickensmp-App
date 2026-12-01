@@ -117,7 +117,7 @@ const st = StyleSheet.create({
   flame: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, backgroundColor: '#ff6a24' },
   flameText: { color: '#fff', fontFamily: F.x, fontSize: 13 },
   days: { flexDirection: 'row', gap: 6 },
-  day: { flex: 1, alignItems: 'center', gap: 4, paddingVertical: 10, borderRadius: 12, borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)', backgroundColor: 'rgba(7,12,24,0.45)' },
+  day: { flex: 1, alignItems: 'center', gap: 4, paddingVertical: 10, borderRadius: 12, borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)', backgroundColor: 'rgba(17,20,25,0.45)' },
   dayLabel: { color: C.muted, fontFamily: F.b, fontSize: 9 },
   dayAmount: { fontFamily: F.x, fontSize: 11 },
   doneBox: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 14, paddingVertical: 12, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.05)' },

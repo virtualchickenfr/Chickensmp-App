@@ -315,13 +315,13 @@ export default function TicketScreen({ ui, go }) {
 }
 
 const st = StyleSheet.create({
-  back: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', paddingVertical: 6, paddingHorizontal: 10, borderRadius: 12, backgroundColor: 'rgba(59,123,255,0.18)', borderWidth: 1, borderColor: 'rgba(59,123,255,0.5)' },
+  back: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', paddingVertical: 6, paddingHorizontal: 10, borderRadius: 12, backgroundColor: 'rgba(0,164,252,0.18)', borderWidth: 1, borderColor: 'rgba(0,164,252,0.5)' },
   backText: { color: '#fff', fontFamily: F.b, fontSize: 13 },
   label: { color: C.muted, fontFamily: F.b, fontSize: 10.5, letterSpacing: 0.8, marginTop: 14, marginBottom: 6 },
   cats: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  cat: { width: '31.5%', alignItems: 'center', gap: 4, paddingVertical: 10, borderRadius: 14, borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)', backgroundColor: 'rgba(7,12,24,0.45)' },
+  cat: { width: '31.5%', alignItems: 'center', gap: 4, paddingVertical: 10, borderRadius: 14, borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)', backgroundColor: 'rgba(17,20,25,0.45)' },
   catText: { color: C.muted, fontFamily: F.b, fontSize: 11 },
-  input: { minHeight: 48, borderRadius: 14, borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)', backgroundColor: 'rgba(7,12,24,0.6)', color: '#fff', fontFamily: F.m, fontSize: 15, paddingHorizontal: 14 },
+  input: { minHeight: 48, borderRadius: 14, borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)', backgroundColor: 'rgba(17,20,25,0.6)', color: '#fff', fontFamily: F.m, fontSize: 15, paddingHorizontal: 14 },
   count: { color: C.muted, fontFamily: F.r, fontSize: 11, textAlign: 'right', marginTop: 4 },
   err: { color: C.red, fontFamily: F.b, fontSize: 13, textAlign: 'center', marginTop: 12 },
   hint: { color: C.muted, fontFamily: F.r, fontSize: 12.5, textAlign: 'center', marginTop: 12, lineHeight: 18 },
@@ -340,7 +340,7 @@ const st = StyleSheet.create({
   av: { width: 30, height: 30, borderRadius: 15 },
   avStaff: { backgroundColor: C.gold + '55', alignItems: 'center', justifyContent: 'center' },
   bubble: { maxWidth: '82%', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 16 },
-  mine: { backgroundColor: 'rgba(59,123,255,0.85)', borderBottomRightRadius: 4 },
+  mine: { backgroundColor: 'rgba(0,164,252,0.85)', borderBottomRightRadius: 4 },
   theirs: { backgroundColor: 'rgba(255,255,255,0.09)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)', borderBottomLeftRadius: 4 },
   who: { fontFamily: F.b, fontSize: 11, marginBottom: 2 },
   msg: { color: '#fff', fontFamily: F.r, fontSize: 14.5, lineHeight: 20 },
