@@ -500,3 +500,9 @@
     MATERIAL: NAME_TAG
     DISPLAY: "&8[&#C69CFF&lG&#AB7BE6&lR&#905ACC&lA&#7539B3&lP&#5A189A&lE&8]"
     PERMISSION: "economycore.tag.grape"
+
+  # --- added 2026-12-01: given automatically after the first website/app login ---
+  verified:
+    MATERIAL: LIME_DYE
+    DISPLAY: "&8[&#00FC00&l✔ &#00FC00&lV&#1CFC2A&lE&#38FC55&lR&#55FC7F&lI&#71FCAA&lF&#8DFCD4&lI&#AAFCFF&lE&#8DE6FF&lD&8]"
+    PERMISSION: "economycore.tag.verified"
