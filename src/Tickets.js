@@ -103,7 +103,7 @@ function TicketChat({ id, token, ui, onBack, onChanged }) {
           <Text style={st.rowSub}>#{tk.id} · {t('tkCat_' + tk.category)} · {when(tk.createdAt, lang)}</Text>
         </View>
         <View style={[st.badge, { backgroundColor: closed ? 'rgba(154,154,154,0.18)' : 'rgba(61,220,132,0.15)' }]}>
-          <Text style={[st.badgeText, { color: closed ? C.muted : C.green }]}>{(closed ? t('tkStatusClosed') : t('tkStatusOpen')).toUpperCase()}</Text>
+          <Text style={[st.badgeText, { color: closed ? C.muted : C.green }]}>{closed ? t('tkStatusClosed') : t('tkStatusOpen')}</Text>
         </View>
       </Glass>
 
@@ -241,7 +241,7 @@ export default function TicketScreen({ ui, go }) {
         </Glass>
       ) : (
         <Glass style={{ padding: 18 }}>
-          <Text style={st.label}>{t('tkCategory').toUpperCase()}</Text>
+          <Text style={st.label}>{t('tkCategory')}</Text>
           <View style={st.cats}>
             {CATEGORIES.map((c) => {
               const on = c.id === cat;
@@ -256,19 +256,19 @@ export default function TicketScreen({ ui, go }) {
 
           {cat === 'report' ? (
             <>
-              <Text style={st.label}>{t('tkTarget').toUpperCase()}</Text>
+              <Text style={st.label}>{t('tkTarget')}</Text>
               <TextInput value={target} onChangeText={setTarget} placeholder="Steve" placeholderTextColor="rgba(255,255,255,0.3)" autoCapitalize="none" autoCorrect={false} maxLength={32} style={st.input} />
             </>
           ) : null}
 
-          <Text style={st.label}>{t('tkSubject').toUpperCase()}</Text>
+          <Text style={st.label}>{t('tkSubject')}</Text>
           <TextInput value={subject} onChangeText={(v) => { setSubject(v); setErr(''); }} placeholder={t('tkSubjectPh')} placeholderTextColor="rgba(255,255,255,0.3)" maxLength={80} style={st.input} />
 
-          <Text style={st.label}>{t('tkMessage').toUpperCase()}</Text>
+          <Text style={st.label}>{t('tkMessage')}</Text>
           <TextInput value={message} onChangeText={(v) => { setMessage(v); setErr(''); }} placeholder={t('tkMessagePh')} placeholderTextColor="rgba(255,255,255,0.3)" maxLength={1500} multiline textAlignVertical="top" style={[st.input, { height: 130, paddingTop: 12 }]} />
           <Text style={st.count}>{message.length}/1500</Text>
 
-          <Text style={st.label}>{t('tkDiscord').toUpperCase()}</Text>
+          <Text style={st.label}>{t('tkDiscord')}</Text>
           <TextInput value={discord} onChangeText={setDiscord} placeholder={t('tkDiscordPh')} placeholderTextColor="rgba(255,255,255,0.3)" autoCapitalize="none" autoCorrect={false} maxLength={40} style={st.input} />
 
           {err ? <Text style={st.err}>{err}</Text> : null}
@@ -282,7 +282,7 @@ export default function TicketScreen({ ui, go }) {
 
       {token && mine && mine.length ? (
         <View style={desk ? { flex: 1 } : null}>
-          <Text style={[st.section, desk && { marginTop: 0, textAlign: 'left' }]}>{t('tkMine').toUpperCase()}</Text>
+          <Text style={[st.section, desk && { marginTop: 0, textAlign: 'left' }]}>{t('tkMine')}</Text>
           <View style={{ gap: 10 }}>
             {mine.map((x) => {
               const c = CATEGORIES.find((k) => k.id === x.category) || CATEGORIES[5];
@@ -295,11 +295,11 @@ export default function TicketScreen({ ui, go }) {
                   </View>
                   {x.chat ? (
                     <View style={[st.badge, { backgroundColor: x.status === 'closed' ? 'rgba(154,154,154,0.18)' : 'rgba(61,220,132,0.15)' }]}>
-                      <Text style={[st.badgeText, { color: x.status === 'closed' ? C.muted : C.green }]}>{(x.status === 'closed' ? t('tkStatusClosed') : t('tkStatusOpen')).toUpperCase()}</Text>
+                      <Text style={[st.badgeText, { color: x.status === 'closed' ? C.muted : C.green }]}>{x.status === 'closed' ? t('tkStatusClosed') : t('tkStatusOpen')}</Text>
                     </View>
                   ) : (
                     <View style={[st.badge, { backgroundColor: x.delivered ? 'rgba(61,220,132,0.15)' : 'rgba(245,184,46,0.15)' }]}>
-                      <Text style={[st.badgeText, { color: x.delivered ? C.green : C.gold }]}>{(x.delivered ? t('tkStatusSent') : t('tkStatusQueued')).toUpperCase()}</Text>
+                      <Text style={[st.badgeText, { color: x.delivered ? C.green : C.gold }]}>{x.delivered ? t('tkStatusSent') : t('tkStatusQueued')}</Text>
                     </View>
                   )}
                   <Ionicons name="chevron-forward" size={16} color={C.muted} />
@@ -317,7 +317,7 @@ export default function TicketScreen({ ui, go }) {
 const st = StyleSheet.create({
   back: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', paddingVertical: 6, paddingHorizontal: 10, borderRadius: 12, backgroundColor: 'rgba(0,164,252,0.18)', borderWidth: 1, borderColor: 'rgba(0,164,252,0.5)' },
   backText: { color: '#fff', fontFamily: F.b, fontSize: 13 },
-  label: { color: C.muted, fontFamily: F.b, fontSize: 10.5, letterSpacing: 0.8, marginTop: 14, marginBottom: 6 },
+  label: { color: C.muted, fontFamily: F.b, fontSize: 10.5, letterSpacing: 0, marginTop: 14, marginBottom: 6 },
   cats: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   cat: { width: '31.5%', alignItems: 'center', gap: 4, paddingVertical: 10, borderRadius: 14, borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)', backgroundColor: 'rgba(17,20,25,0.45)' },
   catText: { color: C.muted, fontFamily: F.b, fontSize: 11 },

@@ -254,7 +254,7 @@ function PageHead({ title, intro }) {
   const { desk } = useApp();
   return (
     <View style={[styles.banner, desk && styles.bannerDesk]}>
-      <Image source={SPAWN_SUNRISE} resizeMode="cover" style={StyleSheet.absoluteFill} />
+      <Image source={SPAWN_AVENUE} resizeMode="cover" style={StyleSheet.absoluteFill} />
       <Fade dir="band" />
       <View style={[styles.bannerText, desk && { left: 40, bottom: 34, right: '35%' }]}>
         <Text style={[styles.bannerTitle, desk && styles.bannerTitleDesk]}>{title}</Text>
@@ -343,7 +343,7 @@ const TITLE = 'ChickenSMP';
 const SPAWN_SUNRISE = require('./assets/shots/spawn-sunrise.jpg');
 const SPAWN_AVENUE = require('./assets/shots/spawn-avenue.jpg');
 function StatusLine() {
-  const { t, live } = useApp();
+  const { t, live, desk } = useApp();
   const st = live.status.state;
   const color = st === 'online' ? C.green : st === 'maintenance' ? C.gold : st === 'offline' ? C.red : C.muted;
   const text = st === 'online' ? t('hPlayers').replace('{n}', live.status.players) : st === 'maintenance' ? t('hMaint') : st === 'offline' ? t('hOffline') : t('checking');
@@ -351,8 +351,8 @@ function StatusLine() {
     <View style={styles.statusLine}>
       <Pulse color={color} />
       <Text style={[styles.stLineText, { color: st === 'online' ? '#fff' : color }]}>{text}</Text>
-      <Text style={styles.statusSep}>|</Text>
-      <Text style={styles.statusMuted}>Java & Bedrock {VERSION}</Text>
+      {desk ? <Text style={styles.statusSep}>|</Text> : null}
+      <Text style={[styles.statusMuted, !desk && { width: '100%' }]}>Java & Bedrock {VERSION}</Text>
     </View>
   );
 }
@@ -651,7 +651,7 @@ function ChipCard({ icon, tint, value, label }) {
     <Glass style={styles.chipCard} strong>
       <View style={[styles.chipIcon, { backgroundColor: tint + '2a' }]}><Ionicons name={icon} size={18} color={tint} /></View>
       <Text style={styles.chipValue} numberOfLines={1}>{value}</Text>
-      <Text style={styles.chipLabel} numberOfLines={1}>{label.toUpperCase()}</Text>
+      <Text style={styles.chipLabel} numberOfLines={1}>{label}</Text>
     </Glass>
   );
 }
@@ -693,7 +693,7 @@ function Field({ label, value, copy }) {
   return (
     <View style={styles.field}>
       <View style={{ flex: 1 }}>
-        <Text style={styles.fieldLabel}>{label.toUpperCase()}</Text>
+        <Text style={styles.fieldLabel}>{label}</Text>
         <Text style={styles.fieldValue}>{value}</Text>
       </View>
       {copy ? <CopyBtn small value={value} /> : null}
@@ -792,7 +792,7 @@ function PackageCard({ it }) {
   return (
     <Glass style={[styles.pkg, it.popular && styles.pkgPopular]} accent={it.popular ? 'rgba(255,140,50,0.6)' : null}>
       {it.popular ? (
-        <View style={styles.badge}><Ionicons name="flame" size={12} color="#fff" /><Text style={styles.badgeText}>{t('popular').toUpperCase()}</Text></View>
+        <View style={styles.badge}><Ionicons name="flame" size={12} color="#fff" /><Text style={styles.badgeText}>{t('popular')}</Text></View>
       ) : null}
       <View style={styles.pkgMedia}><Pixel name={it.art} color={it.color} size={it.art === 'crown' ? 8 : 7} /></View>
       <Text style={styles.pkgName}>{it.name}</Text>
@@ -857,7 +857,7 @@ function CommunityScreen({ go }) {
           <Ionicons name="chatbubble-ellipses" size={26} color={C.sky} />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={styles.cardTitle}>{t('tkCard').toUpperCase()}</Text>
+          <Text style={styles.cardTitle}>{t('tkCard')}</Text>
           <Text style={[styles.cardSub, { color: C.sky }]}>{t('tkCardSub')}</Text>
         </View>
         <Ionicons name="chevron-forward" size={20} color={C.muted} />
@@ -898,7 +898,7 @@ function CommunityScreen({ go }) {
           <Image source={{ uri: `https://mc-heads.net/avatar/${m.name}/96` }} style={[styles.avatar, { shadowColor: m.color }]} />
           <Text style={styles.memberName} numberOfLines={1} adjustsFontSizeToFit>{m.name}</Text>
           <View style={[styles.role, { backgroundColor: m.color + '2e' }]}>
-            <Text style={[styles.roleText, { color: m.color }]}>{(m.roleKey ? t(m.roleKey) : m.role).toUpperCase()}</Text>
+            <Text style={[styles.roleText, { color: m.color }]}>{m.roleKey ? t(m.roleKey) : m.role}</Text>
           </View>
           <Text style={styles.memberText}>{t(m.text)}</Text>
         </Glass>
@@ -936,7 +936,7 @@ function CommunityScreen({ go }) {
             <Ionicons name="chatbubble-ellipses" size={26} color={C.sky} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={styles.cardTitle}>{t('tkCard').toUpperCase()}</Text>
+            <Text style={styles.cardTitle}>{t('tkCard')}</Text>
             <Text style={[styles.cardSub, { color: C.sky }]}>{t('tkCardSub')}</Text>
           </View>
           <Ionicons name="chevron-forward" size={20} color={C.muted} />
@@ -976,7 +976,7 @@ function CommunityScreen({ go }) {
             <Image source={{ uri: `https://mc-heads.net/avatar/${m.name}/96` }} style={[styles.avatar, { shadowColor: m.color }]} />
             <Text style={styles.memberName} numberOfLines={1} adjustsFontSizeToFit>{m.name}</Text>
             <View style={[styles.role, { backgroundColor: m.color + '2e' }]}>
-              <Text style={[styles.roleText, { color: m.color }]}>{(m.roleKey ? t(m.roleKey) : m.role).toUpperCase()}</Text>
+              <Text style={[styles.roleText, { color: m.color }]}>{m.roleKey ? t(m.roleKey) : m.role}</Text>
             </View>
             <Text style={styles.memberText}>{t(m.text)}</Text>
           </Glass>
@@ -998,7 +998,7 @@ function Count({ value, label, dot }) {
         {dot ? <View style={[styles.statusDot, { backgroundColor: C.green }]} /> : null}
         <Text style={{ color: '#fff', fontFamily: F.x, fontSize: 22 }}>{value ?? '–'}</Text>
       </View>
-      <Text style={styles.chipLabel}>{label.toUpperCase()}</Text>
+      <Text style={styles.chipLabel}>{label}</Text>
     </View>
   );
 }
@@ -1094,17 +1094,12 @@ function DeskHeader({ lang, setLang, tab, go }) {
           const on = x.id === cur;
           return (
             <Pressable key={x.id} onPress={() => go(x.id)} style={[styles.dNavItem, on && styles.dNavOn]}>
-              <Ionicons name={on ? x.icon : x.icon + '-outline'} size={17} color={on ? '#fff' : C.muted} />
               <Text style={[styles.dNavText, on && { color: '#fff' }]}>{t(x.label)}</Text>
             </Pressable>
           );
         })}
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <View style={[styles.statusPill, { marginTop: 0 }]}>
-          <View style={[styles.statusDot, { backgroundColor: live.status.state === 'online' ? C.green : live.status.state === 'maintenance' ? C.gold : live.status.state === 'offline' ? C.red : C.muted }]} />
-          <Text style={styles.statusText}>{live.status.state === 'online' ? `${live.status.players} ${t('online')}` : live.status.state === 'maintenance' ? t('serverMaint') : '–'}</Text>
-        </View>
         <CopyBtn value={IP} label={IP} small />
         <Glass style={styles.lang} strong>
           {['de', 'en'].map((l) => (
@@ -1293,7 +1288,7 @@ const styles = StyleSheet.create({
   topBarBg: { backgroundColor: C.bg, borderBottomWidth: 1, borderBottomColor: C.border },
   topBarInner: { width: '100%', maxWidth: 560, alignSelf: 'center' },
   dHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 32, paddingVertical: 14 },
-  dNav: { flexDirection: 'row', gap: 2, padding: 4, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.06)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)', overflow: 'hidden' },
+  dNav: { flexDirection: 'row', gap: 26 },
 
   heroOuter: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
   heroInner: { width: '100%', maxWidth: 560, paddingHorizontal: 20 },
@@ -1316,7 +1311,7 @@ const styles = StyleSheet.create({
   bannerIconDesk: { right: 90, top: 40 },
 
   heroHead: { color: '#fff', fontFamily: F.d, fontSize: 32, lineHeight: 37, letterSpacing: 0.3 },
-  heroHeadDesk: { fontSize: 58, lineHeight: 62, marginTop: 18, maxWidth: 620, textShadowColor: 'rgba(0,0,0,0.5)', textShadowRadius: 14 },
+  heroHeadDesk: { fontSize: 58, lineHeight: 62, marginTop: 18, maxWidth: 860, textShadowColor: 'rgba(0,0,0,0.5)', textShadowRadius: 14 },
   heroSub: { color: C.soft, fontFamily: F.r, fontSize: 16, lineHeight: 24, marginTop: 8, maxWidth: 520 },
   heroSubDesk: { color: '#e6eaf0', fontSize: 19, lineHeight: 29, marginTop: 12, maxWidth: 520, textShadowColor: 'rgba(0,0,0,0.6)', textShadowRadius: 10 },
   hInner: { width: '100%', maxWidth: 1264, alignSelf: 'center', paddingHorizontal: 32 },
@@ -1362,7 +1357,7 @@ const styles = StyleSheet.create({
   miniBlock: { alignSelf: 'stretch', marginTop: 6, borderTopLeftRadius: 10, borderTopRightRadius: 10, borderWidth: 1, borderBottomWidth: 0, backgroundColor: 'rgba(255,255,255,0.06)', alignItems: 'center', justifyContent: 'center' },
   miniPlace: { fontFamily: F.x, fontSize: 15 },
   teamHead: { width: 64, height: 64, borderRadius: 16, borderWidth: 2 },
-  liveNum: { color: '#fff', fontFamily: F.d, fontSize: 60, lineHeight: 66, letterSpacing: 0.5 },
+  liveNum: { color: '#fff', fontFamily: F.d, fontSize: 60, lineHeight: 66, letterSpacing: 0 },
   liveLabel: { color: C.soft, fontFamily: F.m, fontSize: 14, marginTop: 2 },
   liveFacts: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 16 },
   liveFact: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, backgroundColor: 'rgba(17,20,25,0.45)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)' },
@@ -1409,9 +1404,9 @@ const styles = StyleSheet.create({
   shotCap: { position: 'absolute', left: 18, right: 18, bottom: 16, color: '#fff', fontFamily: F.s, fontSize: 16 },
   tileTitle: { color: '#fff', fontFamily: F.b, fontSize: 18 },
   tileSub: { color: C.muted, fontFamily: F.m, fontSize: 13.5, marginTop: 2 },
-  dNavItem: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingVertical: 9, paddingHorizontal: 16, borderRadius: 999, cursor: 'pointer' },
-  dNavOn: { backgroundColor: C.blue },
-  dNavText: { color: C.muted, fontFamily: F.b, fontSize: 14 },
+  dNavItem: { paddingVertical: 8, borderBottomWidth: 3, borderBottomColor: 'transparent', cursor: 'pointer' },
+  dNavOn: { borderBottomColor: C.blue },
+  dNavText: { color: C.soft, fontFamily: F.s, fontSize: 15 },
   dHero: { flexDirection: 'row', alignItems: 'center', paddingVertical: 24, marginBottom: 12 },
   dHeroTitle: { color: '#fff', fontFamily: F.x, fontSize: 64, lineHeight: 70 },
   dShowcase: { padding: 32, alignItems: 'center', minHeight: 420, justifyContent: 'center' },
@@ -1496,7 +1491,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, paddingLeft: 16, borderRadius: 14,
     borderWidth: 1, borderColor: C.border, backgroundColor: 'rgba(17,20,25,0.5)',
   },
-  fieldLabel: { color: C.muted, fontFamily: F.b, fontSize: 10.5, letterSpacing: 0.8 },
+  fieldLabel: { color: C.muted, fontFamily: F.b, fontSize: 10.5, letterSpacing: 0 },
   fieldValue: { color: '#fff', fontFamily: F.b, fontSize: 18 },
   stepNum: { width: 28, height: 28, borderRadius: 9, backgroundColor: 'rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center' },
   stepNumText: { color: '#fff', fontFamily: F.x, fontSize: 13 },
@@ -1508,10 +1503,10 @@ const styles = StyleSheet.create({
     position: 'absolute', top: 14, right: 14, flexDirection: 'row', alignItems: 'center', gap: 4,
     paddingHorizontal: 9, paddingVertical: 4, borderRadius: 9, backgroundColor: '#ff6a24',
   },
-  badgeText: { color: '#fff', fontFamily: F.x, fontSize: 10.5, letterSpacing: 0.5 },
+  badgeText: { color: '#fff', fontFamily: F.x, fontSize: 10.5, letterSpacing: 0 },
   pkgMedia: { height: 96, alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
   pkgName: { color: '#fff', fontFamily: F.d, fontSize: 25, letterSpacing: 0.3 },
-  pkgTag: { fontFamily: F.x, fontSize: 12, letterSpacing: 0.6, marginTop: 2 },
+  pkgTag: { fontFamily: F.x, fontSize: 12, letterSpacing: 0, marginTop: 2 },
   pkgPrice: { flexDirection: 'row', alignItems: 'baseline', gap: 6, marginTop: 6 },
   pkgPriceMain: { color: C.sky, fontFamily: F.x, fontSize: 20 },
   pkgPer: { color: C.muted, fontFamily: F.s, fontSize: 13 },

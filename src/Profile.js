@@ -182,7 +182,7 @@ export default function ProfileScreen({ ui }) {
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
                   <View style={[st.rankIcon, { backgroundColor: color + '2a' }]}><Ionicons name={info ? 'diamond' : 'person'} size={26} color={color} /></View>
                   <View style={{ flex: 1 }}>
-                    <Text style={st.label}>{t('yourRank').toUpperCase()}</Text>
+                    <Text style={st.label}>{t('yourRank')}</Text>
                     <Text style={[st.rankName, { color: info ? color : '#fff' }]}>{info ? info.tag : (s.rank && s.rank.toLowerCase() !== 'default' ? s.rank.toUpperCase() : t('rankPlayer').toUpperCase())}</Text>
                     {s.prefix ? <Text style={st.prefix}>{t('prefix')}: {s.prefix}</Text> : null}
                   </View>
@@ -194,7 +194,7 @@ export default function ProfileScreen({ ui }) {
                 ) : null}
                 {info ? (
                   <View style={st.perkBox}>
-                    <Text style={st.label}>{t('perks').toUpperCase()}</Text>
+                    <Text style={st.label}>{t('perks')}</Text>
                     {info.perks.map((p) => (
                       <View key={p} style={{ flexDirection: 'row', gap: 10, alignItems: 'center', marginTop: 4 }}>
                         <Ionicons name="checkmark-circle" size={16} color={color} />
@@ -233,7 +233,7 @@ export default function ProfileScreen({ ui }) {
         <>
           {s ? (
             <>
-              <Text style={st.section}>{t('badges').toUpperCase()}</Text>
+              <Text style={st.section}>{t('badges')}</Text>
               <View style={st.grid}>
                 {badgesFor(s).map((b) => (
                   <Glass key={b.id} style={[st.stat, !b.done && { opacity: 0.55 }]}>
@@ -245,7 +245,7 @@ export default function ProfileScreen({ ui }) {
                   </Glass>
                 ))}
               </View>
-              <Text style={st.section}>{t('statsTitle').toUpperCase()}</Text>
+              <Text style={st.section}>{t('statsTitle')}</Text>
             </>
           ) : null}
 
@@ -255,7 +255,7 @@ export default function ProfileScreen({ ui }) {
                 <Glass key={it.label} style={st.stat}>
                   <View style={[st.statIcon, { backgroundColor: it.color + '26' }]}><Ionicons name={it.icon} size={18} color={it.color} /></View>
                   <Text style={st.statValue} numberOfLines={1} adjustsFontSizeToFit>{it.value}</Text>
-                  <Text style={st.statLabel} numberOfLines={1}>{it.label.toUpperCase()}</Text>
+                  <Text style={st.statLabel} numberOfLines={1}>{it.label}</Text>
                 </Glass>
               ))}
             </View>
@@ -264,7 +264,7 @@ export default function ProfileScreen({ ui }) {
           )}
         </>
       ) : null}
-      <Text style={st.section}>{t('leaderboard').toUpperCase()}</Text>
+      <Text style={st.section}>{t('leaderboard')}</Text>
       <Segmented
         items={[{ id: 'playtime', label: t('stPlaytime') }, { id: 'playerKills', label: t('stKills') }, { id: 'mobKills', label: t('stMobs') }]}
         value={boardKey}
@@ -326,7 +326,7 @@ const st = StyleSheet.create({
   statLabel: { color: C.muted, fontFamily: F.b, fontSize: 9.5, letterSpacing: 0.3, marginTop: 1 },
   section: { color: '#fff', fontFamily: F.x, fontSize: 22, textAlign: 'center', marginTop: 26, marginBottom: 12 },
   rankIcon: { width: 54, height: 54, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
-  label: { color: C.muted, fontFamily: F.b, fontSize: 10.5, letterSpacing: 0.8 },
+  label: { color: C.muted, fontFamily: F.b, fontSize: 10.5, letterSpacing: 0 },
   rankName: { fontFamily: F.x, fontSize: 24, marginTop: -2 },
   prefix: { color: C.soft, fontFamily: F.m, fontSize: 12.5 },
   perkBox: { marginTop: 14, padding: 14, borderRadius: 14, backgroundColor: 'rgba(17,20,25,0.45)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)' },

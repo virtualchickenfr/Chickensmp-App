@@ -60,7 +60,7 @@ export default function DailyReward({ ui, go, compact }) {
       <Glass style={{ padding: 18, marginTop: 14, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
         <View style={[st.gift, { backgroundColor: 'rgba(245,184,46,0.18)' }]}><Ionicons name="gift" size={24} color={C.gold} /></View>
         <View style={{ flex: 1 }}>
-          <Text style={st.title}>{t('dlTitle').toUpperCase()}</Text>
+          <Text style={st.title}>{t('dlTitle')}</Text>
           <Text style={st.sub}>{t('dlLoginFirst')}</Text>
         </View>
         <Btn small label={t('login')} onPress={() => go('profile')} />
@@ -75,7 +75,7 @@ export default function DailyReward({ ui, go, compact }) {
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 14 }}>
           <View style={[st.gift, { backgroundColor: 'rgba(245,184,46,0.18)' }]}><Ionicons name="gift" size={24} color={C.gold} /></View>
           <View style={{ flex: 1 }}>
-            <Text style={st.title}>{t('dlTitle').toUpperCase()}</Text>
+            <Text style={st.title}>{t('dlTitle')}</Text>
             <Text style={st.sub}>{t('dlStreak').replace('{n}', String(d.streak))}</Text>
           </View>
           <View style={st.flame}><Ionicons name="flame" size={14} color="#fff" /><Text style={st.flameText}>{d.streak}</Text></View>
