@@ -164,7 +164,7 @@ export default function ProfileScreen({ ui }) {
                 autoCapitalize="none"
                 autoCorrect={false}
                 maxLength={17}
-                style={[st.input, err ? { borderColor: C.red } : null]}
+                style={[st.input, { fontSize: 18, letterSpacing: 0, fontFamily: F.b }, err ? { borderColor: C.red } : null]}
                 onSubmitEditing={sendCode}
                 returnKeyType="send"
               />
