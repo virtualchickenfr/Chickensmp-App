@@ -1,0 +1,51 @@
+# ChickenSMP Events - /event
+# Every event gets a fresh empty world (chickensmp_event_...) that is deleted when the event ends.
+# Players' items, XP, health, effects and position are saved to plugins/ChickenSMPEvents/saves/
+# before they join and given back when they leave (also after a crash: on their next join).
+
+# Join time pre-selected in the setup menu (seconds).
+default-join-seconds: 60
+# Countdown after the join time, players are frozen on their start spots.
+countdown-seconds: 5
+# Players needed to start.
+min-players: 2
+# How long the result screen stays before everyone is sent back.
+end-seconds: 9
+
+# Hard time limit per game. When it runs out the best players win
+# (FFA: most kills, Team Fight: team with most players alive, others: whoever is still in).
+max-minutes:
+  teams: 12
+  ffa: 10
+  spleef: 8
+  sumo: 25
+  tntrun: 10
+  parkour: 8
+
+# Sumo: one round lasts at most this long, then the player closer to the middle wins.
+sumo-round-seconds: 60
+# Spleef: after this many seconds the snow starts melting under the players.
+spleef-melt-after-seconds: 150
+
+# Title for everyone when an event opens.
+announce-title: true
+
+# Commands players in an event may use. Everything else is blocked (no /home, /spawn, /ec, /tpa ...).
+allowed-commands: [event, events, msg, tell, w, r, reply, m, help]
+
+# Where players go if their saved world is gone.
+fallback-worlds: [Spawn1, world]
+# ChickenSMPAuth login world - players there can't join.
+auth-limbo-world: chickenauth_limbo
+
+# Prizes (run by the console when "Prize" is on). {player} = name.
+# Team Fight: every player of the winning team gets "first".
+prize-text: "&#FCE300$100,000 &7/ &f$50,000 &7/ &f$25,000"
+prize:
+  first:
+    - "moneymanager add {player} 100000"
+  second:
+    - "moneymanager add {player} 50000"
+  third:
+    - "moneymanager add {player} 25000"
+  everyone: []

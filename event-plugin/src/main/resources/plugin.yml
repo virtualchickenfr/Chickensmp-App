@@ -1,0 +1,15 @@
+name: ChickenSMPEvents
+version: ${project.version}
+main: net.chickensmp.events.EventsPlugin
+api-version: '1.21'
+author: ChickenSMP
+description: Server events (Team Fight, FFA, Spleef, Sumo, TNT Run, Parkour Race) in temporary worlds.
+commands:
+  event:
+    description: Join, watch or host server events.
+    usage: /event [join|leave|spectate]
+    aliases: [events]
+permissions:
+  chickensmp.events.host:
+    description: Create and manage events (/event menu, revive, rekit, kick, ...)
+    default: op
