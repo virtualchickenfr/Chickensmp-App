@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Animated, StyleSheet, Text, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { C } from './content';
 import { API } from './Profile';
 
@@ -58,7 +58,7 @@ export default function DailyReward({ ui, go, compact }) {
     if (compact) return null;
     return (
       <Glass style={{ padding: 18, marginTop: 14, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-        <View style={[st.gift, { backgroundColor: 'rgba(245,184,46,0.18)' }]}><Ionicons name="gift" size={24} color={C.gold} /></View>
+        <View style={[st.gift, { backgroundColor: 'rgba(245,184,46,0.18)' }]}><MaterialCommunityIcons name="gift-open" size={26} color={C.gold} /></View>
         <View style={{ flex: 1 }}>
           <Text style={st.title}>{t('dlTitle')}</Text>
           <Text style={st.sub}>{t('dlLoginFirst')}</Text>
@@ -73,12 +73,12 @@ export default function DailyReward({ ui, go, compact }) {
     <Animated.View style={{ transform: [{ scale: pop }] }}>
       <Glass style={{ padding: 18, marginTop: 14 }} accent={d.claimedToday ? null : 'rgba(245,184,46,0.6)'}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 14 }}>
-          <View style={[st.gift, { backgroundColor: 'rgba(245,184,46,0.18)' }]}><Ionicons name="gift" size={24} color={C.gold} /></View>
+          <View style={[st.gift, { backgroundColor: 'rgba(245,184,46,0.18)' }]}><MaterialCommunityIcons name="gift-open" size={26} color={C.gold} /></View>
           <View style={{ flex: 1 }}>
             <Text style={st.title}>{t('dlTitle')}</Text>
             <Text style={st.sub}>{t('dlStreak').replace('{n}', String(d.streak))}</Text>
           </View>
-          <View style={st.flame}><Ionicons name="flame" size={14} color="#fff" /><Text style={st.flameText}>{d.streak}</Text></View>
+          <View style={st.flame}><MaterialCommunityIcons name="fire" size={14} color="#fff" /><Text style={st.flameText}>{d.streak}</Text></View>
         </View>
         <View style={st.days}>
           {d.rewards.map((r, i) => {
@@ -88,7 +88,7 @@ export default function DailyReward({ ui, go, compact }) {
             return (
               <View key={i} style={[st.day, done && { backgroundColor: col + '22', borderColor: col + '66' }, next && { borderColor: C.gold, backgroundColor: 'rgba(245,184,46,0.16)' }]}>
                 <Text style={st.dayLabel}>{t('dlDay')} {i + 1}</Text>
-                <Ionicons name={done ? 'checkmark-circle' : 'key'} size={20} color={done ? col : next ? C.gold : col} />
+                <MaterialCommunityIcons name={done ? 'check-circle' : 'key-variant'} size={20} color={done ? col : next ? C.gold : col} />
                 <Text style={[st.dayAmount, { color: col }]}>{r.amount}x</Text>
               </View>
             );

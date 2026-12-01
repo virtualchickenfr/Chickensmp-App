@@ -103,6 +103,7 @@ jobs:
           await d.waitForTimeout(3600);
           await d.screenshot({ path: '../shots/d1-home.png' });
           for (const [i, y] of [[2, 760], [3, 1500], [4, 2300]]) { await scrollTo(d, y); await d.waitForTimeout(1700); await d.screenshot({ path: `../shots/d${i}-home.png` }); }
+          try { const rc = d.locator('[data-glow=supreme]').first(); await rc.scrollIntoViewIfNeeded(); await d.waitForTimeout(1400); const bb = await rc.boundingBox(); await d.mouse.move(bb.x + bb.width * 0.2, bb.y + bb.height * 0.3, { steps: 8 }); await d.waitForTimeout(700); await d.screenshot({ path: '../shots/d4h-hover.png' }); await d.mouse.move(5, 5); } catch (e) { errs.push('HOVER: ' + e.message); }
           for (const [n, label] of [['d5-join', 'Join'], ['d6-store', 'Store'], ['d7-community', 'Community']]) {
             await d.getByText(label, { exact: true }).first().click();
             await d.waitForTimeout(2400);

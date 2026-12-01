@@ -7,7 +7,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { StatusBar } from 'expo-status-bar';
 import * as Clipboard from 'expo-clipboard';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import {
   useFonts, Poppins_400Regular, Poppins_500Medium, Poppins_600SemiBold, Poppins_700Bold, Poppins_800ExtraBold,
 } from '@expo-google-fonts/poppins';
@@ -198,9 +198,26 @@ function Pulse({ color }) {
 }
 
 /* ---------------- building blocks ---------------- */
-function Glass({ style, children, strong, accent }) {
+// Game icons (MaterialCommunityIcons has pickaxe, sword, crown, diamond ...).
+function Ico({ name, size = 20, color = '#fff', style }) {
+  return <MaterialCommunityIcons name={name} size={size} color={color} style={style} />;
+}
+// Icon in a tinted square with a darker bottom edge, like an inventory slot.
+function IconBadge({ name, color = C.blue, size = 22, box = 44, children }) {
   return (
-    <View style={[styles.glass, strong && { backgroundColor: GLASS_STRONG }, accent && { borderColor: accent }, style]}>
+    <View dataSet={{ pop: '1' }} style={[styles.iBadge, { width: box, height: box, borderRadius: Math.round(box / 4), backgroundColor: color + '22', borderColor: color + '55', borderBottomColor: color + '99' }]}>
+      <Ico name={name} size={size} color={color} />
+      {children}
+    </View>
+  );
+}
+// Web: fades/slides in once when scrolled into view (scripts/web-head.html). i = stagger step.
+function Reveal({ i = 0, style, children }) {
+  return <View dataSet={WEB ? { rv: String(i) } : undefined} style={style}>{children}</View>;
+}
+function Glass({ style, children, strong, accent, data }) {
+  return (
+    <View dataSet={data} style={[styles.glass, strong && { backgroundColor: GLASS_STRONG }, accent && { borderColor: accent }, style]}>
       {children}
     </View>
   );
@@ -250,16 +267,25 @@ function Eyebrow({ children, dot, center }) {
 }
 
 // Page header: the page title over a darkened screenshot of the spawn.
-function PageHead({ title, intro }) {
+const PAGE_ICONS = { 'game-controller': 'pickaxe', cart: 'storefront', people: 'account-group' };
+function PageHead({ title, intro, icon }) {
   const { desk } = useApp();
+  const v = useIntro(900, 80);
   return (
     <View style={[styles.banner, desk && styles.bannerDesk]}>
-      <Image source={SPAWN_AVENUE} resizeMode="cover" style={StyleSheet.absoluteFill} />
+      <View dataSet={{ kb: '1' }} style={StyleSheet.absoluteFill}>
+        <Image source={SPAWN_AVENUE} resizeMode="cover" style={StyleSheet.absoluteFill} />
+      </View>
       <Fade dir="band" />
-      <View style={[styles.bannerText, desk && { left: 40, bottom: 34, right: '35%' }]}>
+      {icon && desk ? (
+        <Animated.View style={{ position: 'absolute', right: 56, top: 0, bottom: 0, justifyContent: 'center', opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }) }] }}>
+          <View dataSet={{ float: '1' }}><View dataSet={{ tilt: '1' }} style={styles.bannerIcon}><Ico name={PAGE_ICONS[icon] || icon} size={64} color="#fff" /></View></View>
+        </Animated.View>
+      ) : null}
+      <Animated.View style={[styles.bannerText, desk && { left: 40, bottom: 34, right: '35%' }, { opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [16, 0] }) }] }]}>
         <Text style={[styles.bannerTitle, desk && styles.bannerTitleDesk]}>{title}</Text>
         {intro ? <Text style={[styles.bannerIntro, desk && { fontSize: 17, lineHeight: 26 }]}>{intro}</Text> : null}
-      </View>
+      </Animated.View>
     </View>
   );
 }
@@ -362,16 +388,21 @@ function HomeHero({ headerH }) {
   const bg = useIntro(1400, 250);
   const a1 = useIntro(650, 450), a2 = useIntro(650, 580), a3 = useIntro(650, 700), a4 = useIntro(650, 820);
   const rise = (v) => ({ opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [14, 0] }) }] });
-  const fadeIn = rise(a1);
-  const bgStyle = { opacity: bg, transform: [{ scale: bg.interpolate({ inputRange: [0, 1], outputRange: [1.05, 1] }) }] };
+  const bgStyle = { opacity: bg, transform: [{ scale: bg.interpolate({ inputRange: [0, 1], outputRange: [1.08, 1] }) }] };
   if (!desk) {
     const lw = Math.min(width - 64, 360);
     return (
       <View>
         <View style={{ height: headerH + 230, overflow: 'hidden', justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 18 }}>
-          <Animated.Image source={SPAWN_AVENUE} resizeMode="cover" accessibilityLabel={t('spawnAlt')} style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }, bgStyle]} />
+          <View dataSet={{ kb: '1' }} style={StyleSheet.absoluteFill}>
+            <Animated.Image source={SPAWN_AVENUE} resizeMode="cover" accessibilityLabel={t('spawnAlt')} style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }, bgStyle]} />
+          </View>
           <Fade dir="hero" />
-          <Animated.Image source={LOGO} resizeMode="contain" accessibilityLabel={TITLE} style={[{ width: lw, height: lw * (441 / 1024) }, fadeIn]} />
+          <Animated.View style={{ opacity: a1, transform: [{ translateY: a1.interpolate({ inputRange: [0, 1], outputRange: [14, 0] }) }, { scale: a1.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }) }] }}>
+            <View dataSet={{ float: '1' }}>
+              <Image source={LOGO} resizeMode="contain" accessibilityLabel={TITLE} style={{ width: lw, height: lw * (441 / 1024) }} />
+            </View>
+          </Animated.View>
         </View>
         <View style={{ paddingHorizontal: 20, paddingTop: 8 }}>
           <Animated.Text style={[styles.heroHead, rise(a2)]}>{t('heroHead')}</Animated.Text>
@@ -387,12 +418,23 @@ function HomeHero({ headerH }) {
   }
   const h = Math.max(560, Math.min(height * 0.78, 760));
   return (
-    <View style={{ height: h, overflow: 'hidden', justifyContent: 'center' }}>
-      <Animated.Image source={SPAWN_AVENUE} resizeMode="cover" accessibilityLabel={t('spawnAlt')} style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }, bgStyle]} />
+    <View dataSet={{ hero: '1' }} style={{ height: h, overflow: 'hidden', justifyContent: 'center' }}>
+      <View dataSet={{ par: '1' }} style={{ position: 'absolute', top: -40, bottom: -40, left: -40, right: -40 }}>
+        <View dataSet={{ kb: '1' }} style={StyleSheet.absoluteFill}>
+          <Animated.Image source={SPAWN_AVENUE} resizeMode="cover" accessibilityLabel={t('spawnAlt')} style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }, bgStyle]} />
+        </View>
+      </View>
       <Fade dir="left" />
       <Fade dir="hero" />
+      <View dataSet={{ sweep: '1' }} pointerEvents="none" style={StyleSheet.absoluteFill} />
       <View style={[styles.hInner, { paddingTop: headerH }]}>
-        <Animated.Image source={LOGO} resizeMode="contain" accessibilityLabel={TITLE} style={[{ width: 340, height: 340 * (441 / 1024), marginLeft: -8 }, fadeIn]} />
+        <Animated.View style={{ alignSelf: 'flex-start', opacity: a1, transform: [{ translateY: a1.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) }, { scale: a1.interpolate({ inputRange: [0, 1], outputRange: [0.9, 1] }) }] }}>
+          <View dataSet={{ float: '1' }}>
+            <View dataSet={{ tilt: '3' }} style={{ borderRadius: 20 }}>
+              <Image source={LOGO} resizeMode="contain" accessibilityLabel={TITLE} style={{ width: 340, height: 340 * (441 / 1024), marginLeft: -8 }} />
+            </View>
+          </View>
+        </Animated.View>
         <Animated.Text style={[styles.heroHead, styles.heroHeadDesk, rise(a2)]}>{t('heroHead')}</Animated.Text>
         <Animated.Text style={[styles.heroSub, styles.heroSubDesk, rise(a2)]}>{t('heroSub')}</Animated.Text>
         <Animated.View style={[{ flexDirection: 'row', gap: 12, marginTop: 26 }, rise(a3)]}>
@@ -401,17 +443,23 @@ function HomeHero({ headerH }) {
         </Animated.View>
         <Animated.View style={rise(a4)}><StatusLine /></Animated.View>
       </View>
+      <Animated.View pointerEvents="none" style={[styles.scrollCue, { opacity: a4 }]}>
+        <View dataSet={{ bob: '1' }}><Ico name="chevron-double-down" size={26} color="rgba(255,255,255,0.7)" /></View>
+      </Animated.View>
     </View>
   );
 }
 
-function SectionHead({ title, intro }) {
+function SectionHead({ title, intro, icon, color = C.blue }) {
   const { desk } = useApp();
   return (
-    <View style={{ marginTop: desk ? 72 : 40, marginBottom: desk ? 22 : 14 }}>
-      <Text style={[styles.secTitle, desk && styles.secTitleDesk]}>{title}</Text>
+    <Reveal style={{ marginTop: desk ? 72 : 40, marginBottom: desk ? 22 : 14 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+        {icon ? <IconBadge name={icon} color={color} size={desk ? 24 : 20} box={desk ? 46 : 40} /> : null}
+        <Text style={[styles.secTitle, desk && styles.secTitleDesk, { flexShrink: 1 }]}>{title}</Text>
+      </View>
       {intro ? <Text style={[styles.secIntro, desk && { fontSize: 17, lineHeight: 26 }]}>{intro}</Text> : null}
-    </View>
+    </Reveal>
   );
 }
 
@@ -492,7 +540,7 @@ function TopPlayers({ board }) {
         <Animated.View style={[desk && { flexDirection: 'row', gap: 22, alignItems: 'flex-end' }, { opacity: seen }]}>
           <View style={[styles.podium, desk && { flex: 1 }]}>
             {podium.map((p, i) => (p ? (
-              <View key={p.uuid + key} style={styles.podiumCol}>
+              <View key={p.uuid + key} dataSet={{ tilt: '1' }} style={[styles.podiumCol, { borderRadius: 10 }]}>
                 <Image source={{ uri: headUrl(p, desk ? 120 : 90, true) }} style={{ width: desk ? 66 : 50, height: desk ? 120 : 90 }} resizeMode="contain" />
                 <Text style={styles.podiumName} numberOfLines={1}>{p.name}</Text>
                 <Text style={[styles.podiumVal, { color: medal[i] }]}>{fmt(p.value)}</Text>
@@ -502,7 +550,8 @@ function TopPlayers({ board }) {
               </View>
             ) : <View key={i} style={styles.podiumCol} />))}
           </View>
-          <Glass style={[{ padding: 14, gap: 10, marginTop: desk ? 0 : 16 }, desk && { flex: 1.2, padding: 20 }]}>
+          <View dataSet={{ tilt: '2' }} style={[{ borderRadius: 10, marginTop: desk ? 0 : 16 }, desk && { flex: 1.2 }]}>
+          <Glass style={[{ padding: 14, gap: 10 }, desk && { padding: 20 }]}>
             {rows.slice(3).map((p, i) => (
               <View key={p.uuid + key} style={styles.lbRow}>
                 <Text style={styles.lbPos}>{i + 4}</Text>
@@ -520,6 +569,7 @@ function TopPlayers({ board }) {
             ))}
             {rows.length <= 3 ? <Text style={styles.tileSub}>{t('nobodyYet')}</Text> : null}
           </Glass>
+          </View>
         </Animated.View>
       )}
     </View>
@@ -532,7 +582,7 @@ function McJoin() {
   const { t, desk } = useApp();
   const fs = desk ? 20 : 17;
   return (
-    <View dataSet={{ mcbg: '1' }} style={styles.mcScreen}>
+    <View dataSet={{ mcbg: '1', tilt: '2' }} style={styles.mcScreen}>
       <View style={styles.mcForm}>
         <Text style={[styles.mcTitle, { fontSize: fs }]}>{t('mcEdit')}</Text>
         <Text style={[styles.mcLabel, { fontSize: fs - 3 }]}>{t('mcName')}</Text>
@@ -547,51 +597,58 @@ function McJoin() {
 
 function JoinSection({ go }) {
   const { t, desk } = useApp();
-  const steps = [['s1t', 's1d'], ['s2t', 's2d'], ['s3t', 's3d']];
+  const steps = [['s1t', 's1d', 'minecraft', C.green], ['s2t', 's2d', 'server-plus', C.blue], ['s3t', 's3d', 'sword-cross', C.yellow]];
   return (
     <View>
-      <SectionHead title={t('joinTitle')} intro={t('homeJoinIntro')} />
+      <SectionHead title={t('joinTitle')} intro={t('homeJoinIntro')} icon="pickaxe" color={C.green} />
       <View style={[desk && { flexDirection: 'row', gap: 28, alignItems: 'stretch' }]}>
         <View style={[{ gap: 18 }, desk && { flex: 1, justifyContent: 'center' }]}>
-          {steps.map(([a, b], i) => (
-            <View key={a} style={styles.stepRow}>
-              <View style={styles.stepBox}><Text style={styles.stepBoxText}>{i + 1}</Text></View>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.stepTitle}>{t(a)}</Text>
-                <Text style={styles.homeStepText}>{t(b).replace('{ip}', IP).replace('{port}', BEDROCK_PORT)}</Text>
+          {steps.map(([a, b, ic, col], i) => (
+            <Reveal key={a} i={i + 1}>
+              <View dataSet={{ step: '1' }} style={styles.stepRow}>
+                <IconBadge name={ic} color={col} size={22} box={46}>
+                  <View style={styles.stepNo}><Text style={styles.stepNoText}>{i + 1}</Text></View>
+                </IconBadge>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.stepTitle}>{t(a)}</Text>
+                  <Text style={styles.homeStepText}>{t(b).replace('{ip}', IP).replace('{port}', BEDROCK_PORT)}</Text>
+                </View>
               </View>
-            </View>
+            </Reveal>
           ))}
           <View style={{ flexDirection: 'row', marginTop: 4 }}>
             <Btn small kind="ghost" icon="book-outline" label={t('fullGuide')} onPress={() => go('join')} />
           </View>
         </View>
-        <View style={[{ marginTop: desk ? 0 : 22 }, desk && { flex: 1.1 }]}><McJoin /></View>
+        <Reveal i={2} style={[{ marginTop: desk ? 0 : 22 }, desk && { flex: 1.1 }]}><McJoin /></Reveal>
       </View>
     </View>
   );
 }
 
-function RankCard({ r, go }) {
+const RANK_ICON = { Plus: 'shield-star', Elite: 'sword-cross', Supreme: 'crown', Prestige: 'diamond-stone' };
+function RankCard({ r, go, i }) {
   const { t, desk } = useApp();
   return (
-    <Pressable onPress={() => go('store')} style={desk ? { flex: 1 } : { width: '100%' }} accessibilityRole="button" accessibilityLabel={`${r.name} ${r.price}`}>
-      <View dataSet={{ card: '1' }} style={[styles.rankCard, { borderTopColor: r.color }]}>
+    <Reveal i={i + 1} style={desk ? { flex: 1 } : { width: '100%' }}>
+    <Pressable onPress={() => go('store')} accessibilityRole="button" accessibilityLabel={`${r.name} ${r.price}`}>
+      <View dataSet={{ card: '1', tilt: '1', glow: r.name.toLowerCase() }} style={[styles.rankCard, { borderTopColor: r.color }]}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <Text style={[styles.rankName, { color: r.color }]}>{r.name}</Text>
-          <Pixel name="crown" color={r.color} size={3} />
+          <IconBadge name={RANK_ICON[r.name] || 'crown'} color={r.color} size={22} box={42} />
         </View>
         <Text style={styles.rankPrice}>{r.price} <Text style={styles.rankPer}>{t('once')}</Text></Text>
         <View style={{ gap: 7, marginTop: 14 }}>
           {r.perks.slice(0, 4).map((k) => (
             <View key={k} style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
-              <Ionicons name="checkmark" size={15} color={r.color} style={{ marginTop: 2 }} />
+              <Ico name="check-bold" size={15} color={r.color} style={{ marginTop: 2 }} />
               <Text style={styles.rankPerk}>{t(k)}</Text>
             </View>
           ))}
         </View>
       </View>
     </Pressable>
+    </Reveal>
   );
 }
 
@@ -599,9 +656,9 @@ function RanksSection({ go }) {
   const { t, desk } = useApp();
   return (
     <View>
-      <SectionHead title={t('catRanks')} intro={t('ranksDesc')} />
+      <SectionHead title={t('catRanks')} intro={t('ranksDesc')} icon="crown" color={C.yellow} />
       <View style={desk ? { flexDirection: 'row', gap: 16 } : { gap: 12 }}>
-        {RANKS.map((r) => <RankCard key={r.name} r={r} go={go} />)}
+        {RANKS.map((r, i) => <RankCard key={r.name} r={r} go={go} i={i} />)}
       </View>
       <View style={{ flexDirection: 'row', marginTop: 16 }}>
         <Btn small kind="ghost" icon="cart-outline" label={t('seeStore')} onPress={() => go('store')} />
@@ -614,8 +671,8 @@ function DiscordBand({ go }) {
   const { t, desk, live } = useApp();
   const m = live.discord.members;
   return (
-    <View style={[styles.band, desk && { minHeight: 300 }]}>
-      <Image source={SPAWN_SUNRISE} resizeMode="cover" style={StyleSheet.absoluteFill} />
+    <View dataSet={{ zoom: '1' }} style={[styles.band, desk && { minHeight: 300 }]}>
+      <Image dataSet={{ zoomimg: '1' }} source={SPAWN_SUNRISE} resizeMode="cover" style={StyleSheet.absoluteFill} />
       <Fade dir="band" />
       <View style={[styles.bandInner, desk && { padding: 44 }]}>
         <Text style={[styles.bandTitle, desk && { fontSize: 42, lineHeight: 46 }]}>{t('bandTitle')}</Text>
@@ -636,15 +693,17 @@ function HomeScreen({ go }) {
     <View>
       <JoinSection go={go} />
       <RanksSection go={go} />
-      <View style={{ marginTop: desk ? 56 : 36 }}>
-        <DailyReward ui={{ t, toast, Glass, Btn }} go={go} />
-      </View>
-      <OnlineNow />
-      <SectionHead title={t('topTitle')} intro={t('topIntro')} />
-      <TopPlayers board={board} />
-      <View style={{ marginTop: desk ? 64 : 40 }}>
+      <Reveal style={{ marginTop: desk ? 56 : 36 }}>
+        <View dataSet={{ tilt: '2' }} style={{ borderRadius: 10 }}>
+          <DailyReward ui={{ t, toast, Glass, Btn }} go={go} />
+        </View>
+      </Reveal>
+      <Reveal><OnlineNow /></Reveal>
+      <SectionHead title={t('topTitle')} intro={t('topIntro')} icon="trophy" color={C.gold} />
+      <Reveal><TopPlayers board={board} /></Reveal>
+      <Reveal style={{ marginTop: desk ? 64 : 40 }}>
         <DiscordBand go={go} />
-      </View>
+      </Reveal>
     </View>
   );
 }
@@ -731,9 +790,13 @@ function HelpPanel() {
 function EditionCard({ ed }) {
   const { t } = useApp();
   return (
+    <View dataSet={{ tilt: '2' }} style={{ flex: 1, borderRadius: 10 }}>
     <Glass style={{ padding: 24, flex: 1 }}>
       <View style={styles.joinHead}>
-        <Text style={styles.h2}>{ed === 'java' ? 'JAVA EDITION' : 'BEDROCK EDITION'}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <IconBadge name={ed === 'java' ? 'laptop' : 'cellphone'} color={ed === 'java' ? C.blue : C.green} size={20} box={40} />
+          <Text style={styles.h2}>{ed === 'java' ? 'Java Edition' : 'Bedrock Edition'}</Text>
+        </View>
         <View style={[styles.chip, ed === 'bedrock' && { backgroundColor: 'rgba(61,220,132,0.15)' }]}>
           <Text style={[styles.chipText, ed === 'bedrock' && { color: C.green }]}>{ed === 'java' ? 'PC · Mac' : 'Mobile · Console'}</Text>
         </View>
@@ -744,6 +807,7 @@ function EditionCard({ ed }) {
       </View>
       <Steps items={ed === 'java' ? [t('j1'), t('j2'), t('j3'), t('j4')] : [t('b1'), t('b2'), t('b3'), t('b4')]} />
     </Glass>
+    </View>
   );
 }
 
@@ -768,7 +832,10 @@ function JoinScreen() {
       <Segmented items={[{ id: 'java', label: 'Java' }, { id: 'bedrock', label: 'Bedrock' }]} value={ed} onChange={setEd} />
       <Glass style={{ padding: 20, marginTop: 14 }}>
         <View style={styles.joinHead}>
-          <Text style={styles.h2}>{ed === 'java' ? 'JAVA EDITION' : 'BEDROCK EDITION'}</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <IconBadge name={ed === 'java' ? 'laptop' : 'cellphone'} color={ed === 'java' ? C.blue : C.green} size={20} box={40} />
+            <Text style={styles.h2}>{ed === 'java' ? 'Java Edition' : 'Bedrock Edition'}</Text>
+          </View>
           <View style={[styles.chip, ed === 'bedrock' && { backgroundColor: 'rgba(61,220,132,0.15)' }]}>
             <Text style={[styles.chipText, ed === 'bedrock' && { color: C.green }]}>{ed === 'java' ? 'PC · Mac' : 'Mobile · Console'}</Text>
           </View>
@@ -784,6 +851,7 @@ function JoinScreen() {
   );
 }
 
+const PKG_ICON = { ...RANK_ICON, Booster: 'rocket-launch', Media: 'video' };
 function PackageCard({ it }) {
   const { t } = useApp();
   const [open, setOpen] = useState(false);
@@ -793,11 +861,12 @@ function PackageCard({ it }) {
   }, [open, h]);
   const price = it.price === 'free' ? t('free') : it.price || t('askPrice');
   return (
+    <View dataSet={{ tilt: '1', glow: it.name.toLowerCase() }} style={{ borderRadius: 10 }}>
     <Glass style={[styles.pkg, it.popular && styles.pkgPopular]} accent={it.popular ? 'rgba(255,140,50,0.6)' : null}>
       {it.popular ? (
         <View style={styles.badge}><Ionicons name="flame" size={12} color="#fff" /><Text style={styles.badgeText}>{t('popular')}</Text></View>
       ) : null}
-      <View style={styles.pkgMedia}><Pixel name={it.art} color={it.color} size={it.art === 'crown' ? 8 : 7} /></View>
+      <View style={styles.pkgMedia}><IconBadge name={PKG_ICON[it.name] || (it.art === 'key' ? 'key-variant' : 'star-four-points')} color={it.color} size={44} box={84} /></View>
       <Text style={styles.pkgName}>{it.name}</Text>
       {it.tag ? <Text style={[styles.pkgTag, { color: it.color }]}>{it.tag}</Text> : null}
       <View style={styles.pkgPrice}>
@@ -824,6 +893,7 @@ function PackageCard({ it }) {
         </View>
       </View>
     </Glass>
+    </View>
   );
 }
 
@@ -838,7 +908,7 @@ function StoreScreen() {
       <Segmented items={[{ id: 'ranks', label: t('catRanks') }, { id: 'keys', label: t('catKeys') }, { id: 'extras', label: t('catExtras') }]} value={cat} onChange={setCat} />
       <Text style={[styles.body, { textAlign: 'center', marginVertical: 14 }]}>{desc}</Text>
       <View style={desk ? styles.dGrid : { gap: 14 }}>
-        {data.map((it) => <View key={it.name} style={desk ? (data.length === 4 ? styles.dGrid4 : styles.dGrid3) : null}><PackageCard it={it} /></View>)}
+        {data.map((it, i) => <Reveal key={cat + it.name} i={Math.min(i + 1, 4)} style={desk ? (data.length === 4 ? styles.dGrid4 : styles.dGrid3) : null}><PackageCard it={it} /></Reveal>)}
       </View>
       <Glass style={{ padding: 20, marginTop: 16 }}>
         <View style={[styles.tab, { backgroundColor: C.blue }]} />
@@ -849,6 +919,7 @@ function StoreScreen() {
   );
 }
 
+const ROLE_ICON = { Owner: 'crown', Admin: 'shield-account', Developer: 'code-braces', Moderator: 'gavel', Helper: 'lifebuoy' };
 function CommunityScreen({ go }) {
   const { t, live, desk } = useApp();
   const d = live.discord;
@@ -857,7 +928,7 @@ function CommunityScreen({ go }) {
       <Glass style={styles.card} accent="rgba(0,164,252,0.55)">
         <View style={[styles.cardStripe, { backgroundColor: C.blue }]} />
         <View style={[styles.cardIcon, { backgroundColor: 'rgba(0,164,252,0.22)' }]}>
-          <Ionicons name="chatbubble-ellipses" size={26} color={C.sky} />
+          <Ico name="ticket-confirmation" size={26} color={C.sky} />
         </View>
         <View style={{ flex: 1 }}>
           <Text style={styles.cardTitle}>{t('tkCard')}</Text>
@@ -884,7 +955,7 @@ function CommunityScreen({ go }) {
   const rules = (
     <View style={{ gap: 10 }}>
       {RULES.map((r, i) => (
-        <Glass key={r} style={styles.rule}>
+        <Glass key={r} style={styles.rule} data={{ tilt: '2' }}>
           <View style={styles.ruleNum}><Text style={styles.ruleNumText}>{i + 1}</Text></View>
           <View style={{ flex: 1 }}>
             <Text style={styles.ruleTitle}>{t(r)}</Text>
@@ -897,14 +968,17 @@ function CommunityScreen({ go }) {
   const team = (
     <View style={styles.teamGrid}>
       {TEAM.map((m) => (
-        <Glass key={m.name} style={[styles.member, desk && { width: TEAM.length >= 4 ? '23.5%' : '32%' }]}>
+        <View key={m.name} dataSet={{ tilt: '1' }} style={[styles.memberWrap, desk && { width: TEAM.length >= 4 ? '23.5%' : '32%' }]}>
+        <Glass style={styles.memberIn}>
           <Image source={{ uri: `https://mc-heads.net/avatar/${m.name}/96` }} style={[styles.avatar, { shadowColor: m.color }]} />
           <Text style={styles.memberName} numberOfLines={1} adjustsFontSizeToFit>{m.name}</Text>
           <View style={[styles.role, { backgroundColor: m.color + '2e' }]}>
+            <Ico name={ROLE_ICON[m.role] || 'account'} size={13} color={m.color} />
             <Text style={[styles.roleText, { color: m.color }]}>{m.roleKey ? t(m.roleKey) : m.role}</Text>
           </View>
           <Text style={styles.memberText}>{t(m.text)}</Text>
         </Glass>
+        </View>
       ))}
     </View>
   );
@@ -936,7 +1010,7 @@ function CommunityScreen({ go }) {
         <Glass style={styles.card} accent="rgba(0,164,252,0.55)">
           <View style={[styles.cardStripe, { backgroundColor: C.blue }]} />
           <View style={[styles.cardIcon, { backgroundColor: 'rgba(0,164,252,0.22)' }]}>
-            <Ionicons name="chatbubble-ellipses" size={26} color={C.sky} />
+            <Ico name="ticket-confirmation" size={26} color={C.sky} />
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.cardTitle}>{t('tkCard')}</Text>
@@ -961,7 +1035,7 @@ function CommunityScreen({ go }) {
       <SectionHead title={t('rulesTitle')} intro={t('rulesIntro')} />
       <View style={{ gap: 10 }}>
         {RULES.map((r, i) => (
-          <Glass key={r} style={styles.rule}>
+          <Glass key={r} style={styles.rule} data={{ tilt: '2' }}>
             <View style={styles.ruleNum}><Text style={styles.ruleNumText}>{i + 1}</Text></View>
             <View style={{ flex: 1 }}>
               <Text style={styles.ruleTitle}>{t(r)}</Text>
@@ -975,14 +1049,17 @@ function CommunityScreen({ go }) {
       <SectionHead title={t('teamTitle')} />
       <View style={[styles.teamGrid, { marginTop: 0 }]}>
         {TEAM.map((m) => (
-          <Glass key={m.name} style={styles.member}>
+          <View key={m.name} style={styles.memberWrap}>
+          <Glass style={styles.memberIn}>
             <Image source={{ uri: `https://mc-heads.net/avatar/${m.name}/96` }} style={[styles.avatar, { shadowColor: m.color }]} />
             <Text style={styles.memberName} numberOfLines={1} adjustsFontSizeToFit>{m.name}</Text>
             <View style={[styles.role, { backgroundColor: m.color + '2e' }]}>
+              <Ico name={ROLE_ICON[m.role] || 'account'} size={13} color={m.color} />
               <Text style={[styles.roleText, { color: m.color }]}>{m.roleKey ? t(m.roleKey) : m.role}</Text>
             </View>
             <Text style={styles.memberText}>{t(m.text)}</Text>
           </Glass>
+          </View>
         ))}
       </View>
 
@@ -1008,11 +1085,11 @@ function Count({ value, label, dot }) {
 
 /* ---------------- shell ---------------- */
 const TABS = [
-  { id: 'home', icon: 'home', label: 'tabHome' },
-  { id: 'join', icon: 'game-controller', label: 'tabJoin' },
-  { id: 'store', icon: 'cart', label: 'tabStore' },
-  { id: 'community', icon: 'people', label: 'tabCommunity' },
-  { id: 'profile', icon: 'person-circle', label: 'tabProfile' },
+  { id: 'home', icon: 'home-variant', off: 'home-variant-outline', label: 'tabHome' },
+  { id: 'join', icon: 'pickaxe', off: 'pickaxe', label: 'tabJoin' },
+  { id: 'store', icon: 'storefront', off: 'storefront-outline', label: 'tabStore' },
+  { id: 'community', icon: 'account-group', off: 'account-group-outline', label: 'tabCommunity' },
+  { id: 'profile', icon: 'account-circle', off: 'account-circle-outline', label: 'tabProfile' },
 ];
 
 function TabBar({ tab, setTab }) {
@@ -1052,7 +1129,7 @@ function TabBar({ tab, setTab }) {
             const on = x.id === (tab === 'tickets' ? 'community' : tab);
             return (
               <Pressable key={x.id} style={styles.tabItem} onPress={() => setTab(x.id)}>
-                <Ionicons name={on ? x.icon : x.icon + '-outline'} size={22} color={on ? '#fff' : C.muted} />
+                <Ico name={on ? x.icon : x.off} size={23} color={on ? '#fff' : C.muted} />
                 <Text style={[styles.tabLabel, on && { color: '#fff' }]} numberOfLines={1}>{t(x.label)}</Text>
               </Pressable>
             );
@@ -1096,7 +1173,8 @@ function DeskHeader({ lang, setLang, tab, go }) {
         {TABS.map((x) => {
           const on = x.id === cur;
           return (
-            <Pressable key={x.id} onPress={() => go(x.id)} style={[styles.dNavItem, on && styles.dNavOn]}>
+            <Pressable key={x.id} onPress={() => go(x.id)} dataSet={{ nav: '1' }} style={[styles.dNavItem, on && styles.dNavOn, { flexDirection: 'row', alignItems: 'center', gap: 7 }]}>
+              <Ico name={on ? x.icon : x.off} size={18} color={on ? C.blue : C.muted} />
               <Text style={[styles.dNavText, on && { color: '#fff' }]}>{t(x.label)}</Text>
             </Pressable>
           );
@@ -1273,7 +1351,7 @@ function Shell() {
 }
 
 export default function App() {
-  const [loaded] = useFonts({ Poppins_400Regular, Poppins_500Medium, Poppins_600SemiBold, Poppins_700Bold, Poppins_800ExtraBold, PixelifySans: require('./assets/fonts/PixelifySans_400Regular.ttf'), LilitaOne: require('./assets/fonts/LilitaOne_400Regular.ttf') });
+  const [loaded] = useFonts({ Poppins_400Regular, Poppins_500Medium, Poppins_600SemiBold, Poppins_700Bold, Poppins_800ExtraBold, ...MaterialCommunityIcons.font, PixelifySans: require('./assets/fonts/PixelifySans_400Regular.ttf'), LilitaOne: require('./assets/fonts/LilitaOne_400Regular.ttf') });
   useEffect(() => {
     if (!WEB || !loaded || typeof document === 'undefined') return;
     const b = document.getElementById('boot');
@@ -1330,6 +1408,13 @@ const styles = StyleSheet.create({
   statusSep: { color: '#4a5363', fontFamily: F.r, fontSize: 14 },
   statusMuted: { color: C.soft, fontFamily: F.m, fontSize: 14 },
   stepRow: { flexDirection: 'row', gap: 16, alignItems: 'flex-start' },
+  iBadge: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderBottomWidth: 3 },
+  stepNo: { position: 'absolute', top: -8, right: -8, minWidth: 20, height: 20, borderRadius: 6, backgroundColor: C.yellow, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4, borderBottomWidth: 2, borderBottomColor: '#b9a400' },
+  stepNoText: { color: '#14170f', fontFamily: F.d, fontSize: 13, lineHeight: 16 },
+  scrollCue: { position: 'absolute', bottom: 22, left: 0, right: 0, alignItems: 'center' },
+  bannerIcon: { width: 132, height: 132, borderRadius: 30, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,164,252,0.18)', borderWidth: 1, borderColor: 'rgba(0,164,252,0.45)', borderBottomWidth: 5, borderBottomColor: 'rgba(0,164,252,0.75)' },
+  memberWrap: { width: '47.5%', borderRadius: 10 },
+  memberIn: { alignItems: 'center', paddingVertical: 18, paddingHorizontal: 10, flex: 1 },
   stepBox: { width: 40, height: 40, borderRadius: 8, backgroundColor: C.surface2, borderWidth: 1, borderColor: C.border, borderBottomWidth: 3, borderBottomColor: '#171a20', alignItems: 'center', justifyContent: 'center' },
   stepBoxText: { color: C.yellow, fontFamily: F.d, fontSize: 21 },
   stepTitle: { color: '#fff', fontFamily: F.b, fontSize: 17 },
@@ -1537,7 +1622,7 @@ const styles = StyleSheet.create({
   member: { width: '47.5%', alignItems: 'center', paddingVertical: 18, paddingHorizontal: 10 },
   avatar: { width: 72, height: 72, borderRadius: 14, marginBottom: 10 },
   memberName: { color: '#fff', fontFamily: F.x, fontSize: 15 },
-  role: { paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999, marginTop: 6 },
+  role: { paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999, marginTop: 6, flexDirection: 'row', alignItems: 'center', gap: 5 },
   roleText: { fontFamily: F.x, fontSize: 10.5 },
   memberText: { color: C.soft, fontFamily: F.r, fontSize: 12.5, textAlign: 'center', marginTop: 8, lineHeight: 18 },
 
