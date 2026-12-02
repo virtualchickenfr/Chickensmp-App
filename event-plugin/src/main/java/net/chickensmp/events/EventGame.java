@@ -66,6 +66,7 @@ final class EventGame {
     private final Map<UUID, BossBar> bars = new HashMap<>();
     private Build build;
     private boolean chunksReady;
+    private String endLine = "";
     private BukkitTask task;
     private Location lobby;
 
@@ -102,7 +103,7 @@ final class EventGame {
         b.disk(y, 6.5, (p, d) -> d > 5.6 ? Material.ORANGE_STAINED_GLASS : d < 1.5 ? Material.ORANGE_STAINED_GLASS : Material.WHITE_STAINED_GLASS);
         b.ring(0, 0, 6.5, 7.6, y + 1, y + 4, Material.BARRIER);
         b.disk(y + 5, 7.6, (p, d) -> Material.BARRIER);
-        b.label(0.5, y + 3.4, 0.5, Text.ORANGE + "&lEVENT\n" + s.type.title() + "\n&7" + s.type.about.get(0), 1.3f);
+        b.label(0.5, y + 2.6, -5.0, Text.ORANGE + "&lEVENT\n" + s.type.title() + "\n&7" + s.type.about.get(0), 1.0f);
     }
 
     // ------------------------------------------------------------ main loop
@@ -153,6 +154,7 @@ final class EventGame {
                 }
                 case ENDING -> {
                     endTicks--;
+                    if (endTicks % 10 == 0) updateBars();
                     if (endTicks > 60 && endTicks % 12 == 0) {
                         for (UUID id : winners) {
                             Player p = Bukkit.getPlayer(id);
@@ -624,6 +626,7 @@ final class EventGame {
         paused = false;
         endTicks = 20 * Math.max(5, plugin.getConfig().getInt("end-seconds", 9));
         for (Participant p : win) winners.add(p.id);
+        endLine = headline;
         String winnerNames = String.join(", ", win.stream().map(p -> p.name).toList());
         toEvent(p -> {
             boolean w = winners.contains(p.getUniqueId());
@@ -645,7 +648,7 @@ final class EventGame {
         } else {
             for (int i = 0; i < Math.min(3, ranking.size()); i++) {
                 Participant p = ranking.get(i);
-                lines.add(Text.c("  " + Text.place(i + 1) + " &f" + p.name + (s.type.pvp ? " &7(" + p.kills + " kills)" : "")));
+                lines.add(Text.c("  " + Text.place(i + 1) + " &f" + p.name + (s.type.pvp ? " &7(" + p.kills + (p.kills == 1 ? " kill)" : " kills)") : "")));
             }
         }
         lines.add(Component.empty());
@@ -718,9 +721,10 @@ final class EventGame {
 
     // ------------------------------------------------------------ helpers
 
+    /** Southern half of the lobby, looking at the sign on the north edge. */
     private Location lobbySpot() {
-        double a = Math.random() * Math.PI * 2, d = 1.5 + Math.random() * 3;
-        return mode.look(0.5 + Math.cos(a) * d, 121, 0.5 + Math.sin(a) * d, 0.5, 123.5, 0.5);
+        double x = 0.5 + (Math.random() * 6 - 3), z = 1.0 + Math.random() * 3.5;
+        return mode.look(x, 121, z, 0.5, 122.6, -5.0);
     }
 
     private void lobbyItems(Player p) {
@@ -825,6 +829,15 @@ final class EventGame {
             joinBar.name(Text.c(Text.ORANGE + "&lEVENT &7» " + s.type.title() + " &7• &f/event join &7• &f" + players.size()
                 + (s.maxPlayers > 0 ? "/" + s.maxPlayers : "") + " joined &7• " + Text.YELLOW + joinLeft + "s" + (locked ? " &7• " + Text.RED + "LOCKED" : "")));
             joinBar.progress(Math.max(0f, Math.min(1f, joinLeft / (float) Math.max(1, s.join))));
+            return;
+        }
+        if (state == State.ENDING) {
+            String text = s.type.title() + " &7• " + endLine + " &7• &fback in " + Text.YELLOW + Math.max(0, endTicks / 20) + "s";
+            float pr = Math.max(0f, Math.min(1f, endTicks / (20f * Math.max(5, plugin.getConfig().getInt("end-seconds", 9)))));
+            for (Map.Entry<UUID, BossBar> e : bars.entrySet()) {
+                e.getValue().name(Text.c(text));
+                e.getValue().progress(pr);
+            }
             return;
         }
         float progress = state == State.RUNNING ? Math.max(0f, Math.min(1f, 1f - runTicks / (float) Math.max(1, maxTicks))) : 1f;

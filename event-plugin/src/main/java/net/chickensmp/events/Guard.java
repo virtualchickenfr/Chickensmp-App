@@ -226,6 +226,18 @@ final class Guard implements Listener {
         if (t != InventoryType.CRAFTING && t != InventoryType.PLAYER) e.setCancelled(true);
     }
 
+    // ------------------------------------------------------------ no progress from event kits
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onAdvancement(com.destroystokyo.paper.event.player.PlayerAdvancementCriterionGrantEvent e) {
+        if (session(e.getPlayer()) || eventWorld(e.getPlayer().getWorld())) e.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onRecipe(org.bukkit.event.player.PlayerRecipeDiscoverEvent e) {
+        if (session(e.getPlayer()) || eventWorld(e.getPlayer().getWorld())) e.setCancelled(true);
+    }
+
     // ------------------------------------------------------------ commands and movement
 
     @EventHandler(priority = EventPriority.LOWEST)
