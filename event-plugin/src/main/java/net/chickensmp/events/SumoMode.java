@@ -39,6 +39,13 @@ final class SumoMode extends Mode {
             return Material.SMOOTH_SANDSTONE;
         });
         bd.underside(y, rr + 0.5, Material.SANDSTONE, Material.SMOOTH_SANDSTONE, Material.CUT_SANDSTONE);
+        Deco.island(bd, 0, y - 1, 0, rr - 1, (int) rr + 2, Deco.STONE_ROCK, null, Deco.seed(g));
+        for (int i = 0; i < 4; i++) {
+            double ang = i * Math.PI / 2 + Math.PI / 4;
+            int px = (int) Math.round(Math.cos(ang) * (rr + 3)), pz = (int) Math.round(Math.sin(ang) * (rr + 3));
+            Deco.pylon(bd, px, pz, y - 1, y + 4, Material.DARK_OAK_LOG, Material.STRIPPED_DARK_OAK_LOG, Material.SHROOMLIGHT, Material.PINK_STAINED_GLASS);
+            Deco.island(bd, px, y - 1, pz, 1.6, 3, Deco.STONE_ROCK, null, Deco.seed(g) + i);
+        }
         // waiting platform
         for (int x = -5; x <= 5; x++) for (int z = -5; z <= 5; z++) {
             double d = Math.sqrt(x * x + z * z);
@@ -47,6 +54,7 @@ final class SumoMode extends Mode {
         bd.ring(0, waitZ, 4.5, 5.6, y + 1, y + 1, Material.PINK_STAINED_GLASS);
         bd.ring(0, waitZ, 4.5, 5.6, y + 2, y + 4, Material.BARRIER);
         bd.label(0.5, y + 4.2, waitZ + 0.5, Text.PINK + "&lSUMO\n&fWait for your round", 1.4f);
+        Deco.island(bd, 0, y, waitZ, 4.6, 5, Deco.STONE_ROCK, Material.MOSS_BLOCK, Deco.seed(g) + 9);
         spectate = look(0.5, y + 8, -rr - 9, 0.5, y, 0.5);
     }
 

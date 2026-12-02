@@ -51,6 +51,7 @@ async function ended() {
 
 /** Gives a bot a known inventory and spot so we can check it is restored exactly. */
 async function stock(b, item, n, x, z) {
+  con('kill @e[type=minecraft:item]');
   con(`clear ${b.username}`);
   await sleep(300);
   con(`give ${b.username} ${item} ${n}`);

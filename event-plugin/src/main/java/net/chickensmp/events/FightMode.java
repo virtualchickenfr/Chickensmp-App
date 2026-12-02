@@ -69,8 +69,28 @@ final class FightMode extends Mode {
                 for (int h = 1; h <= 3; h++) b.set(px + dx, y + h, pz + dz, h == 3 ? Material.CHISELED_POLISHED_BLACKSTONE : Material.POLISHED_BLACKSTONE);
             }
         }
-        b.underside(y, r + 1.5, Material.DEEPSLATE, Material.COBBLED_DEEPSLATE, Material.BLACKSTONE, Material.DEEPSLATE);
+        // floating island with a rock rim and glowing pylons around the wall
+        Deco.island(b, 0, y, 0, r + 4.5, (int) (r * 0.6) + 5, Deco.DARK_ROCK, Material.POLISHED_BLACKSTONE, Deco.seed(g));
+        for (int i = 0; i < 8; i++) {
+            double ang = i * Math.PI / 4 + Math.PI / 8;
+            int px = (int) Math.round(Math.cos(ang) * (r + 3.2)), pz = (int) Math.round(Math.sin(ang) * (r + 3.2));
+            Material glass = teams ? teamGlass(sectorAt(px, pz)) : Material.ORANGE_STAINED_GLASS;
+            Deco.pylon(b, px, pz, y, y + 6, Material.POLISHED_BLACKSTONE_BRICKS, Material.CHISELED_POLISHED_BLACKSTONE, Material.SHROOMLIGHT, glass);
+        }
         spectate = look(0.5, y + r * 0.7, -r - 1, 0.5, y, 0.5);
+    }
+
+    private int sectorAt(int x, int z) {
+        return sector(x, z);
+    }
+
+    private static Material teamGlass(int t) {
+        return switch (t) {
+            case 0 -> Material.RED_STAINED_GLASS;
+            case 1 -> Material.BLUE_STAINED_GLASS;
+            case 2 -> Material.LIME_STAINED_GLASS;
+            default -> Material.YELLOW_STAINED_GLASS;
+        };
     }
 
     @Override

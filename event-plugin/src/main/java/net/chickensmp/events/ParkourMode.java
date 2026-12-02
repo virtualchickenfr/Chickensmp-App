@@ -43,6 +43,8 @@ final class ParkourMode extends Mode {
         int y0 = 64;
         for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) b.set(x, y0, z, x == 3 ? Material.ORANGE_CONCRETE : Material.LIGHT_GRAY_CONCRETE);
         b.label(0.5, y0 + 3.6, 0.5, Text.GREEN + "&lPARKOUR RACE\n&fRun to the gold finish!", 1.4f);
+        Deco.gate(b, 3, y0, 3, 4, Material.POLISHED_BLACKSTONE_BRICKS, Material.ORANGE_CONCRETE, Material.SHROOMLIGHT);
+        Deco.island(b, 0, y0, 0, 4.6, 6, Deco.STONE_ROCK, Material.MOSS_BLOCK, Deco.seed(g));
         start = at(0.5, y0 + 1, 0.5);
         int cx = 3, cy = y0, cz = 0, cpY = y0;
         int every = 8, section = 0;
@@ -76,6 +78,7 @@ final class ParkourMode extends Mode {
                     checkpointBlocks.put(Build.key(cx + x, cy, cz + z), n);
                 }
                 b.label(cx + 0.5, cy + 2.4, cz + 0.5, Text.GREEN + "&lCHECKPOINT " + n, 1.1f);
+                Deco.island(b, cx, cy, cz, 1.9, 3, Deco.STONE_ROCK, Material.MOSS_BLOCK, Deco.seed(g) + n);
                 checkpoints.add(look(cx + 0.5, cy + 1, cz + 0.5, cx + 10.5, cy + 1, cz + 0.5));
                 cx += 1;
                 cpY = cy;
@@ -89,7 +92,13 @@ final class ParkourMode extends Mode {
             b.set(fx + x, cy, cz + z, Math.abs(x) == 2 || Math.abs(z) == 2 ? Material.GOLD_BLOCK : Material.RAW_GOLD_BLOCK);
             finishBlocks.add(Build.key(fx + x, cy, cz + z));
         }
-        b.label(fx + 0.5, cy + 3, cz + 0.5, Text.YELLOW + "&lFINISH", 1.8f);
+        b.label(fx + 0.5, cy + 6.4, cz + 0.5, Text.YELLOW + "&lFINISH", 1.8f);
+        for (int k = 1; k <= 4; k++) {
+            b.set(fx - 2, cy + k, cz - 2, Material.GOLD_BLOCK);
+            b.set(fx - 2, cy + k, cz + 2, Material.GOLD_BLOCK);
+        }
+        for (int z = -2; z <= 2; z++) b.set(fx - 2, cy + 5, cz + z, z == 0 ? Material.SHROOMLIGHT : Material.YELLOW_CONCRETE);
+        Deco.island(b, fx, cy, cz, 3.2, 5, Deco.STONE_ROCK, Material.MOSS_BLOCK, Deco.seed(g) + 99);
         spectate = look(-6.5, y0 + 10, 0.5, 12.5, y0, 0.5);
     }
 

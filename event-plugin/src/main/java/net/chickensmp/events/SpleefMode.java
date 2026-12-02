@@ -37,6 +37,14 @@ final class SpleefMode extends Mode {
             b.ring(0, 0, r + 0.5, r + 1.6, y + 1, y + 2, Material.LIGHT_BLUE_STAINED_GLASS);
             b.ring(0, 0, r + 0.5, r + 1.6, y + 3, y + 5, Material.BARRIER);
         }
+        // ice pillars holding the floors, each standing on a small ice rock
+        int bottom = layers[layers.length - 1];
+        for (int i = 0; i < 6; i++) {
+            double ang = i * Math.PI / 3 + Math.PI / 6;
+            int px = (int) Math.round(Math.cos(ang) * (r + 3)), pz = (int) Math.round(Math.sin(ang) * (r + 3));
+            Deco.pylon(b, px, pz, bottom - 2, layers[0] + 3, Material.PACKED_ICE, Material.BLUE_ICE, Material.SEA_LANTERN, Material.LIGHT_BLUE_STAINED_GLASS);
+            Deco.island(b, px, bottom - 2, pz, 2.2, 4, Deco.ICE_ROCK, null, Deco.seed(g) + i);
+        }
         spectate = look(0.5, layers[0] + 9, -r - 2, 0.5, layers[0], 0.5);
     }
 
