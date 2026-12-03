@@ -7,6 +7,7 @@
 //      {"write":{"path":"/plugins/x/config.yml","repo":"server-config/x/config.yml"}}   (file from this repo)
 //      {"copy":{"path":"/plugins/x/config.yml","to":"config.yml.bak-2026-12-03"}}      (backup next to it)
 //      {"restart":true}  only if nobody is online (add "force":true to skip the check)
+//      {"log":"/logs/2026-12-03-3.log.gz","grep":"regex"}  download (gunzip) a log, optional filter
 //      {"until":"Done (","timeout":240}  wait for a console line
 import fs from 'node:fs';
 import WebSocket from 'ws';
@@ -98,6 +99,14 @@ try {
     } else if (op.read) {
       const t = await api('/files/contents?file=' + enc(op.read));
       log(`read ${op.read} (${t.length} chars)`);
+      out.push('-----8<-----', t.length > 200000 ? t.slice(-200000) : t, '-----8<-----');
+    } else if (op.log) {
+      const u = JSON.parse(await api('/files/download?file=' + enc(op.log))).attributes.url;
+      let buf = Buffer.from(await (await fetch(u)).arrayBuffer());
+      if (op.log.endsWith('.gz')) buf = (await import('node:zlib')).gunzipSync(buf);
+      let t = buf.toString('utf8');
+      if (op.grep) t = t.split('\n').filter((l) => new RegExp(op.grep, 'i').test(l)).join('\n');
+      log(`log ${op.log} (${t.length} chars${op.grep ? ', grep ' + op.grep : ''})`);
       out.push('-----8<-----', t.length > 200000 ? t.slice(-200000) : t, '-----8<-----');
     } else if (op.pull) {
       await api('/files/pull', { method: 'POST', body: JSON.stringify({ url: op.pull.url, directory: op.pull.dir, filename: op.pull.name, use_header: false, foreground: true }) });
