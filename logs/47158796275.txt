@@ -1,0 +1,3 @@
+run 47158796275 – connection test
+
+[17:08:06] ERROR Secret PANEL_KEY is missing
