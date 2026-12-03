@@ -1,5 +1,5 @@
 name: ChickenSMPAC-plus
-version: 1.6.0
+version: 1.7.0
 main: net.chickensmp.acplus.SusPlugin
 api-version: '1.21'
 author: ChickenSMP
@@ -28,7 +28,14 @@ commands:
     description: Command list filter (players only see commands they can use).
     usage: /cmdfilter reload | dump [group] | test <player>
     permission: chickensmp.acplus.cmdfilter
+  aura:
+    description: Aura cutscene - every player's camera flies around one player.
+    usage: /aura <player> [me] | stop
+    permission: chickensmp.acplus.aura
 permissions:
+  chickensmp.acplus.aura:
+    description: Play the aura cutscene
+    default: op
   chickensmp.acplus.cmdfilter:
     description: Use /cmdfilter
     default: op

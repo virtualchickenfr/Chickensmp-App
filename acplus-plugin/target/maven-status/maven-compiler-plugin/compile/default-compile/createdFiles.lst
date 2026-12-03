@@ -8,6 +8,7 @@ net/chickensmp/acplus/ViewDistance.class
 net/chickensmp/acplus/StaffMode$Saved.class
 net/chickensmp/acplus/SusMenu.class
 net/chickensmp/acplus/VulcanHook.class
+net/chickensmp/acplus/AuraCam.class
 net/chickensmp/acplus/PlayerData.class
 net/chickensmp/acplus/SusPlugin.class
 net/chickensmp/acplus/PlayerData$Flag.class
@@ -17,6 +18,7 @@ net/chickensmp/acplus/JoinMenu.class
 net/chickensmp/acplus/XrayAlerts.class
 net/chickensmp/acplus/StockHolo.class
 net/chickensmp/acplus/BanHammer.class
+net/chickensmp/acplus/AuraCam$Show.class
 net/chickensmp/acplus/BanHammer$Mode.class
 net/chickensmp/acplus/BanHammer$Capture.class
 net/chickensmp/acplus/Arena.class
