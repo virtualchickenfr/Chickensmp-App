@@ -1,0 +1,79 @@
+run 47168530504 – join attempts today
+
+[17:58:58] server state: running, ram 1.8 GB, disk 38.5 GB
+[17:58:59] log /logs/2026-12-03-1.log.gz (849 chars, grep maintenance|lost connection|logged in|UUID of player|disconnect|kick|joined|left the game)
+-----8<-----
+[00:00:37] [User Authenticator #10/INFO]: UUID of player gatonasopro is e976cf0d-94f9-3e23-92dc-f527f59683de
+[00:00:37] [Server thread/INFO]: Disconnecting gatonasopro (/66.229.219.1:54434): ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
+⚠ The server is currently under maintenance!
+[00:00:37] [Server thread/INFO]: gatonasopro (/66.229.219.1:54434) lost connection: ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
+⚠ The server is currently under maintenance!
+[00:00:42] [User Authenticator #10/INFO]: UUID of player gatonasopro is e976cf0d-94f9-3e23-92dc-f527f59683de
+[00:00:42] [Server thread/INFO]: Disconnecting gatonasopro (/66.229.219.1:54435): ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
+⚠ The server is currently under maintenance!
+[00:00:42] [Server thread/INFO]: gatonasopro (/66.229.219.1:54435) lost connection: ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
+⚠ The server is currently under maintenance!
+[00:10:03] [Server thread/INFO]: [Maintenance] Disabling Maintenance v5.1.0
+-----8<-----
+[17:59:01] log /logs/2026-12-03-2.log.gz (2702 chars, grep maintenance|lost connection|logged in|UUID of player|disconnect|kick|joined|left the game)
+-----8<-----
+ - AttributeSwapFixer (1.0), Auction (1.0.22), AxiomPaper (6.0.1+1.21.11), ChickenQuests (1.0.0), ChickenSMPAC (2.1.2), ChickenSMPAC-plus (1.5.0), ChickenSMPAdmin (1.0.0), ChickenSMPAntiLag (1.0.0), ChickenSMPApp (1.3.0), ChickenSMPAuth (1.1.0), ChickenSMPBoards (1.17.0), ChickenSMPChickenRun (1.0.0), ChickenSMPCodes (1.0.0), ChickenSMPDaily (1.0.0), ChickenSMPEnderchest (1.0.0), ChickenSMPKeyAll (1.2.2), ChickenSMPKillEffects (4.4.0), ChickenSMPMoneyBat (1.0.1), ChickenSMPReferral (1.0.0), ChickenSMPRestart (1.0.0), ChickenSMPSign (1.3.0), ChickenSMPSpawn (1.0.0), ChickenSMPStocks (2.7.0), ChickenStore (1.0.0), Chunky (1.4.40), CoinFlip (2.1.0-chickensmp), CookieClicker (1.2.1), Crates (1.0.1), EconomyCore (1.0.9), FakeMaxPlayers (1.0), Geyser-Spigot (2.12.1-SNAPSHOT), GrimAC (2.3.74), LowestPrefix (1.1.0), LuckPerms (5.5.53), Maintenance (5.1.0), ModDetector (1.0.1), Multiverse-Core (5.8.1), Multiverse-Inventories (5.3.6), Multiverse-Portals (5.3.0), Order (1.0.24), PlaceholderAPI (2.12.3), RayGuard (1.4.6), RtpLock (1.0.1), SimpleScore (4.2.0), TAB (6.0.3), Tidal (1.0.1), Vault (1.7.3-b131), ViaBackwards (5.12.2), ViaRewind (4.2.0), ViaVersion (5.12.2), WorldEdit (7.4.3+7515-78babeb), WorldGuard (7.0.17+2370-e42d8bc), floodgate (2.2.5-SNAPSHOT (b141-81b65cc)), mongodb-driver (5.8.0+2026-05-29), packetevents (2.14.0)
+[00:10:22] [Server thread/INFO]: [Maintenance] Loading server plugin Maintenance v5.1.0
+[00:10:32] [Server thread/INFO]: [Maintenance] Enabling Maintenance v5.1.0
+[00:10:43] [Craft Scheduler Thread - 1 - Maintenance/WARN]: [Maintenance] Newest version available: Version 5.1.1, you're on 5.1.0
+[03:27:50] [User Authenticator #0/INFO]: UUID of player nazyapaii is 097d9f81-219b-3606-8787-88f0c74429a3
+[03:27:50] [Server thread/INFO]: [HorriblePlayerLoginEventHack] You have plugins listening to the PlayerLoginEvent, this will cause re-configuration APIs to be unavailable: [LuckPerms, Maintenance, WorldGuard]
+[03:27:50] [Server thread/INFO]: Disconnecting nazyapaii (/188.119.23.53:35198): ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
+⚠ The server is currently under maintenance!
+[03:27:50] [Server thread/INFO]: nazyapaii (/188.119.23.53:35198) lost connection: ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
+⚠ The server is currently under maintenance!
+[11:24:18] [User Authenticator #1/INFO]: UUID of player WarriorChicken1 is 1c8558db-9456-436b-a667-a46d1333b376
+[11:24:18] [Server thread/INFO]: Disconnecting WarriorChicken1 (/212.51.23.219:55352): ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
+⚠ The server is currently under maintenance!
+[11:24:18] [Server thread/INFO]: WarriorChicken1 (/212.51.23.219:55352) lost connection: ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
+⚠ The server is currently under maintenance!
+[12:10:03] [Server thread/INFO]: [Maintenance] Disabling Maintenance v5.1.0
+-----8<-----
+[17:59:01] log /logs/2026-12-03-3.log.gz (3938 chars, grep maintenance|lost connection|logged in|UUID of player|disconnect|kick|joined|left the game)
+-----8<-----
+ - AttributeSwapFixer (1.0), Auction (1.0.22), AxiomPaper (6.0.1+1.21.11), ChickenQuests (1.0.0), ChickenSMPAC (2.1.2), ChickenSMPAC-plus (1.5.0), ChickenSMPAdmin (1.0.0), ChickenSMPAntiLag (1.0.0), ChickenSMPApp (1.3.0), ChickenSMPAuth (1.1.0), ChickenSMPBoards (1.17.0), ChickenSMPChickenRun (1.0.0), ChickenSMPCodes (1.0.0), ChickenSMPDaily (1.0.0), ChickenSMPEnderchest (1.0.0), ChickenSMPKeyAll (1.2.2), ChickenSMPKillEffects (4.4.0), ChickenSMPMoneyBat (1.0.1), ChickenSMPReferral (1.0.0), ChickenSMPRestart (1.0.0), ChickenSMPSign (1.3.0), ChickenSMPSpawn (1.0.0), ChickenSMPStocks (2.7.0), ChickenStore (1.0.0), Chunky (1.4.40), CoinFlip (2.1.0-chickensmp), CookieClicker (1.2.1), Crates (1.0.1), EconomyCore (1.0.9), FakeMaxPlayers (1.0), Geyser-Spigot (2.12.1-SNAPSHOT), GrimAC (2.3.74), LowestPrefix (1.1.0), LuckPerms (5.5.53), Maintenance (5.1.0), ModDetector (1.0.1), Multiverse-Core (5.8.1), Multiverse-Inventories (5.3.6), Multiverse-Portals (5.3.0), Order (1.0.24), PlaceholderAPI (2.12.3), RayGuard (1.4.6), RtpLock (1.0.1), SimpleScore (4.2.0), TAB (6.0.3), Tidal (1.0.1), Vault (1.7.3-b131), ViaBackwards (5.12.2), ViaRewind (4.2.0), ViaVersion (5.12.2), WorldEdit (7.4.3+7515-78babeb), WorldGuard (7.0.17+2370-e42d8bc), floodgate (2.2.5-SNAPSHOT (b141-81b65cc)), mongodb-driver (5.8.0+2026-05-29), packetevents (2.14.0)
+[12:10:19] [Server thread/INFO]: [Maintenance] Loading server plugin Maintenance v5.1.0
+[12:10:27] [Server thread/INFO]: [Maintenance] Enabling Maintenance v5.1.0
+[12:10:36] [Craft Scheduler Thread - 1 - Maintenance/WARN]: [Maintenance] Newest version available: Version 5.1.1, you're on 5.1.0
+[12:27:25] [User Authenticator #0/INFO]: UUID of player Abysalxx is bf4ae787-881f-4b18-9464-7e39877757b2
+[12:27:25] [Server thread/INFO]: [HorriblePlayerLoginEventHack] You have plugins listening to the PlayerLoginEvent, this will cause re-configuration APIs to be unavailable: [LuckPerms, Maintenance, WorldGuard]
+[12:27:25] [Server thread/INFO]: Disconnecting Abysalxx (/159.146.34.143:39804): ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
+⚠ The server is currently under maintenance!
+[12:27:25] [Server thread/INFO]: Abysalxx (/159.146.34.143:39804) lost connection: ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
+⚠ The server is currently under maintenance!
+[12:46:05] [User Authenticator #1/INFO]: UUID of player miracsantos53 is fa85c90e-a36f-4255-8ece-676155719874
+[12:46:05] [Server thread/INFO]: Disconnecting miracsantos53 (/88.230.75.117:60665): ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
+⚠ The server is currently under maintenance!
+[12:46:05] [Server thread/INFO]: miracsantos53 (/88.230.75.117:60665) lost connection: ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
+⚠ The server is currently under maintenance!
+[13:10:59] [Server thread/INFO]: /85.153.224.108:22198 lost connection: Disconnected
+[13:51:11] [User Authenticator #2/INFO]: UUID of player Morvexbu is 277a093c-7b32-40b8-a37b-3ca15725cca8
+[13:51:11] [Server thread/INFO]: Disconnecting Morvexbu (/212.253.27.246:63129): ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
+⚠ The server is currently under maintenance!
+[13:51:11] [Server thread/INFO]: Morvexbu (/212.253.27.246:63129) lost connection: ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
+⚠ The server is currently under maintenance!
+[15:46:56] [User Authenticator #3/INFO]: UUID of player carlinow is a595b3c9-6b60-4fce-8e63-da2a919381ce
+[15:46:56] [Server thread/INFO]: Disconnecting carlinow (/90.153.46.211:63630): ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
+⚠ The server is currently under maintenance!
+[15:46:56] [Server thread/INFO]: carlinow (/90.153.46.211:63630) lost connection: ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
+⚠ The server is currently under maintenance!
+[15:49:28] [User Authenticator #4/INFO]: UUID of player david_beach00 is d2294312-57b5-34ea-9ee1-7b3c648ccbb4
+[15:49:28] [Server thread/INFO]: Disconnecting david_beach00 (/128.127.112.237:33836): ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
+⚠ The server is currently under maintenance!
+[15:49:28] [Server thread/INFO]: david_beach00 (/128.127.112.237:33836) lost connection: ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
+⚠ The server is currently under maintenance!
+[18:15:31] [Server thread/INFO]: [Maintenance] Disabling Maintenance v5.1.0
+-----8<-----
+[17:59:02] log /logs/latest.log (1827 chars, grep maintenance|lost connection|logged in|UUID of player|disconnect|kick|joined|left the game)
+-----8<-----
+ - AttributeSwapFixer (1.0), Auction (1.0.22), AxiomPaper (6.0.1+1.21.11), ChickenQuests (1.0.0), ChickenSMPAC (2.1.2), ChickenSMPAC-plus (1.5.0), ChickenSMPAdmin (1.0.0), ChickenSMPAntiLag (1.0.0), ChickenSMPApp (1.3.0), ChickenSMPAuth (1.1.0), ChickenSMPBoards (1.17.0), ChickenSMPChickenRun (1.0.0), ChickenSMPCodes (1.0.0), ChickenSMPDaily (1.0.0), ChickenSMPEnderchest (1.0.0), ChickenSMPEvents (1.0.0), ChickenSMPKeyAll (1.2.2), ChickenSMPKillEffects (4.4.0), ChickenSMPMoneyBat (1.0.1), ChickenSMPReferral (1.0.0), ChickenSMPRestart (1.0.0), ChickenSMPSign (1.3.0), ChickenSMPSpawn (1.0.0), ChickenSMPStocks (2.7.0), ChickenStore (1.0.0), Chunky (1.4.40), CoinFlip (2.1.0-chickensmp), CookieClicker (1.2.1), Crates (1.0.1), EconomyCore (1.0.9), FakeMaxPlayers (1.0), Geyser-Spigot (2.12.1-SNAPSHOT), GrimAC (2.3.74), LowestPrefix (1.1.0), LuckPerms (5.5.53), Maintenance (5.1.0), ModDetector (1.0.1), Multiverse-Core (5.8.1), Multiverse-Inventories (5.3.6), Multiverse-Portals (5.3.0), Order (1.0.24), PlaceholderAPI (2.12.3), RayGuard (1.4.6), RtpLock (1.0.1), SimpleScore (4.2.0), TAB (6.0.3), Tidal (1.0.1), Vault (1.7.3-b131), ViaBackwards (5.12.2), ViaRewind (4.2.0), ViaVersion (5.12.2), WorldEdit (7.4.3+7515-78babeb), WorldGuard (7.0.17+2370-e42d8bc), floodgate (2.2.5-SNAPSHOT (b141-81b65cc)), mongodb-driver (5.8.0+2026-05-29), packetevents (2.14.0)
+[18:15:51] [Server thread/INFO]: [Maintenance] Loading server plugin Maintenance v5.1.0
+[18:16:00] [Server thread/INFO]: [Maintenance] Enabling Maintenance v5.1.0
+[18:16:09] [Craft Scheduler Thread - 1 - Maintenance/WARN]: [Maintenance] Newest version available: Version 5.1.1, you're on 5.1.0
+[18:16:14] [Server thread/INFO]:  FakeMaxPlayers, floodgate, Geyser-Spigot, GrimAC, LowestPrefix, LuckPerms, Maintenance, ModDetector, mongodb-driver, Multiverse-Core
+-----8<-----
