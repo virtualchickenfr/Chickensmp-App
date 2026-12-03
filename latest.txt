@@ -1,79 +1,418 @@
-run 47168530504 – join attempts today
+run 47184941386 – join attempts past days
 
-[17:58:58] server state: running, ram 1.8 GB, disk 38.5 GB
-[17:58:59] log /logs/2026-12-03-1.log.gz (849 chars, grep maintenance|lost connection|logged in|UUID of player|disconnect|kick|joined|left the game)
+[19:26:20] server state: running, ram 2.0 GB, disk 38.5 GB
+[19:26:20] ls /logs
+             410  2026-09-29T14:24  2026-09-29-1.log.gz
+            2249  2026-09-29T14:55  2026-09-29-10.log.gz
+            3208  2026-09-29T14:56  2026-09-29-11.log.gz
+            2378  2026-09-29T14:57  2026-09-29-12.log.gz
+            3106  2026-09-29T15:03  2026-09-29-13.log.gz
+            4015  2026-09-29T15:04  2026-09-29-14.log.gz
+            4092  2026-09-29T15:09  2026-09-29-15.log.gz
+            3157  2026-09-29T15:13  2026-09-29-16.log.gz
+            2915  2026-09-29T15:14  2026-09-29-17.log.gz
+            2963  2026-09-29T15:16  2026-09-29-18.log.gz
+            5220  2026-09-29T19:51  2026-09-29-19.log.gz
+            1768  2026-09-29T14:27  2026-09-29-2.log.gz
+          421139  2026-09-29T22:00  2026-09-29-20.log.gz
+            7252  2026-09-29T22:08  2026-09-29-21.log.gz
+            7396  2026-09-29T22:27  2026-09-29-22.log.gz
+            6798  2026-09-29T22:29  2026-09-29-23.log.gz
+            6821  2026-09-29T22:31  2026-09-29-24.log.gz
+            6807  2026-09-29T22:32  2026-09-29-25.log.gz
+            6771  2026-09-29T22:33  2026-09-29-26.log.gz
+            6819  2026-09-29T22:36  2026-09-29-27.log.gz
+            6864  2026-09-29T22:38  2026-09-29-28.log.gz
+            6795  2026-09-29T22:40  2026-09-29-29.log.gz
+            1804  2026-09-29T14:29  2026-09-29-3.log.gz
+           10116  2026-09-29T23:54  2026-09-29-30.log.gz
+            7014  2026-09-30T11:55  2026-09-29-31.log.gz
+            1877  2026-09-29T14:43  2026-09-29-4.log.gz
+            6106  2026-09-29T14:50  2026-09-29-5.log.gz
+            1546  2026-09-29T14:50  2026-09-29-6.log.gz
+            1765  2026-09-29T14:52  2026-09-29-7.log.gz
+            1780  2026-09-29T14:53  2026-09-29-8.log.gz
+            1799  2026-09-29T14:54  2026-09-29-9.log.gz
+            3557  2026-10-01T11:55  2026-09-30-1.log.gz
+            2907  2026-10-02T11:55  2026-10-01-1.log.gz
+            2011  2026-10-02T13:33  2026-10-02-1.log.gz
+            8187  2026-10-02T13:34  2026-10-02-2.log.gz
+           19554  2026-10-02T16:03  2026-10-02-3.log.gz
+            9234  2026-10-02T18:58  2026-10-02-4.log.gz
+           11598  2026-10-02T19:38  2026-10-02-5.log.gz
+            8762  2026-10-03T13:40  2026-10-02-6.log.gz
+            5483  2026-10-03T23:08  2026-10-03-1.log.gz
+            8929  2026-10-04T00:05  2026-10-03-2.log.gz
+            9770  2026-10-04T12:05  2026-10-03-3.log.gz
+            2374  2026-10-04T12:56  2026-10-04-1.log.gz
+           10056  2026-10-04T23:21  2026-10-04-10.log.gz
+            8982  2026-10-05T11:21  2026-10-04-11.log.gz
+            8947  2026-10-04T15:21  2026-10-04-2.log.gz
+            9526  2026-10-04T15:38  2026-10-04-3.log.gz
+            9185  2026-10-04T15:39  2026-10-04-4.log.gz
+           11028  2026-10-04T21:17  2026-10-04-5.log.gz
+            9038  2026-10-04T21:21  2026-10-04-6.log.gz
+           10571  2026-10-04T21:29  2026-10-04-7.log.gz
+            9154  2026-10-04T21:30  2026-10-04-8.log.gz
+           10708  2026-10-04T21:38  2026-10-04-9.log.gz
+            2272  2026-10-05T22:11  2026-10-05-1.log.gz
+            8784  2026-10-06T15:15  2026-10-05-2.log.gz
+            1592  2026-10-06T15:15  2026-10-06-1.log.gz
+            9401  2026-10-06T15:26  2026-10-06-2.log.gz
+            9572  2026-10-06T15:33  2026-10-06-3.log.gz
+            8750  2026-10-07T11:07  2026-10-06-4.log.gz
+            3675  2026-10-08T12:06  2026-10-07-1.log.gz
+             776  2026-10-09T11:04  2026-10-08-1.log.gz
+            7197  2026-10-09T15:39  2026-10-09-1.log.gz
+            9449  2026-10-09T16:48  2026-10-09-10.log.gz
+            9597  2026-10-09T16:50  2026-10-09-11.log.gz
+           10073  2026-10-09T17:04  2026-10-09-12.log.gz
+           10761  2026-10-09T17:40  2026-10-09-13.log.gz
+            9990  2026-10-09T17:47  2026-10-09-14.log.gz
+            9383  2026-10-09T17:51  2026-10-09-15.log.gz
+            8949  2026-10-10T11:30  2026-10-09-16.log.gz
+           13450  2026-10-09T16:30  2026-10-09-2.log.gz
+           10180  2026-10-09T16:31  2026-10-09-3.log.gz
+            9491  2026-10-09T16:32  2026-10-09-4.log.gz
+            9553  2026-10-09T16:33  2026-10-09-5.log.gz
+           11522  2026-10-09T16:37  2026-10-09-6.log.gz
+           10582  2026-10-09T16:42  2026-10-09-7.log.gz
+           11791  2026-10-09T16:46  2026-10-09-8.log.gz
+            9919  2026-10-09T16:47  2026-10-09-9.log.gz
+            2682  2026-10-10T18:01  2026-10-10-1.log.gz
+           11232  2026-10-10T18:24  2026-10-10-2.log.gz
+           15595  2026-10-11T12:03  2026-10-10-3.log.gz
+            2722  2026-10-12T12:04  2026-10-11-1.log.gz
+            1675  2026-10-13T11:02  2026-10-12-1.log.gz
+             850  2026-10-14T11:46  2026-10-13-1.log.gz
+             806  2026-10-15T12:24  2026-10-14-1.log.gz
+            1204  2026-10-16T11:28  2026-10-15-1.log.gz
+            1303  2026-10-17T12:12  2026-10-16-1.log.gz
+            2834  2026-10-18T11:10  2026-10-17-1.log.gz
+            1970  2026-10-19T11:54  2026-10-18-1.log.gz
+            2187  2026-10-20T12:25  2026-10-19-1.log.gz
+            2715  2026-10-20T21:46  2026-10-20-1.log.gz
+           10729  2026-10-20T22:11  2026-10-20-2.log.gz
+            9459  2026-10-21T11:48  2026-10-20-3.log.gz
+            5087  2026-10-22T06:27  2026-10-21-1.log.gz
+           10725  2026-10-22T06:45  2026-10-21-2.log.gz
+           10277  2026-10-22T06:57  2026-10-21-3.log.gz
+           10743  2026-10-22T07:05  2026-10-21-4.log.gz
+           11173  2026-10-22T11:00  2026-10-21-5.log.gz
+            5004  2026-10-22T19:35  2026-10-22-1.log.gz
+           11282  2026-10-22T19:47  2026-10-22-2.log.gz
+           12807  2026-10-22T19:54  2026-10-22-3.log.gz
+           19770  2026-10-23T10:23  2026-10-22-4.log.gz
+           11495  2026-10-23T11:01  2026-10-22-5.log.gz
+            2904  2026-10-23T11:40  2026-10-23-1.log.gz
+           14600  2026-10-23T15:05  2026-10-23-10.log.gz
+           14288  2026-10-23T15:10  2026-10-23-11.log.gz
+           14153  2026-10-23T15:49  2026-10-23-12.log.gz
+           17472  2026-10-24T00:10  2026-10-23-13.log.gz
+           11995  2026-10-24T12:00  2026-10-23-14.log.gz
+           13010  2026-10-23T11:49  2026-10-23-2.log.gz
+           12893  2026-10-23T11:50  2026-10-23-3.log.gz
+           14337  2026-10-23T12:10  2026-10-23-4.log.gz
+           13707  2026-10-23T13:09  2026-10-23-5.log.gz
+           13391  2026-10-23T13:11  2026-10-23-6.log.gz
+           13092  2026-10-23T13:12  2026-10-23-7.log.gz
+           17967  2026-10-23T14:52  2026-10-23-8.log.gz
+           13251  2026-10-23T14:58  2026-10-23-9.log.gz
+            2120  2026-10-24T12:10  2026-10-24-1.log.gz
+           15149  2026-10-24T17:56  2026-10-24-2.log.gz
+           13908  2026-10-24T17:57  2026-10-24-3.log.gz
+           19637  2026-10-24T19:23  2026-10-24-4.log.gz
+           15162  2026-10-24T19:36  2026-10-24-5.log.gz
+           14183  2026-10-24T20:59  2026-10-24-6.log.gz
+           13925  2026-10-24T21:01  2026-10-24-7.log.gz
+           13435  2026-10-25T00:10  2026-10-24-8.log.gz
+           12847  2026-10-25T10:47  2026-10-24-9.log.gz
+            2449  2026-10-25T12:10  2026-10-25-1.log.gz
+           14005  2026-10-25T22:08  2026-10-25-10.log.gz
+           15035  2026-10-25T22:12  2026-10-25-11.log.gz
+           14983  2026-10-25T22:16  2026-10-25-12.log.gz
+           25197  2026-10-25T22:22  2026-10-25-13.log.gz
+           18026  2026-10-26T00:10  2026-10-25-14.log.gz
+           12083  2026-10-26T12:00  2026-10-25-15.log.gz
+           14416  2026-10-25T18:04  2026-10-25-2.log.gz
+           14444  2026-10-25T18:07  2026-10-25-3.log.gz
+           13927  2026-10-25T18:14  2026-10-25-4.log.gz
+           14332  2026-10-25T20:51  2026-10-25-5.log.gz
+           16187  2026-10-25T21:36  2026-10-25-6.log.gz
+           15245  2026-10-25T21:55  2026-10-25-7.log.gz
+           13632  2026-10-25T21:56  2026-10-25-8.log.gz
+           13850  2026-10-25T21:58  2026-10-25-9.log.gz
+            2156  2026-10-26T12:10  2026-10-26-1.log.gz
+           14744  2026-10-26T13:27  2026-10-26-2.log.gz
+           23394  2026-10-27T00:10  2026-10-26-3.log.gz
+           12098  2026-10-27T12:00  2026-10-26-4.log.gz
+            2158  2026-10-27T12:10  2026-10-27-1.log.gz
+           14412  2026-10-27T20:31  2026-10-27-2.log.gz
+           13874  2026-10-27T20:33  2026-10-27-3.log.gz
+           15026  2026-10-28T00:10  2026-10-27-4.log.gz
+           12821  2026-10-28T12:00  2026-10-27-5.log.gz
+            2168  2026-10-28T12:10  2026-10-28-1.log.gz
+           14232  2026-10-29T00:10  2026-10-28-2.log.gz
+           12171  2026-10-29T12:00  2026-10-28-3.log.gz
+            2119  2026-10-29T12:10  2026-10-29-1.log.gz
+           14300  2026-10-30T00:10  2026-10-29-2.log.gz
+           13546  2026-10-30T00:18  2026-10-29-3.log.gz
+           13989  2026-10-30T00:29  2026-10-29-4.log.gz
+           13933  2026-10-30T00:37  2026-10-29-5.log.gz
+           12769  2026-10-30T11:40  2026-10-29-6.log.gz
+            2775  2026-10-30T12:10  2026-10-30-1.log.gz
+           16652  2026-10-30T18:28  2026-10-30-10.log.gz
+           14962  2026-10-30T19:15  2026-10-30-11.log.gz
+           14205  2026-10-30T20:42  2026-10-30-12.log.gz
+           14179  2026-10-30T21:01  2026-10-30-13.log.gz
+           14128  2026-10-30T21:08  2026-10-30-14.log.gz
+           14066  2026-10-30T21:19  2026-10-30-15.log.gz
+           14229  2026-10-30T21:52  2026-10-30-16.log.gz
+           14123  2026-10-30T22:02  2026-10-30-17.log.gz
+           14918  2026-10-30T23:10  2026-10-30-18.log.gz
+           16829  2026-10-30T23:26  2026-10-30-19.log.gz
+           15804  2026-10-30T16:40  2026-10-30-2.log.gz
+           16529  2026-10-30T23:41  2026-10-30-20.log.gz
+           14197  2026-10-30T23:49  2026-10-30-21.log.gz
+           14307  2026-10-30T23:57  2026-10-30-22.log.gz
+           14434  2026-10-31T00:03  2026-10-30-23.log.gz
+           15758  2026-10-31T00:17  2026-10-30-24.log.gz
+           14527  2026-10-31T00:37  2026-10-30-25.log.gz
+           13855  2026-10-31T00:42  2026-10-30-26.log.gz
+           13719  2026-10-31T00:46  2026-10-30-27.log.gz
+           13941  2026-10-31T00:59  2026-10-30-28.log.gz
+           13980  2026-10-31T01:07  2026-10-30-29.log.gz
+           16488  2026-10-30T16:53  2026-10-30-3.log.gz
+           20423  2026-10-31T02:55  2026-10-30-30.log.gz
+           14438  2026-10-31T03:01  2026-10-30-31.log.gz
+           14627  2026-10-31T04:34  2026-10-30-32.log.gz
+           14890  2026-10-31T04:50  2026-10-30-33.log.gz
+           12751  2026-10-31T10:20  2026-10-30-34.log.gz
+           14482  2026-10-30T17:02  2026-10-30-4.log.gz
+           14585  2026-10-30T17:10  2026-10-30-5.log.gz
+           14796  2026-10-30T17:21  2026-10-30-6.log.gz
+           14837  2026-10-30T17:29  2026-10-30-7.log.gz
+           14708  2026-10-30T17:32  2026-10-30-8.log.gz
+           15237  2026-10-30T17:51  2026-10-30-9.log.gz
+            2932  2026-10-31T12:10  2026-10-31-1.log.gz
+           18135  2026-11-01T00:10  2026-10-31-2.log.gz
+           12947  2026-11-01T10:01  2026-10-31-3.log.gz
+            2578  2026-11-01T12:10  2026-11-01-1.log.gz
+           18749  2026-11-02T00:10  2026-11-01-2.log.gz
+           12595  2026-11-02T11:18  2026-11-01-3.log.gz
+            2485  2026-11-02T12:10  2026-11-02-1.log.gz
+           18818  2026-11-03T00:10  2026-11-02-2.log.gz
+           14613  2026-11-03T12:00  2026-11-02-3.log.gz
+            2250  2026-11-03T12:10  2026-11-03-1.log.gz
+           14462  2026-11-03T13:52  2026-11-03-2.log.gz
+           15390  2026-11-03T16:33  2026-11-03-3.log.gz
+           16268  2026-11-04T00:10  2026-11-03-4.log.gz
+           12314  2026-11-04T12:00  2026-11-03-5.log.gz
+            2212  2026-11-04T12:10  2026-11-04-1.log.gz
+           15858  2026-11-05T00:10  2026-11-04-2.log.gz
+           12321  2026-11-05T12:00  2026-11-04-3.log.gz
+            2206  2026-11-05T12:10  2026-11-05-1.log.gz
+           14931  2026-11-06T00:10  2026-11-05-2.log.gz
+           12437  2026-11-06T12:00  2026-11-05-3.log.gz
+            2196  2026-11-06T12:10  2026-11-06-1.log.gz
+           15131  2026-11-07T00:10  2026-11-06-2.log.gz
+           12896  2026-11-07T11:52  2026-11-06-3.log.gz
+            2399  2026-11-07T12:10  2026-11-07-1.log.gz
+           16257  2026-11-08T00:10  2026-11-07-2.log.gz
+           13546  2026-11-08T04:00  2026-11-07-3.log.gz
+           13073  2026-11-08T11:13  2026-11-07-4.log.gz
+            2694  2026-11-08T12:10  2026-11-08-1.log.gz
+           16447  2026-11-09T00:10  2026-11-08-2.log.gz
+           12908  2026-11-09T12:00  2026-11-08-3.log.gz
+            2224  2026-11-09T12:10  2026-11-09-1.log.gz
+           14997  2026-11-10T00:10  2026-11-09-2.log.gz
+           12111  2026-11-10T12:00  2026-11-09-3.log.gz
+            2223  2026-11-10T12:10  2026-11-10-1.log.gz
+           14844  2026-11-11T00:10  2026-11-10-2.log.gz
+           12608  2026-11-11T12:00  2026-11-10-3.log.gz
+            2219  2026-11-11T12:10  2026-11-11-1.log.gz
+           18413  2026-11-12T00:10  2026-11-11-2.log.gz
+           15828  2026-11-12T11:00  2026-11-11-3.log.gz
+            2732  2026-11-12T12:10  2026-11-12-1.log.gz
+           17101  2026-11-12T14:55  2026-11-12-2.log.gz
+           15537  2026-11-12T15:06  2026-11-12-3.log.gz
+           15401  2026-11-12T15:42  2026-11-12-4.log.gz
+           19824  2026-11-13T00:10  2026-11-12-5.log.gz
+           12981  2026-11-13T12:00  2026-11-12-6.log.gz
+            2224  2026-11-13T12:10  2026-11-13-1.log.gz
+           13797  2026-11-13T18:57  2026-11-13-10.log.gz
+           13045  2026-11-13T18:58  2026-11-13-11.log.gz
+           13043  2026-11-13T19:00  2026-11-13-12.log.gz
+           13515  2026-11-13T19:04  2026-11-13-13.log.gz
+           14160  2026-11-13T19:07  2026-11-13-14.log.gz
+           22448  2026-11-14T00:00  2026-11-13-15.log.gz
+           16429  2026-11-13T16:11  2026-11-13-2.log.gz
+           12602  2026-11-13T16:19  2026-11-13-3.log.gz
+           11791  2026-11-13T16:21  2026-11-13-4.log.gz
+           13023  2026-11-13T17:36  2026-11-13-5.log.gz
+           12466  2026-11-13T17:38  2026-11-13-6.log.gz
+           13305  2026-11-13T17:46  2026-11-13-7.log.gz
+           13693  2026-11-13T17:55  2026-11-13-8.log.gz
+           14022  2026-11-13T18:13  2026-11-13-9.log.gz
+            2470  2026-11-14T00:10  2026-11-14-1.log.gz
+           16998  2026-11-14T12:10  2026-11-14-2.log.gz
+           20507  2026-11-14T18:55  2026-11-14-3.log.gz
+           15771  2026-11-14T19:06  2026-11-14-4.log.gz
+           15324  2026-11-15T00:00  2026-11-14-5.log.gz
+            2438  2026-11-15T00:10  2026-11-15-1.log.gz
+           15560  2026-11-15T10:10  2026-11-15-2.log.gz
+           16813  2026-11-15T12:10  2026-11-15-3.log.gz
+           18709  2026-11-16T00:00  2026-11-15-4.log.gz
+            2281  2026-11-16T00:10  2026-11-16-1.log.gz
+           16065  2026-11-16T12:10  2026-11-16-2.log.gz
+           14397  2026-11-17T00:00  2026-11-16-3.log.gz
+            2269  2026-11-17T00:10  2026-11-17-1.log.gz
+           15300  2026-11-17T12:10  2026-11-17-2.log.gz
+           15546  2026-11-17T13:45  2026-11-17-3.log.gz
+           14252  2026-11-17T13:51  2026-11-17-4.log.gz
+           16905  2026-11-17T16:28  2026-11-17-5.log.gz
+           14009  2026-11-18T00:00  2026-11-17-6.log.gz
+            2309  2026-11-18T00:10  2026-11-18-1.log.gz
+           15465  2026-11-18T12:10  2026-11-18-2.log.gz
+           22000  2026-11-18T17:13  2026-11-18-3.log.gz
+           15558  2026-11-19T00:00  2026-11-18-4.log.gz
+            2292  2026-11-19T00:10  2026-11-19-1.log.gz
+           15252  2026-11-19T12:10  2026-11-19-2.log.gz
+          332428  2026-11-20T00:00  2026-11-19-3.log.gz
+            2327  2026-11-20T00:10  2026-11-20-1.log.gz
+           15734  2026-11-20T12:10  2026-11-20-2.log.gz
+          913617  2026-11-21T00:00  2026-11-20-3.log.gz
+           30888  2026-11-21T00:10  2026-11-21-1.log.gz
+         1737689  2026-11-21T12:10  2026-11-21-2.log.gz
+           14046  2026-11-22T00:00  2026-11-21-3.log.gz
+            2552  2026-11-22T00:10  2026-11-22-1.log.gz
+           15358  2026-11-22T19:36  2026-11-22-10.log.gz
+           15746  2026-11-22T19:53  2026-11-22-11.log.gz
+           16515  2026-11-22T20:01  2026-11-22-12.log.gz
+           16681  2026-11-22T20:09  2026-11-22-13.log.gz
+           16077  2026-11-22T20:22  2026-11-22-14.log.gz
+           16157  2026-11-22T20:29  2026-11-22-15.log.gz
+           15547  2026-11-22T20:34  2026-11-22-16.log.gz
+           15450  2026-11-22T20:41  2026-11-22-17.log.gz
+           17021  2026-11-22T20:50  2026-11-22-18.log.gz
+           15990  2026-11-22T20:57  2026-11-22-19.log.gz
+           15514  2026-11-22T12:10  2026-11-22-2.log.gz
+           15638  2026-11-22T21:13  2026-11-22-20.log.gz
+           13888  2026-11-23T00:00  2026-11-22-21.log.gz
+           15235  2026-11-22T15:03  2026-11-22-3.log.gz
+           14793  2026-11-22T15:32  2026-11-22-4.log.gz
+           14760  2026-11-22T15:52  2026-11-22-5.log.gz
+           18616  2026-11-22T16:17  2026-11-22-6.log.gz
+           22145  2026-11-22T19:13  2026-11-22-7.log.gz
+           16786  2026-11-22T19:14  2026-11-22-8.log.gz
+           15128  2026-11-22T19:32  2026-11-22-9.log.gz
+            2450  2026-11-23T00:10  2026-11-23-1.log.gz
+           13675  2026-11-23T12:18  2026-11-23-10.log.gz
+           25106  2026-11-24T00:00  2026-11-23-11.log.gz
+           15851  2026-11-23T11:19  2026-11-23-2.log.gz
+           13299  2026-11-23T11:29  2026-11-23-3.log.gz
+           13411  2026-11-23T11:42  2026-11-23-4.log.gz
+           13420  2026-11-23T11:48  2026-11-23-5.log.gz
+           13350  2026-11-23T11:54  2026-11-23-6.log.gz
+           13713  2026-11-23T11:58  2026-11-23-7.log.gz
+           13602  2026-11-23T12:06  2026-11-23-8.log.gz
+           13372  2026-11-23T12:10  2026-11-23-9.log.gz
+            2507  2026-11-24T00:10  2026-11-24-1.log.gz
+           15589  2026-11-24T12:10  2026-11-24-2.log.gz
+           19582  2026-11-24T17:25  2026-11-24-3.log.gz
+           16670  2026-11-24T17:50  2026-11-24-4.log.gz
+           16081  2026-11-24T19:19  2026-11-24-5.log.gz
+           18651  2026-11-24T19:46  2026-11-24-6.log.gz
+           15855  2026-11-25T00:00  2026-11-24-7.log.gz
+            2321  2026-11-25T00:10  2026-11-25-1.log.gz
+           16200  2026-11-25T12:10  2026-11-25-2.log.gz
+           15458  2026-11-25T14:56  2026-11-25-3.log.gz
+           13371  2026-11-25T14:58  2026-11-25-4.log.gz
+           15539  2026-11-25T16:57  2026-11-25-5.log.gz
+           13266  2026-11-25T17:04  2026-11-25-6.log.gz
+           15313  2026-11-25T20:09  2026-11-25-7.log.gz
+           14333  2026-11-25T20:32  2026-11-25-8.log.gz
+           13817  2026-11-26T00:00  2026-11-25-9.log.gz
+            2330  2026-11-26T00:10  2026-11-26-1.log.gz
+           14167  2026-11-26T13:00  2026-11-26-10.log.gz
+           21221  2026-11-26T13:15  2026-11-26-11.log.gz
+           14993  2026-11-26T14:09  2026-11-26-12.log.gz
+           13724  2026-11-26T14:18  2026-11-26-13.log.gz
+           15579  2026-11-26T16:21  2026-11-26-14.log.gz
+           12778  2026-11-26T16:28  2026-11-26-15.log.gz
+           17404  2026-11-26T17:17  2026-11-26-16.log.gz
+           13760  2026-11-27T00:00  2026-11-26-17.log.gz
+           13652  2026-11-26T09:42  2026-11-26-2.log.gz
+           12908  2026-11-26T09:45  2026-11-26-3.log.gz
+           13367  2026-11-26T10:02  2026-11-26-4.log.gz
+           12980  2026-11-26T10:21  2026-11-26-5.log.gz
+           13248  2026-11-26T10:57  2026-11-26-6.log.gz
+           13736  2026-11-26T11:52  2026-11-26-7.log.gz
+           13719  2026-11-26T12:10  2026-11-26-8.log.gz
+           13263  2026-11-26T12:40  2026-11-26-9.log.gz
+            2400  2026-11-27T00:10  2026-11-27-1.log.gz
+           14435  2026-11-27T12:10  2026-11-27-2.log.gz
+           16062  2026-11-28T00:00  2026-11-27-3.log.gz
+            2389  2026-11-28T00:10  2026-11-28-1.log.gz
+           15830  2026-11-28T12:10  2026-11-28-2.log.gz
+           14255  2026-11-29T00:00  2026-11-28-3.log.gz
+            2444  2026-11-29T00:10  2026-11-29-1.log.gz
+           15212  2026-11-29T12:10  2026-11-29-2.log.gz
+           14081  2026-11-30T00:00  2026-11-29-3.log.gz
+            2389  2026-11-30T00:10  2026-11-30-1.log.gz
+           15756  2026-11-30T12:10  2026-11-30-2.log.gz
+           15309  2026-12-01T00:00  2026-11-30-3.log.gz
+            2391  2026-12-01T00:10  2026-12-01-1.log.gz
+           14581  2026-12-01T12:10  2026-12-01-2.log.gz
+           15971  2026-12-01T19:13  2026-12-01-3.log.gz
+           20561  2026-12-01T21:16  2026-12-01-4.log.gz
+           19223  2026-12-01T22:26  2026-12-01-5.log.gz
+           15508  2026-12-01T23:06  2026-12-01-6.log.gz
+           12927  2026-12-01T23:16  2026-12-01-7.log.gz
+           11944  2026-12-02T00:00  2026-12-01-8.log.gz
+            2948  2026-12-02T00:10  2026-12-02-1.log.gz
+           15019  2026-12-02T12:10  2026-12-02-2.log.gz
+           13966  2026-12-03T00:00  2026-12-02-3.log.gz
+            2848  2026-12-03T00:10  2026-12-03-1.log.gz
+           15570  2026-12-03T12:10  2026-12-03-2.log.gz
+           14233  2026-12-03T18:15  2026-12-03-3.log.gz
+           72062  2026-12-03T20:25  latest.log
+[19:26:20] log /logs/2026-12-01-8.log.gz (254 chars, grep UUID of player|Disconnecting .*maintenance|logged in with entity)
 -----8<-----
-[00:00:37] [User Authenticator #10/INFO]: UUID of player gatonasopro is e976cf0d-94f9-3e23-92dc-f527f59683de
-[00:00:37] [Server thread/INFO]: Disconnecting gatonasopro (/66.229.219.1:54434): ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
-⚠ The server is currently under maintenance!
-[00:00:37] [Server thread/INFO]: gatonasopro (/66.229.219.1:54434) lost connection: ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
-⚠ The server is currently under maintenance!
-[00:00:42] [User Authenticator #10/INFO]: UUID of player gatonasopro is e976cf0d-94f9-3e23-92dc-f527f59683de
-[00:00:42] [Server thread/INFO]: Disconnecting gatonasopro (/66.229.219.1:54435): ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
-⚠ The server is currently under maintenance!
-[00:00:42] [Server thread/INFO]: gatonasopro (/66.229.219.1:54435) lost connection: ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
-⚠ The server is currently under maintenance!
-[00:10:03] [Server thread/INFO]: [Maintenance] Disabling Maintenance v5.1.0
+[23:26:21] [User Authenticator #0/INFO]: UUID of player Fuzed_d is 8aae6529-3b81-4583-b85a-dc5da92c6ddd
+[23:26:27] [Server thread/INFO]: Fuzed_d[/91.42.230.112:58495] logged in with entity id 61 at ([Spawn1]-188.53005946862945, -52.0, 423.30358152749073)
 -----8<-----
-[17:59:01] log /logs/2026-12-03-2.log.gz (2702 chars, grep maintenance|lost connection|logged in|UUID of player|disconnect|kick|joined|left the game)
+[19:26:21] log /logs/2026-12-02-1.log.gz (255 chars, grep UUID of player|Disconnecting .*maintenance|logged in with entity)
 -----8<-----
- - AttributeSwapFixer (1.0), Auction (1.0.22), AxiomPaper (6.0.1+1.21.11), ChickenQuests (1.0.0), ChickenSMPAC (2.1.2), ChickenSMPAC-plus (1.5.0), ChickenSMPAdmin (1.0.0), ChickenSMPAntiLag (1.0.0), ChickenSMPApp (1.3.0), ChickenSMPAuth (1.1.0), ChickenSMPBoards (1.17.0), ChickenSMPChickenRun (1.0.0), ChickenSMPCodes (1.0.0), ChickenSMPDaily (1.0.0), ChickenSMPEnderchest (1.0.0), ChickenSMPKeyAll (1.2.2), ChickenSMPKillEffects (4.4.0), ChickenSMPMoneyBat (1.0.1), ChickenSMPReferral (1.0.0), ChickenSMPRestart (1.0.0), ChickenSMPSign (1.3.0), ChickenSMPSpawn (1.0.0), ChickenSMPStocks (2.7.0), ChickenStore (1.0.0), Chunky (1.4.40), CoinFlip (2.1.0-chickensmp), CookieClicker (1.2.1), Crates (1.0.1), EconomyCore (1.0.9), FakeMaxPlayers (1.0), Geyser-Spigot (2.12.1-SNAPSHOT), GrimAC (2.3.74), LowestPrefix (1.1.0), LuckPerms (5.5.53), Maintenance (5.1.0), ModDetector (1.0.1), Multiverse-Core (5.8.1), Multiverse-Inventories (5.3.6), Multiverse-Portals (5.3.0), Order (1.0.24), PlaceholderAPI (2.12.3), RayGuard (1.4.6), RtpLock (1.0.1), SimpleScore (4.2.0), TAB (6.0.3), Tidal (1.0.1), Vault (1.7.3-b131), ViaBackwards (5.12.2), ViaRewind (4.2.0), ViaVersion (5.12.2), WorldEdit (7.4.3+7515-78babeb), WorldGuard (7.0.17+2370-e42d8bc), floodgate (2.2.5-SNAPSHOT (b141-81b65cc)), mongodb-driver (5.8.0+2026-05-29), packetevents (2.14.0)
-[00:10:22] [Server thread/INFO]: [Maintenance] Loading server plugin Maintenance v5.1.0
-[00:10:32] [Server thread/INFO]: [Maintenance] Enabling Maintenance v5.1.0
-[00:10:43] [Craft Scheduler Thread - 1 - Maintenance/WARN]: [Maintenance] Newest version available: Version 5.1.1, you're on 5.1.0
-[03:27:50] [User Authenticator #0/INFO]: UUID of player nazyapaii is 097d9f81-219b-3606-8787-88f0c74429a3
-[03:27:50] [Server thread/INFO]: [HorriblePlayerLoginEventHack] You have plugins listening to the PlayerLoginEvent, this will cause re-configuration APIs to be unavailable: [LuckPerms, Maintenance, WorldGuard]
-[03:27:50] [Server thread/INFO]: Disconnecting nazyapaii (/188.119.23.53:35198): ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
-⚠ The server is currently under maintenance!
-[03:27:50] [Server thread/INFO]: nazyapaii (/188.119.23.53:35198) lost connection: ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
-⚠ The server is currently under maintenance!
-[11:24:18] [User Authenticator #1/INFO]: UUID of player WarriorChicken1 is 1c8558db-9456-436b-a667-a46d1333b376
-[11:24:18] [Server thread/INFO]: Disconnecting WarriorChicken1 (/212.51.23.219:55352): ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
-⚠ The server is currently under maintenance!
-[11:24:18] [Server thread/INFO]: WarriorChicken1 (/212.51.23.219:55352) lost connection: ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
-⚠ The server is currently under maintenance!
-[12:10:03] [Server thread/INFO]: [Maintenance] Disabling Maintenance v5.1.0
+[00:08:19] [User Authenticator #1/INFO]: UUID of player Fuzed_d is 8aae6529-3b81-4583-b85a-dc5da92c6ddd
+[00:08:21] [Server thread/INFO]: Fuzed_d[/91.42.230.112:56086] logged in with entity id 1521 at ([Spawn1]-195.18911987664615, -47.0, 444.3418651547623)
 -----8<-----
-[17:59:01] log /logs/2026-12-03-3.log.gz (3938 chars, grep maintenance|lost connection|logged in|UUID of player|disconnect|kick|joined|left the game)
+[19:26:21] log /logs/2026-12-02-2.log.gz (568 chars, grep UUID of player|Disconnecting .*maintenance|logged in with entity)
 -----8<-----
- - AttributeSwapFixer (1.0), Auction (1.0.22), AxiomPaper (6.0.1+1.21.11), ChickenQuests (1.0.0), ChickenSMPAC (2.1.2), ChickenSMPAC-plus (1.5.0), ChickenSMPAdmin (1.0.0), ChickenSMPAntiLag (1.0.0), ChickenSMPApp (1.3.0), ChickenSMPAuth (1.1.0), ChickenSMPBoards (1.17.0), ChickenSMPChickenRun (1.0.0), ChickenSMPCodes (1.0.0), ChickenSMPDaily (1.0.0), ChickenSMPEnderchest (1.0.0), ChickenSMPKeyAll (1.2.2), ChickenSMPKillEffects (4.4.0), ChickenSMPMoneyBat (1.0.1), ChickenSMPReferral (1.0.0), ChickenSMPRestart (1.0.0), ChickenSMPSign (1.3.0), ChickenSMPSpawn (1.0.0), ChickenSMPStocks (2.7.0), ChickenStore (1.0.0), Chunky (1.4.40), CoinFlip (2.1.0-chickensmp), CookieClicker (1.2.1), Crates (1.0.1), EconomyCore (1.0.9), FakeMaxPlayers (1.0), Geyser-Spigot (2.12.1-SNAPSHOT), GrimAC (2.3.74), LowestPrefix (1.1.0), LuckPerms (5.5.53), Maintenance (5.1.0), ModDetector (1.0.1), Multiverse-Core (5.8.1), Multiverse-Inventories (5.3.6), Multiverse-Portals (5.3.0), Order (1.0.24), PlaceholderAPI (2.12.3), RayGuard (1.4.6), RtpLock (1.0.1), SimpleScore (4.2.0), TAB (6.0.3), Tidal (1.0.1), Vault (1.7.3-b131), ViaBackwards (5.12.2), ViaRewind (4.2.0), ViaVersion (5.12.2), WorldEdit (7.4.3+7515-78babeb), WorldGuard (7.0.17+2370-e42d8bc), floodgate (2.2.5-SNAPSHOT (b141-81b65cc)), mongodb-driver (5.8.0+2026-05-29), packetevents (2.14.0)
-[12:10:19] [Server thread/INFO]: [Maintenance] Loading server plugin Maintenance v5.1.0
-[12:10:27] [Server thread/INFO]: [Maintenance] Enabling Maintenance v5.1.0
-[12:10:36] [Craft Scheduler Thread - 1 - Maintenance/WARN]: [Maintenance] Newest version available: Version 5.1.1, you're on 5.1.0
-[12:27:25] [User Authenticator #0/INFO]: UUID of player Abysalxx is bf4ae787-881f-4b18-9464-7e39877757b2
-[12:27:25] [Server thread/INFO]: [HorriblePlayerLoginEventHack] You have plugins listening to the PlayerLoginEvent, this will cause re-configuration APIs to be unavailable: [LuckPerms, Maintenance, WorldGuard]
-[12:27:25] [Server thread/INFO]: Disconnecting Abysalxx (/159.146.34.143:39804): ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
-⚠ The server is currently under maintenance!
-[12:27:25] [Server thread/INFO]: Abysalxx (/159.146.34.143:39804) lost connection: ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
-⚠ The server is currently under maintenance!
-[12:46:05] [User Authenticator #1/INFO]: UUID of player miracsantos53 is fa85c90e-a36f-4255-8ece-676155719874
-[12:46:05] [Server thread/INFO]: Disconnecting miracsantos53 (/88.230.75.117:60665): ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
-⚠ The server is currently under maintenance!
-[12:46:05] [Server thread/INFO]: miracsantos53 (/88.230.75.117:60665) lost connection: ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
-⚠ The server is currently under maintenance!
-[13:10:59] [Server thread/INFO]: /85.153.224.108:22198 lost connection: Disconnected
-[13:51:11] [User Authenticator #2/INFO]: UUID of player Morvexbu is 277a093c-7b32-40b8-a37b-3ca15725cca8
-[13:51:11] [Server thread/INFO]: Disconnecting Morvexbu (/212.253.27.246:63129): ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
-⚠ The server is currently under maintenance!
-[13:51:11] [Server thread/INFO]: Morvexbu (/212.253.27.246:63129) lost connection: ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
-⚠ The server is currently under maintenance!
-[15:46:56] [User Authenticator #3/INFO]: UUID of player carlinow is a595b3c9-6b60-4fce-8e63-da2a919381ce
-[15:46:56] [Server thread/INFO]: Disconnecting carlinow (/90.153.46.211:63630): ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
-⚠ The server is currently under maintenance!
-[15:46:56] [Server thread/INFO]: carlinow (/90.153.46.211:63630) lost connection: ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
-⚠ The server is currently under maintenance!
-[15:49:28] [User Authenticator #4/INFO]: UUID of player david_beach00 is d2294312-57b5-34ea-9ee1-7b3c648ccbb4
-[15:49:28] [Server thread/INFO]: Disconnecting david_beach00 (/128.127.112.237:33836): ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
-⚠ The server is currently under maintenance!
-[15:49:28] [Server thread/INFO]: david_beach00 (/128.127.112.237:33836) lost connection: ᴄʜɪᴄᴋᴇɴꜱᴍᴘ
-⚠ The server is currently under maintenance!
-[18:15:31] [Server thread/INFO]: [Maintenance] Disabling Maintenance v5.1.0
+[00:10:41] [User Authenticator #0/INFO]: UUID of player Fuzed_d is 8aae6529-3b81-4583-b85a-dc5da92c6ddd
+[00:10:45] [Server thread/INFO]: Fuzed_d[/91.42.230.112:56029] logged in with entity id 1 at ([Spawn1]-195.18911987664615, -47.0, 444.3418651547623)
+[01:49:26] [User Authenticator #1/INFO]: UUID of player Sujal1510 is 779947d7-e64d-4d8f-83a7-dcf8b6a8a316
+[11:30:42] [User Authenticator #2/INFO]: UUID of player NateWild is 32791d75-7d3d-49f4-9a70-7ca705d98970
+[11:30:57] [User Authenticator #2/INFO]: UUID of player NateWild is 32791d75-7d3d-49f4-9a70-7ca705d98970
 -----8<-----
-[17:59:02] log /logs/latest.log (1827 chars, grep maintenance|lost connection|logged in|UUID of player|disconnect|kick|joined|left the game)
+[19:26:21] log /logs/2026-12-02-3.log.gz (1468 chars, grep UUID of player|Disconnecting .*maintenance|logged in with entity)
 -----8<-----
- - AttributeSwapFixer (1.0), Auction (1.0.22), AxiomPaper (6.0.1+1.21.11), ChickenQuests (1.0.0), ChickenSMPAC (2.1.2), ChickenSMPAC-plus (1.5.0), ChickenSMPAdmin (1.0.0), ChickenSMPAntiLag (1.0.0), ChickenSMPApp (1.3.0), ChickenSMPAuth (1.1.0), ChickenSMPBoards (1.17.0), ChickenSMPChickenRun (1.0.0), ChickenSMPCodes (1.0.0), ChickenSMPDaily (1.0.0), ChickenSMPEnderchest (1.0.0), ChickenSMPEvents (1.0.0), ChickenSMPKeyAll (1.2.2), ChickenSMPKillEffects (4.4.0), ChickenSMPMoneyBat (1.0.1), ChickenSMPReferral (1.0.0), ChickenSMPRestart (1.0.0), ChickenSMPSign (1.3.0), ChickenSMPSpawn (1.0.0), ChickenSMPStocks (2.7.0), ChickenStore (1.0.0), Chunky (1.4.40), CoinFlip (2.1.0-chickensmp), CookieClicker (1.2.1), Crates (1.0.1), EconomyCore (1.0.9), FakeMaxPlayers (1.0), Geyser-Spigot (2.12.1-SNAPSHOT), GrimAC (2.3.74), LowestPrefix (1.1.0), LuckPerms (5.5.53), Maintenance (5.1.0), ModDetector (1.0.1), Multiverse-Core (5.8.1), Multiverse-Inventories (5.3.6), Multiverse-Portals (5.3.0), Order (1.0.24), PlaceholderAPI (2.12.3), RayGuard (1.4.6), RtpLock (1.0.1), SimpleScore (4.2.0), TAB (6.0.3), Tidal (1.0.1), Vault (1.7.3-b131), ViaBackwards (5.12.2), ViaRewind (4.2.0), ViaVersion (5.12.2), WorldEdit (7.4.3+7515-78babeb), WorldGuard (7.0.17+2370-e42d8bc), floodgate (2.2.5-SNAPSHOT (b141-81b65cc)), mongodb-driver (5.8.0+2026-05-29), packetevents (2.14.0)
-[18:15:51] [Server thread/INFO]: [Maintenance] Loading server plugin Maintenance v5.1.0
-[18:16:00] [Server thread/INFO]: [Maintenance] Enabling Maintenance v5.1.0
-[18:16:09] [Craft Scheduler Thread - 1 - Maintenance/WARN]: [Maintenance] Newest version available: Version 5.1.1, you're on 5.1.0
-[18:16:14] [Server thread/INFO]:  FakeMaxPlayers, floodgate, Geyser-Spigot, GrimAC, LowestPrefix, LuckPerms, Maintenance, ModDetector, mongodb-driver, Multiverse-Core
+[13:31:22] [User Authenticator #0/INFO]: UUID of player NateWild is 32791d75-7d3d-49f4-9a70-7ca705d98970
+[14:00:35] [User Authenticator #1/INFO]: UUID of player TRisagi is e23dcc83-25ea-353e-afeb-cd146049265d
+[14:54:46] [User Authenticator #2/INFO]: UUID of player Vexoraxx_ is e14971cd-4550-47a5-86eb-f9a2acc8670e
+[14:54:55] [User Authenticator #2/INFO]: UUID of player Vexoraxx_ is e14971cd-4550-47a5-86eb-f9a2acc8670e
+[15:19:00] [User Authenticator #3/INFO]: UUID of player DavidShikhiyev is 539781c9-6224-3048-afdd-b8a6ffc37748
+[15:53:20] [User Authenticator #4/INFO]: UUID of player nadirefex is e2221418-2d03-3997-b620-1ea9e5776231
+[16:12:24] [User Authenticator #5/INFO]: UUID of player nadirefex is e2221418-2d03-3997-b620-1ea9e5776231
+[16:18:37] [User Authenticator #6/INFO]: UUID of player CARBON2834 is 6a291609-f975-45de-98eb-6c5bc40cf258
+[16:18:44] [Server thread/INFO]: CARBON2834[/2.243.207.238:62495] logged in with entity id 630 at ([afk]-28.99880039477951, -58.0, 17.94287677190799)
+[17:24:50] [User Authenticator #7/INFO]: UUID of player YusufCNLS is 45616535-59d2-398e-8516-d103f7ad3f9e
+[19:31:47] [User Authenticator #8/INFO]: UUID of player yznx__ is 314fb69d-e632-396d-8800-ef3c60476771
+[20:10:28] [User Authenticator #9/INFO]: UUID of player CARBON2834 is 6a291609-f975-45de-98eb-6c5bc40cf258
+[20:10:34] [Server thread/INFO]: CARBON2834[/2.243.207.238:60537] logged in with entity id 1301 at ([afk]-28.82022061100904, -58.5, 14.797273292337092)
+-----8<-----
+[19:26:21] log /logs/latest.log (254 chars, grep UUID of player|Disconnecting .*maintenance|logged in with entity)
+-----8<-----
+[20:22:23] [User Authenticator #0/INFO]: UUID of player Fuzed_d is 8aae6529-3b81-4583-b85a-dc5da92c6ddd
+[20:22:57] [Server thread/INFO]: Fuzed_d[/92.208.21.169:35713] logged in with entity id 292 at ([Spawn1]-195.18911987664615, -47.0, 444.3418651547623)
 -----8<-----
