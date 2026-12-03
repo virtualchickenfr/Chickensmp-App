@@ -1,14 +1,18 @@
-run 47209581903 – AC-plus 1.8.0 cutscenes
+run 47213400218 – read npcs
 
-[21:43:08] server state: running, ram 2.0 GB, disk 38.5 GB
-[21:43:08] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/1e55fa2/ChickenSMPAC-plus.jar -> /plugins/ChickenSMPAC-plus.jar
-[21:43:10] > list
-    list
-    [22:43:09 INFO]: There are 0 of a max of 500 players online: 
-[21:43:11] players: [22:43:10 INFO]: There are 0 of a max of 500 players online: 
-[21:43:11] restart sent
-[21:46:39] not seen within 200s: Timings Reset
-[21:46:44] waited 5s
-[21:46:46] > cutscene
-    cutscene
-    [22:46:45 INFO]: CUTSCENE » /cutscene aura <player> [me] | /cutscene event [text] | /cutscene join [player] | /cutscene stop
+[22:04:24] server state: running, ram 1.8 GB, disk 38.5 GB
+[22:04:25] ls /plugins/FancyNpcs
+    d       4096  2026-11-13T16:09  .data
+    d       4096  2026-12-03T22:43  languages
+    d       4096  2026-12-03T00:10  logs
+    d       4096  2026-11-13T16:09  skins
+            1966  2026-12-03T22:43  config.yml
+            1964  2026-10-31T01:55  config.yml.bak
+             429  2026-12-03T22:43  featureFlags.yml
+           12811  2026-12-03T22:59  npcs.yml
+             786  2026-10-30T18:00  npcs.yml.bak
+            2221  2026-10-31T00:37  npcs.yml.bak2
+            5911  2026-10-31T01:47  npcs.yml.bak3
+            5840  2026-10-31T01:56  npcs.yml.bak4
+               6  2026-10-04T23:21  version.yml
+[22:04:25] ERROR GET /files/list?directory=%2Fplugins%2FFancyNpcs%2Fdata -> 500 {"errors":[{"code":"DaemonConnectionException","status":"500","detail":"There was an error while communicating with the machine running this server. This error has been logged, please try again. (code: 500) (request_id: 7b31c213-2695-4b37-a684-9416d3d63e9f)"}]}
