@@ -1,0 +1,10 @@
+run 47190129746 – install AC-plus 1.6.0 + dump
+
+[19:54:37] server state: running, ram 2.1 GB, disk 38.5 GB
+[19:54:39] > list
+    list
+    [20:54:37 INFO]: There are 1 of a max of 500 players online: Fuzed_d
+[19:54:39] renamed /plugins/ChickenSMPAC-plus.jar -> ChickenSMPAC-plus.jar.bak-2026-12-03
+[19:54:40] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/50b487d/ChickenSMPAC-plus.jar -> /plugins/ChickenSMPAC-plus.jar
+[19:54:41] players: [20:54:40 INFO]: There are 1 of a max of 500 players online: Fuzed_d
+[19:54:41] ERROR restart refused: players online or count unknown
