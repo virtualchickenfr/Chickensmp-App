@@ -1,9 +1,14 @@
-run 47204782570 – AC-plus 1.7.0
+run 47209581903 – AC-plus 1.8.0 cutscenes
 
-[21:16:16] server state: running, ram 2.2 GB, disk 38.5 GB
-[21:16:16] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/599dc42/ChickenSMPAC-plus.jar -> /plugins/ChickenSMPAC-plus.jar
-[21:16:18] > list
+[21:43:08] server state: running, ram 2.0 GB, disk 38.5 GB
+[21:43:08] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/1e55fa2/ChickenSMPAC-plus.jar -> /plugins/ChickenSMPAC-plus.jar
+[21:43:10] > list
     list
-    [22:16:17 INFO]: There are 2 of a max of 500 players online: CARBON2834, Fuzed_d
-[21:16:19] players: [22:16:19 INFO]: There are 2 of a max of 500 players online: CARBON2834, Fuzed_d
-[21:16:19] ERROR restart refused: players online or count unknown
+    [22:43:09 INFO]: There are 0 of a max of 500 players online: 
+[21:43:11] players: [22:43:10 INFO]: There are 0 of a max of 500 players online: 
+[21:43:11] restart sent
+[21:46:39] not seen within 200s: Timings Reset
+[21:46:44] waited 5s
+[21:46:46] > cutscene
+    cutscene
+    [22:46:45 INFO]: CUTSCENE » /cutscene aura <player> [me] | /cutscene event [text] | /cutscene join [player] | /cutscene stop
