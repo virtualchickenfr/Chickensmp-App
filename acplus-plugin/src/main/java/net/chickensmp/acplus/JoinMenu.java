@@ -44,6 +44,7 @@ final class JoinMenu implements Listener {
             long waited = (System.currentTimeMillis() - started) / 50;
             if (!p.isOnline() || waited > 20L * 60 * 5) { stop(u); return; }        // give up after 5 min
             if (p.getWorld().getName().equals(LIMBO)) return;                       // still logging in
+            if (plugin.cutscenes != null && plugin.cutscenes.busy(p)) return;       // welcome flight first
             if (!packLoaded.contains(u) && waited < fallback) return;               // pack still loading
             if (p.getOpenInventory().getTopInventory().getType() != InventoryType.CRAFTING) return; // other menu open
             stop(u);

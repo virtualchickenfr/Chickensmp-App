@@ -59,7 +59,7 @@ public final class SusPlugin extends JavaPlugin implements Listener, CommandExec
 
     private StockHolo stockHolo;
     CommandFilter commandFilter;
-    AuraCam auraCam;
+    Cutscenes cutscenes;
 
     @Override
     public void onEnable() {
@@ -91,9 +91,10 @@ public final class SusPlugin extends JavaPlugin implements Listener, CommandExec
         getServer().getPluginManager().registerEvents(commandFilter, this);
         Objects.requireNonNull(getCommand("cmdfilter")).setExecutor(commandFilter);
 
-        auraCam = new AuraCam(this);
-        getServer().getPluginManager().registerEvents(auraCam, this);
-        Objects.requireNonNull(getCommand("aura")).setExecutor(auraCam);
+        cutscenes = new Cutscenes(this);
+        getServer().getPluginManager().registerEvents(cutscenes, this);
+        Objects.requireNonNull(getCommand("cutscene")).setExecutor(cutscenes);
+        Objects.requireNonNull(getCommand("cutscene")).setTabCompleter(cutscenes);
 
         banFx = new BanFx(this);
         getServer().getPluginManager().registerEvents(banFx, this);
@@ -124,7 +125,7 @@ public final class SusPlugin extends JavaPlugin implements Listener, CommandExec
     @Override
     public void onDisable() {
         if (stockHolo != null) stockHolo.stop();
-        if (auraCam != null) auraCam.shutdown();
+        if (cutscenes != null) cutscenes.shutdown();
         if (hammer != null) hammer.shutdown();
         if (staff != null) staff.shutdown();
         if (arena != null) arena.shutdown();

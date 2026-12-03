@@ -200,3 +200,19 @@ command-filter:
   # Commands of other plugins with their own permission (lp, grim, we, ...) are already hidden/denied by that permission.
   block: [pl, plugins, ver, version, about, icanhasbukkit, "?"]
   block-message: "&#FC0000Unknown command. &fType &#FCE300/help &ffor help."
+
+# Cutscenes (/cutscene aura|event|join|stop). Players watch through a flying camera, then
+# everything is put back (position, game mode, flight).
+cutscene:
+  join:
+    # welcome flight over the spawn after joining (sneak = skip)
+    enabled: true
+    first-join-only: true
+    # the camera circles this point; if the player is far from it, it circles the player
+    center:
+      world: Spawn1
+      x: -187.5
+      y: -52
+      z: 425.5
+  event:
+    default-text: "Starting now! Type /event to join"

@@ -1,3 +1,4 @@
+net/chickensmp/acplus/Cutscenes$Aura.class
 net/chickensmp/acplus/BanFx.class
 net/chickensmp/acplus/SusMenu$Holder.class
 net/chickensmp/acplus/CommandFilter.class
@@ -5,10 +6,11 @@ net/chickensmp/acplus/WgHook.class
 net/chickensmp/acplus/ChatSpacing.class
 net/chickensmp/acplus/XrayAlerts$Vein.class
 net/chickensmp/acplus/ViewDistance.class
+net/chickensmp/acplus/Cutscenes$EventScene.class
 net/chickensmp/acplus/StaffMode$Saved.class
 net/chickensmp/acplus/SusMenu.class
 net/chickensmp/acplus/VulcanHook.class
-net/chickensmp/acplus/AuraCam.class
+net/chickensmp/acplus/Cutscenes.class
 net/chickensmp/acplus/PlayerData.class
 net/chickensmp/acplus/SusPlugin.class
 net/chickensmp/acplus/PlayerData$Flag.class
@@ -18,8 +20,9 @@ net/chickensmp/acplus/JoinMenu.class
 net/chickensmp/acplus/XrayAlerts.class
 net/chickensmp/acplus/StockHolo.class
 net/chickensmp/acplus/BanHammer.class
-net/chickensmp/acplus/AuraCam$Show.class
 net/chickensmp/acplus/BanHammer$Mode.class
 net/chickensmp/acplus/BanHammer$Capture.class
+net/chickensmp/acplus/Cutscenes$Scene.class
 net/chickensmp/acplus/Arena.class
+net/chickensmp/acplus/Cutscenes$Join.class
 net/chickensmp/acplus/StockHolo$Ore.class

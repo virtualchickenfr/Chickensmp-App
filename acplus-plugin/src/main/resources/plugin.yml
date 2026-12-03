@@ -28,13 +28,14 @@ commands:
     description: Command list filter (players only see commands they can use).
     usage: /cmdfilter reload | dump [group] | test <player>
     permission: chickensmp.acplus.cmdfilter
-  aura:
-    description: Aura cutscene - every player's camera flies around one player.
-    usage: /aura <player> [me] | stop
-    permission: chickensmp.acplus.aura
+  cutscene:
+    description: Cutscenes - aura (cameras orbit one player), event announcement, join flight.
+    usage: /cutscene aura <player> [me] | event [text] | join [player] | stop
+    permission: chickensmp.acplus.cutscene
+    aliases: [cs, aura]
 permissions:
-  chickensmp.acplus.aura:
-    description: Play the aura cutscene
+  chickensmp.acplus.cutscene:
+    description: Play cutscenes
     default: op
   chickensmp.acplus.cmdfilter:
     description: Use /cmdfilter
