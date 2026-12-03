@@ -32,7 +32,7 @@ jobs:
       - run: npm install --no-save --prefix /tmp/p ws@8 && ln -s /tmp/p/node_modules node_modules
       - name: Run
         env:
-          PANEL_KEY: ${{ secrets.PANEL_KEY }}
+          PANEL_KEY: ${{ secrets.PANEL_KEY || secrets.PANNEL_KEY }}
           OPS: ${{ inputs.ops }}
         run: node scripts/panel.mjs
       - name: Save output to branch panel-log
