@@ -1,0 +1,9 @@
+run 47204782570 – AC-plus 1.7.0
+
+[21:16:16] server state: running, ram 2.2 GB, disk 38.5 GB
+[21:16:16] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/599dc42/ChickenSMPAC-plus.jar -> /plugins/ChickenSMPAC-plus.jar
+[21:16:18] > list
+    list
+    [22:16:17 INFO]: There are 2 of a max of 500 players online: CARBON2834, Fuzed_d
+[21:16:19] players: [22:16:19 INFO]: There are 2 of a max of 500 players online: CARBON2834, Fuzed_d
+[21:16:19] ERROR restart refused: players online or count unknown
