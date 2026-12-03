@@ -1,0 +1,546 @@
+run 47213637803 – read npcs
+
+[22:05:43] server state: running, ram 1.8 GB, disk 38.5 GB
+[22:05:43] read /plugins/FancyNpcs/npcs.yml (12749 chars)
+-----8<-----
+npcs:
+  23c46521-66e0-4927-b5fd-4d510f703f89:
+    name: discord
+    creator: 8aae6529-3b81-4583-b85a-dc5da92c6ddd
+    displayName: <empty>
+    type: PLAYER
+    location:
+      world: Spawn1
+      x: -175.52646605502716
+      y: -48.0
+      z: 440.4971424074838
+      yaw: -143.74023
+      pitch: 35.39945
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: false
+    glowingColor: blue
+    turnToPlayer: true
+    turnToPlayerDistance: 15
+    interactionCooldown: 0.0
+    scale: 0.7
+    visibility_distance: 2147483647
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+      identifier: Fuzed_d
+      variant: AUTO
+    attributes:
+      pose: sitting
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: discord
+  d105766e-8253-4fd7-b87b-487a3cec21db:
+    name: media
+    creator: 8aae6529-3b81-4583-b85a-dc5da92c6ddd
+    displayName: <empty>
+    type: PLAYER
+    location:
+      world: Spawn1
+      x: -168.5
+      y: -51.0
+      z: 406.5
+      yaw: -0.59399414
+      pitch: -4.5003996
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: false
+    glowingColor: light_purple
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: 2147483647
+    visibility: ALL
+    skin:
+      identifier: claxsin
+      variant: AUTO
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: media
+  f07f7b7d-8972-4d36-8880-6c6c1342bfbc:
+    name: settings
+    creator: 8aae6529-3b81-4583-b85a-dc5da92c6ddd
+    displayName: <empty>
+    type: PLAYER
+    location:
+      world: Spawn1
+      x: -203.33391783239514
+      y: -52.0
+      z: 416.66746433038213
+      yaw: -70.65109
+      pitch: -1.6498123
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: false
+    glowingColor: aqua
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: 2147483647
+    visibility: ALL
+    skin:
+      identifier: tarukino
+      variant: AUTO
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: settings
+  ccfe1d2f-109a-4915-a864-01d257c4fd66:
+    name: shop
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <empty>
+    type: PLAYER
+    location:
+      world: Spawn1
+      x: -183.33064645874555
+      y: -52.0
+      z: 416.99591144312575
+      yaw: -25.318726
+      pitch: -2.9382372
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: false
+    glowingColor: green
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: 512
+    visibility: ALL
+    skin:
+      identifier: shopify
+      variant: AUTO
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: shop
+  d7961537-b766-4fa5-bd0c-a232c0ebebe9:
+    name: daily
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <empty>
+    type: PLAYER
+    location:
+      world: Spawn1
+      x: -175.08385432286659
+      y: -52.0
+      z: 413.5118355343991
+      yaw: -28.949738
+      pitch: -1.1342471
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: false
+    glowingColor: dark_purple
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: 512
+    visibility: ALL
+    skin:
+      identifier: tigaud
+      variant: AUTO
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: daily
+  5bfdaf27-b05b-41ba-a586-7af358e3beb2:
+    name: ah
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <empty>
+    type: PLAYER
+    location:
+      world: Spawn1
+      x: -159.04947081591638
+      y: -52.0
+      z: 437.12676151083724
+      yaw: 129.95636
+      pitch: -5.448121
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: false
+    glowingColor: gold
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: 512
+    visibility: ALL
+    skin:
+      identifier: eryqz
+      variant: AUTO
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: ah
+  0023e217-034c-4908-8bc9-6f1763d91d5a:
+    name: orders
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <empty>
+    type: PLAYER
+    location:
+      world: Spawn1
+      x: -157.98784275970016
+      y: -52.0
+      z: 433.93499042136824
+      yaw: 111.68117
+      pitch: 2.0815423
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: false
+    glowingColor: yellow
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: 512
+    visibility: ALL
+    skin:
+      identifier: pker5
+      variant: AUTO
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: orders
+  d9da868a-8aea-41a4-8df6-aa9b293bbe1d:
+    name: rtp
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <empty>
+    type: ARMOR_STAND
+    location:
+      world: Spawn1
+      x: -175.63
+      y: -56.9
+      z: 434.25
+      yaw: 0.0
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: false
+    glowing: false
+    glowingColor: white
+    turnToPlayer: false
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 4.0
+    visibility_distance: 512
+    visibility: ALL
+    skin:
+      mirrorSkin: false
+    attributes:
+      invisible: 'true'
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: rtp
+  e9abf35f-cf88-4661-be79-3faea27948ac:
+    name: help
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <empty>
+    type: PLAYER
+    location:
+      world: Spawn1
+      x: -196.5
+      y: -50.9375
+      z: 431.5
+      yaw: -113.928505
+      pitch: -5.8265347
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: false
+    glowingColor: red
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: shycraft13
+      variant: AUTO
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: help
+  f5f51601-f1c1-4a2f-baa1-3614c84f98ce:
+    name: store
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <empty>
+    type: PLAYER
+    location:
+      world: Spawn1
+      x: -157.67
+      y: -52.0
+      z: 429.6
+      yaw: 0.0
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: false
+    glowingColor: yellow
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: GlazeMeRq
+      variant: AUTO
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: store
+  640ad552-c8c3-41d8-86c4-e2ba5877b452:
+    name: quests
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <empty>
+    type: PLAYER
+    location:
+      world: Spawn1
+      x: -194.0092051866715
+      y: -51.0
+      z: 436.9993562066665
+      yaw: -143.2442
+      pitch: 18.599857
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: false
+    glowingColor: aqua
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      identifier: CARBON2834
+      variant: AUTO
+      mirrorSkin: false
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: quests
+  d1410e7a-7422-467f-b60a-9a785fa2edc3:
+    name: rank_core
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <#7cffb2><b>ᴇ</b><#5df0a0><b>ʟ</b><#3ee28e><b>ɪ</b><#1fd37c><b>ᴛ</b><#00c46a><b>ᴇ</b>
+      <#7CFFB2><b>✦</b> <white>%player_name%
+    type: PLAYER
+    location:
+      world: Spawn1
+      x: -186.6545754595281
+      y: -52.0
+      z: 408.14135987106584
+      yaw: 44.695496
+      pitch: 7.6335254
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: true
+    glowingColor: green
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      mirrorSkin: true
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: rankelite
+  b0c2a9db-038a-49e3-b3f6-64ee3a19f54f:
+    name: rank_plus
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <#7fe7ff><b>ᴘ</b><#68ceff><b>ʟ</b><#52b4ff><b>ᴜ</b><#3b9bff><b>ꜱ</b>
+      <#7FE7FF><b>✧</b> <white>%player_name%
+    type: PLAYER
+    location:
+      world: Spawn1
+      x: -188.09909344076326
+      y: -52.0
+      z: 407.04305286597577
+      yaw: 43.49539
+      pitch: 10.78353
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: true
+    glowingColor: aqua
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      mirrorSkin: true
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: rankplus
+  ac460d4d-fc9e-4de8-944d-973a46690ea4:
+    name: rank_supreme
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <#ffc48a><b>ꜱ</b><#ffb07a><b>ᴜ</b><#ff9c6a><b>ᴘ</b><#ff885b><b>ʀ</b><#ff734b><b>ᴇ</b><#ff5f3b><b>ᴍ</b><#ff4b2b><b>ᴇ</b>
+      <#FF8A5B><b>❖</b> <white>%player_name%
+    type: PLAYER
+    location:
+      world: Spawn1
+      x: -185.05453118980589
+      y: -52.0
+      z: 409.7243146319597
+      yaw: 44.695496
+      pitch: 7.6335254
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: true
+    glowingColor: gold
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      mirrorSkin: true
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: ranksupreme
+  99b7408b-a661-409d-8d7a-894691dc8331:
+    name: rank_your
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <white><b>ʏᴏᴜʀ ʀᴀɴᴋ</b></white> <gray>»</gray> %luckperms_meta_npcrank%<white>%player_name%
+    type: PLAYER
+    location:
+      world: Spawn1
+      x: -189.70009571234863
+      y: -52.0
+      z: 405.95335935095585
+      yaw: 43.49539
+      pitch: 10.78353
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: true
+    glowingColor: white
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      mirrorSkin: true
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: rank
+  2cab842a-1b85-467f-8af3-624578f444f5:
+    name: rank_prestige
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <#e2b0ff><b>ᴘ</b><reset><#d59fff><b>ʀ</b><reset><#c98fff><b>ᴇ</b><reset><#bc7eff><b>ꜱ</b><reset><#b06dff><b>ᴛ</b><reset><#a35cff><b>ɪ</b><reset><#974cff><b>ɢ</b><reset><#8a3bff><b>ᴇ</b><reset>
+      <#c88bff><b>⚜</b><reset> <white>%player_name%
+    type: PLAYER
+    location:
+      world: Spawn1
+      x: -183.45
+      y: -52.0
+      z: 410.85
+      yaw: 0.0
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: true
+    glowingColor: light_purple
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      mirrorSkin: true
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: rankprestige
+  fa674583-fd89-4100-9867-ade5f57a5ee3:
+    name: killeffects
+    creator: 00000000-0000-0000-0000-000000000000
+    displayName: <empty>
+    type: PLAYER
+    location:
+      world: Spawn1
+      x: -209.82
+      y: -50.94
+      z: 428.25
+      yaw: 0.0
+      pitch: 0.0
+    showInTab: false
+    spawnEntity: true
+    collidable: true
+    glowing: false
+    glowingColor: dark_purple
+    turnToPlayer: true
+    turnToPlayerDistance: -1
+    interactionCooldown: 0.0
+    scale: 1.0
+    visibility_distance: -1
+    visibility: ALL
+    skin:
+      mirrorSkin: true
+    actions:
+      ANY_CLICK:
+        '1':
+          action: player_command
+          value: ke
+
+-----8<-----
