@@ -196,3 +196,7 @@ command-filter:
   bypass-permission: chickensmp.acplus.commands.all
   always-show: []
   hide: []
+  # Blocked for players without the bypass permission (hidden AND can't be run, also as bukkit:pl etc.).
+  # Commands of other plugins with their own permission (lp, grim, we, ...) are already hidden/denied by that permission.
+  block: [pl, plugins, ver, version, about, icanhasbukkit, "?"]
+  block-message: "&#FC0000Unknown command. &fType &#FCE300/help &ffor help."

@@ -31,6 +31,8 @@ public final class CommandFilter implements Listener, CommandExecutor {
     private String bypass;
     private final Set<String> hide = new HashSet<>();
     private final Set<String> keep = new HashSet<>();
+    private final Set<String> block = new HashSet<>();
+    private String blockMsg;
 
     private static final net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer LEGACY =
         net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.builder().character('&').hexCharacter('#').hexColors().build();
@@ -45,6 +47,9 @@ public final class CommandFilter implements Listener, CommandExecutor {
         bypass = c.getString("command-filter.bypass-permission", "chickensmp.acplus.commands.all");
         hide.clear();
         for (String s : c.getStringList("command-filter.hide")) hide.add(s.toLowerCase(Locale.ROOT));
+        block.clear();
+        for (String b : c.getStringList("command-filter.block")) block.add(b.toLowerCase(Locale.ROOT));
+        blockMsg = c.getString("command-filter.block-message", "&#FC0000Unknown command. &fType &#FCE300/help &ffor help.");
         keep.clear();
         for (String s : c.getStringList("command-filter.always-show")) keep.add(s.toLowerCase(Locale.ROOT));
     }
@@ -54,7 +59,7 @@ public final class CommandFilter implements Listener, CommandExecutor {
         String base = l.contains(":") ? l.substring(l.indexOf(':') + 1) : l;
         if (hideNamespaced && l.contains(":")) return true;
         if (keep.contains(base)) return false;
-        if (hide.contains(base)) return true;
+        if (hide.contains(base) || block.contains(base)) return true;
         Command cmd = Bukkit.getCommandMap().getCommand(l);
         return cmd != null && !cmd.testPermissionSilent(p);
     }
@@ -64,6 +69,17 @@ public final class CommandFilter implements Listener, CommandExecutor {
         if (!enabled || e.getPlayer().hasPermission(bypass)) return;
         Player p = e.getPlayer();
         e.getCommands().removeIf(l -> hidden(l, p));
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onRun(org.bukkit.event.player.PlayerCommandPreprocessEvent e) {
+        if (!enabled || block.isEmpty() || e.getPlayer().hasPermission(bypass)) return;
+        String l = e.getMessage().substring(1).split(" ", 2)[0].toLowerCase(Locale.ROOT);
+        if (l.contains(":")) l = l.substring(l.indexOf(':') + 1);
+        if (block.contains(l)) {
+            e.setCancelled(true);
+            e.getPlayer().sendMessage(msg(blockMsg));
+        }
     }
 
     /** Refresh everyone's command list (after reload / rank changes). */
@@ -114,9 +130,9 @@ public final class CommandFilter implements Listener, CommandExecutor {
             String perm = c.getPermission();
             String can = perm == null ? "NOPERM" : (groupHas(group, perm) ? "yes" : "no");
             List<String> visible = new ArrayList<>();
-            for (String l : en.getValue()) if (!l.contains(":") && !hide.contains(l) || keep.contains(l)) visible.add(l);
+            for (String l : en.getValue()) if (!l.contains(":") && !hide.contains(l) && !block.contains(l) || keep.contains(l)) visible.add(l);
             rows.add(String.format("%-6s %-22s %-40s %s | perm=%s | hidden-by-filter=%s",
-                can, owner, c.getName(), visible, perm, hide.contains(c.getName().toLowerCase(Locale.ROOT))));
+                can, owner, c.getName(), visible, perm, hide.contains(c.getName().toLowerCase(Locale.ROOT)) || block.contains(c.getName().toLowerCase(Locale.ROOT))));
         }
         Collections.sort(rows);
         return String.join("\n", rows) + "\n";
