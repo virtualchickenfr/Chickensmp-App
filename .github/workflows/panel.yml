@@ -1,0 +1,52 @@
+name: Server panel
+# Works on the live server without the owner's PC: console commands, files, plugin installs, safe restarts.
+# Needs the repo secret PANEL_KEY (Pterodactyl client API key from mc-panel.mc-host24.de, created by the owner).
+on:
+  workflow_dispatch:
+    inputs:
+      ops:
+        description: 'JSON list of operations (see scripts/panel.mjs)'
+        required: true
+        default: '[{"cmd":"list"}]'
+      note:
+        description: 'What this run is for'
+        required: false
+        default: ''
+
+concurrency:
+  group: panel
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --prefix /tmp/p ws@8 && ln -s /tmp/p/node_modules node_modules
+      - name: Run
+        env:
+          PANEL_KEY: ${{ secrets.PANEL_KEY }}
+          OPS: ${{ inputs.ops }}
+        run: node scripts/panel.mjs
+      - name: Save output to branch panel-log
+        if: always()
+        run: |
+          touch panel-out.txt
+          mkdir -p /tmp/log && cp panel-out.txt /tmp/log/out.txt
+          git config user.name "panel-bot"
+          git config user.email "panel-bot@users.noreply.github.com"
+          git fetch origin panel-log || true
+          if git rev-parse --verify -q origin/panel-log >/dev/null; then git checkout -f -B panel-log origin/panel-log; else git checkout -f --orphan panel-log; git rm -rf -q . || true; fi
+          mkdir -p logs
+          { echo "run ${{ github.run_id }} – ${{ inputs.note }}"; echo; cat /tmp/log/out.txt; } > logs/${{ github.run_id }}.txt
+          cp logs/${{ github.run_id }}.txt latest.txt
+          git add logs latest.txt
+          git commit -q -m "panel run ${{ github.run_id }}"
+          git push -q origin panel-log

@@ -130,6 +130,7 @@ Results go to branches because artifacts can't be downloaded from the cloud cont
 7. ~~ChickenSMPApp 1.2.2~~ applied (loaded as 1.2.2 on the 2026-11-17 restart).
 
 ## Connection notes
+- **Without the owner's PC (2026-12-03):** workflow `panel.yml` (dispatch via REST, input `ops` = JSON list, see `scripts/panel.mjs`: cmd/cmds, ls, read, pull, rename, copy (backup), write (file from repo), restart (refused if players online), until) runs against the Pterodactyl client API with repo secret `PANEL_KEY` (owner creates the key in the panel under Account → API Credentials and stores it as GitHub secret himself). Output → branch `panel-log` (`latest.txt`, `logs/<run>.txt`).
 - Server panel and Discord are reached through the **built-in browser of the Claude desktop app** (or Claude in Chrome). If those tools are missing, the owner's PC isn't linked to the session – ask him to start a new task in the desktop app with his PC selected.
 - Discord in the built-in browser may be signed out; the owner signs in himself.
 
