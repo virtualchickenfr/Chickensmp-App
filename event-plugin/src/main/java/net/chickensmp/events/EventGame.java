@@ -45,6 +45,7 @@ final class EventGame {
     World world;
     Mode mode;
     State state = State.BUILDING;
+    Intro intro;
     final Map<UUID, Participant> players = new LinkedHashMap<>();
     final Set<UUID> watchers = new LinkedHashSet<>();
     final Set<UUID> banned = new HashSet<>();
@@ -129,6 +130,7 @@ final class EventGame {
                     if (tick % 10 == 0) updateBars();
                 }
                 case COUNTDOWN -> {
+                    if (intro != null && intro.tick()) break;
                     if (tick % 20 == 0) {
                         if (countdown > 0) {
                             String c = countdown <= 3 ? Text.RED : Text.YELLOW;
@@ -288,6 +290,7 @@ final class EventGame {
     /** Leave by choice, kick or logout. quitting=true keeps the save file for the next join. */
     boolean leave(Player p, boolean quitting, boolean silent) {
         UUID id = p.getUniqueId();
+        if (intro != null) intro.drop(p);
         Participant pa = players.get(id);
         boolean watcher = watchers.remove(id);
         if ((pa == null || pa.left) && !watcher) return false;
@@ -338,6 +341,16 @@ final class EventGame {
             if (w != null) tp(w, mode.spectate);
         }
         toEvent(this::bar);
+        if (plugin.getConfig().getBoolean("intro-cutscene", true)) {
+            try {
+                intro = new Intro(this, plugin.getConfig().getInt("intro-seconds", 7));
+                intro.start();
+            } catch (Exception ex) {
+                plugin.getLogger().warning("Intro cutscene failed: " + ex);
+                if (intro != null) intro.stop();
+                intro = null;
+            }
+        }
         Bukkit.broadcast(Text.c(Text.PREFIX + s.type.title() + " &fhas started with " + Text.YELLOW + list.size() + " &fplayers. &7(/event spectate to watch)"));
     }
 
@@ -466,6 +479,7 @@ final class EventGame {
 
     boolean frozen(Participant pa) {
         if (pa == null || pa.left || !pa.alive) return false;
+        if (intro != null && intro.running) return false;
         return state == State.COUNTDOWN || (state == State.RUNNING && (paused || mode.frozen(pa)));
     }
 
@@ -695,6 +709,7 @@ final class EventGame {
     /** Everyone back with their items, world unloaded and deleted. */
     void finish() {
         if (state == State.DONE) return;
+        if (intro != null) intro.stop();
         state = State.DONE;
         if (task != null) task.cancel();
         if (joinBar != null) for (Player p : Bukkit.getOnlinePlayers()) p.hideBossBar(joinBar);

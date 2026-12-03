@@ -101,7 +101,7 @@ function restored(b, item, n, x, z, label) {
     await sleep(800);
     ok(A.entity.position.y > 119, 'ffa: teleporting out of the event is blocked');
     setMark();
-    con('event start');
+    con('event start'); await sleep(1500); ok(A.game.gameMode === 'spectator', 'intro: camera flight running'); await sleep(6500);
     ok(await waitLog(/has started with/), 'ffa: start command');
     await sleep(1500);
     const y0 = A.entity.position.y;
@@ -165,7 +165,7 @@ function restored(b, item, n, x, z, label) {
     ok(await create('teams 60 0 0 2'), 'teams: opened');
     await joinAll([A, B, C, D]);
     setMark();
-    con('event start');
+    con('event start'); await sleep(1500); ok(A.game.gameMode === 'spectator', 'intro: camera flight running'); await sleep(6500);
     await sleep(7500);
     ok(has(A, 'leather_helmet') || A.inventory.slots[5]?.name === 'leather_helmet', 'teams: team helmet');
     ok(has(A, 'iron_sword'), 'teams: iron kit');
@@ -204,7 +204,7 @@ function restored(b, item, n, x, z, label) {
     const world = worldName();
     await joinAll([A, B]);
     setMark();
-    con('event start');
+    con('event start'); await sleep(1500); ok(A.game.gameMode === 'spectator', 'intro: camera flight running'); await sleep(6500);
     await sleep(7500);
     ok(has(A, 'diamond_shovel') && A.game.gameMode === 'survival', 'spleef: shovel + survival (' + A.game.gameMode + ')');
     const below = A.blockAt(A.entity.position.offset(1, -1, 0));
@@ -237,7 +237,7 @@ function restored(b, item, n, x, z, label) {
     const world = worldName();
     await joinAll([A, B, C]);
     setMark();
-    con('event start');
+    con('event start'); await sleep(1500); ok(A.game.gameMode === 'spectator', 'intro: camera flight running'); await sleep(6500);
     ok(await waitLog(/Sumo round 1 - /, 15000), 'sumo: round 1 announced');
     const m = since().match(/Round \S*1\S* \S*- \S*(\w+) \S*vs \S*(\w+)/);
     const plain = since().replace(/\x1b\[[0-9;]*m/g, '');
@@ -293,7 +293,7 @@ function restored(b, item, n, x, z, label) {
     const world = worldName();
     await joinAll([A, B, Cc]);
     setMark();
-    con('event start');
+    con('event start'); await sleep(1500); ok(A.game.gameMode === 'spectator', 'intro: camera flight running'); await sleep(6500);
     await sleep(6200);
     const pos = A.entity.position.clone();
     const blk = A.blockAt(pos.offset(0, -1, 0));
@@ -325,7 +325,7 @@ function restored(b, item, n, x, z, label) {
     const world = worldName();
     await joinAll([A, B]);
     setMark();
-    con('event start');
+    con('event start'); await sleep(1500); ok(A.game.gameMode === 'spectator', 'intro: camera flight running'); await sleep(6500);
     await sleep(7500);
     ok(has(A, 'heart_of_the_sea'), 'parkour: checkpoint item');
     setMark();

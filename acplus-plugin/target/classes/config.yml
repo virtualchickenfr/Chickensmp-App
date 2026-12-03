@@ -208,11 +208,21 @@ cutscene:
     # welcome flight over the spawn after joining (sneak = skip)
     enabled: true
     first-join-only: true
-    # the camera circles this point; if the player is far from it, it circles the player
+    # seconds after the player is ready (logged in, resource pack loaded)
+    delay-seconds: 3
+    # the tour starts above this point; far away from it the camera just circles the player
     center:
       world: Spawn1
       x: -187.5
       y: -52
       z: 425.5
+    # places shown one after another (name = big title, text = subtitle)
+    stops:
+      - {name: "RANKS", text: "Hero, Elite, Supreme & Prestige perks", x: -186.5, y: -52, z: 408.5}
+      - {name: "SHOP & DAILY", text: "Buy items and claim your daily reward", x: -179.5, y: -52, z: 415.5}
+      - {name: "MARKET", text: "Auction house, orders, stocks and the store", x: -158.5, y: -52, z: 433.5}
+      - {name: "RANDOM TELEPORT", text: "Jump into the wild and start your base", x: -175.6, y: -52, z: 434.2}
+      - {name: "QUESTS & HELP", text: "Daily quests and the /help guide", x: -195.0, y: -51, z: 434.5}
+      - {name: "KILL EFFECTS", text: "Show off in PvP with cool kill effects", x: -209.8, y: -51, z: 428.2}
   event:
     default-text: "Starting now! Type /event to join"

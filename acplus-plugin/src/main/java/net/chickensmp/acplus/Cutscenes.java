@@ -170,12 +170,15 @@ public final class Cutscenes implements Listener, CommandExecutor, TabCompleter 
         int fallback = cfg.getInt("join-menu.fallback-delay-ticks", 100);
         BukkitTask old = waiting.remove(u);
         if (old != null) old.cancel();
+        long[] ready = {-1};
         waiting.put(u, Bukkit.getScheduler().runTaskTimer(plugin, () -> {
             long waited = (System.currentTimeMillis() - started) / 50;
             if (!p.isOnline() || waited > 20L * 60 * 5) { stopWaiting(u); return; }
             if (p.getWorld().getName().equals(LIMBO)) return;                 // still logging in
             if (!packLoaded.contains(u) && waited < fallback) return;         // resource pack still loading
-            if (waited < 40) return;                                          // let the spawn teleport happen
+            if (waited < 20) return;                                          // let the spawn teleport happen
+            if (ready[0] < 0) { ready[0] = waited; return; }
+            if (waited - ready[0] < 20L * cfg.getInt("cutscene.join.delay-seconds", 3)) return;
             stopWaiting(u);
             if (!blocked(p) && !watching.containsKey(u)) new Join(p).start();
         }, 20L, 10L));
@@ -243,7 +246,7 @@ public final class Cutscenes implements Listener, CommandExecutor, TabCompleter 
         final List<Player> viewers;
         final Set<Player> hidden = new HashSet<>();
         final World w;
-        final int len, outro;
+        int len, outro;
         boolean skippable;
         long time = -1;              // player time while watching (-1 = keep)
         ArmorStand cam;
@@ -669,42 +672,98 @@ public final class Cutscenes implements Listener, CommandExecutor, TabCompleter 
     }
 
     // ------------------------------------------------------------------ welcome flight
+    /** Spawn tour for new players: overview, then every place in config cutscene.join.stops, then into their own view. */
     private final class Join extends Scene {
+        record Key(int t, org.bukkit.util.Vector pos, org.bukkit.util.Vector focus) { }
+        record Stop(String name, String text, Location at) { }
+        static final int OVER = 50, PER = 55, GLIDE = 22, FINAL = 45;
         final Player p;
         final Location center, end;
-        final double startYaw;
+        final List<Stop> stops = new ArrayList<>();
+        final List<Key> keys = new ArrayList<>();
 
         Join(Player p) {
-            super(p.getWorld(), List.of(p), 170, 0);
+            super(p.getWorld(), List.of(p), 10, 0);
             this.p = p;
             this.skippable = true;
             this.end = p.getEyeLocation();
+            var cfg = plugin.getConfig();
+            var cs = cfg.getConfigurationSection("cutscene.join.center");
             Location c0 = null;
-            var cs = plugin.getConfig().getConfigurationSection("cutscene.join.center");
             if (cs != null && Bukkit.getWorld(cs.getString("world", "")) == p.getWorld())
                 c0 = new Location(p.getWorld(), cs.getDouble("x"), cs.getDouble("y"), cs.getDouble("z"));
-            this.center = c0 != null && c0.distanceSquared(p.getLocation()) < 120 * 120 ? c0 : p.getLocation();
-            this.startYaw = p.getLocation().getYaw() + 120;
+            boolean atSpawn = c0 != null && c0.distanceSquared(p.getLocation()) < 150 * 150;
+            this.center = atSpawn ? c0 : p.getLocation();
+            if (atSpawn)
+                for (Map<?, ?> m : cfg.getMapList("cutscene.join.stops")) {
+                    try {
+                        stops.add(new Stop(String.valueOf(m.get("name")), String.valueOf(m.get("text")),
+                            new Location(w, num(m.get("x")), num(m.get("y")), num(m.get("z")))));
+                    } catch (Exception ignored) { }
+                }
+            build();
         }
 
-        Location orbit(double u) {
-            double ang = lerp(0, 200, u), r = lerp(36, 15, u), h = lerp(28, 9, u);
-            double yaw = Math.toRadians(startYaw + ang);
-            return center.clone().add(-Math.sin(yaw) * r, h, Math.cos(yaw) * r);
+        static double num(Object o) { return o instanceof Number n ? n.doubleValue() : Double.parseDouble(String.valueOf(o)); }
+
+        org.bukkit.util.Vector orbit(double angDeg, double r, double h) {
+            double yaw = Math.toRadians(end.getYaw() + 150 + angDeg);
+            return center.toVector().add(new org.bukkit.util.Vector(-Math.sin(yaw) * r, h, Math.cos(yaw) * r));
+        }
+
+        void build() {
+            org.bukkit.util.Vector cf = center.toVector().add(new org.bukkit.util.Vector(0, 2, 0));
+            keys.add(new Key(0, orbit(0, 34, 26), cf));
+            keys.add(new Key(OVER, orbit(70, 28, 20), cf));
+            int t0 = OVER;
+            for (Stop st : stops) {
+                org.bukkit.util.Vector f = st.at.toVector().add(new org.bukkit.util.Vector(0, 1.3, 0));
+                // look at the place from the spawn centre's side, a bit above
+                org.bukkit.util.Vector out = center.toVector().subtract(st.at.toVector()).setY(0);
+                if (out.lengthSquared() < 1) out = new org.bukkit.util.Vector(0, 0, 1);
+                out.normalize();
+                org.bukkit.util.Vector side = new org.bukkit.util.Vector(-out.getZ(), 0, out.getX());
+                org.bukkit.util.Vector a1 = f.clone().add(out.clone().multiply(5)).add(side.clone().multiply(-1.4)).add(new org.bukkit.util.Vector(0, 1.0, 0));
+                org.bukkit.util.Vector a2 = f.clone().add(out.clone().multiply(4.2)).add(side.clone().multiply(1.4)).add(new org.bukkit.util.Vector(0, 0.6, 0));
+                keys.add(new Key(t0 + GLIDE, a1, f));
+                keys.add(new Key(t0 + PER, a2, f));
+                t0 += PER;
+            }
+            org.bukkit.util.Vector ef = end.toVector().add(end.getDirection().multiply(6));
+            keys.add(new Key(t0 + FINAL, end.toVector(), ef));
+        }
+
+        int total() { return keys.get(keys.size() - 1).t(); }
+
+        Key[] seg(int tick) {
+            for (int i = 1; i < keys.size(); i++) if (tick <= keys.get(i).t()) return new Key[]{keys.get(i - 1), keys.get(i)};
+            Key l = keys.get(keys.size() - 1);
+            return new Key[]{l, l};
         }
 
         @Override Location camLoc(int tick) {
-            if (tick < 110) return aim(orbit(ease(tick / 110.0)), center.clone().add(0, 2, 0));
-            double u = ease((tick - 110) / 60.0);
-            Location from = aim(orbit(1), center.clone().add(0, 2, 0));
-            Location eye = orbit(1).multiply(1 - u).add(end.toVector().multiply(u));
-            Location at = eye.clone().subtract(0, eyeH(), 0);
-            at.setYaw((float) lerpAngle(from.getYaw(), end.getYaw(), u));
-            at.setPitch((float) lerp(from.getPitch(), end.getPitch(), u));
+            Key[] k = seg(tick);
+            double u = k[1].t() == k[0].t() ? 1 : ease((tick - k[0].t()) / (double) (k[1].t() - k[0].t()));
+            org.bukkit.util.Vector pos = k[0].pos().clone().multiply(1 - u).add(k[1].pos().clone().multiply(u));
+            org.bukkit.util.Vector fo = k[0].focus().clone().multiply(1 - u).add(k[1].focus().clone().multiply(u));
+            Location at = aim(pos.toLocation(w), fo.toLocation(w));
+            if (tick >= total() - 1) { at = end.clone().subtract(0, eyeH(), 0); }
             return at;
         }
 
-        @Override Location focus(int tick) { return tick < 110 ? center.clone().add(0, 2, 0) : null; }
+        @Override Location focus(int tick) {
+            if (tick > total() - FINAL) return null;          // final glide: no lifting, land exactly in the player's view
+            Key[] k = seg(tick);
+            double u = k[1].t() == k[0].t() ? 1 : ease((tick - k[0].t()) / (double) (k[1].t() - k[0].t()));
+            return k[0].focus().clone().multiply(1 - u).add(k[1].focus().clone().multiply(u)).toLocation(w);
+        }
+
+        @Override void start() {
+            len = total();             // length depends on the number of stops
+            super.start();
+        }
+
+        @Override boolean ok() { return true; }
 
         @Override void begin() {
             p.sendActionBar(c("&7Sneak to skip"));
@@ -712,15 +771,21 @@ public final class Cutscenes implements Listener, CommandExecutor, TabCompleter 
         }
 
         @Override void fx() {
-            if (t == 15) {
-                title("&#FCE300&lWELCOME", "&fto &#00A4FC&lChickenSMP", 3000);
+            if (t == 8) {
+                title("&#FCE300&lWELCOME", "&fto &#00A4FC&lChickenSMP", 2200);
                 sound(Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1.2f, 1.0f);
             }
-            if (t == 30 || t == 50) sound(Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1.0f, 1.3f + t / 100f);
-            if (t == 85) title("", "&fType &#FCE300/help &fto get started", 2500);
-            if (t == 168) sound(Sound.ENTITY_PLAYER_LEVELUP, 0.8f, 1.2f);
-            if (t < 100 && t % 2 == 0)
-                w.spawnParticle(Particle.END_ROD, center.clone().add(0, 3, 0), 1, 6, 3, 6, 0.01, null, false);
+            for (int i = 0; i < stops.size(); i++) {
+                int arrive = OVER + i * PER + 8;
+                if (t == arrive) {
+                    Stop st = stops.get(i);
+                    title("&#FCE300&l" + st.name(), "&f" + st.text(), 2000);
+                    sound(Sound.BLOCK_NOTE_BLOCK_CHIME, 0.9f, 1.0f + i * 0.08f);
+                }
+            }
+            int fin = total() - FINAL + 5;
+            if (t == fin) title("", "&fType &#FCE300/help &fto get started", 2500);
+            if (t == total() - 2) sound(Sound.ENTITY_PLAYER_LEVELUP, 0.8f, 1.2f);
         }
     }
 

@@ -8,6 +8,7 @@ net/chickensmp/acplus/XrayAlerts$Vein.class
 net/chickensmp/acplus/ViewDistance.class
 net/chickensmp/acplus/Cutscenes$EventScene.class
 net/chickensmp/acplus/StaffMode$Saved.class
+net/chickensmp/acplus/Cutscenes$Join$Stop.class
 net/chickensmp/acplus/SusMenu.class
 net/chickensmp/acplus/VulcanHook.class
 net/chickensmp/acplus/Cutscenes.class
@@ -25,4 +26,5 @@ net/chickensmp/acplus/BanHammer$Capture.class
 net/chickensmp/acplus/Cutscenes$Scene.class
 net/chickensmp/acplus/Arena.class
 net/chickensmp/acplus/Cutscenes$Join.class
+net/chickensmp/acplus/Cutscenes$Join$Key.class
 net/chickensmp/acplus/StockHolo$Ore.class

@@ -15,6 +15,8 @@ abstract class Mode {
     /** Below this height a player is out (or sent back in parkour). */
     double voidY = 40;
     Location spectate;
+    /** What the spectate view looks at (arena middle), set by look(). */
+    Location lookAt;
 
     Mode(EventGame g) {
         this.g = g;
@@ -102,6 +104,7 @@ abstract class Mode {
         double dx = tx - x, dy = ty - y, dz = tz - z;
         float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
         float pitch = (float) Math.toDegrees(-Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)));
+        lookAt = new Location(g.world, tx, ty, tz);
         return new Location(g.world, x, y, z, yaw, pitch);
     }
 

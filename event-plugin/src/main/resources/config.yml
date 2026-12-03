@@ -7,6 +7,9 @@
 default-join-seconds: 60
 # Countdown after the join time, players are frozen on their start spots.
 countdown-seconds: 5
+# camera flight around the arena for everyone in the event before the countdown
+intro-cutscene: true
+intro-seconds: 7
 # Players needed to start.
 min-players: 2
 # How long the result screen stays before everyone is sent back.
