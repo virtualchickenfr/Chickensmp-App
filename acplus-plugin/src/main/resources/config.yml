@@ -184,3 +184,15 @@ stock-hologram:
     x: 0
     y: 0
     z: 0
+
+# Players only see the commands they can use (chat suggestions after "/").
+# Commands with a permission node are hidden automatically when the player lacks it.
+# "hide" = extra commands without a permission node that players can't really use.
+# Players with chickensmp.acplus.commands.all (op / *) see everything.
+# /cmdfilter dump [group] writes plugins/ChickenSMPAC-plus/commands-<group>.txt
+command-filter:
+  enabled: true
+  hide-namespaced: true
+  bypass-permission: chickensmp.acplus.commands.all
+  always-show: []
+  hide: []

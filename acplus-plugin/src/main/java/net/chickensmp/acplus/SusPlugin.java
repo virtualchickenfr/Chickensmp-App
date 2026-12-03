@@ -58,6 +58,7 @@ public final class SusPlugin extends JavaPlugin implements Listener, CommandExec
     private BanFx banFx;
 
     private StockHolo stockHolo;
+    CommandFilter commandFilter;
 
     @Override
     public void onEnable() {
@@ -84,6 +85,10 @@ public final class SusPlugin extends JavaPlugin implements Listener, CommandExec
         stockHolo = new StockHolo(this);
         getCommand("stockholo").setExecutor(stockHolo);
         stockHolo.start();
+
+        commandFilter = new CommandFilter(this);
+        getServer().getPluginManager().registerEvents(commandFilter, this);
+        Objects.requireNonNull(getCommand("cmdfilter")).setExecutor(commandFilter);
 
         banFx = new BanFx(this);
         getServer().getPluginManager().registerEvents(banFx, this);

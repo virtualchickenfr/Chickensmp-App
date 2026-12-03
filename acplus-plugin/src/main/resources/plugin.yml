@@ -4,7 +4,7 @@ main: net.chickensmp.acplus.SusPlugin
 api-version: '1.21'
 author: ChickenSMP
 description: ChickenSMP anticheat extras - /sus tracker for GrimAC/Vulcan flags, the Banhammer and staff mode.
-softdepend: [GrimAC, Vulcan, ChickenSMPAC, WorldGuard]
+softdepend: [GrimAC, Vulcan, ChickenSMPAC, WorldGuard, LuckPerms]
 commands:
   sus:
     description: Show players who get flagged often by the anticheat.
@@ -24,7 +24,17 @@ commands:
     description: Place or remove the stock market hologram.
     usage: /stockholo set [world x y z] | remove | reload
     permission: chickensmp.acplus.stockholo
+  cmdfilter:
+    description: Command list filter (players only see commands they can use).
+    usage: /cmdfilter reload | dump [group] | test <player>
+    permission: chickensmp.acplus.cmdfilter
 permissions:
+  chickensmp.acplus.cmdfilter:
+    description: Use /cmdfilter
+    default: op
+  chickensmp.acplus.commands.all:
+    description: See every command in chat suggestions
+    default: op
   chickensmp.acplus.stockholo:
     description: Place or remove the stock market hologram
     default: op

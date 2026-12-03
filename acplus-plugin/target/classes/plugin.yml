@@ -1,0 +1,67 @@
+name: ChickenSMPAC-plus
+version: 1.6.0
+main: net.chickensmp.acplus.SusPlugin
+api-version: '1.21'
+author: ChickenSMP
+description: ChickenSMP anticheat extras - /sus tracker for GrimAC/Vulcan flags, the Banhammer and staff mode.
+softdepend: [GrimAC, Vulcan, ChickenSMPAC, WorldGuard, LuckPerms]
+commands:
+  sus:
+    description: Show players who get flagged often by the anticheat.
+    usage: /sus [player|tp|clear|reload|test]
+    permission: chickensmp.acplus.sus
+  banhammer:
+    description: Get the Banhammer or release a caged player.
+    usage: /banhammer [release <player>]
+    permission: chickensmp.acplus.banhammer
+    aliases: [bh]
+  staff:
+    description: Toggle staff mode (vanish + fly through blocks).
+    usage: /staff
+    permission: chickensmp.acplus.staff
+    aliases: [staffmode, sm]
+  stockholo:
+    description: Place or remove the stock market hologram.
+    usage: /stockholo set [world x y z] | remove | reload
+    permission: chickensmp.acplus.stockholo
+  cmdfilter:
+    description: Command list filter (players only see commands they can use).
+    usage: /cmdfilter reload | dump [group] | test <player>
+    permission: chickensmp.acplus.cmdfilter
+permissions:
+  chickensmp.acplus.cmdfilter:
+    description: Use /cmdfilter
+    default: op
+  chickensmp.acplus.commands.all:
+    description: See every command in chat suggestions
+    default: op
+  chickensmp.acplus.stockholo:
+    description: Place or remove the stock market hologram
+    default: op
+  chickensmp.acplus.chat.spaced:
+    description: Empty line above and below your chat messages.
+    default: false
+  chickensmp.acplus.sus:
+    description: Use /sus
+    default: op
+  chickensmp.acplus.alerts:
+    description: Receive suspicious player alerts
+    default: op
+  chickensmp.acplus.admin:
+    description: /sus clear, reload and test
+    default: op
+  chickensmp.acplus.banhammer:
+    description: Use the Banhammer
+    default: op
+  chickensmp.acplus.bypass:
+    description: Cannot be hit by the Banhammer
+    default: op
+  chickensmp.acplus.staff:
+    description: Use staff mode
+    default: op
+  chickensmp.acplus.arena.bypass:
+    description: Break map blocks in the PvP area
+    default: op
+  chickensmp.acplus.see:
+    description: See players in staff mode
+    default: op
