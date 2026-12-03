@@ -1,0 +1,1008 @@
+run 47168218346 – join attempts
+
+[17:57:16] server state: running, ram 1.8 GB, disk 38.5 GB
+[17:57:16] ls /logs
+             410  2026-09-29T14:24  2026-09-29-1.log.gz
+            2249  2026-09-29T14:55  2026-09-29-10.log.gz
+            3208  2026-09-29T14:56  2026-09-29-11.log.gz
+            2378  2026-09-29T14:57  2026-09-29-12.log.gz
+            3106  2026-09-29T15:03  2026-09-29-13.log.gz
+            4015  2026-09-29T15:04  2026-09-29-14.log.gz
+            4092  2026-09-29T15:09  2026-09-29-15.log.gz
+            3157  2026-09-29T15:13  2026-09-29-16.log.gz
+            2915  2026-09-29T15:14  2026-09-29-17.log.gz
+            2963  2026-09-29T15:16  2026-09-29-18.log.gz
+            5220  2026-09-29T19:51  2026-09-29-19.log.gz
+            1768  2026-09-29T14:27  2026-09-29-2.log.gz
+          421139  2026-09-29T22:00  2026-09-29-20.log.gz
+            7252  2026-09-29T22:08  2026-09-29-21.log.gz
+            7396  2026-09-29T22:27  2026-09-29-22.log.gz
+            6798  2026-09-29T22:29  2026-09-29-23.log.gz
+            6821  2026-09-29T22:31  2026-09-29-24.log.gz
+            6807  2026-09-29T22:32  2026-09-29-25.log.gz
+            6771  2026-09-29T22:33  2026-09-29-26.log.gz
+            6819  2026-09-29T22:36  2026-09-29-27.log.gz
+            6864  2026-09-29T22:38  2026-09-29-28.log.gz
+            6795  2026-09-29T22:40  2026-09-29-29.log.gz
+            1804  2026-09-29T14:29  2026-09-29-3.log.gz
+           10116  2026-09-29T23:54  2026-09-29-30.log.gz
+            7014  2026-09-30T11:55  2026-09-29-31.log.gz
+            1877  2026-09-29T14:43  2026-09-29-4.log.gz
+            6106  2026-09-29T14:50  2026-09-29-5.log.gz
+            1546  2026-09-29T14:50  2026-09-29-6.log.gz
+            1765  2026-09-29T14:52  2026-09-29-7.log.gz
+            1780  2026-09-29T14:53  2026-09-29-8.log.gz
+            1799  2026-09-29T14:54  2026-09-29-9.log.gz
+            3557  2026-10-01T11:55  2026-09-30-1.log.gz
+            2907  2026-10-02T11:55  2026-10-01-1.log.gz
+            2011  2026-10-02T13:33  2026-10-02-1.log.gz
+            8187  2026-10-02T13:34  2026-10-02-2.log.gz
+           19554  2026-10-02T16:03  2026-10-02-3.log.gz
+            9234  2026-10-02T18:58  2026-10-02-4.log.gz
+           11598  2026-10-02T19:38  2026-10-02-5.log.gz
+            8762  2026-10-03T13:40  2026-10-02-6.log.gz
+            5483  2026-10-03T23:08  2026-10-03-1.log.gz
+            8929  2026-10-04T00:05  2026-10-03-2.log.gz
+            9770  2026-10-04T12:05  2026-10-03-3.log.gz
+            2374  2026-10-04T12:56  2026-10-04-1.log.gz
+           10056  2026-10-04T23:21  2026-10-04-10.log.gz
+            8982  2026-10-05T11:21  2026-10-04-11.log.gz
+            8947  2026-10-04T15:21  2026-10-04-2.log.gz
+            9526  2026-10-04T15:38  2026-10-04-3.log.gz
+            9185  2026-10-04T15:39  2026-10-04-4.log.gz
+           11028  2026-10-04T21:17  2026-10-04-5.log.gz
+            9038  2026-10-04T21:21  2026-10-04-6.log.gz
+           10571  2026-10-04T21:29  2026-10-04-7.log.gz
+            9154  2026-10-04T21:30  2026-10-04-8.log.gz
+           10708  2026-10-04T21:38  2026-10-04-9.log.gz
+            2272  2026-10-05T22:11  2026-10-05-1.log.gz
+            8784  2026-10-06T15:15  2026-10-05-2.log.gz
+            1592  2026-10-06T15:15  2026-10-06-1.log.gz
+            9401  2026-10-06T15:26  2026-10-06-2.log.gz
+            9572  2026-10-06T15:33  2026-10-06-3.log.gz
+            8750  2026-10-07T11:07  2026-10-06-4.log.gz
+            3675  2026-10-08T12:06  2026-10-07-1.log.gz
+             776  2026-10-09T11:04  2026-10-08-1.log.gz
+            7197  2026-10-09T15:39  2026-10-09-1.log.gz
+            9449  2026-10-09T16:48  2026-10-09-10.log.gz
+            9597  2026-10-09T16:50  2026-10-09-11.log.gz
+           10073  2026-10-09T17:04  2026-10-09-12.log.gz
+           10761  2026-10-09T17:40  2026-10-09-13.log.gz
+            9990  2026-10-09T17:47  2026-10-09-14.log.gz
+            9383  2026-10-09T17:51  2026-10-09-15.log.gz
+            8949  2026-10-10T11:30  2026-10-09-16.log.gz
+           13450  2026-10-09T16:30  2026-10-09-2.log.gz
+           10180  2026-10-09T16:31  2026-10-09-3.log.gz
+            9491  2026-10-09T16:32  2026-10-09-4.log.gz
+            9553  2026-10-09T16:33  2026-10-09-5.log.gz
+           11522  2026-10-09T16:37  2026-10-09-6.log.gz
+           10582  2026-10-09T16:42  2026-10-09-7.log.gz
+           11791  2026-10-09T16:46  2026-10-09-8.log.gz
+            9919  2026-10-09T16:47  2026-10-09-9.log.gz
+            2682  2026-10-10T18:01  2026-10-10-1.log.gz
+           11232  2026-10-10T18:24  2026-10-10-2.log.gz
+           15595  2026-10-11T12:03  2026-10-10-3.log.gz
+            2722  2026-10-12T12:04  2026-10-11-1.log.gz
+            1675  2026-10-13T11:02  2026-10-12-1.log.gz
+             850  2026-10-14T11:46  2026-10-13-1.log.gz
+             806  2026-10-15T12:24  2026-10-14-1.log.gz
+            1204  2026-10-16T11:28  2026-10-15-1.log.gz
+            1303  2026-10-17T12:12  2026-10-16-1.log.gz
+            2834  2026-10-18T11:10  2026-10-17-1.log.gz
+            1970  2026-10-19T11:54  2026-10-18-1.log.gz
+            2187  2026-10-20T12:25  2026-10-19-1.log.gz
+            2715  2026-10-20T21:46  2026-10-20-1.log.gz
+           10729  2026-10-20T22:11  2026-10-20-2.log.gz
+            9459  2026-10-21T11:48  2026-10-20-3.log.gz
+            5087  2026-10-22T06:27  2026-10-21-1.log.gz
+           10725  2026-10-22T06:45  2026-10-21-2.log.gz
+           10277  2026-10-22T06:57  2026-10-21-3.log.gz
+           10743  2026-10-22T07:05  2026-10-21-4.log.gz
+           11173  2026-10-22T11:00  2026-10-21-5.log.gz
+            5004  2026-10-22T19:35  2026-10-22-1.log.gz
+           11282  2026-10-22T19:47  2026-10-22-2.log.gz
+           12807  2026-10-22T19:54  2026-10-22-3.log.gz
+           19770  2026-10-23T10:23  2026-10-22-4.log.gz
+           11495  2026-10-23T11:01  2026-10-22-5.log.gz
+            2904  2026-10-23T11:40  2026-10-23-1.log.gz
+           14600  2026-10-23T15:05  2026-10-23-10.log.gz
+           14288  2026-10-23T15:10  2026-10-23-11.log.gz
+           14153  2026-10-23T15:49  2026-10-23-12.log.gz
+           17472  2026-10-24T00:10  2026-10-23-13.log.gz
+           11995  2026-10-24T12:00  2026-10-23-14.log.gz
+           13010  2026-10-23T11:49  2026-10-23-2.log.gz
+           12893  2026-10-23T11:50  2026-10-23-3.log.gz
+           14337  2026-10-23T12:10  2026-10-23-4.log.gz
+           13707  2026-10-23T13:09  2026-10-23-5.log.gz
+           13391  2026-10-23T13:11  2026-10-23-6.log.gz
+           13092  2026-10-23T13:12  2026-10-23-7.log.gz
+           17967  2026-10-23T14:52  2026-10-23-8.log.gz
+           13251  2026-10-23T14:58  2026-10-23-9.log.gz
+            2120  2026-10-24T12:10  2026-10-24-1.log.gz
+           15149  2026-10-24T17:56  2026-10-24-2.log.gz
+           13908  2026-10-24T17:57  2026-10-24-3.log.gz
+           19637  2026-10-24T19:23  2026-10-24-4.log.gz
+           15162  2026-10-24T19:36  2026-10-24-5.log.gz
+           14183  2026-10-24T20:59  2026-10-24-6.log.gz
+           13925  2026-10-24T21:01  2026-10-24-7.log.gz
+           13435  2026-10-25T00:10  2026-10-24-8.log.gz
+           12847  2026-10-25T10:47  2026-10-24-9.log.gz
+            2449  2026-10-25T12:10  2026-10-25-1.log.gz
+           14005  2026-10-25T22:08  2026-10-25-10.log.gz
+           15035  2026-10-25T22:12  2026-10-25-11.log.gz
+           14983  2026-10-25T22:16  2026-10-25-12.log.gz
+           25197  2026-10-25T22:22  2026-10-25-13.log.gz
+           18026  2026-10-26T00:10  2026-10-25-14.log.gz
+           12083  2026-10-26T12:00  2026-10-25-15.log.gz
+           14416  2026-10-25T18:04  2026-10-25-2.log.gz
+           14444  2026-10-25T18:07  2026-10-25-3.log.gz
+           13927  2026-10-25T18:14  2026-10-25-4.log.gz
+           14332  2026-10-25T20:51  2026-10-25-5.log.gz
+           16187  2026-10-25T21:36  2026-10-25-6.log.gz
+           15245  2026-10-25T21:55  2026-10-25-7.log.gz
+           13632  2026-10-25T21:56  2026-10-25-8.log.gz
+           13850  2026-10-25T21:58  2026-10-25-9.log.gz
+            2156  2026-10-26T12:10  2026-10-26-1.log.gz
+           14744  2026-10-26T13:27  2026-10-26-2.log.gz
+           23394  2026-10-27T00:10  2026-10-26-3.log.gz
+           12098  2026-10-27T12:00  2026-10-26-4.log.gz
+            2158  2026-10-27T12:10  2026-10-27-1.log.gz
+           14412  2026-10-27T20:31  2026-10-27-2.log.gz
+           13874  2026-10-27T20:33  2026-10-27-3.log.gz
+           15026  2026-10-28T00:10  2026-10-27-4.log.gz
+           12821  2026-10-28T12:00  2026-10-27-5.log.gz
+            2168  2026-10-28T12:10  2026-10-28-1.log.gz
+           14232  2026-10-29T00:10  2026-10-28-2.log.gz
+           12171  2026-10-29T12:00  2026-10-28-3.log.gz
+            2119  2026-10-29T12:10  2026-10-29-1.log.gz
+           14300  2026-10-30T00:10  2026-10-29-2.log.gz
+           13546  2026-10-30T00:18  2026-10-29-3.log.gz
+           13989  2026-10-30T00:29  2026-10-29-4.log.gz
+           13933  2026-10-30T00:37  2026-10-29-5.log.gz
+           12769  2026-10-30T11:40  2026-10-29-6.log.gz
+            2775  2026-10-30T12:10  2026-10-30-1.log.gz
+           16652  2026-10-30T18:28  2026-10-30-10.log.gz
+           14962  2026-10-30T19:15  2026-10-30-11.log.gz
+           14205  2026-10-30T20:42  2026-10-30-12.log.gz
+           14179  2026-10-30T21:01  2026-10-30-13.log.gz
+           14128  2026-10-30T21:08  2026-10-30-14.log.gz
+           14066  2026-10-30T21:19  2026-10-30-15.log.gz
+           14229  2026-10-30T21:52  2026-10-30-16.log.gz
+           14123  2026-10-30T22:02  2026-10-30-17.log.gz
+           14918  2026-10-30T23:10  2026-10-30-18.log.gz
+           16829  2026-10-30T23:26  2026-10-30-19.log.gz
+           15804  2026-10-30T16:40  2026-10-30-2.log.gz
+           16529  2026-10-30T23:41  2026-10-30-20.log.gz
+           14197  2026-10-30T23:49  2026-10-30-21.log.gz
+           14307  2026-10-30T23:57  2026-10-30-22.log.gz
+           14434  2026-10-31T00:03  2026-10-30-23.log.gz
+           15758  2026-10-31T00:17  2026-10-30-24.log.gz
+           14527  2026-10-31T00:37  2026-10-30-25.log.gz
+           13855  2026-10-31T00:42  2026-10-30-26.log.gz
+           13719  2026-10-31T00:46  2026-10-30-27.log.gz
+           13941  2026-10-31T00:59  2026-10-30-28.log.gz
+           13980  2026-10-31T01:07  2026-10-30-29.log.gz
+           16488  2026-10-30T16:53  2026-10-30-3.log.gz
+           20423  2026-10-31T02:55  2026-10-30-30.log.gz
+           14438  2026-10-31T03:01  2026-10-30-31.log.gz
+           14627  2026-10-31T04:34  2026-10-30-32.log.gz
+           14890  2026-10-31T04:50  2026-10-30-33.log.gz
+           12751  2026-10-31T10:20  2026-10-30-34.log.gz
+           14482  2026-10-30T17:02  2026-10-30-4.log.gz
+           14585  2026-10-30T17:10  2026-10-30-5.log.gz
+           14796  2026-10-30T17:21  2026-10-30-6.log.gz
+           14837  2026-10-30T17:29  2026-10-30-7.log.gz
+           14708  2026-10-30T17:32  2026-10-30-8.log.gz
+           15237  2026-10-30T17:51  2026-10-30-9.log.gz
+            2932  2026-10-31T12:10  2026-10-31-1.log.gz
+           18135  2026-11-01T00:10  2026-10-31-2.log.gz
+           12947  2026-11-01T10:01  2026-10-31-3.log.gz
+            2578  2026-11-01T12:10  2026-11-01-1.log.gz
+           18749  2026-11-02T00:10  2026-11-01-2.log.gz
+           12595  2026-11-02T11:18  2026-11-01-3.log.gz
+            2485  2026-11-02T12:10  2026-11-02-1.log.gz
+           18818  2026-11-03T00:10  2026-11-02-2.log.gz
+           14613  2026-11-03T12:00  2026-11-02-3.log.gz
+            2250  2026-11-03T12:10  2026-11-03-1.log.gz
+           14462  2026-11-03T13:52  2026-11-03-2.log.gz
+           15390  2026-11-03T16:33  2026-11-03-3.log.gz
+           16268  2026-11-04T00:10  2026-11-03-4.log.gz
+           12314  2026-11-04T12:00  2026-11-03-5.log.gz
+            2212  2026-11-04T12:10  2026-11-04-1.log.gz
+           15858  2026-11-05T00:10  2026-11-04-2.log.gz
+           12321  2026-11-05T12:00  2026-11-04-3.log.gz
+            2206  2026-11-05T12:10  2026-11-05-1.log.gz
+           14931  2026-11-06T00:10  2026-11-05-2.log.gz
+           12437  2026-11-06T12:00  2026-11-05-3.log.gz
+            2196  2026-11-06T12:10  2026-11-06-1.log.gz
+           15131  2026-11-07T00:10  2026-11-06-2.log.gz
+           12896  2026-11-07T11:52  2026-11-06-3.log.gz
+            2399  2026-11-07T12:10  2026-11-07-1.log.gz
+           16257  2026-11-08T00:10  2026-11-07-2.log.gz
+           13546  2026-11-08T04:00  2026-11-07-3.log.gz
+           13073  2026-11-08T11:13  2026-11-07-4.log.gz
+            2694  2026-11-08T12:10  2026-11-08-1.log.gz
+           16447  2026-11-09T00:10  2026-11-08-2.log.gz
+           12908  2026-11-09T12:00  2026-11-08-3.log.gz
+            2224  2026-11-09T12:10  2026-11-09-1.log.gz
+           14997  2026-11-10T00:10  2026-11-09-2.log.gz
+           12111  2026-11-10T12:00  2026-11-09-3.log.gz
+            2223  2026-11-10T12:10  2026-11-10-1.log.gz
+           14844  2026-11-11T00:10  2026-11-10-2.log.gz
+           12608  2026-11-11T12:00  2026-11-10-3.log.gz
+            2219  2026-11-11T12:10  2026-11-11-1.log.gz
+           18413  2026-11-12T00:10  2026-11-11-2.log.gz
+           15828  2026-11-12T11:00  2026-11-11-3.log.gz
+            2732  2026-11-12T12:10  2026-11-12-1.log.gz
+           17101  2026-11-12T14:55  2026-11-12-2.log.gz
+           15537  2026-11-12T15:06  2026-11-12-3.log.gz
+           15401  2026-11-12T15:42  2026-11-12-4.log.gz
+           19824  2026-11-13T00:10  2026-11-12-5.log.gz
+           12981  2026-11-13T12:00  2026-11-12-6.log.gz
+            2224  2026-11-13T12:10  2026-11-13-1.log.gz
+           13797  2026-11-13T18:57  2026-11-13-10.log.gz
+           13045  2026-11-13T18:58  2026-11-13-11.log.gz
+           13043  2026-11-13T19:00  2026-11-13-12.log.gz
+           13515  2026-11-13T19:04  2026-11-13-13.log.gz
+           14160  2026-11-13T19:07  2026-11-13-14.log.gz
+           22448  2026-11-14T00:00  2026-11-13-15.log.gz
+           16429  2026-11-13T16:11  2026-11-13-2.log.gz
+           12602  2026-11-13T16:19  2026-11-13-3.log.gz
+           11791  2026-11-13T16:21  2026-11-13-4.log.gz
+           13023  2026-11-13T17:36  2026-11-13-5.log.gz
+           12466  2026-11-13T17:38  2026-11-13-6.log.gz
+           13305  2026-11-13T17:46  2026-11-13-7.log.gz
+           13693  2026-11-13T17:55  2026-11-13-8.log.gz
+           14022  2026-11-13T18:13  2026-11-13-9.log.gz
+            2470  2026-11-14T00:10  2026-11-14-1.log.gz
+           16998  2026-11-14T12:10  2026-11-14-2.log.gz
+           20507  2026-11-14T18:55  2026-11-14-3.log.gz
+           15771  2026-11-14T19:06  2026-11-14-4.log.gz
+           15324  2026-11-15T00:00  2026-11-14-5.log.gz
+            2438  2026-11-15T00:10  2026-11-15-1.log.gz
+           15560  2026-11-15T10:10  2026-11-15-2.log.gz
+           16813  2026-11-15T12:10  2026-11-15-3.log.gz
+           18709  2026-11-16T00:00  2026-11-15-4.log.gz
+            2281  2026-11-16T00:10  2026-11-16-1.log.gz
+           16065  2026-11-16T12:10  2026-11-16-2.log.gz
+           14397  2026-11-17T00:00  2026-11-16-3.log.gz
+            2269  2026-11-17T00:10  2026-11-17-1.log.gz
+           15300  2026-11-17T12:10  2026-11-17-2.log.gz
+           15546  2026-11-17T13:45  2026-11-17-3.log.gz
+           14252  2026-11-17T13:51  2026-11-17-4.log.gz
+           16905  2026-11-17T16:28  2026-11-17-5.log.gz
+           14009  2026-11-18T00:00  2026-11-17-6.log.gz
+            2309  2026-11-18T00:10  2026-11-18-1.log.gz
+           15465  2026-11-18T12:10  2026-11-18-2.log.gz
+           22000  2026-11-18T17:13  2026-11-18-3.log.gz
+           15558  2026-11-19T00:00  2026-11-18-4.log.gz
+            2292  2026-11-19T00:10  2026-11-19-1.log.gz
+           15252  2026-11-19T12:10  2026-11-19-2.log.gz
+          332428  2026-11-20T00:00  2026-11-19-3.log.gz
+            2327  2026-11-20T00:10  2026-11-20-1.log.gz
+           15734  2026-11-20T12:10  2026-11-20-2.log.gz
+          913617  2026-11-21T00:00  2026-11-20-3.log.gz
+           30888  2026-11-21T00:10  2026-11-21-1.log.gz
+         1737689  2026-11-21T12:10  2026-11-21-2.log.gz
+           14046  2026-11-22T00:00  2026-11-21-3.log.gz
+            2552  2026-11-22T00:10  2026-11-22-1.log.gz
+           15358  2026-11-22T19:36  2026-11-22-10.log.gz
+           15746  2026-11-22T19:53  2026-11-22-11.log.gz
+           16515  2026-11-22T20:01  2026-11-22-12.log.gz
+           16681  2026-11-22T20:09  2026-11-22-13.log.gz
+           16077  2026-11-22T20:22  2026-11-22-14.log.gz
+           16157  2026-11-22T20:29  2026-11-22-15.log.gz
+           15547  2026-11-22T20:34  2026-11-22-16.log.gz
+           15450  2026-11-22T20:41  2026-11-22-17.log.gz
+           17021  2026-11-22T20:50  2026-11-22-18.log.gz
+           15990  2026-11-22T20:57  2026-11-22-19.log.gz
+           15514  2026-11-22T12:10  2026-11-22-2.log.gz
+           15638  2026-11-22T21:13  2026-11-22-20.log.gz
+           13888  2026-11-23T00:00  2026-11-22-21.log.gz
+           15235  2026-11-22T15:03  2026-11-22-3.log.gz
+           14793  2026-11-22T15:32  2026-11-22-4.log.gz
+           14760  2026-11-22T15:52  2026-11-22-5.log.gz
+           18616  2026-11-22T16:17  2026-11-22-6.log.gz
+           22145  2026-11-22T19:13  2026-11-22-7.log.gz
+           16786  2026-11-22T19:14  2026-11-22-8.log.gz
+           15128  2026-11-22T19:32  2026-11-22-9.log.gz
+            2450  2026-11-23T00:10  2026-11-23-1.log.gz
+           13675  2026-11-23T12:18  2026-11-23-10.log.gz
+           25106  2026-11-24T00:00  2026-11-23-11.log.gz
+           15851  2026-11-23T11:19  2026-11-23-2.log.gz
+           13299  2026-11-23T11:29  2026-11-23-3.log.gz
+           13411  2026-11-23T11:42  2026-11-23-4.log.gz
+           13420  2026-11-23T11:48  2026-11-23-5.log.gz
+           13350  2026-11-23T11:54  2026-11-23-6.log.gz
+           13713  2026-11-23T11:58  2026-11-23-7.log.gz
+           13602  2026-11-23T12:06  2026-11-23-8.log.gz
+           13372  2026-11-23T12:10  2026-11-23-9.log.gz
+            2507  2026-11-24T00:10  2026-11-24-1.log.gz
+           15589  2026-11-24T12:10  2026-11-24-2.log.gz
+           19582  2026-11-24T17:25  2026-11-24-3.log.gz
+           16670  2026-11-24T17:50  2026-11-24-4.log.gz
+           16081  2026-11-24T19:19  2026-11-24-5.log.gz
+           18651  2026-11-24T19:46  2026-11-24-6.log.gz
+           15855  2026-11-25T00:00  2026-11-24-7.log.gz
+            2321  2026-11-25T00:10  2026-11-25-1.log.gz
+           16200  2026-11-25T12:10  2026-11-25-2.log.gz
+           15458  2026-11-25T14:56  2026-11-25-3.log.gz
+           13371  2026-11-25T14:58  2026-11-25-4.log.gz
+           15539  2026-11-25T16:57  2026-11-25-5.log.gz
+           13266  2026-11-25T17:04  2026-11-25-6.log.gz
+           15313  2026-11-25T20:09  2026-11-25-7.log.gz
+           14333  2026-11-25T20:32  2026-11-25-8.log.gz
+           13817  2026-11-26T00:00  2026-11-25-9.log.gz
+            2330  2026-11-26T00:10  2026-11-26-1.log.gz
+           14167  2026-11-26T13:00  2026-11-26-10.log.gz
+           21221  2026-11-26T13:15  2026-11-26-11.log.gz
+           14993  2026-11-26T14:09  2026-11-26-12.log.gz
+           13724  2026-11-26T14:18  2026-11-26-13.log.gz
+           15579  2026-11-26T16:21  2026-11-26-14.log.gz
+           12778  2026-11-26T16:28  2026-11-26-15.log.gz
+           17404  2026-11-26T17:17  2026-11-26-16.log.gz
+           13760  2026-11-27T00:00  2026-11-26-17.log.gz
+           13652  2026-11-26T09:42  2026-11-26-2.log.gz
+           12908  2026-11-26T09:45  2026-11-26-3.log.gz
+           13367  2026-11-26T10:02  2026-11-26-4.log.gz
+           12980  2026-11-26T10:21  2026-11-26-5.log.gz
+           13248  2026-11-26T10:57  2026-11-26-6.log.gz
+           13736  2026-11-26T11:52  2026-11-26-7.log.gz
+           13719  2026-11-26T12:10  2026-11-26-8.log.gz
+           13263  2026-11-26T12:40  2026-11-26-9.log.gz
+            2400  2026-11-27T00:10  2026-11-27-1.log.gz
+           14435  2026-11-27T12:10  2026-11-27-2.log.gz
+           16062  2026-11-28T00:00  2026-11-27-3.log.gz
+            2389  2026-11-28T00:10  2026-11-28-1.log.gz
+           15830  2026-11-28T12:10  2026-11-28-2.log.gz
+           14255  2026-11-29T00:00  2026-11-28-3.log.gz
+            2444  2026-11-29T00:10  2026-11-29-1.log.gz
+           15212  2026-11-29T12:10  2026-11-29-2.log.gz
+           14081  2026-11-30T00:00  2026-11-29-3.log.gz
+            2389  2026-11-30T00:10  2026-11-30-1.log.gz
+           15756  2026-11-30T12:10  2026-11-30-2.log.gz
+           15309  2026-12-01T00:00  2026-11-30-3.log.gz
+            2391  2026-12-01T00:10  2026-12-01-1.log.gz
+           14581  2026-12-01T12:10  2026-12-01-2.log.gz
+           15971  2026-12-01T19:13  2026-12-01-3.log.gz
+           20561  2026-12-01T21:16  2026-12-01-4.log.gz
+           19223  2026-12-01T22:26  2026-12-01-5.log.gz
+           15508  2026-12-01T23:06  2026-12-01-6.log.gz
+           12927  2026-12-01T23:16  2026-12-01-7.log.gz
+           11944  2026-12-02T00:00  2026-12-01-8.log.gz
+            2948  2026-12-02T00:10  2026-12-02-1.log.gz
+           15019  2026-12-02T12:10  2026-12-02-2.log.gz
+           13966  2026-12-03T00:00  2026-12-02-3.log.gz
+            2848  2026-12-03T00:10  2026-12-03-1.log.gz
+           15570  2026-12-03T12:10  2026-12-03-2.log.gz
+           14233  2026-12-03T18:15  2026-12-03-3.log.gz
+           66181  2026-12-03T18:54  latest.log
+[17:57:17] read /logs/latest.log (65748 chars)
+-----8<-----
+[18:15:35] [ServerMain/INFO]: [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS; Eclipse Adoptium Temurin-25.0.5.1+2) on Linux 6.1.0-45-amd64 (amd64)
+[18:15:35] [ServerMain/INFO]: [bootstrap] Loading Paper 1.21.11-132-ver/1.21.11@c5eb079 (2026-05-11T11:43:09Z) for Minecraft 1.21.11
+[18:15:36] [ServerMain/INFO]: [PluginInitializerManager] Initializing plugins...
+[18:15:36] [Paper Plugin Remapper Thread - 2/INFO]: [PluginRemapper] Remapping plugin 'plugins/ChickenSMPEvents.jar'...
+[18:15:37] [Paper Plugin Remapper Thread - 2/INFO]: [PluginRemapper] Done remapping plugin 'plugins/ChickenSMPEvents.jar' in 378ms.
+[18:15:38] [ServerMain/ERROR]: [DirectoryProviderSource] Error loading plugin: Invalid plugin.yml
+org.bukkit.plugin.InvalidDescriptionException: Invalid plugin.yml
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProviderFactory.create(SpigotPluginProviderFactory.java:78) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProviderFactory.create(SpigotPluginProviderFactory.java:28) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at io.papermc.paper.plugin.provider.type.PluginFileType.getConfig(PluginFileType.java:78) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at io.papermc.paper.plugin.provider.source.FileProviderSource.registerProviders(FileProviderSource.java:89) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at io.papermc.paper.plugin.provider.source.DirectoryProviderSource.registerProviders(DirectoryProviderSource.java:63) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at io.papermc.paper.plugin.provider.source.DirectoryProviderSource.registerProviders(DirectoryProviderSource.java:17) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at io.papermc.paper.plugin.util.EntrypointUtil.registerProvidersFromSource(EntrypointUtil.java:15) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at io.papermc.paper.plugin.PluginInitializerManager.load(PluginInitializerManager.java:113) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.server.Main.main(Main.java:108) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at io.papermc.paper.PaperBootstrap.boot(PaperBootstrap.java:21) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at org.bukkit.craftbukkit.Main.main(Main.java:204) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at io.papermc.paperclip.Paperclip.lambda$main$0(Paperclip.java:42) ~[?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+Caused by: org.yaml.snakeyaml.scanner.ScannerException: mapping values are not allowed here
+ in 'reader', line 14, column 27:
+        description: Use :logo: in chat and commands
+                              ^
+
+	at org.yaml.snakeyaml.scanner.ScannerImpl.fetchValue(ScannerImpl.java:902) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.scanner.ScannerImpl.fetchMoreTokens(ScannerImpl.java:391) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.scanner.ScannerImpl.checkToken(ScannerImpl.java:238) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.parser.ParserImpl$ParseBlockMappingKey.produce(ParserImpl.java:637) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.parser.ParserImpl.peekEvent(ParserImpl.java:161) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.comments.CommentEventsCollector$1.peek(CommentEventsCollector.java:57) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.comments.CommentEventsCollector$1.peek(CommentEventsCollector.java:43) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.comments.CommentEventsCollector.collectEvents(CommentEventsCollector.java:136) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.comments.CommentEventsCollector.collectEvents(CommentEventsCollector.java:116) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.composeScalarNode(Composer.java:241) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.composeNode(Composer.java:205) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.composeValueNode(Composer.java:369) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.composeMappingChildren(Composer.java:348) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.composeMappingNode(Composer.java:323) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.composeNode(Composer.java:209) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.composeValueNode(Composer.java:369) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.composeMappingChildren(Composer.java:348) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.composeMappingNode(Composer.java:323) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.composeNode(Composer.java:209) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.composeValueNode(Composer.java:369) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.composeMappingChildren(Composer.java:348) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.composeMappingNode(Composer.java:323) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.composeNode(Composer.java:209) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.getNode(Composer.java:131) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.composer.Composer.getSingleNode(Composer.java:157) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.constructor.BaseConstructor.getSingleData(BaseConstructor.java:178) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.Yaml.loadFromReader(Yaml.java:493) ~[snakeyaml-2.2.jar:?]
+	at org.yaml.snakeyaml.Yaml.load(Yaml.java:434) ~[snakeyaml-2.2.jar:?]
+	at org.bukkit.plugin.PluginDescriptionFile.<init>(PluginDescriptionFile.java:336) ~[paper-api-1.21.11-R0.1-SNAPSHOT.jar:?]
+	at io.papermc.paper.plugin.provider.type.spigot.SpigotPluginProviderFactory.create(SpigotPluginProviderFactory.java:76) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	... 12 more
+[18:15:38] [ServerMain/INFO]: [PluginInitializerManager] Initialized 59 plugins
+[18:15:38] [ServerMain/INFO]: [PluginInitializerManager] Paper plugins (3):
+ - AdvancedServerList (5.9.0), FancyHolograms (2.12.0), FancyNpcs (2.12.1)
+[18:15:38] [ServerMain/INFO]: [PluginInitializerManager] Bukkit plugins (56):
+ - AttributeSwapFixer (1.0), Auction (1.0.22), AxiomPaper (6.0.1+1.21.11), ChickenQuests (1.0.0), ChickenSMPAC (2.1.2), ChickenSMPAC-plus (1.5.0), ChickenSMPAdmin (1.0.0), ChickenSMPAntiLag (1.0.0), ChickenSMPApp (1.3.0), ChickenSMPAuth (1.1.0), ChickenSMPBoards (1.17.0), ChickenSMPChickenRun (1.0.0), ChickenSMPCodes (1.0.0), ChickenSMPDaily (1.0.0), ChickenSMPEnderchest (1.0.0), ChickenSMPEvents (1.0.0), ChickenSMPKeyAll (1.2.2), ChickenSMPKillEffects (4.4.0), ChickenSMPMoneyBat (1.0.1), ChickenSMPReferral (1.0.0), ChickenSMPRestart (1.0.0), ChickenSMPSign (1.3.0), ChickenSMPSpawn (1.0.0), ChickenSMPStocks (2.7.0), ChickenStore (1.0.0), Chunky (1.4.40), CoinFlip (2.1.0-chickensmp), CookieClicker (1.2.1), Crates (1.0.1), EconomyCore (1.0.9), FakeMaxPlayers (1.0), Geyser-Spigot (2.12.1-SNAPSHOT), GrimAC (2.3.74), LowestPrefix (1.1.0), LuckPerms (5.5.53), Maintenance (5.1.0), ModDetector (1.0.1), Multiverse-Core (5.8.1), Multiverse-Inventories (5.3.6), Multiverse-Portals (5.3.0), Order (1.0.24), PlaceholderAPI (2.12.3), RayGuard (1.4.6), RtpLock (1.0.1), SimpleScore (4.2.0), TAB (6.0.3), Tidal (1.0.1), Vault (1.7.3-b131), ViaBackwards (5.12.2), ViaRewind (4.2.0), ViaVersion (5.12.2), WorldEdit (7.4.3+7515-78babeb), WorldGuard (7.0.17+2370-e42d8bc), floodgate (2.2.5-SNAPSHOT (b141-81b65cc)), mongodb-driver (5.8.0+2026-05-29), packetevents (2.14.0)
+[18:15:41] [ServerMain/WARN]: Failed to parse resource pack prompt 'Accept This to play'
+com.google.gson.JsonSyntaxException: com.google.gson.stream.MalformedJsonException: Use JsonReader.setStrictness(Strictness.LENIENT) to accept malformed JSON at line 1 column 1 path $
+See https://github.com/google/gson/blob/main/Troubleshooting.md#malformed-json
+	at com.google.gson.internal.Streams.parse(Streams.java:58) ~[gson-2.13.2.jar:?]
+	at com.google.gson.JsonParser.parseReader(JsonParser.java:144) ~[gson-2.13.2.jar:?]
+	at net.minecraft.util.StrictJsonParser.parse(StrictJsonParser.java:20) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.util.StrictJsonParser.parse(StrictJsonParser.java:34) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.server.dedicated.DedicatedServerProperties.parseResourcePackPrompt(DedicatedServerProperties.java:177) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.server.dedicated.DedicatedServerProperties.getServerPackInfo(DedicatedServerProperties.java:217) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.server.dedicated.DedicatedServerProperties.<init>(DedicatedServerProperties.java:145) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.server.dedicated.DedicatedServerProperties.fromFile(DedicatedServerProperties.java:165) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.server.dedicated.DedicatedServerSettings.<init>(DedicatedServerSettings.java:13) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.server.Main.main(Main.java:113) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at io.papermc.paper.PaperBootstrap.boot(PaperBootstrap.java:21) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at org.bukkit.craftbukkit.Main.main(Main.java:204) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at io.papermc.paperclip.Paperclip.lambda$main$0(Paperclip.java:42) ~[?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+Caused by: com.google.gson.stream.MalformedJsonException: Use JsonReader.setStrictness(Strictness.LENIENT) to accept malformed JSON at line 1 column 1 path $
+See https://github.com/google/gson/blob/main/Troubleshooting.md#malformed-json
+	at com.google.gson.stream.JsonReader.syntaxError(JsonReader.java:1817) ~[gson-2.13.2.jar:?]
+	at com.google.gson.stream.JsonReader.checkLenient(JsonReader.java:1613) ~[gson-2.13.2.jar:?]
+	at com.google.gson.stream.JsonReader.doPeek(JsonReader.java:729) ~[gson-2.13.2.jar:?]
+	at com.google.gson.stream.JsonReader.peek(JsonReader.java:547) ~[gson-2.13.2.jar:?]
+	at com.google.gson.internal.Streams.parse(Streams.java:44) ~[gson-2.13.2.jar:?]
+	... 13 more
+[18:15:41] [ServerMain/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[18:15:43] [ServerMain/INFO]: Loaded 1470 recipes
+[18:15:43] [ServerMain/INFO]: Loaded 1584 advancements
+[18:15:43] [ServerMain/INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[18:15:43] [ServerMain/INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 268.2ms
+[18:15:43] [ServerMain/WARN]: Failed to parse resource pack prompt 'Accept This to play'
+com.google.gson.JsonSyntaxException: com.google.gson.stream.MalformedJsonException: Use JsonReader.setStrictness(Strictness.LENIENT) to accept malformed JSON at line 1 column 1 path $
+See https://github.com/google/gson/blob/main/Troubleshooting.md#malformed-json
+	at com.google.gson.internal.Streams.parse(Streams.java:58) ~[gson-2.13.2.jar:?]
+	at com.google.gson.JsonParser.parseReader(JsonParser.java:144) ~[gson-2.13.2.jar:?]
+	at net.minecraft.util.StrictJsonParser.parse(StrictJsonParser.java:20) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.util.StrictJsonParser.parse(StrictJsonParser.java:34) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.server.dedicated.DedicatedServerProperties.parseResourcePackPrompt(DedicatedServerProperties.java:177) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.server.dedicated.DedicatedServerProperties.getServerPackInfo(DedicatedServerProperties.java:217) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.server.dedicated.DedicatedServerProperties.<init>(DedicatedServerProperties.java:145) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.server.dedicated.DedicatedServerProperties.reload(DedicatedServerProperties.java:170) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.server.dedicated.DedicatedServerProperties.reload(DedicatedServerProperties.java:49) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.server.dedicated.Settings$MutableValue.update(Settings.java:274) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.server.dedicated.DedicatedServer.lambda$setMotd$16(DedicatedServer.java:740) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.server.dedicated.DedicatedServerSettings.update(DedicatedServerSettings.java:26) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.server.dedicated.DedicatedServer.setMotd(DedicatedServer.java:740) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.server.dedicated.DedicatedServer.<init>(DedicatedServer.java:109) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.server.Main.lambda$main$2(Main.java:314) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.server.MinecraftServer.spin(MinecraftServer.java:395) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at net.minecraft.server.Main.main(Main.java:303) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at io.papermc.paper.PaperBootstrap.boot(PaperBootstrap.java:21) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at org.bukkit.craftbukkit.Main.main(Main.java:204) ~[paper-1.21.11.jar:1.21.11-132-c5eb079]
+	at io.papermc.paperclip.Paperclip.lambda$main$0(Paperclip.java:42) ~[?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+Caused by: com.google.gson.stream.MalformedJsonException: Use JsonReader.setStrictness(Strictness.LENIENT) to accept malformed JSON at line 1 column 1 path $
+See https://github.com/google/gson/blob/main/Troubleshooting.md#malformed-json
+	at com.google.gson.stream.JsonReader.syntaxError(JsonReader.java:1817) ~[gson-2.13.2.jar:?]
+	at com.google.gson.stream.JsonReader.checkLenient(JsonReader.java:1613) ~[gson-2.13.2.jar:?]
+	at com.google.gson.stream.JsonReader.doPeek(JsonReader.java:729) ~[gson-2.13.2.jar:?]
+	at com.google.gson.stream.JsonReader.peek(JsonReader.java:547) ~[gson-2.13.2.jar:?]
+	at com.google.gson.internal.Streams.parse(Streams.java:44) ~[gson-2.13.2.jar:?]
+	... 20 more
+[18:15:43] [Server thread/INFO]: Starting minecraft server version 1.21.11
+[18:15:43] [Server thread/INFO]: Loading properties
+[18:15:43] [Server thread/INFO]: This server is running Paper version 1.21.11-132-ver/1.21.11@c5eb079 (2026-05-11T11:43:09Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
+[18:15:43] [Server thread/INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[18:15:43] [Server thread/INFO]: Server Ping Player Sample Count: 12
+[18:15:43] [Server thread/INFO]: Using 4 threads for Netty based IO
+[18:15:43] [Server thread/INFO]: [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+[18:15:44] [Server thread/INFO]: Default game type: SURVIVAL
+[18:15:44] [Server thread/INFO]: Generating keypair
+[18:15:44] [Server thread/INFO]: Starting Minecraft server on 0.0.0.0:25018
+[18:15:44] [Server thread/INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[18:15:44] [Server thread/INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
+[18:15:44] [Server thread/INFO]: [SpigotLibraryLoader] [EconomyCore] Loading 4 libraries... please wait
+[18:15:44] [Server thread/INFO]: [SpigotLibraryLoader] [EconomyCore] Loaded library /home/container/libraries/org/mongodb/mongodb-driver-sync/5.3.0/mongodb-driver-sync-5.3.0.jar
+[18:15:44] [Server thread/INFO]: [SpigotLibraryLoader] [EconomyCore] Loaded library /home/container/libraries/org/mongodb/bson/5.3.0/bson-5.3.0.jar
+[18:15:44] [Server thread/INFO]: [SpigotLibraryLoader] [EconomyCore] Loaded library /home/container/libraries/org/mongodb/mongodb-driver-core/5.3.0/mongodb-driver-core-5.3.0.jar
+[18:15:44] [Server thread/INFO]: [SpigotLibraryLoader] [EconomyCore] Loaded library /home/container/libraries/org/mongodb/bson-record-codec/5.3.0/bson-record-codec-5.3.0.jar
+[18:15:44] [Server thread/INFO]: [SpigotLibraryLoader] [EconomyCore] Loaded library /home/container/libraries/com/zaxxer/HikariCP/5.1.0/HikariCP-5.1.0.jar
+[18:15:44] [Server thread/INFO]: [SpigotLibraryLoader] [EconomyCore] Loaded library /home/container/libraries/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar
+[18:15:44] [Server thread/INFO]: [SpigotLibraryLoader] [EconomyCore] Loaded library /home/container/libraries/org/xerial/sqlite-jdbc/3.47.1.0/sqlite-jdbc-3.47.1.0.jar
+[18:15:44] [Server thread/INFO]: [SpigotLibraryLoader] [EconomyCore] Loaded library /home/container/libraries/com/mysql/mysql-connector-j/9.1.0/mysql-connector-j-9.1.0.jar
+[18:15:44] [Server thread/INFO]: [SpigotLibraryLoader] [EconomyCore] Loaded library /home/container/libraries/com/google/protobuf/protobuf-java/4.26.1/protobuf-java-4.26.1.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Crates] Loading 4 libraries... please wait
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Crates] Loaded library /home/container/libraries/com/zaxxer/HikariCP/5.1.0/HikariCP-5.1.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Crates] Loaded library /home/container/libraries/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Crates] Loaded library /home/container/libraries/org/xerial/sqlite-jdbc/3.47.1.0/sqlite-jdbc-3.47.1.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Crates] Loaded library /home/container/libraries/com/mysql/mysql-connector-j/9.1.0/mysql-connector-j-9.1.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Crates] Loaded library /home/container/libraries/com/google/protobuf/protobuf-java/4.26.1/protobuf-java-4.26.1.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Crates] Loaded library /home/container/libraries/org/mongodb/mongodb-driver-sync/5.3.0/mongodb-driver-sync-5.3.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Crates] Loaded library /home/container/libraries/org/mongodb/bson/5.3.0/bson-5.3.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Crates] Loaded library /home/container/libraries/org/mongodb/mongodb-driver-core/5.3.0/mongodb-driver-core-5.3.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Crates] Loaded library /home/container/libraries/org/mongodb/bson-record-codec/5.3.0/bson-record-codec-5.3.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Order] Loading 4 libraries... please wait
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Order] Loaded library /home/container/libraries/com/zaxxer/HikariCP/5.1.0/HikariCP-5.1.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Order] Loaded library /home/container/libraries/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Order] Loaded library /home/container/libraries/org/xerial/sqlite-jdbc/3.47.1.0/sqlite-jdbc-3.47.1.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Order] Loaded library /home/container/libraries/com/mysql/mysql-connector-j/9.1.0/mysql-connector-j-9.1.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Order] Loaded library /home/container/libraries/com/google/protobuf/protobuf-java/4.26.1/protobuf-java-4.26.1.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Order] Loaded library /home/container/libraries/org/mongodb/mongodb-driver-sync/5.3.0/mongodb-driver-sync-5.3.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Order] Loaded library /home/container/libraries/org/mongodb/bson/5.3.0/bson-5.3.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Order] Loaded library /home/container/libraries/org/mongodb/mongodb-driver-core/5.3.0/mongodb-driver-core-5.3.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Order] Loaded library /home/container/libraries/org/mongodb/bson-record-codec/5.3.0/bson-record-codec-5.3.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Auction] Loading 4 libraries... please wait
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Auction] Loaded library /home/container/libraries/org/mongodb/mongodb-driver-sync/5.3.0/mongodb-driver-sync-5.3.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Auction] Loaded library /home/container/libraries/org/mongodb/bson/5.3.0/bson-5.3.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Auction] Loaded library /home/container/libraries/org/mongodb/mongodb-driver-core/5.3.0/mongodb-driver-core-5.3.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Auction] Loaded library /home/container/libraries/org/mongodb/bson-record-codec/5.3.0/bson-record-codec-5.3.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Auction] Loaded library /home/container/libraries/com/zaxxer/HikariCP/5.1.0/HikariCP-5.1.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Auction] Loaded library /home/container/libraries/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Auction] Loaded library /home/container/libraries/org/xerial/sqlite-jdbc/3.47.1.0/sqlite-jdbc-3.47.1.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Auction] Loaded library /home/container/libraries/com/mysql/mysql-connector-j/9.1.0/mysql-connector-j-9.1.0.jar
+[18:15:45] [Server thread/INFO]: [SpigotLibraryLoader] [Auction] Loaded library /home/container/libraries/com/google/protobuf/protobuf-java/4.26.1/protobuf-java-4.26.1.jar
+[18:15:45] [Server thread/INFO]: [ViaVersion] Loading server plugin ViaVersion v5.12.2
+[18:15:45] [Server thread/INFO]: [ViaVersion] ViaVersion 5.12.2 is now loaded. Registering protocol transformers and injecting...
+[18:15:46] [Server thread/INFO]: [ViaBackwards] Loading translations...
+[18:15:46] [Server thread/INFO]: [ViaBackwards] Registering protocols...
+[18:15:47] [Server thread/INFO]: [ViaRewind] Registering protocols...
+[18:15:47] [Server thread/INFO]: [LuckPerms] Loading server plugin LuckPerms v5.5.53
+[18:15:47] [Server thread/INFO]: [LuckPerms] Loading configuration...
+[18:15:47] [Server thread/INFO]: [Vault] Loading server plugin Vault v1.7.3-b131
+[18:15:47] [Server thread/INFO]: [floodgate] Loading server plugin floodgate v2.2.5-SNAPSHOT (b141-81b65cc)
+[18:15:48] [Server thread/INFO]: [floodgate] Took 543ms to boot Floodgate
+[18:15:48] [Server thread/INFO]: [ViaBackwards] Loading server plugin ViaBackwards v5.12.2
+[18:15:48] [Server thread/INFO]: [WorldEdit] Loading server plugin WorldEdit v7.4.3+7515-78babeb
+[18:15:48] [Server thread/INFO]: Got request to register class com.sk89q.worldedit.bukkit.BukkitServerInterface with WorldEdit [com.sk89q.worldedit.extension.platform.PlatformManager@17b02155]
+[18:15:48] [Server thread/INFO]: [Geyser-Spigot] Loading server plugin Geyser-Spigot v2.12.1-SNAPSHOT
+[18:15:49] [Server thread/INFO]: [Geyser-Spigot] Loading extensions...
+[18:15:49] [Server thread/INFO]: [Geyser-Spigot] Enabled extension MCXboxBroadcast
+[18:15:49] [Server thread/INFO]: [Geyser-Spigot] Loaded 1 extension(s)
+[18:15:49] [Server thread/INFO]: [ViaRewind] Loading server plugin ViaRewind v4.2.0
+[18:15:49] [Server thread/INFO]: [PlaceholderAPI] Loading server plugin PlaceholderAPI v2.12.3
+[18:15:49] [Server thread/INFO]: [WorldGuard] Loading server plugin WorldGuard v7.0.17+2370-e42d8bc
+[18:15:49] [Server thread/INFO]: [packetevents] Loading server plugin packetevents v2.14.0
+[18:15:49] [Server thread/INFO]: [packetevents] Loading packetevents...
+[18:15:50] [Server thread/INFO]: [packetevents] Loading block mappings for V_26_3/23...
+[18:15:50] [Server thread/INFO]: [packetevents] Finished loading block mappings for V_26_3/23 in 368.09634ms
+[18:15:51] [Server thread/INFO]: [packetevents] Loaded packetevents v2.14.0
+[18:15:51] [Server thread/INFO]: [mongodb-driver] Loading server plugin mongodb-driver v5.8.0+2026-05-29
+[18:15:51] [Server thread/INFO]: [FancyNpcs] Loading server plugin FancyNpcs v2.12.1
+[18:15:51] [Server thread/INFO]: [EconomyCore] Loading server plugin EconomyCore v1.0.9
+[18:15:51] [Server thread/INFO]: [Maintenance] Loading server plugin Maintenance v5.1.0
+[18:15:51] [Server thread/INFO]: [ChickenSMPKeyAll] Loading server plugin ChickenSMPKeyAll v1.2.2
+[18:15:51] [Server thread/INFO]: [GrimAC] Loading server plugin GrimAC v2.3.74
+[18:15:51] [Server thread/INFO]: [GrimAC] Loading PacketEvents...
+[18:15:51] [Server thread/INFO]: [packetevents] Loading packetevents...
+[18:15:51] [Server thread/INFO]: [packetevents] Loading block mappings for V_26_3/23...
+[18:15:52] [Server thread/INFO]: [packetevents] Finished loading block mappings for V_26_3/23 in 302.482737ms
+[18:15:52] [Server thread/INFO]: [packetevents] Loaded packetevents v2.14.1+addb80e-SNAPSHOT for GrimAC
+[18:15:52] [pool-25-thread-1/INFO]: [packetevents] Loading block mappings for V_1_21_9/20...
+[18:15:52] [Server thread/INFO]: [ChickenSMPAC] Loading server plugin ChickenSMPAC v2.1.2
+[18:15:52] [Server thread/INFO]: [CoreLogging] Loading server plugin Multiverse-Core v5.8.1
+[18:15:52] [Server thread/INFO]: [Crates] Loading server plugin Crates v1.0.1
+[18:15:52] [Server thread/INFO]: [FancyHolograms] Loading server plugin FancyHolograms v2.12.0
+[18:15:52] [Server thread/INFO]: [Chunky] Loading server plugin Chunky v1.4.40
+[18:15:52] [Server thread/INFO]: [ChickenSMPMoneyBat] Loading server plugin ChickenSMPMoneyBat v1.0.1
+[18:15:52] [Server thread/INFO]: [ChickenSMPApp] Loading server plugin ChickenSMPApp v1.3.0
+[18:15:52] [FancyLogger/INFO]: [FancyHolograms] (Server thread) INFO: Successfully loaded FancyHolograms version 2.12.0
+[18:15:52] [Server thread/INFO]: [LowestPrefix] Loading server plugin LowestPrefix v1.1.0
+[18:15:52] [Server thread/INFO]: [ChickenSMPStocks] Loading server plugin ChickenSMPStocks v2.7.0
+[18:15:52] [Server thread/INFO]: [Order] Loading server plugin Order v1.0.24
+[18:15:52] [Server thread/INFO]: [Auction] Loading server plugin Auction v1.0.22
+[18:15:52] [Server thread/INFO]: [CoinFlip] Loading server plugin CoinFlip v2.1.0-chickensmp
+[18:15:52] [Server thread/INFO]: [ChickenSMPReferral] Loading server plugin ChickenSMPReferral v1.0.0
+[18:15:52] [Server thread/INFO]: [AttributeSwapFixer] Loading server plugin AttributeSwapFixer v1.0
+[18:15:52] [Server thread/INFO]: [FakeMaxPlayers] Loading server plugin FakeMaxPlayers v1.0
+[18:15:52] [Server thread/INFO]: [AdvancedServerList] Loading server plugin AdvancedServerList v5.9.0
+[18:15:52] [Server thread/INFO]: [AxiomPaper] Loading server plugin AxiomPaper v6.0.1+1.21.11
+[18:15:52] [Server thread/INFO]: [ChickenSMPKillEffects] Loading server plugin ChickenSMPKillEffects v4.4.0
+[18:15:52] [Server thread/INFO]: [ChickenSMPAdmin] Loading server plugin ChickenSMPAdmin v1.0.0
+[18:15:52] [Server thread/INFO]: [ChickenSMPEvents] Loading server plugin ChickenSMPEvents v1.0.0
+[18:15:52] [Server thread/INFO]: [ChickenSMPAC-plus] Loading server plugin ChickenSMPAC-plus v1.5.0
+[18:15:52] [Server thread/INFO]: [RtpLock] Loading server plugin RtpLock v1.0.1
+[18:15:52] [Server thread/INFO]: [TAB] Loading server plugin TAB v6.0.3
+[18:15:52] [Server thread/INFO]: [InvLogging] Loading server plugin Multiverse-Inventories v5.3.6
+[18:15:52] [Server thread/INFO]: [ModDetector] Loading server plugin ModDetector v1.0.1
+[18:15:52] [Server thread/INFO]: [ChickenSMPSpawn] Loading server plugin ChickenSMPSpawn v1.0.0
+[18:15:52] [Server thread/INFO]: [ChickenSMPSign] Loading server plugin ChickenSMPSign v1.3.0
+[18:15:52] [Server thread/INFO]: [ChickenSMPAntiLag] Loading server plugin ChickenSMPAntiLag v1.0.0
+[18:15:52] [Server thread/INFO]: [Tidal] Loading server plugin Tidal v1.0.1
+[18:15:52] [Server thread/INFO]: [CookieClicker] Loading server plugin CookieClicker v1.2.1
+[18:15:52] [Server thread/INFO]: [ChickenSMPChickenRun] Loading server plugin ChickenSMPChickenRun v1.0.0
+[18:15:52] [Server thread/INFO]: [Multiverse-Portals] Loading server plugin Multiverse-Portals v5.3.0
+[18:15:52] [Server thread/INFO]: [ChickenSMPCodes] Loading server plugin ChickenSMPCodes v1.0.0
+[18:15:52] [Server thread/INFO]: [ChickenSMPEnderchest] Loading server plugin ChickenSMPEnderchest v1.0.0
+[18:15:52] [Server thread/INFO]: [SimpleScore] Loading server plugin SimpleScore v4.2.0
+[18:15:52] [pool-25-thread-1/INFO]: [packetevents] Finished loading block mappings for V_1_21_9/20 in 187.242734ms
+[18:15:52] [Server thread/INFO]: [ChickenSMPBoards] Loading server plugin ChickenSMPBoards v1.17.0
+[18:15:52] [Server thread/INFO]: [ChickenStore] Loading server plugin ChickenStore v1.0.0
+[18:15:52] [Server thread/INFO]: [ChickenSMPDaily] Loading server plugin ChickenSMPDaily v1.0.0
+[18:15:52] [Server thread/INFO]: [RayGuard] Loading server plugin RayGuard v1.4.6
+[18:15:52] [Server thread/INFO]: [ChickenSMPRestart] Loading server plugin ChickenSMPRestart v1.0.0
+[18:15:52] [Server thread/INFO]: [ChickenQuests] Loading server plugin ChickenQuests v1.0.0
+[18:15:52] [Server thread/INFO]: [ChickenSMPAuth] Loading server plugin ChickenSMPAuth v1.1.0
+[18:15:52] [Server thread/INFO]: Server permissions file permissions.yml is empty, ignoring it
+[18:15:52] [Server thread/INFO]: [LuckPerms] Enabling LuckPerms v5.5.53
+[18:15:53] [Server thread/INFO]:         __    
+[18:15:53] [Server thread/INFO]:   |    |__)   LuckPerms v5.5.53
+[18:15:53] [Server thread/INFO]:   |___ |      Running on Bukkit - Paper
+[18:15:53] [Server thread/INFO]: 
+[18:15:53] [Server thread/INFO]: [LuckPerms] Loading storage provider... [H2]
+[18:15:54] [Server thread/INFO]: [LuckPerms] Loading internal permission managers...
+[18:15:54] [Server thread/INFO]: [LuckPerms] Performing initial data load...
+[18:15:54] [Server thread/INFO]: [LuckPerms] Successfully enabled. (took 1468ms)
+[18:15:54] [Server thread/INFO]: [Vault] Enabling Vault v1.7.3-b131
+[18:15:54] [Server thread/INFO]: [Vault] [Permission] SuperPermissions loaded as backup permission system.
+[18:15:54] [Server thread/INFO]: [Vault] Enabled Version 1.7.3-b131
+[18:15:54] [Server thread/INFO]: [LuckPerms] Registered Vault permission & chat hook.
+[18:15:54] [Server thread/INFO]: [WorldEdit] Enabling WorldEdit v7.4.3+7515-78babeb
+[18:15:54] [Server thread/INFO]: Registering commands with com.sk89q.worldedit.bukkit.BukkitServerInterface
+[18:15:54] [Server thread/INFO]: WEPIF: Vault detected! Using Vault for permissions
+[18:15:55] [Server thread/INFO]: Using com.sk89q.worldedit.bukkit.adapter.impl.v1_21_11.PaperweightAdapter as the Bukkit adapter
+[18:15:55] [Server thread/INFO]: [ViaRewind] Enabling ViaRewind v4.2.0
+[18:15:55] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[18:15:55] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[18:15:55] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[18:15:55] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[18:15:55] [Server thread/INFO]: Preparing level "world"
+[18:15:56] [Server thread/INFO]: Loading 0 persistent chunks for world 'minecraft:overworld'...
+[18:15:56] [Server thread/INFO]: Preparing spawn area: 100%
+[18:15:56] [Server thread/INFO]: Prepared spawn area in 2 ms
+[18:15:56] [Server thread/INFO]: Loading 0 persistent chunks for world 'minecraft:the_nether'...
+[18:15:56] [Server thread/INFO]: Prepared spawn area in 42 ms
+[18:15:56] [Server thread/INFO]: Loading 0 persistent chunks for world 'minecraft:the_end'...
+[18:15:56] [Server thread/INFO]: Prepared spawn area in 1 ms
+[18:15:56] [Server thread/INFO]: Done preparing level "world" (1.072s)
+[18:15:56] [Server thread/INFO]: [ViaVersion] Enabling ViaVersion v5.12.2
+[18:15:56] [Server thread/INFO]: [ViaVersion] ViaVersion detected server version: 1.21.11 (774)
+[18:15:56] [Server thread/WARN]: [ViaVersion] The Vanilla protocol of Minecraft 1.20.5-1.21.4 is easily exploitable. If you don't need to support these versions, consider adding them to block-versions in the ViaVersion config: "1.20.5-1.20.6", "1.21-1.21.1", "1.21.2-1.21.3", "1.21.4"
+[18:15:56] [Server thread/INFO]: [floodgate] Enabling floodgate v2.2.5-SNAPSHOT (b141-81b65cc)
+[18:15:56] [Server thread/INFO]: [ViaBackwards] Enabling ViaBackwards v5.12.2
+[18:15:56] [Server thread/INFO]: [Geyser-Spigot] Enabling Geyser-Spigot v2.12.1-SNAPSHOT
+[18:15:58] [Server thread/INFO]: [PlaceholderAPI] Enabling PlaceholderAPI v2.12.3
+[18:15:58] [Server thread/INFO]: [PlaceholderAPI] Fetching available expansion information...
+[18:15:58] [Server thread/INFO]: [WorldGuard] Enabling WorldGuard v7.0.17+2370-e42d8bc
+[18:15:58] [Server thread/INFO]: [WorldGuard] (world) TNT ignition is PERMITTED.
+[18:15:58] [Server thread/INFO]: [WorldGuard] (world) Lighters are PERMITTED.
+[18:15:58] [Server thread/INFO]: [WorldGuard] (world) Lava fire is PERMITTED.
+[18:15:58] [Server thread/INFO]: [WorldGuard] (world) Fire spread is UNRESTRICTED.
+[18:15:58] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'world'
+[18:15:58] [Server thread/INFO]: [WorldGuard] (world_nether) TNT ignition is PERMITTED.
+[18:15:58] [Server thread/INFO]: [WorldGuard] (world_nether) Lighters are PERMITTED.
+[18:15:58] [Server thread/INFO]: [WorldGuard] (world_nether) Lava fire is PERMITTED.
+[18:15:58] [Server thread/INFO]: [WorldGuard] (world_nether) Fire spread is UNRESTRICTED.
+[18:15:58] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'world_nether'
+[18:15:58] [Server thread/INFO]: [WorldGuard] (world_the_end) TNT ignition is PERMITTED.
+[18:15:58] [Server thread/INFO]: [WorldGuard] (world_the_end) Lighters are PERMITTED.
+[18:15:58] [Server thread/INFO]: [WorldGuard] (world_the_end) Lava fire is PERMITTED.
+[18:15:58] [Server thread/INFO]: [WorldGuard] (world_the_end) Fire spread is UNRESTRICTED.
+[18:15:58] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'world_the_end'
+[18:15:58] [Server thread/INFO]: [WorldGuard] Loading region data...
+[18:15:59] [Server thread/INFO]: [packetevents] Enabling packetevents v2.14.0
+[18:15:59] [packetevents-update-check-thread/INFO]: [packetevents] Checking for updates, please wait...
+[18:15:59] [Server thread/INFO]: [mongodb-driver] Enabling mongodb-driver v5.8.0+2026-05-29
+[18:15:59] [Server thread/INFO]: [FancyNpcs] Enabling FancyNpcs v2.12.1
+[18:15:59] [packetevents-update-check-thread/INFO]: [packetevents] You are running the latest release: 2.14.0
+[18:15:59] [Server thread/WARN]: [org.mineskin.MineSkinClient] Creating MineSkinClient without API key - Please get an API key from https://account.mineskin.org/keys
+[18:15:59] [FancyLogger/INFO]: [FancyNpcs] (Server thread) INFO: FancyNpcs (2.12.1) has been enabled.
+[18:15:59] [Server thread/INFO]: [EconomyCore] Enabling EconomyCore v1.0.9
+[18:15:59] [Server thread/INFO]: [com.zaxxer.hikari.HikariDataSource] EconomyCore-sqlite - Starting...
+[18:15:59] [Server thread/INFO]: [com.zaxxer.hikari.pool.HikariPool] EconomyCore-sqlite - Added connection org.sqlite.jdbc4.JDBC4Connection@36d7746f
+[18:15:59] [Server thread/INFO]: [com.zaxxer.hikari.HikariDataSource] EconomyCore-sqlite - Start completed.
+[18:15:59] [Server thread/INFO]: [EconomyCore] Connected to SQLite successfully.
+[18:15:59] [Server thread/INFO]: [EconomyCore] [Kits] Loaded 5 kit(s).
+[18:16:00] [Server thread/INFO]: [EconomyCore] Vault economy hooked.
+[18:16:00] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: economy [1.0.9]
+[18:16:00] [Server thread/INFO]: [EconomyCore] PlaceholderAPI hooked.
+[18:16:00] [Server thread/INFO]: [EconomyCore] PacketEvents hooked — team sign search + client-side worth GUI + mythic tool lore enabled.
+[18:16:00] [Server thread/INFO]: [EconomyCore] EconomyCore v1.0.9 enabled.
+[18:16:00] [Server thread/INFO]: [Maintenance] Enabling Maintenance v5.1.0
+[18:16:00] [Server thread/INFO]: [ChickenSMPKeyAll] Enabling ChickenSMPKeyAll v1.2.2
+[18:16:00] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: keyall [1.2.2]
+[18:16:00] [Server thread/INFO]: [ChickenSMPKeyAll] ChickenSMPKeyAll 1.2.2 | keys: basic, plus, core, supreme, crimson, cherry | auto: every 60 min, next in 44:00
+[18:16:00] [Server thread/INFO]: [GrimAC] Enabling GrimAC v2.3.74
+[18:16:00] [Server thread/INFO]: [GrimAC] Registering packets...
+[18:16:00] [Server thread/INFO]: [GrimAC] Registering tick schedulers...
+[18:16:00] [Server thread/INFO]: Grim Version: 2.3.74
+[18:16:01] [Server thread/INFO]: [grim-datastore] [grim-datastore] SQLite engine 3.49.1 — using modern dialect
+[18:16:01] [Server thread/INFO]: [grim-datastore] [v2-bootstrap] grim:grim_players (players): 0 migration(s)
+[18:16:01] [Server thread/INFO]: [grim-datastore] [v2-bootstrap] grim:grim_settings (settings): 0 migration(s)
+[18:16:01] [Server thread/INFO]: [grim-datastore] [v2-bootstrap] grim:grim_sessions (sessions): 0 migration(s)
+[18:16:01] [Server thread/INFO]: [grim-datastore] [v2-bootstrap] grim:grim_violations (violations): 0 migration(s)
+[18:16:01] [Server thread/INFO]: [grim-datastore] [v2-bootstrap] grim:grim_checks (checks): 0 migration(s)
+[18:16:01] [Server thread/INFO]: [grim-datastore] [v2-bootstrap] grim:server_startups (server_startups): 0 migration(s)
+[18:16:01] [Server thread/INFO]: [grim-datastore] [grim-datastore] v2 cutover complete: 1 v2 backend(s), ac.grim.grimac.internal.storage.core.V2Routes@3d762421 routes installed, 0 legacy backends
+[18:16:01] [Server thread/INFO]: [grim-datastore] [grim-datastore] storage startup claimed: serverName='ChangeMe' instanceId=4f97ca9d-aa88-4b13-9f49-4c6279aa9d00 startupId=f3753393-82af-47c2-a5d7-6c4dc9bda40b fence=e5f130f2-0805-41d9-93df-0d96dcd78152.
+[18:16:01] [Server thread/WARN]: [GrimAC] GrimAC has detected that you have installed ViaBackwards on a 1.21.2+ server.
+[18:16:01] [Server thread/WARN]: [GrimAC] This setup is currently unsupported and you will experience issues with older clients using vehicles.
+[18:16:01] [Server thread/INFO]: [GrimAC] LuckPerms detected
+[18:16:01] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: grim [2.3.74]
+[18:16:01] [Server thread/INFO]: [ChickenSMPAC] Enabling ChickenSMPAC v2.1.2
+[18:16:01] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: chickensmpac [2.1.0]
+[18:16:01] [Server thread/INFO]: [ChickenSMPAC]   ____             _   _             
+[18:16:01] [Server thread/INFO]: [ChickenSMPAC]  | __ )  __ _ ___| |_(_) ___  _ __  
+[18:16:01] [Server thread/INFO]: [ChickenSMPAC]  |  _ \ / _` / __| __| |/ _ \| '_ \ 
+[18:16:01] [Server thread/INFO]: [ChickenSMPAC]  | |_) | (_| \__ \ |_| | (_) | | | |
+[18:16:01] [Server thread/INFO]: [ChickenSMPAC]  |____/ \__,_|___/\__|_|\___/|_| |_|
+[18:16:01] [Server thread/INFO]: [ChickenSMPAC]  v2.1.0 | storage: SQLITE | 8 templates | 13 modules | PlaceholderAPI: hooked | enabled in 104ms
+[18:16:01] [Server thread/INFO]: [Multiverse-Core] Enabling Multiverse-Core v5.8.1
+[18:16:01] [Server thread/INFO]: Loading 0 persistent chunks for world 'minecraft:afk'...
+[18:16:01] [Server thread/INFO]: Prepared spawn area in 61 ms
+[18:16:01] [Server thread/INFO]: [WorldGuard] (afk) TNT ignition is PERMITTED.
+[18:16:01] [Server thread/INFO]: [WorldGuard] (afk) Lighters are PERMITTED.
+[18:16:01] [Server thread/INFO]: [WorldGuard] (afk) Lava fire is PERMITTED.
+[18:16:01] [Server thread/INFO]: [WorldGuard] (afk) Fire spread is UNRESTRICTED.
+[18:16:01] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'afk'
+[18:16:01] [Server thread/INFO]: Loading 0 persistent chunks for world 'minecraft:spawn1'...
+[18:16:01] [Server thread/INFO]: Prepared spawn area in 0 ms
+[18:16:01] [Server thread/INFO]: [WorldGuard] (Spawn1) TNT ignition is PERMITTED.
+[18:16:01] [Server thread/INFO]: [WorldGuard] (Spawn1) Lighters are PERMITTED.
+[18:16:01] [Server thread/INFO]: [WorldGuard] (Spawn1) Lava fire is PERMITTED.
+[18:16:01] [Server thread/INFO]: [WorldGuard] (Spawn1) Fire spread is UNRESTRICTED.
+[18:16:01] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'Spawn1'
+[18:16:02] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: multiverse-core [5.8.1]
+[18:16:02] [Server thread/INFO]: [Multiverse-Core] API service loaded!
+[18:16:02] [Server thread/INFO]: [Multiverse-Core] Version 5.8.1 (API v5.8) Enabled - By dumptruckman, Rigby, fernferret, lithium3141, main--, benwoo1110 and Zax71
+[18:16:02] [Server thread/INFO]: [Multiverse-Core] Loving Multiverse-Core? Please consider supporting the project with a small donation: https://github.com/sponsors/Multiverse
+[18:16:02] [Server thread/INFO]: [Crates] Enabling Crates v1.0.1
+[18:16:02] [Server thread/INFO]: [Crates] Loaded 7 crates.
+[18:16:02] [Server thread/INFO]: [com.zaxxer.hikari.HikariDataSource] Crates-sqlite - Starting...
+[18:16:02] [Server thread/INFO]: [com.zaxxer.hikari.pool.HikariPool] Crates-sqlite - Added connection org.sqlite.jdbc4.JDBC4Connection@2282b41a
+[18:16:02] [Server thread/INFO]: [com.zaxxer.hikari.HikariDataSource] Crates-sqlite - Start completed.
+[18:16:02] [Server thread/INFO]: [Crates] Connected to SQLite successfully.
+[18:16:02] [Server thread/INFO]: [Crates] Loaded 6 crate bindings.
+[18:16:02] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: crates [1.0.1]
+[18:16:02] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: crate [1.0.1]
+[18:16:02] [Server thread/INFO]: [Crates] Crates enabled.
+[18:16:02] [Server thread/INFO]: [FancyHolograms] Enabling FancyHolograms v2.12.0
+[18:16:02] [FancyLogger/INFO]: [FancyHolograms] (Server thread) INFO: Successfully enabled FancyHolograms version 2.12.0
+[18:16:02] [Server thread/INFO]: [Chunky] Enabling Chunky v1.4.40
+[18:16:02] [Server thread/INFO]: [ChickenSMPMoneyBat] Enabling ChickenSMPMoneyBat v1.0.1
+[18:16:02] [Server thread/INFO]: [ChickenSMPMoneyBat] ChickenSMPMoneyBat 1.0.1 | economy: EconomyCore
+[18:16:02] [Server thread/INFO]: [ChickenSMPApp] Enabling ChickenSMPApp v1.3.0
+[18:16:02] [Server thread/INFO]: [LowestPrefix] Enabling LowestPrefix v1.1.0
+[18:16:02] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: lowestprefix [1.1.0]
+[18:16:02] [Server thread/INFO]: [LowestPrefix] Hooked into PlaceholderAPI: %lowestprefix_prefix%
+[18:16:02] [Server thread/INFO]: [LowestPrefix] Using the highest prefix in chat.
+[18:16:02] [Server thread/INFO]: [ChickenSMPStocks] Enabling ChickenSMPStocks v2.7.0
+[18:16:02] [Server thread/INFO]: [Order] Enabling Order v1.0.24
+[18:16:02] [Server thread/INFO]: [com.zaxxer.hikari.HikariDataSource] Order-sqlite - Starting...
+[18:16:02] [Server thread/INFO]: [com.zaxxer.hikari.pool.HikariPool] Order-sqlite - Added connection org.sqlite.jdbc4.JDBC4Connection@3355bd10
+[18:16:02] [Server thread/INFO]: [com.zaxxer.hikari.HikariDataSource] Order-sqlite - Start completed.
+[18:16:02] [Server thread/INFO]: [Order] Connected to SQLite successfully.
+[18:16:02] [Folia Async Scheduler Thread #1/INFO]: [Order] Loaded 0 orders.
+[18:16:02] [Server thread/INFO]: [Order] Order v1.0.24 enabled.
+[18:16:02] [Server thread/INFO]: [Auction] Enabling Auction v1.0.22
+[18:16:02] [Server thread/INFO]: [com.zaxxer.hikari.HikariDataSource] Auction-sqlite - Starting...
+[18:16:02] [Server thread/INFO]: [com.zaxxer.hikari.pool.HikariPool] Auction-sqlite - Added connection org.sqlite.jdbc4.JDBC4Connection@258985bc
+[18:16:02] [Server thread/INFO]: [com.zaxxer.hikari.HikariDataSource] Auction-sqlite - Start completed.
+[18:16:02] [Server thread/INFO]: [Auction] Connected to SQLite successfully.
+[18:16:02] [Folia Async Scheduler Thread #0/INFO]: [Auction] Loaded 0 auction listings.
+[18:16:02] [ForkJoinPool.commonPool-worker-1/INFO]: [ChickenSMPApp] Connected to the ChickenSMP app backend.
+[18:16:02] [Server thread/INFO]: [Auction] Auction v1.0.22 enabled.
+[18:16:02] [Server thread/INFO]: [CoinFlip] Enabling CoinFlip v2.1.0-chickensmp
+[18:16:02] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: coinflip [2.1.0]
+[18:16:02] [Server thread/INFO]: [CoinFlip] CoinFlip 2.1.0 | economy: EconomyCore | 0 open bet(s) | 3 players with stats
+[18:16:02] [Server thread/INFO]: [ChickenSMPReferral] Enabling ChickenSMPReferral v1.0.0
+[18:16:02] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: referral [1.0.0]
+[18:16:02] [Server thread/INFO]: [ChickenSMPReferral] PlaceholderAPI placeholders registered (%referral_...%).
+[18:16:02] [Server thread/INFO]: [ChickenSMPReferral] ChickenSMPReferral 1.0.0 enabled. Edit rewards in-game with /ref admin
+[18:16:02] [Server thread/INFO]: [AttributeSwapFixer] Enabling AttributeSwapFixer v1.0
+[18:16:02] [Server thread/INFO]: [FakeMaxPlayers] Enabling FakeMaxPlayers v1.0
+[18:16:02] [Server thread/INFO]: [FakeMaxPlayers] FakeMaxPlayers aktiviert – Max-Spieler auf 5000 gesetzt.
+[18:16:02] [Server thread/INFO]: [AdvancedServerList] Enabling AdvancedServerList v5.9.0
+[18:16:02] [Server thread/INFO]: [AdvancedServerList] Registering internal Placeholders...
+[18:16:02] [Server thread/INFO]: [AdvancedServerList] Starting AdvancedServerList v5.9.0...
+[18:16:02] [Server thread/INFO]: [AdvancedServerList]      __      _______ ___
+[18:16:02] [Server thread/INFO]: [AdvancedServerList]     /\ \    / ____|_| | |
+[18:16:02] [Server thread/INFO]: [AdvancedServerList]    /  \ \  | (_(___ | | |
+[18:16:02] [Server thread/INFO]: [AdvancedServerList]   / /\ \ \  \___ \ \| | |
+[18:16:02] [Server thread/INFO]: [AdvancedServerList]  / ____ \ \ ____) | | |_|____
+[18:16:02] [Server thread/INFO]: [AdvancedServerList] /_/_/  \_\_\_____/_/|______|_|
+[18:16:02] [Server thread/INFO]: [AdvancedServerList] 
+[18:16:02] [Server thread/INFO]: [AdvancedServerList] Platform: Paper (ID: papermc:paper, Version: 1.21.11, Build: 132)
+[18:16:02] [Server thread/INFO]: [AdvancedServerList] 
+[18:16:02] [Server thread/INFO]: [AdvancedServerList] [-] Loading profiles...
+[18:16:02] [Server thread/INFO]: [AdvancedServerList] [✓] Successfully loaded 1 profile(s)!
+[18:16:02] [Server thread/INFO]: [AdvancedServerList] [-] Loading local images as Favicons...
+[18:16:02] [Server thread/INFO]: [AdvancedServerList] [✓] Loaded 1 local Favicon(s).
+[18:16:03] [Server thread/INFO]: [AdvancedServerList] [✓] Loaded Command /advancedserverlist!
+[18:16:03] [Server thread/INFO]: [AdvancedServerList] [✓] Loaded 143 players into cache!
+[18:16:03] [Server thread/INFO]: [AdvancedServerList] [✓] AdvancedServerList is ready!
+[18:16:03] [AdvancedServerList-UpdateThread/INFO]: [AdvancedServerList] [-] Looking for an update...
+[18:16:03] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: asl [5.9.0]
+[18:16:03] [Server thread/INFO]: [AxiomPaper] Enabling AxiomPaper v6.0.1+1.21.11
+[18:16:03] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] =======================================================================
+[18:16:03] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] You are running an outdated version of AdvancedServerList!
+[18:16:03] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] 
+[18:16:03] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] Your version: 5.9.0
+[18:16:03] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] Modrinth:     6.0.0-b1
+[18:16:03] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] 
+[18:16:03] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] WARNING!
+[18:16:03] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] This is a beta version and may contain breaking changes and/or bugs!
+[18:16:03] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] 
+[18:16:03] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] Download the latest version from here:
+[18:16:03] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] https://modrinth.com/plugin/advancedserverlist/version/NsDOoTYG
+[18:16:03] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] =======================================================================
+[18:16:03] [Server thread/INFO]: [AxiomPaper] LuckPerms integration enabled
+[18:16:03] [Server thread/INFO]: [ChickenSMPKillEffects] Enabling ChickenSMPKillEffects v4.4.0
+[18:16:03] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: killeffects [4.4.0]
+[18:16:03] [Server thread/INFO]: [ChickenSMPKillEffects] ChickenSMPKillEffects 4.4.0 | 22 effects | 0 crates | economy: EconomyCore
+[18:16:03] [Server thread/INFO]: [ChickenSMPAdmin] Enabling ChickenSMPAdmin v1.0.0
+[18:16:03] [Server thread/INFO]: [ChickenSMPAdmin] ChickenSMPAdmin enabled: 35 spawner types, 0 spawners placed.
+[18:16:03] [Server thread/INFO]: [ChickenSMPEvents] Enabling ChickenSMPEvents v1.0.0
+[18:16:03] [Server thread/INFO]: [ChickenSMPEvents] ChickenSMPEvents ready (0 pending restore(s)).
+[18:16:03] [Server thread/INFO]: [ChickenSMPAC-plus] Enabling ChickenSMPAC-plus v1.5.0
+[18:16:03] [Server thread/INFO]: [ChickenSMPAC-plus] Hooked into GrimAC 2.3.74 - recording flags.
+[18:16:03] [Server thread/INFO]: [ChickenSMPAC-plus] ChickenSMPAC-plus enabled (7 players in history).
+[18:16:03] [Server thread/INFO]: [RtpLock] Enabling RtpLock v1.0.1
+[18:16:03] [Server thread/INFO]: [RtpLock] Auto-detected RTP GUI settings from plugins/EconomyCore/economy/rtp/gui/selector.yml
+[18:16:03] [Server thread/INFO]: [RtpLock] Worlds: nether=world_nether, end=world_the_end | GUI '' slots nether=13(NETHERRACK), end=15(END_STONE) | locked: nether=false, end=true
+[18:16:03] [Server thread/INFO]: [TAB] Enabling TAB v6.0.3
+[18:16:03] [Server thread/INFO]: [TAB] Found NMS implementation: me.neznamy.tab.platforms.bukkit.paper_1_21_11.NMSImplementationProvider
+[18:16:03] [Server thread/INFO]: [TAB] [WARN] [animations.yml] .footer_glow: Animation "footer_glow" has refresh interval of 120, which is not divisible by 50! Using 100.
+[18:16:03] [Server thread/INFO]: [TAB] [WARN] [animations.yml] .owner-enchant: Animation "owner-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
+[18:16:03] [Server thread/INFO]: [TAB] [WARN] [animations.yml] .dev-enchant: Animation "dev-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
+[18:16:03] [Server thread/INFO]: [TAB] [WARN] [animations.yml] .teamleader-enchant: Animation "teamleader-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
+[18:16:03] [Server thread/INFO]: [TAB] [WARN] Found a total of 4 issues.
+[18:16:03] [Server thread/INFO]: [TAB] Enabled in 183ms
+[18:16:03] [Server thread/INFO]: [Multiverse-Inventories] Enabling Multiverse-Inventories v5.3.6
+[18:16:03] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: multiverse-inventories [5.3.6]
+[18:16:03] [Server thread/INFO]: [Multiverse-Inventories] Loading player names map...
+[18:16:03] [Server thread/INFO]: [Multiverse-Inventories] Version 5.3.6 (API v5.3) Enabled - By dumptruckman and benwoo1110
+[18:16:03] [Server thread/INFO]: [ModDetector] Enabling ModDetector v1.0.1
+[18:16:04] [Server thread/INFO]: [ModDetector] Loaded 65 mods from mods/cheats.yml
+[18:16:04] [Server thread/INFO]: [ModDetector] Loaded 7 mods from mods/launchers.yml
+[18:16:04] [Server thread/INFO]: [ModDetector] Loaded 88 mods from mods/suspicious.yml
+[18:16:04] [Server thread/INFO]: [ModDetector] Loaded 2 mods from mods/traps.yml
+[18:16:04] [Server thread/INFO]: [ModDetector] Loaded 9 mods from mods/utilities.yml
+[18:16:04] [Server thread/INFO]: [ModDetector] Active sign probe: ENABLED
+[18:16:04] [Server thread/INFO]: [ModDetector] Command '/moddetector' registered (aliases: )
+[18:16:04] [Server thread/INFO]: [ModDetector] ModDetector enabled. Floodgate: loaded. Bedrock detection mode: ALL.. 171 mods loaded, 202 translate keys, 1 meteor keys.
+[18:16:04] [Server thread/INFO]: [ChickenSMPSpawn] Enabling ChickenSMPSpawn v1.0.0
+[18:16:04] [Server thread/INFO]: [ChickenSMPSpawn] ChickenSMPSpawn 1.0.0 | spawn: Spawn1 -174 -51 423
+[18:16:04] [Server thread/INFO]: [ChickenSMPSign] Enabling ChickenSMPSign v1.3.0
+[18:16:04] [Server thread/INFO]: [ChickenSMPSign] ChickenSMPSign enabled
+[18:16:04] [Server thread/INFO]: [ChickenSMPAntiLag] Enabling ChickenSMPAntiLag v1.0.0
+[18:16:04] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: antilag [1.0.0]
+[18:16:04] [Server thread/INFO]: [ChickenSMPAntiLag] ChickenSMPAntiLag 1.0.0 enabled | 0 chunk(s) with own settings
+[18:16:04] [Server thread/INFO]: [Tidal] Enabling Tidal v1.0.1
+[18:16:04] [Server thread/INFO]: [Tidal] Loaded 7 rarities, 100 fish, 4 money finds, 13 rods
+[18:16:04] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: tidal [1.0.0]
+[18:16:04] [Server thread/INFO]: [Tidal] Tidal 1.0.0 | 100 fish | 13 rods | 1 fishing area(s) | economy: EconomyCore
+[18:16:04] [Server thread/INFO]: [CookieClicker] Enabling CookieClicker v1.2.1
+[18:16:04] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: cookie [1.2.0]
+[18:16:04] [Server thread/INFO]: [CookieClicker] CookieClicker 1.2.0 | 0 buildings | 7 upgrades | 3 cookie block(s) | economy: EconomyCore
+[18:16:04] [Server thread/INFO]: [ChickenSMPChickenRun] Enabling ChickenSMPChickenRun v1.0.0
+[18:16:04] [Server thread/INFO]: [Multiverse-Portals] Enabling Multiverse-Portals v5.3.0
+[18:16:04] [Server thread/INFO]: [Multiverse-Portals] 0 - Portals(s) loaded
+[18:16:04] [Server thread/INFO]: [Multiverse-Portals] Found WorldEdit. Using it for selections.
+[18:16:04] [Server thread/INFO]: [Multiverse-Portals] Version 5.3.0 (API v5.3) Enabled - By Rigby, fernferret and benwoo1110
+[18:16:04] [Server thread/INFO]: [ChickenSMPCodes] Enabling ChickenSMPCodes v1.0.0
+[18:16:04] [Server thread/INFO]: [ChickenSMPCodes] ChickenSMPCodes 1.0.0 enabled - 0 codes. Manage them with /codes
+[18:16:04] [Server thread/INFO]: [ChickenSMPEnderchest] Enabling ChickenSMPEnderchest v1.0.0
+[18:16:04] [Server thread/INFO]: [ChickenSMPEnderchest] ChickenSMPEnderchest enabled (54 slots).
+[18:16:04] [Server thread/INFO]: [SimpleScore] Enabling SimpleScore v4.2.0
+[18:16:04] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: SimpleScore [4.2.0]
+[18:16:04] [Server thread/INFO]: [ChickenSMPBoards] Enabling ChickenSMPBoards v1.17.0
+[18:16:04] [Server thread/INFO]: [PlaceholderAPI] Successfully registered internal expansion: chickenboard [1.17.0]
+[18:16:04] [Server thread/INFO]: [ChickenStore] Enabling ChickenStore v1.0.0
+[18:16:04] [Server thread/INFO]: [ChickenSMPDaily] Enabling ChickenSMPDaily v1.0.0
+[18:16:04] [Server thread/INFO]: [RayGuard] Enabling RayGuard v1.4.6
+[18:16:04] [Server thread/INFO]: [packetevents] Loading block mappings for V_1_21_9/20...
+[18:16:04] [Server thread/INFO]: [packetevents] Finished loading block mappings for V_1_21_9/20 in 284.547234ms
+[18:16:04] [Server thread/WARN]: [RayGuard] Transparency: unknown block 'chain'
+[18:16:04] [Server thread/INFO]: [RayGuard] Anti-Xray enabled for world 'world_the_end' (max-height=128, 0 hidden blocks, 1 Y-tiers)
+[18:16:04] [Server thread/INFO]: [RayGuard] Anti-Xray enabled for world 'world' (max-height=64, 16 hidden blocks, 2 Y-tiers)
+[18:16:04] [Server thread/INFO]: [RayGuard] Anti-Xray enabled for world 'world_nether' (max-height=128, 3 hidden blocks, 1 Y-tiers)
+[18:16:04] [Server thread/INFO]: [RayGuard] Anti-Xray is OFF for: afk, Spawn1
+[18:16:04] [Server thread/INFO]: [RayGuard]   To protect one, copy anti-xray/world.yml to anti-xray/<name>.yml using the name exactly as printed above, set enabled: true, then /rayguard reload.
+[18:16:04] [Server thread/INFO]: [RayGuard] Anti-Xray: 1 state-IDs flipped to non-occluding via transparency.yml
+[18:16:04] [Server thread/INFO]: [RayGuard] Anti-Xray: Cached 19 hidden ore types, 29671 total state IDs
+[18:16:04] [Server thread/INFO]: [RayGuard] [RayGuard] fill-block 'deepslate' -> state-id 27722
+[18:16:04] [Server thread/INFO]: [RayGuard] [Threading] Platform: Paper 1.21.11-132-c5eb079 (MC: 1.21.11) mc=1.21.11 regionized=false
+[18:16:04] [Server thread/INFO]: [RayGuard] [Threading] Runtime capabilities: NmsBlockAccess=available (craftChunk=org.bukkit.craftbukkit.CraftChunk) refreshChunk=false forceChunkRefresh=true
+[18:16:04] [Server thread/INFO]: [RayGuard] [Threading] Async raytrace pool: 8 threads (folia=false)
+[18:16:04] [Server thread/INFO]: [RayGuard] BypassCache: hooked LuckPerms NodeMutateEvent for instant perm refresh.
+[18:16:04] [Server thread/INFO]: [RayGuard]  ────────────────────────────────────────────────────────────────
+[18:16:04] [Server thread/INFO]: [RayGuard]   RayGuard v1.4.6  by Shycraft
+[18:16:04] [Server thread/INFO]: [RayGuard]  ────────────────────────────────────────────────────────────────
+[18:16:04] [Server thread/INFO]: [RayGuard]  ✔  PacketEvents   Loaded (2.14.0)
+[18:16:04] [Server thread/INFO]: [RayGuard]  ✔  Freecam worlds world
+[18:16:04] [Server thread/INFO]: [RayGuard]  ✔  Hidden Y       < 15  fill: deepslate
+[18:16:04] [Server thread/INFO]: [RayGuard]  ✔  Layers         2  width: 3 chunks, los: 128 blocks
+[18:16:04] [Server thread/INFO]: [RayGuard]  ✔  Anti-Xray      3 world(s) — LOS raytrace
+[18:16:04] [Server thread/INFO]: [RayGuard]     └ world_the_end: 0 ores, max-height=128, reveal=48b
+[18:16:04] [Server thread/INFO]: [RayGuard]     └ world: 16 ores, max-height=64, reveal=64b
+[18:16:04] [Server thread/INFO]: [RayGuard]     └ world_nether: 3 ores, max-height=128, reveal=48b
+[18:16:04] [Server thread/INFO]: [RayGuard]  ✔  Xray FOV       off
+[18:16:04] [Server thread/INFO]: [RayGuard]  ✔  Async threads  8
+[18:16:04] [Server thread/INFO]: [RayGuard]  ✔  NMS fast-read  ON (LevelChunk.getBlockState)
+[18:16:04] [Server thread/INFO]: [RayGuard]  ✔  Cache prewarm  1166 entries (62.9ms)
+[18:16:04] [Server thread/INFO]: [RayGuard]  ────────────────────────────────────────────────────────────────
+[18:16:04] [Server thread/INFO]: [ChickenSMPRestart] Enabling ChickenSMPRestart v1.0.0
+[18:16:04] [Server thread/INFO]: [ChickenSMPRestart] ChickenSMPRestart 1.0.0 | restart announcements at 00:00, 12:00 (Europe/Berlin), restart 10 min later | next: 00:00 (in 5 hours 43 minutes)
+[18:16:04] [Server thread/INFO]: [ChickenQuests] Enabling ChickenQuests v1.0.0
+[18:16:04] [Server thread/INFO]: [ChickenQuests] Loaded 120 quests (41 hourly, 45 daily, 34 weekly).
+[18:16:04] [Server thread/INFO]: [ChickenSMPAuth] Enabling ChickenSMPAuth v1.1.0
+[18:16:05] [Server thread/INFO]: Loading 0 persistent chunks for world 'minecraft:chickenauth_limbo'...
+[18:16:05] [Server thread/INFO]: Prepared spawn area in 1 ms
+[18:16:05] [Server thread/INFO]: [WorldGuard] (chickenauth_limbo) TNT ignition is PERMITTED.
+[18:16:05] [Server thread/INFO]: [WorldGuard] (chickenauth_limbo) Lighters are PERMITTED.
+[18:16:05] [Server thread/INFO]: [WorldGuard] (chickenauth_limbo) Lava fire is PERMITTED.
+[18:16:05] [Server thread/INFO]: [WorldGuard] (chickenauth_limbo) Fire spread is UNRESTRICTED.
+[18:16:05] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'chickenauth_limbo'
+[18:16:05] [FancyLogger/INFO]: [FancyHolograms] (FancyHolograms-Holograms) INFO: Loading holograms for world chickenauth_limbo
+[18:16:05] [Server thread/INFO]: [ChickenSMPAuth] ChickenSMPAuth ready. Floodgate: true, cracked accounts: 2
+[18:16:05] [Server thread/INFO]: [spark] Starting background profiler...
+[18:16:05] [Server thread/INFO]: [Geyser-Spigot] ******************************************
+[18:16:05] [Server thread/INFO]: [Geyser-Spigot] 
+[18:16:05] [Server thread/INFO]: [Geyser-Spigot] Loading Geyser version 2.12.1-b1302 (git-master-cbd42b8)
+[18:16:05] [Server thread/INFO]: [Geyser-Spigot] 
+[18:16:05] [Server thread/INFO]: [Geyser-Spigot] ******************************************
+[18:16:06] [Server thread/INFO]: [Geyser-Spigot] Registered 199 custom block overrides.
+[18:16:06] [Server thread/INFO]: [Geyser-Spigot] Registered 2 custom block item overrides.
+[18:16:06] [Server thread/INFO]: [Geyser-Spigot] Registered 7 custom blocks.
+[18:16:07] [Server thread/INFO]: [Geyser-Spigot] Registered 1 custom items
+[18:16:07] [Server thread/INFO]: [Geyser-Spigot] Built-in signaling started on http://0.0.0.0:25019, with NetherNet on UDP port 25018
+[18:16:08] [Server thread/INFO]: [Geyser-Spigot] [mcxboxbroadcast] Starting MCXboxBroadcast Extension build 163 (git-master-41aa6e0) for Bedrock 1.26.60 (2225)
+[18:16:08] [Server thread/INFO]: [Geyser-Spigot] Done (3.079s)! Run /geyser help for help!
+[18:16:08] [MCXboxBroadcast Thread-1/INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Starting SessionManager...
+[18:16:08] [MCXboxBroadcast Thread-1/WARN]: [Geyser-Spigot] Extension MCXboxBroadcast loads class reactor.netty.http.client.HttpClient from an external source. This can change at any time and break the extension, additionally to potentially causing unexpected behaviour!
+[18:16:08] [Server thread/INFO]: [PlaceholderAPI] Placeholder expansion registration initializing...
+[18:16:08] [Server thread/INFO]: Running delayed init tasks
+[18:16:08] [Server thread/INFO]: [Chunky] No tasks to continue.
+[18:16:08] [Craft Scheduler Thread - 2 - ViaVersion/INFO]: [ViaVersion] Finished mapping loading, shutting down loader executor.
+[18:16:08] [Server thread/INFO]: Done (33.496s)! For help, type "help"
+[18:16:08] [Craft Scheduler Thread - 6 - Vault/INFO]: [Vault] Checking for Updates ... 
+[18:16:08] [Craft Scheduler Thread - 6 - Vault/INFO]: [Vault] No new version available
+[18:16:09] [Craft Scheduler Thread - 1 - Maintenance/WARN]: [Maintenance] Newest version available: Version 5.1.1, you're on 5.1.0
+[18:16:09] [Craft Scheduler Thread - 4 - GrimAC/INFO]: New GrimAC version found! Version 2.3.75-f319e16 is available to be downloaded here: https://modrinth.com/plugin/grimac
+[18:16:09] [Server thread/WARN]: [ViaVersion] There is a newer plugin version available: 5.12.3, you're on: 5.12.2
+[18:16:09] [Craft Scheduler Thread - 5 - SimpleScore/WARN]: [SimpleScore] New version (v4.3.1) available. Download at:
+[18:16:09] [Craft Scheduler Thread - 5 - SimpleScore/WARN]: [SimpleScore] https://modrinth.com/plugin/simplescore
+[18:16:09] [Paper Async Task Handler Thread - 1/WARN]: *************************************************************************************
+[18:16:09] [Paper Async Task Handler Thread - 1/WARN]: You are running the latest build for your Minecraft version (1.21.11)
+[18:16:09] [Paper Async Task Handler Thread - 1/WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
+[18:16:09] [Paper Async Task Handler Thread - 1/WARN]: It is recommended that you update as soon as possible
+[18:16:09] [Paper Async Task Handler Thread - 1/WARN]: https://papermc.io/downloads/paper
+[18:16:09] [Paper Async Task Handler Thread - 1/WARN]: *************************************************************************************
+[18:16:09] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: server [2.7.3]
+[18:16:09] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: player [2.0.9]
+[18:16:09] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: statistic [2.0.2]
+[18:16:09] [Server thread/INFO]: [PlaceholderAPI] Successfully registered external expansion: luckperms [5.4-R2]
+[18:16:09] [Server thread/INFO]: 4 placeholder hook(s) registered!
+[18:16:09] [MCXboxBroadcast Thread-1/INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Successfully authenticated as chickensmpp (2535460896743868) with 0/1000 friends
+[18:16:09] [MCXboxBroadcast Thread-1/INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Creating Xbox LIVE session...
+[18:16:10] [MCXboxBroadcast Thread-1/INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] NetherNet signaling started on ID: 9214602468793328117
+[18:16:12] [MCXboxBroadcast Thread-1/INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Creation of Xbox LIVE session was successful!
+[18:16:14] [Server thread/INFO]: ℹ Server Plugins (59):
+[18:16:14] [Server thread/INFO]: Paper Plugins (3):
+[18:16:14] [Server thread/INFO]:  - AdvancedServerList, FancyHolograms, FancyNpcs
+[18:16:14] [Server thread/INFO]: Bukkit Plugins (56):
+[18:16:14] [Server thread/INFO]:  - AttributeSwapFixer, Auction, AxiomPaper, ChickenQuests, ChickenSMPAC, ChickenSMPAC-plus, ChickenSMPAdmin, ChickenSMPAntiLag, ChickenSMPApp, ChickenSMPAuth
+[18:16:14] [Server thread/INFO]:  ChickenSMPBoards, ChickenSMPChickenRun, ChickenSMPCodes, ChickenSMPDaily, ChickenSMPEnderchest, ChickenSMPEvents, ChickenSMPKeyAll, ChickenSMPKillEffects, ChickenSMPMoneyBat, ChickenSMPReferral
+[18:16:14] [Server thread/INFO]:  ChickenSMPRestart, ChickenSMPSign, ChickenSMPSpawn, ChickenSMPStocks, ChickenStore, Chunky, CoinFlip, CookieClicker, Crates, EconomyCore
+[18:16:14] [Server thread/INFO]:  FakeMaxPlayers, floodgate, Geyser-Spigot, GrimAC, LowestPrefix, LuckPerms, Maintenance, ModDetector, mongodb-driver, Multiverse-Core
+[18:16:14] [Server thread/INFO]:  Multiverse-Inventories, Multiverse-Portals, Order, packetevents, PlaceholderAPI, RayGuard, RtpLock, SimpleScore, TAB, Tidal
+[18:16:14] [Server thread/INFO]:  Vault, ViaBackwards, ViaRewind, ViaVersion, WorldEdit, WorldGuard
+[18:16:16] [Server thread/INFO]: EVENT » No event. Pending restores: 0
+[18:54:26] [MCXboxBroadcast Thread-1/WARN]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Connection to websocket lost, re-creating session...
+[18:54:27] [MCXboxBroadcast Thread-1/INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] NetherNet signaling started on ID: 9214602468793328117
+[18:54:28] [MCXboxBroadcast Thread-1/INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] WebSocket session reconnected
+
+-----8<-----
