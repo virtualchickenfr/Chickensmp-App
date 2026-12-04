@@ -1,32 +1,23 @@
-run 47364335472 – build event_lobby
+run 47365413471 – fetch event_lobby 2
 
-[15:23:51] server state: running, ram 2.3 GB, disk 38.5 GB
-[15:23:53] > list
+[15:29:48] server state: running, ram 2.3 GB, disk 38.5 GB
+[15:29:49] > list
     list
-    [16:23:51 INFO]: There are 0 of a max of 500 players online: 
-[15:23:53] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/7ea2dee9b28adfde4e08c68a2ad255fa573e4081/eventlobby.nbt -> /world/generated/minecraft/structures/eventlobby.nbt
-[15:23:54] ls /world/generated/minecraft/structures
-           30534  2026-12-04T16:23  eventlobby.nbt
-[15:23:55] > execute in minecraft:event_lobby run forceload add -44 74 6 108
-    execute in minecraft:event_lobby run forceload add -44 74 6 108
-    [16:23:54 INFO]: Marked 12 chunks in minecraft:event_lobby from [-3, 4] to [0, 6] to be force loaded
-[15:23:58] waited 3s
-[15:24:00] > execute in minecraft:event_lobby run place template minecraft:eventlobby -41 -63 76
-    execute in minecraft:event_lobby run place template minecraft:eventlobby -41 -63 76
-    [16:23:59 INFO]: Loaded template "minecraft:eventlobby" at -41, -63, 76
-[15:24:02] > execute in minecraft:event_lobby run kill @e[type=text_display,tag=eltitle]
-    execute in minecraft:event_lobby run kill @e[type=text_display,tag=eltitle]
-    [16:24:01 INFO]: No entity was found
-[15:24:04] > execute in minecraft:event_lobby run summon text_display -17.5 -31.4 78.6 {billboard:"vertical",text:{text:"EVENTS",color:"#A303F9",bold:true},background:0,shadow:1b,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[4f,4f,4f]},Tags:["eltitle"]}
-    execute in minecraft:event_lobby run summon text_display -17.5 -31.4 78.6 {billboard:"vertical",text:{text:"EVENTS",color:"#A303F9",bold:true},background:0,shadow:1b,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[4f,4f,4f]},Tags:["eltitle"]}
-    [16:24:02 INFO]: Summoned new Text Display
-[15:24:05] > execute in minecraft:event_lobby run summon text_display -17.5 -32.1 78.6 {billboard:"vertical",text:{text:"Type /event to join",color:"#FCE300"},background:0,shadow:1b,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.5f,1.5f,1.5f]},Tags:["eltitle"]}
-    execute in minecraft:event_lobby run summon text_display -17.5 -32.1 78.6 {billboard:"vertical",text:{text:"Type /event to join",color:"#FCE300"},background:0,shadow:1b,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.5f,1.5f,1.5f]},Tags:["eltitle"]}
-    [16:24:04 INFO]: Summoned new Text Display
-[15:24:07] > execute in minecraft:event_lobby run setworldspawn -18 -43 92
-    execute in minecraft:event_lobby run setworldspawn -18 -43 92
-    [16:24:06 INFO]: Set the world spawn point to -18, -43, 92 [0.0, 0.0] in minecraft:event_lobby
-[15:24:09] > execute in minecraft:event_lobby run forceload remove -44 74 6 108
-    execute in minecraft:event_lobby run forceload remove -44 74 6 108
-    [16:24:07 INFO]: Unmarked 12 chunks in minecraft:event_lobby from [-3, 4] to [0, 6] for force loading
-[15:24:12] waited 3s
+    [16:29:48 INFO]: There are 0 of a max of 500 players online: 
+[15:29:51] > save-all flush
+    save-all flush
+    [16:29:50 INFO]: Saving the game (this may take a moment!)
+    [16:29:50 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+    [16:29:50 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+    [16:29:50 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+    [16:29:50 INFO]: ThreadedAnvilChunkStorage (afk): All chunks are saved
+    [16:29:50 INFO]: ThreadedAnvilChunkStorage (Spawn1): All chunks are saved
+    [16:29:50 INFO]: ThreadedAnvilChunkStorage (chickenauth_limbo): All chunks are saved
+    [16:29:50 INFO]: ThreadedAnvilChunkStorage (event_lobby): All chunks are saved
+    [16:29:50 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+    [16:29:50 INFO]: Saved the game
+[15:29:55] waited 4s
+[15:29:57] saved /event_lobby/region/r.-1.0.mca (3324583 bytes) -> files/el2_r.-1.0.mca
+[15:29:58] saved /event_lobby/region/r.-1.-1.mca (2105751 bytes) -> files/el2_r.-1.-1.mca
+[15:29:58] saved /event_lobby/region/r.0.0.mca (2958642 bytes) -> files/el2_r.0.0.mca
+[15:29:58] saved /event_lobby/region/r.0.-1.mca (1876376 bytes) -> files/el2_r.0.-1.mca
