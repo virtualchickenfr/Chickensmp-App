@@ -36,7 +36,6 @@ import java.util.*;
 /**
  * Cutscenes: the player's camera is put on an invisible armor stand that flies along a path
  * (spectator mode), state is restored afterwards (also after a quit or crash: PDC "aura_return").
- *  - aura  <player> [me]  : every camera orbits one player (mannequin copy) while his aura explodes
  *  - event [text]         : every camera dives in from the sky to the sender, fireworks, EVENT title
  *  - join                 : welcome flight over the spawn for new players (automatic, see config)
  */
@@ -73,7 +72,7 @@ public final class Cutscenes implements Listener, CommandExecutor, TabCompleter 
     private boolean run(CommandSender s, String[] a) {
         String P = "&#A303F9&lCUTSCENE &r&7» ";
         if (a.length == 0) {
-            s.sendMessage(c(P + "&f/cutscene aura <player> [me] &7| &f/cutscene event [text] &7| &f/cutscene join [player] &7| &f/cutscene stop"));
+            s.sendMessage(c(P + "&f/cutscene event [text] &7| &f/cutscene join [player] &7| &f/cutscene stop"));
             return true;
         }
         switch (a[0].toLowerCase(Locale.ROOT)) {
@@ -81,17 +80,6 @@ public final class Cutscenes implements Listener, CommandExecutor, TabCompleter 
                 if (active.isEmpty()) { s.sendMessage(c(P + "&fNothing is playing.")); return true; }
                 for (Scene sc : new ArrayList<>(active)) sc.end();
                 s.sendMessage(c(P + "&fStopped."));
-            }
-            case "aura" -> {
-                if (a.length < 2) { s.sendMessage(c(P + "&f/cutscene aura <player> [me]")); return true; }
-                if (active.stream().anyMatch(x -> !(x instanceof Join))) { s.sendMessage(c(P + "&#FC0000Another cutscene is playing.")); return true; }
-                Player target = Bukkit.getPlayerExact(a[1]);
-                if (target == null) { s.sendMessage(c(P + "&#FC0000Player not online.")); return true; }
-                if (blocked(target)) { s.sendMessage(c(P + "&#FC0000That player can't be filmed right now.")); return true; }
-                boolean onlyMe = a.length > 2 && a[2].equalsIgnoreCase("me") && s instanceof Player;
-                List<Player> v = viewers(p -> !onlyMe || p == s || p == target);
-                new Aura(target, v).start();
-                s.sendMessage(c(P + "&fAura for &#FCE300" + target.getName() + " &fplaying for &#FCE300" + v.size() + " &fplayers."));
             }
             case "event" -> {
                 if (!(s instanceof Player pl)) { s.sendMessage(c(P + "&#FC0000Run it in game, the camera flies to you.")); return true; }
@@ -115,13 +103,12 @@ public final class Cutscenes implements Listener, CommandExecutor, TabCompleter 
 
     @Override
     public List<String> onTabComplete(CommandSender s, Command cmd, String label, String[] a) {
-        if (a.length == 1) return filter(List.of("aura", "event", "join", "stop"), a[0]);
-        if (a.length == 2 && (a[0].equalsIgnoreCase("aura") || a[0].equalsIgnoreCase("join"))) {
+        if (a.length == 1) return filter(List.of("event", "join", "stop"), a[0]);
+        if (a.length == 2 && a[0].equalsIgnoreCase("join")) {
             List<String> n = new ArrayList<>();
             for (Player p : Bukkit.getOnlinePlayers()) n.add(p.getName());
             return filter(n, a[1]);
         }
-        if (a.length == 3 && a[0].equalsIgnoreCase("aura")) return filter(List.of("me"), a[2]);
         return List.of();
     }
 
@@ -392,229 +379,6 @@ public final class Cutscenes implements Listener, CommandExecutor, TabCompleter 
         }
     }
 
-    private final class Aura extends Scene {
-        static final int LEN = 250, OUTRO = 50;
-        final Player target;
-        final String name;
-        final Location base;      // feet of the actor
-        final double face;        // actor yaw in degrees
-        Mannequin actor;
-        TextDisplay word;
-
-        Aura(Player target, List<Player> viewers) {
-            super(target.getWorld(), viewers, LEN, OUTRO);
-            this.target = target;
-            this.name = target.getName();
-            Location l = target.getLocation();
-            this.base = new Location(w, l.getBlockX() + 0.5, l.getY(), l.getBlockZ() + 0.5);
-            this.face = l.getYaw();
-            this.time = 17800;
-        }
-
-        @Override boolean ok() { return actor != null && actor.isValid(); }
-
-        final List<Location> lights = new ArrayList<>();
-
-        void light(boolean on) {
-            if (on && lights.isEmpty()) {
-                org.bukkit.util.Vector f = dir(face, 0);
-                for (Location l : new Location[]{base.clone().add(0, 2.2, 0), base.clone().add(f.getX() * 1.6, 1.4, f.getZ() * 1.6),
-                        base.clone().add(-f.getX() * 1.6, 1.0, -f.getZ() * 1.6)})
-                    if (l.getBlock().getType().isAir()) lights.add(l.getBlock().getLocation());
-            }
-            var data = Material.LIGHT.createBlockData(b -> ((org.bukkit.block.data.Levelled) b).setLevel(13));
-            for (Player p : viewers) if (p.isOnline())
-                for (Location l : lights) p.sendBlockChange(l, on ? data : l.getBlock().getBlockData());
-        }
-
-        @Override void begin() {
-            actor = w.spawn(base.clone().setDirection(dir(face, 0)), Mannequin.class, m -> {
-                m.setPersistent(false);
-                m.setInvulnerable(true);
-                m.setSilent(true);
-                m.setGravity(false);
-                m.setCollidable(false);
-                m.setImmovable(true);
-                m.setCustomNameVisible(false);
-                try { m.setDescription(null); } catch (Exception ignored) { }
-                try { m.setProfile(ResolvableProfile.resolvableProfile(target.getPlayerProfile())); } catch (Exception ignored) { }
-                EntityEquipment from = target.getEquipment(), to = m.getEquipment();
-                if (from != null && to != null)
-                    for (EquipmentSlot s : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.HAND, EquipmentSlot.OFF_HAND})
-                        to.setItem(s, from.getItem(s));
-                m.setBodyYaw((float) face);
-            });
-            if (!target.getPlayerProfile().hasTextures()) {
-                final Mannequin m = actor;
-                Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
-                    var prof = Bukkit.createProfile(target.getName());
-                    boolean ok = false;
-                    try { ok = prof.complete(true, true); } catch (Throwable ex) { plugin.getLogger().info("Aura skin lookup failed: " + ex); }
-                    plugin.getLogger().info("Aura skin lookup for " + target.getName() + ": " + ok + " textures=" + prof.hasTextures());
-                    if (!prof.hasTextures()) mojangSkin(prof, target.getName());
-                    if (prof.hasTextures())
-                        Bukkit.getScheduler().runTask(plugin, () -> { if (m.isValid()) m.setProfile(ResolvableProfile.resolvableProfile(prof)); });
-                });
-            }
-            title("", "&7&o" + name + " is locking in...", 1800);
-            sound(Sound.BLOCK_BEACON_ACTIVATE, 1.2f, 0.6f);
-            sound(Sound.AMBIENT_SOUL_SAND_VALLEY_MOOD, 2f, 0.7f);
-            Bukkit.getScheduler().runTaskLater(plugin, () -> light(true), 3L);
-        }
-
-        // ---- camera path (relative to the actor) ----
-        @Override Location camLoc(int tick) {
-            double ang, r, h, lookH;
-            if (tick < 60) {                      // low-angle close-up, rising from the feet to the face
-                double u = ease(tick / 60.0);
-                ang = lerp(-50, -25, u); r = lerp(2.0, 2.7, u); h = lerp(0.25, 1.35, u); lookH = lerp(0.9, 1.6, u);
-            } else if (tick < 175) {              // full orbit, slowly climbing
-                double u = ease((tick - 60) / 115.0);
-                ang = lerp(-25, 335, u); r = lerp(2.7, 4.3, u); h = lerp(1.35, 2.7, u); lookH = 1.55;
-            } else if (tick < 215) {              // push in to the face
-                double u = ease((tick - 175) / 40.0);
-                ang = lerp(335, 360, u); r = lerp(4.3, 1.55, u); h = lerp(2.7, 1.62, u); lookH = lerp(1.55, 1.62, u);
-            } else {                              // climax: snap back and up
-                double u = 1 - Math.pow(1 - Math.min(1, (tick - 215) / 35.0), 3);
-                ang = 360 + 25 * u; r = lerp(1.55, 5.2, u); h = lerp(1.62, 3.4, u); lookH = lerp(1.62, 1.3, u);
-            }
-            double yaw = Math.toRadians(face + ang);
-            // Minecraft: direction of yaw y is (-sin y, cos y); the camera sits in front of the actor at ang = 0
-            double x = -Math.sin(yaw) * r, z = Math.cos(yaw) * r;
-            return aim(base.clone().add(x, h, z), base.clone().add(0, lookH, 0));
-        }
-
-        @Override void fx() {
-            actorAnim();
-            effects();
-        }
-
-        void actorAnim() {
-            // head slightly down while the aura builds, lifts at the push-in
-            float pitch = t < 175 ? 12f : t < 215 ? (float) lerp(12, -6, ease((t - 175) / 40.0)) : -6f;
-            float yaw = (float) face;
-            Location l = base.clone();
-            l.setYaw(yaw); l.setPitch(pitch);
-            actor.teleport(l);
-            actor.setRotation(yaw, pitch);
-        }
-
-        Color aura() {
-            if (t < 120) return Color.fromRGB(0x00A4FC);
-            if (t < 215) return Color.fromRGB(0xA303F9);
-            return Color.fromRGB(0xFCE300);
-        }
-
-        void effects() {
-            if (t >= LEN + 10) return;
-            double power = t < 60 ? 0.6 : t < 120 ? 1.0 : t < 175 ? 1.4 : t < 215 ? 2.0 : 1.2;
-            Color col = aura();
-            // thin aura flames rising around the body (kept off the face)
-            for (int k = 0; k < 3; k++) {
-                double ph = t * 0.21 + k * Math.PI * 2 / 3;
-                for (int j = 0; j < 2; j++) {
-                    double y = (t * 0.075 + k * 0.7 + j * 1.05) % 2.1;
-                    if (t >= 178 && t < 222 || t >= 165 && y > 1.1 && t < 222) continue;   // keep the face clear while the camera is close
-                    double rr = 0.62 - 0.12 * (y / 2.1) + 0.06 * Math.sin(t * 0.13 + k);
-                    w.spawnParticle(Particle.DUST_COLOR_TRANSITION, base.clone().add(Math.cos(ph + j) * rr, y, Math.sin(ph + j) * rr), 1, 0, 0, 0, 0,
-                        new Particle.DustTransition(col, Color.WHITE, (float) (0.7 + 0.25 * power)), true);
-                }
-            }
-            if (t % 3 == 0) w.spawnParticle(Particle.SOUL, base.clone().add(0, 0.2, 0), 1, 0.5, 0.1, 0.5, 0.03, null, true);
-            if (t % 2 == 0) w.spawnParticle(Particle.DUST, base.clone().add(0, 0.9, 0), (int) (2 * power), 0.55, 0.7, 0.55, 0,
-                new Particle.DustOptions(col, 0.45f), true);
-            // flame ring on the floor
-            if (t % 3 == 0) {
-                int n = (int) (12 + 6 * power);
-                for (int i = 0; i < n; i++) {
-                    double a = i * Math.PI * 2 / n + t * 0.05;
-                    w.spawnParticle(t >= 120 ? Particle.SOUL_FIRE_FLAME : Particle.FLAME,
-                        base.clone().add(Math.cos(a) * 1.25, 0.05, Math.sin(a) * 1.25), 1, 0, 0.02, 0, 0.004, null, true);
-                }
-            }
-            // wind: ash blowing sideways, small gusts, a few fireflies
-            if (t % 2 == 0) w.spawnParticle(Particle.WHITE_ASH, base.clone().add(0, 1.2, 0), (int) (4 * power), 3.0, 1.2, 3.0, 0.02, null, true);
-            if (t % 12 == 0) w.spawnParticle(Particle.SMALL_GUST, base.clone().add(0, 0.3, 0), 1, 1.6, 0.1, 1.6, 0, null, true);
-            if (t % 4 == 0) w.spawnParticle(Particle.FIREFLY, base.clone().add(0, 1.3, 0), 1, 2.2, 1.0, 2.2, 0, null, true);
-            // glyphs pulled into him
-            if (t % 2 == 0) w.spawnParticle(Particle.ENCHANT, base.clone().add(0, 1.2, 0), (int) (5 * power), 0.2, 0.4, 0.2, 2.0, null, true);
-            if (t >= 175 && t < 215 && t % 2 == 0) w.spawnParticle(Particle.ELECTRIC_SPARK, base.clone().add(0, 0.6, 0), 3, 0.5, 0.4, 0.5, 0.05, null, true);
-
-            // heartbeat while it builds
-            if (t < 175 && t % 20 == 0) sound(Sound.ENTITY_WARDEN_HEARTBEAT, 2f, 0.9f + (float) (t / 400.0));
-            if (t == 60) { pulse(2.5, col); sound(Sound.BLOCK_BELL_RESONATE, 1.6f, 0.7f); }
-            if (t == 120) { pulse(3.5, col); sound(Sound.ITEM_TRIDENT_THUNDER, 1.4f, 0.6f); sound(Sound.BLOCK_BEACON_POWER_SELECT, 1.5f, 0.5f); }
-            if (t == 175) sound(Sound.BLOCK_PORTAL_TRIGGER, 0.9f, 1.6f);
-            if (t == 213) sound(Sound.ENTITY_WARDEN_SONIC_CHARGE, 1.5f, 1.2f);
-            if (t == 215) climax();
-            if (t > 215 && t < 225) ring(1.0 + (t - 215) * 0.7, Color.fromRGB(0xFCE300), 40);
-            if (t == LEN) outro();
-        }
-
-        void climax() {
-            w.strikeLightningEffect(base.clone().subtract(dir(face, 0).multiply(2.5)));
-            w.spawnParticle(Particle.FLASH, base.clone().add(0, 1.2, 0), 2, 0, 0, 0, 0, Color.WHITE, true);
-            Bukkit.getScheduler().runTaskLater(plugin, () -> w.spawnParticle(Particle.TOTEM_OF_UNDYING, base.clone().add(0, 1.1, 0), 90, 0.3, 0.6, 0.3, 0.8, null, true), 6L);
-            w.spawnParticle(Particle.SONIC_BOOM, base.clone().add(0, 1.0, 0), 1, 0, 0, 0, 0, null, true);
-            Bukkit.getScheduler().runTaskLater(plugin, () -> w.spawnParticle(Particle.EXPLOSION, base.clone().add(0, 0.4, 0), 5, 1.4, 0.2, 1.4, 0, null, true), 7L);
-            sound(Sound.ENTITY_LIGHTNING_BOLT_THUNDER, 1.4f, 0.8f);
-            sound(Sound.ITEM_TOTEM_USE, 1.2f, 1.0f);
-            sound(Sound.ENTITY_GENERIC_EXPLODE, 0.7f, 1.4f);
-            word = w.spawn(base.clone().add(0, 2.55, 0), TextDisplay.class, d -> {
-                d.setPersistent(false);
-                d.setBillboard(Display.Billboard.CENTER);
-                d.setBackgroundColor(Color.fromARGB(0, 0, 0, 0));
-                d.setShadowed(true);
-                d.setSeeThrough(false);
-                d.setBrightness(new Display.Brightness(15, 15));
-                d.text(c("&#FCE300&l∞ &#FFFFFF&lA&#FFF3A6&lU&#FCE300&lR&#F9B800&lA &#FCE300&l∞"));
-                d.setTransformation(new Transformation(new Vector3f(), new AxisAngle4f(), new Vector3f(0.01f), new AxisAngle4f()));
-            });
-            Bukkit.getScheduler().runTaskLater(plugin, () -> {
-                if (word == null || !word.isValid()) return;
-                word.setInterpolationDelay(0);
-                word.setInterpolationDuration(8);
-                word.setTransformation(new Transformation(new Vector3f(), new AxisAngle4f(), new Vector3f(2.4f), new AxisAngle4f()));
-            }, 2L);
-            for (Player p : viewers)
-                if (p.isOnline()) p.addPotionEffect(new PotionEffect(PotionEffectType.NAUSEA, 1, 0, false, false, false));
-        }
-
-        void outro() {
-            title("&#FCE300&l" + name.toUpperCase(Locale.ROOT), "&f+&#FCE300&l1,000,000 &f&lAURA", 2200);
-            sound(Sound.UI_TOAST_CHALLENGE_COMPLETE, 1.1f, 1.0f);
-        }
-
-        void pulse(double radius, Color col) {
-            for (int i = 0; i < 6; i++) {
-                final int k = i;
-                Bukkit.getScheduler().runTaskLater(plugin, () -> ring(0.6 + radius * (k + 1) / 6.0, col, 30), i);
-            }
-            Material floor = base.clone().add(0, -0.5, 0).getBlock().getType();
-            if (floor.isSolid())
-                w.spawnParticle(Particle.BLOCK, base.clone().add(0, 0.1, 0), 40, 1.2, 0.05, 1.2, 0.2, floor.createBlockData(), true);
-        }
-
-        void ring(double r, Color col, int n) {
-            for (int i = 0; i < n; i++) {
-                double a = i * Math.PI * 2 / n;
-                w.spawnParticle(Particle.DUST, base.clone().add(Math.cos(a) * r, 0.15, Math.sin(a) * r), 1, 0, 0, 0, 0,
-                    new Particle.DustOptions(col, 1.6f), true);
-            }
-        }
-
-        @Override void left(Player p) {
-            if (p.isOnline()) for (Location l : lights) p.sendBlockChange(l, l.getBlock().getBlockData());
-        }
-
-        @Override void finish() {
-            light(false);
-            if (actor != null) actor.remove();
-            if (word != null) word.remove();
-        }
-    }
-
-
     // ------------------------------------------------------------------ event announcement
     private final class EventScene extends Scene {
         final Location center;
@@ -789,28 +553,6 @@ public final class Cutscenes implements Listener, CommandExecutor, TabCompleter 
     static double lerpAngle(double a, double b, double u) {
         double d = ((b - a) % 360 + 540) % 360 - 180;
         return a + d * u;
-    }
-
-    /** Fallback when Paper can't complete the profile (offline-mode server): ask Mojang directly. */
-    private void mojangSkin(com.destroystokyo.paper.profile.PlayerProfile prof, String name) {
-        try {
-            var http = java.net.http.HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
-            var r1 = http.send(java.net.http.HttpRequest.newBuilder(java.net.URI.create("https://api.mojang.com/users/profiles/minecraft/" + name))
-                .timeout(Duration.ofSeconds(5)).build(), java.net.http.HttpResponse.BodyHandlers.ofString());
-            if (r1.statusCode() != 200) return;
-            String id = com.google.gson.JsonParser.parseString(r1.body()).getAsJsonObject().get("id").getAsString();
-            var r2 = http.send(java.net.http.HttpRequest.newBuilder(java.net.URI.create("https://sessionserver.mojang.com/session/minecraft/profile/" + id + "?unsigned=false"))
-                .timeout(Duration.ofSeconds(5)).build(), java.net.http.HttpResponse.BodyHandlers.ofString());
-            if (r2.statusCode() != 200) return;
-            for (var e : com.google.gson.JsonParser.parseString(r2.body()).getAsJsonObject().getAsJsonArray("properties")) {
-                var o = e.getAsJsonObject();
-                if (o.get("name").getAsString().equals("textures"))
-                    prof.setProperty(new com.destroystokyo.paper.profile.ProfileProperty("textures", o.get("value").getAsString(),
-                        o.has("signature") ? o.get("signature").getAsString() : null));
-            }
-        } catch (Exception ex) {
-            plugin.getLogger().info("Aura skin from Mojang failed: " + ex.getMessage());
-        }
     }
 
     // ------------------------------------------------------------------ math

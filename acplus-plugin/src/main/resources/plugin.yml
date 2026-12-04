@@ -29,8 +29,8 @@ commands:
     usage: /cmdfilter reload | dump [group] | test <player>
     permission: chickensmp.acplus.cmdfilter
   cutscene:
-    description: Cutscenes - aura (cameras orbit one player), event announcement, join flight.
-    usage: /cutscene aura <player> [me] | event [text] | join [player] | stop
+    description: Cutscenes - event announcement, spawn tour for new players.
+    usage: /cutscene event [text] | join [player] | stop
     permission: chickensmp.acplus.cutscene
     aliases: [cs]
 permissions:
