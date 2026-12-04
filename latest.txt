@@ -1,136 +1,49 @@
-run 47359658075 – event_lobby info
+run 47359863426 – mv info
 
-[14:58:45] server state: running, ram 2.2 GB, disk 38.5 GB
-[14:58:47] > plugins
-    plugins
-    [15:58:46 INFO]: ℹ Server Plugins (59):
-    [15:58:46 INFO]: Paper Plugins (3):
-    [15:58:46 INFO]:  - AdvancedServerList, FancyHolograms, FancyNpcs
-    [15:58:46 INFO]: Bukkit Plugins (56):
-    [15:58:46 INFO]:  - AttributeSwapFixer, Auction, AxiomPaper, ChickenQuests, ChickenSMPAC, ChickenSMPAC-plus, ChickenSMPAdmin, ChickenSMPAntiLag, ChickenSMPApp, ChickenSMPAuth
-    [15:58:46 INFO]:  ChickenSMPBoards, ChickenSMPChickenRun, ChickenSMPCodes, ChickenSMPDaily, ChickenSMPEnderchest, ChickenSMPEvents, ChickenSMPKeyAll, ChickenSMPKillEffects, ChickenSMPMoneyBat, ChickenSMPReferral
-    [15:58:46 INFO]:  ChickenSMPRestart, ChickenSMPSign, ChickenSMPSpawn, ChickenSMPStocks, ChickenStore, Chunky, CoinFlip, CookieClicker, Crates, EconomyCore
-    [15:58:46 INFO]:  FakeMaxPlayers, floodgate, Geyser-Spigot, GrimAC, LowestPrefix, LuckPerms, Maintenance, ModDetector, mongodb-driver, Multiverse-Core
-    [15:58:46 INFO]:  Multiverse-Inventories, Multiverse-Portals, Order, packetevents, PlaceholderAPI, RayGuard, RtpLock, SimpleScore, TAB, Tidal
-    [15:58:46 INFO]:  Vault, ViaBackwards, ViaRewind, ViaVersion, WorldEdit, WorldGuard
-[14:58:47] read /bukkit.yml (1148 chars)
------8<-----
-# This is the Bukkit configuration file in Paper.
-# As you can see, there's actually not that much to configure without any plugins.
-#
-# If you need help with the configuration or have any questions related to Paper,
-# join us in our Discord or check the docs page.
-#
-# File Reference: https://docs.papermc.io/paper/reference/bukkit-configuration/
-# Docs: https://docs.papermc.io/
-# Discord: https://discord.gg/papermc
-# Website: https://papermc.io/
-
-settings:
-  allow-end: true
-  warn-on-overload: true
-  permissions-file: permissions.yml
-  update-folder: update
-  plugin-profiling: false
-  connection-throttle: 4000
-  query-plugins: true
-  deprecated-verbose: default
-  shutdown-message: Server closed
-  minimum-api: none
-  use-map-color-cache: true
-spawn-limits:
-  monsters: 70
-  animals: 10
-  water-animals: 5
-  water-ambient: 20
-  water-underground-creature: 5
-  axolotls: 5
-  ambient: 15
-chunk-gc:
-  period-in-ticks: 600
-ticks-per:
-  animal-spawns: 400
-  monster-spawns: 1
-  water-spawns: 1
-  water-ambient-spawns: 1
-  water-underground-creature-spawns: 1
-  axolotl-spawns: 1
-  ambient-spawns: 1
-  autosave: 6000
-aliases: now-in-commands.yml
-
------8<-----
-[14:58:47] ls /
-    d       4096  2026-11-13T16:11  .cache
-    d       4096  2026-11-13T16:10  .hyper
-    d       4096  2026-11-13T16:09  .hyper-file-history
-    d       4096  2026-12-04T15:57  Spawn1
-    d       4096  2026-12-04T15:57  afk
-    d       4096  2026-11-13T16:10  cache
-    d       4096  2026-12-04T15:57  chickenauth_limbo
-    d       4096  2026-12-04T15:52  config
-    d       4096  2026-12-04T15:57  event_lobby
-    d       4096  2026-11-13T16:10  libraries
-    d      20480  2026-12-04T15:52  logs
-    d      12288  2026-12-04T15:21  plugins
-    d       4096  2026-11-13T16:10  versions
-    d       4096  2026-12-04T15:57  world
-    d       4096  2026-12-04T15:57  world_nether
-    d       4096  2026-12-04T15:57  world_the_end
-               2  2026-12-04T15:52  banned-ips.json
-               2  2026-12-04T15:52  banned-players.json
-            1148  2026-12-04T15:52  bukkit.yml
-            3024  2026-10-27T20:33  carbonanouce-1.0.0.jar
-             593  2026-12-04T15:52  commands.yml
-             491  2026-11-26T14:08  commands.yml.bak-2026-11-26
-              10  2026-09-29T14:24  eula.txt
-            2868  2026-12-04T15:52  help.yml
-             409  2026-12-04T15:52  ops.json
-               0  2026-09-29T14:24  permissions.yml
-           60441  2026-09-29T14:24  purpur.yml
-            3299  2026-10-31T17:10  server-icon.png
-        54846016  2026-09-29T14:52  server.jar
-            1884  2026-12-04T15:52  server.properties
-            1883  2026-10-30T00:17  server.properties.bak
-            1897  2026-11-22T19:31  server.properties.bak-2026-11-22
-            1885  2026-11-26T17:17  server.properties.bak-2026-11-26
-            1884  2026-12-01T21:14  server.properties.bak-2026-12-01-afk
-            1884  2026-12-01T23:06  server.properties.bak-2026-12-01-pack
-            1884  2026-12-04T15:27  server.properties.bak-2026-12-04-ahorder
-            1885  2026-11-23T12:05  server.properties.bak-crates
-            1885  2026-11-23T12:09  server.properties.bak-elite
-            1885  2026-11-23T11:27  server.properties.bak-fish
-            1885  2026-11-23T12:17  server.properties.bak-ranks
-            1885  2026-11-23T11:41  server.properties.bak-rtp
-            1899  2026-11-22T19:36  server.properties.bak-stocks
-            1885  2026-11-22T19:43  server.properties.bak-stocks2
-            1885  2026-11-22T19:52  server.properties.bak-stocks3
-            1885  2026-11-22T20:00  server.properties.bak-stocks4
-            1885  2026-11-22T20:07  server.properties.bak-stocks5
-            1885  2026-11-22T20:21  server.properties.bak-stocks6
-            1883  2026-11-22T19:13  server.properties.bak-tags
-            1885  2026-11-23T11:18  server.properties.bak-tags2
-            1897  2026-10-31T00:58  server.properties.bak10
-            1897  2026-10-31T03:00  server.properties.bak11
-            1883  2026-11-12T15:05  server.properties.bak12
-            1883  2026-10-30T21:00  server.properties.bak2
-            1897  2026-10-30T21:18  server.properties.bak3
-            1897  2026-10-30T21:42  server.properties.bak4
-            1897  2026-10-30T21:50  server.properties.bak5
-            1897  2026-10-30T22:01  server.properties.bak6
-            1897  2026-10-30T22:14  server.properties.bak7
-            1897  2026-10-31T00:13  server.properties.bak8
-            1897  2026-10-31T00:41  server.properties.bak9
-            4947  2026-12-04T15:54  spigot.yml
-           12130  2026-12-04T15:54  usercache.json
-             103  2026-09-29T14:29  version_history.json
-            1458  2026-09-29T14:44  wepif.yml
-               2  2026-09-29T14:24  whitelist.json
-[14:58:48] ls /event_lobby
-    d       4096  2026-12-04T15:57  data
-    d       4096  2026-12-04T15:54  poi
-    d       4096  2026-12-04T15:54  region
-            1659  2026-12-04T15:57  level.dat
-             336  2026-12-04T15:54  paper-world.yml
-               3  2026-12-04T15:54  session.lock
-              16  2026-12-04T15:54  uid.dat
+[14:59:56] server state: running, ram 2.1 GB, disk 38.5 GB
+[14:59:57] > mv version
+    mv version
+    [15:59:56 INFO]: Multiverse Core Version v5.8.1
+    [15:59:56 INFO]: Multiverse Core Authors dumptruckman, Rigby, fernferret, lithium3141, main--, benwoo1110, Zax71
+    [15:59:56 INFO]: Special Code: FRN002
+[14:59:59] > mv info event_lobby
+    mv info event_lobby
+    [15:59:58 INFO]: ---- World Info: event_lobby ----
+    [15:59:58 INFO]: World Key: minecraft:event_lobby
+    [15:59:58 INFO]: World Name: event_lobby
+    [15:59:58 INFO]: World Alias: empty
+    [15:59:58 INFO]: World UID: 88f2bbb6-bb8b-4ca3-a786-b8518bd21941
+    [15:59:58 INFO]: Game Mode: SURVIVAL
+    [15:59:58 INFO]: Difficulty: EASY
+    [15:59:58 INFO]: Spawn Location: X: 0 Y: -60 Z: 0 P: 0 Y: 0
+    [15:59:58 INFO]: Respawn World: empty
+    [15:59:58 INFO]: Bed Respawn: true
+    [15:59:58 INFO]: Anchor Respawn: true
+    [15:59:58 INFO]: Seed: -1111673448016243239
+    [15:59:58 INFO]: Environment: NORMAL
+    [15:59:58 INFO]: World Type: FLAT
+    [15:59:58 INFO]: Biome: empty
+    [15:59:58 INFO]: Generator: empty
+    [15:59:58 INFO]: Generator Settings: empty
+    [15:59:58 INFO]: Generate Structures: true
+    [15:59:58 INFO]: Auto Load: true
+    [15:59:58 INFO]: Keep Spawn In Memory: false
+    [15:59:58 INFO]: Entry Fee: FREE!
+    [15:59:58 INFO]: World Scale: 1.0
+    [15:59:58 INFO]: Weather Enabled: true
+    [15:59:58 INFO]: Allow Flight: false
+    [15:59:58 INFO]: Grant Advancements: true
+    [15:59:58 INFO]: Auto Heal: true
+    [15:59:58 INFO]: Hunger Depletes: true
+    [15:59:58 INFO]: PVP Enabled: true
+    [15:59:58 INFO]: Portal Form: ALL
+    [15:59:58 INFO]: Player Limit: -1
+    [15:59:58 INFO]: World Blacklist: empty
+[15:00:01] > mv create --help
+    mv create --help
+    [15:59:59 INFO]: Usage: mv create <name> <environment> [--seed <seed> --generator <generator[:id]> --world-type <worldtype> --no-adjust-spawn --no-structures --generate-bonus-chest --force-spawn-position <x,y,z:pitch:yaw> --biome <biome> --generator-settings <json-settings> --properties <prop1=value1,prop2=value2,...>]
+[15:00:01] ls /event_lobby/region
+         2216416  2026-12-04T15:56  r.-1.-1.mca
+         1651048  2026-12-04T15:56  r.-1.0.mca
+         2990535  2026-12-04T15:56  r.0.-1.mca
+         2158949  2026-12-04T15:56  r.0.0.mca

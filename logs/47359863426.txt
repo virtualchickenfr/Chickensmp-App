@@ -1,0 +1,49 @@
+run 47359863426 – mv info
+
+[14:59:56] server state: running, ram 2.1 GB, disk 38.5 GB
+[14:59:57] > mv version
+    mv version
+    [15:59:56 INFO]: Multiverse Core Version v5.8.1
+    [15:59:56 INFO]: Multiverse Core Authors dumptruckman, Rigby, fernferret, lithium3141, main--, benwoo1110, Zax71
+    [15:59:56 INFO]: Special Code: FRN002
+[14:59:59] > mv info event_lobby
+    mv info event_lobby
+    [15:59:58 INFO]: ---- World Info: event_lobby ----
+    [15:59:58 INFO]: World Key: minecraft:event_lobby
+    [15:59:58 INFO]: World Name: event_lobby
+    [15:59:58 INFO]: World Alias: empty
+    [15:59:58 INFO]: World UID: 88f2bbb6-bb8b-4ca3-a786-b8518bd21941
+    [15:59:58 INFO]: Game Mode: SURVIVAL
+    [15:59:58 INFO]: Difficulty: EASY
+    [15:59:58 INFO]: Spawn Location: X: 0 Y: -60 Z: 0 P: 0 Y: 0
+    [15:59:58 INFO]: Respawn World: empty
+    [15:59:58 INFO]: Bed Respawn: true
+    [15:59:58 INFO]: Anchor Respawn: true
+    [15:59:58 INFO]: Seed: -1111673448016243239
+    [15:59:58 INFO]: Environment: NORMAL
+    [15:59:58 INFO]: World Type: FLAT
+    [15:59:58 INFO]: Biome: empty
+    [15:59:58 INFO]: Generator: empty
+    [15:59:58 INFO]: Generator Settings: empty
+    [15:59:58 INFO]: Generate Structures: true
+    [15:59:58 INFO]: Auto Load: true
+    [15:59:58 INFO]: Keep Spawn In Memory: false
+    [15:59:58 INFO]: Entry Fee: FREE!
+    [15:59:58 INFO]: World Scale: 1.0
+    [15:59:58 INFO]: Weather Enabled: true
+    [15:59:58 INFO]: Allow Flight: false
+    [15:59:58 INFO]: Grant Advancements: true
+    [15:59:58 INFO]: Auto Heal: true
+    [15:59:58 INFO]: Hunger Depletes: true
+    [15:59:58 INFO]: PVP Enabled: true
+    [15:59:58 INFO]: Portal Form: ALL
+    [15:59:58 INFO]: Player Limit: -1
+    [15:59:58 INFO]: World Blacklist: empty
+[15:00:01] > mv create --help
+    mv create --help
+    [15:59:59 INFO]: Usage: mv create <name> <environment> [--seed <seed> --generator <generator[:id]> --world-type <worldtype> --no-adjust-spawn --no-structures --generate-bonus-chest --force-spawn-position <x,y,z:pitch:yaw> --biome <biome> --generator-settings <json-settings> --properties <prop1=value1,prop2=value2,...>]
+[15:00:01] ls /event_lobby/region
+         2216416  2026-12-04T15:56  r.-1.-1.mca
+         1651048  2026-12-04T15:56  r.-1.0.mca
+         2990535  2026-12-04T15:56  r.0.-1.mca
+         2158949  2026-12-04T15:56  r.0.0.mca
