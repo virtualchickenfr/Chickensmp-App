@@ -70,6 +70,7 @@ final class EventGame {
     private String endLine = "";
     private BukkitTask task;
     private Location lobby;
+    private int lobbyY = 120;
 
     EventGame(EventsPlugin plugin, Settings s, String host) {
         this.plugin = plugin;
@@ -82,7 +83,9 @@ final class EventGame {
     boolean create() {
         String name = Worlds.PREFIX + Long.toString(System.currentTimeMillis(), 36);
         long t0 = System.nanoTime();
-        world = Worlds.create(name);
+        boolean natural = s.type == GameType.TEAMS || s.type == GameType.FFA;
+        world = natural ? Worlds.createNatural(name) : Worlds.create(name);
+        if (natural) lobbyY = 300;
         if (world == null) return false;
         long t1 = System.nanoTime();
         mode = Mode.of(this);
@@ -90,9 +93,9 @@ final class EventGame {
         buildLobby(build);
         mode.build(build);
         long t2 = System.nanoTime();
-        build.loadAsync(world, plugin, () -> chunksReady = true);
+        build.loadAsync(world, plugin, () -> mode.prepareTerrain(() -> chunksReady = true));
         plugin.getLogger().info(String.format("Event world ready in %.0f ms (plan %.0f ms), loading %d chunks...", (t1 - t0) / 1e6, (t2 - t1) / 1e6, build.chunks().size()));
-        lobby = new Location(world, 0.5, 121, 0.5);
+        lobby = new Location(world, 0.5, lobbyY + 1, 0.5);
         maxTicks = plugin.getConfig().getInt("max-minutes." + s.type.id, 10) * 1200L;
         task = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 1L, 1L);
         plugin.getLogger().info("Event " + s.type.id + " created by " + host + " in world " + name + " (" + build.size() + " blocks).");
@@ -100,11 +103,12 @@ final class EventGame {
     }
 
     private void buildLobby(Build b) {
-        int y = 120;
+        int y = lobbyY;
         b.disk(y, 6.5, (p, d) -> d > 5.6 ? Material.ORANGE_STAINED_GLASS : d < 1.5 ? Material.ORANGE_STAINED_GLASS : Material.WHITE_STAINED_GLASS);
         b.ring(0, 0, 6.5, 7.6, y + 1, y + 4, Material.BARRIER);
         b.disk(y + 5, 7.6, (p, d) -> Material.BARRIER);
-        b.label(0.5, y + 2.6, -5.0, Text.ORANGE + "&lEVENT\n" + s.type.title() + "\n&7" + s.type.about.get(0), 1.0f);
+        String kitLine = mode.kit() != null ? "\n&fKit: " + mode.kit().title() + "\n&7Sort your inventory now!" : "";
+        b.label(0.5, y + 2.6, -5.0, Text.ORANGE + "&lEVENT\n" + s.type.title() + "\n&7" + s.type.about.get(0) + kitLine, 1.0f);
     }
 
     // ------------------------------------------------------------ main loop
@@ -115,7 +119,7 @@ final class EventGame {
             switch (state) {
                 case BUILDING -> {
                     if (chunksReady && build.place(world, 4000)) opened();
-                    else if (!chunksReady && tick > 20 * 60) cancel("The arena could not be loaded.");
+                    else if (!chunksReady && tick > 20L * (mode.natural() ? 240 : 60)) cancel("The arena could not be loaded.");
                 }
                 case OPEN -> {
                     if (tick % 20 == 0) {
@@ -209,7 +213,8 @@ final class EventGame {
         lines.add(Component.empty());
         lines.add(Text.c(Text.PREFIX + s.type.title() + " &fevent is starting!"));
         for (String a : s.type.about) lines.add(Text.c("&7  " + a));
-        if (s.type.pvp) lines.add(Text.c("&7  Kit: &f" + Items.TIER_NAMES[s.kit] + (s.type == GameType.TEAMS ? " &7• Teams: &f" + s.teams : "")));
+        if (mode.kit() != null) lines.add(Text.c("&7  Kit: " + mode.kit().title() + (s.type == GameType.TEAMS ? " &7• Teams: &f" + s.teams : "")));
+        if (mode.natural()) lines.add(Text.c("&7  Map: &fa fresh vanilla world"));
         if (s.prize) lines.add(Text.c("&7  Prize: " + plugin.getConfig().getString("prize-text", "&fyes")));
         lines.add(Text.c("&7  Starts in " + Text.YELLOW + joinLeft + "s &7• &f/event join"));
         lines.add(Text.c("  ").append(join).append(Text.c("  ")).append(spec));
@@ -262,6 +267,10 @@ final class EventGame {
         prepare(p, GameMode.ADVENTURE);
         tp(p, lobbySpot());
         lobbyItems(p);
+        if (mode.kit() != null) {
+            Text.msg(p, "Sort your " + mode.kit().title() + " &fkit now! Your order is saved and used in every " + mode.kit().display + " event.");
+            Text.msg(p, "Leave with " + Text.YELLOW + "/event leave&f.");
+        }
         p.showTitle(Title.title(Text.c(Text.ORANGE + "&lJOINED"), Text.c(s.type.title() + " &fstarts soon"),
             Title.Times.times(Duration.ofMillis(100), Duration.ofMillis(1600), Duration.ofMillis(400))));
         p.playSound(p.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.8f, 1.5f);
@@ -336,6 +345,13 @@ final class EventGame {
         joinBar = null;
         List<Participant> list = new ArrayList<>();
         for (Participant pa : players.values()) if (!pa.left && pa.player() != null) list.add(pa);
+        if (mode.kit() != null) for (Participant pa : list) {
+            try {
+                plugin.layouts.capture(pa.player(), mode.kit());
+            } catch (Exception ex) {
+                plugin.getLogger().warning("Could not read the kit order of " + pa.name + ": " + ex);
+            }
+        }
         mode.place(list);
         for (UUID id : watchers) {
             Player w = Bukkit.getPlayer(id);
@@ -487,6 +503,10 @@ final class EventGame {
     // ------------------------------------------------------------ damage
 
     static Player attacker(org.bukkit.event.entity.EntityDamageEvent e) {
+        try {
+            if (e.getDamageSource().getCausingEntity() instanceof Player p) return p;
+        } catch (Throwable ignored) {
+        }
         if (e instanceof org.bukkit.event.entity.EntityDamageByEntityEvent ee) {
             org.bukkit.entity.Entity d = ee.getDamager();
             if (d instanceof Player p) return p;
@@ -537,6 +557,8 @@ final class EventGame {
             lastHitAt.put(v.id, tick);
         }
         if (e.getFinalDamage() >= p.getHealth() + p.getAbsorptionAmount()) {
+            if (p.getInventory().getItemInMainHand().getType() == Material.TOTEM_OF_UNDYING
+                || p.getInventory().getItemInOffHand().getType() == Material.TOTEM_OF_UNDYING) return; // vanilla totem pop
             e.setCancelled(true);
             Player killer = ap != null && a != v ? ap : recentAttacker(v);
             eliminate(v, killer, cause(e.getCause()));
@@ -740,10 +762,14 @@ final class EventGame {
     /** Southern half of the lobby, looking at the sign on the north edge. */
     private Location lobbySpot() {
         double x = 0.5 + (Math.random() * 6 - 3), z = 1.0 + Math.random() * 3.5;
-        return mode.look(x, 121, z, 0.5, 122.6, -5.0);
+        return mode.look(x, lobbyY + 1, z, 0.5, lobbyY + 2.6, -5.0);
     }
 
     private void lobbyItems(Player p) {
+        if (mode.kit() != null) {
+            plugin.layouts.give(p, mode.kit());
+            return;
+        }
         p.getInventory().setItem(0, Items.tool(Material.BOOK, "guide", Text.ORANGE + "&lHOW TO PLAY", "&7Right-click to read the rules."));
         p.getInventory().setItem(8, Items.tool(Material.RED_DYE, "leave", Text.RED + "&lLEAVE EVENT", "&7Right-click to leave.", "&7You get your items back."));
     }

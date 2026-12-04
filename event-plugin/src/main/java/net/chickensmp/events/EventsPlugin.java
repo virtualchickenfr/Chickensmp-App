@@ -22,6 +22,7 @@ public final class EventsPlugin extends JavaPlugin {
     PlayerStore store;
     Menus menus;
     Lobby lobby;
+    Layouts layouts;
     EventGame current;
     private final Set<UUID> teleportOk = new HashSet<>();
     private final Map<String, Integer> pendingDelete = new HashMap<>();
@@ -31,6 +32,7 @@ public final class EventsPlugin extends JavaPlugin {
         saveDefaultConfig();
         Items.init(this);
         store = new PlayerStore(this);
+        layouts = new Layouts(this);
         menus = new Menus(this);
         int cleaned = Worlds.cleanup();
         if (cleaned > 0) getLogger().info("Deleted " + cleaned + " old event world(s) left over from a crash.");
@@ -217,7 +219,7 @@ public final class EventsPlugin extends JavaPlugin {
                 Settings st = new Settings(t);
                 if (a.length > 2) st.join = clamp(a[2], 10, 600, 60);
                 if (a.length > 3) st.size = clamp(a[3], 0, 2, 1);
-                if (a.length > 4) st.kit = clamp(a[4], 0, 2, 1);
+                if (a.length > 4 && Kit.of(a[4]) != null) st.kit = Kit.of(a[4]).ordinal();
                 if (a.length > 5) st.teams = clamp(a[5], 2, 4, 2);
                 if (a.length > 6) st.prize = !a[6].equalsIgnoreCase("noprize");
                 create(s, st);

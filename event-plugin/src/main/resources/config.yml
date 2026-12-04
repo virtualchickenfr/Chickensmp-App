@@ -32,8 +32,8 @@ end-seconds: 9
 # Hard time limit per game. When it runs out the best players win
 # (FFA: most kills, Team Fight: team with most players alive, others: whoever is still in).
 max-minutes:
-  teams: 12
-  ffa: 10
+  teams: 15
+  ffa: 12
   spleef: 8
   sumo: 25
   tntrun: 10

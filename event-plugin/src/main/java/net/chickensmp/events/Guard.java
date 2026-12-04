@@ -143,9 +143,78 @@ final class Guard implements Listener {
         e.setCancelled(true);
     }
 
+    /** Alive player in a running, unpaused game. */
+    private Participant playing(Player p) {
+        EventGame g = game();
+        if (g == null || g.state != EventGame.State.RUNNING || g.paused) return null;
+        Participant pa = g.players.get(p.getUniqueId());
+        return pa != null && !pa.left && pa.alive && p.getWorld().equals(g.world) && !g.frozen(pa) ? pa : null;
+    }
+
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onPlace(BlockPlaceEvent e) {
-        if (eventWorld(e.getBlock().getWorld())) e.setCancelled(true);
+        if (!eventWorld(e.getBlock().getWorld())) return;
+        Participant pa = playing(e.getPlayer());
+        if (pa != null && game().mode.canPlace(pa, e.getBlock())) {
+            e.setCancelled(false);
+            return;
+        }
+        e.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onBucket(org.bukkit.event.player.PlayerBucketEmptyEvent e) {
+        if (!eventWorld(e.getPlayer().getWorld()) && !session(e.getPlayer())) return;
+        Participant pa = playing(e.getPlayer());
+        if (pa == null || !game().mode.canPlace(pa, e.getBlock())) { e.setCancelled(true); return; }
+        e.setCancelled(false);
+        e.setItemStack(Items.tag(e.getItemStack()));
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onFill(org.bukkit.event.player.PlayerBucketFillEvent e) {
+        if (!eventWorld(e.getPlayer().getWorld()) && !session(e.getPlayer())) return;
+        Participant pa = playing(e.getPlayer());
+        if (pa == null || !game().mode.canBreak(pa, e.getBlock())) { e.setCancelled(true); return; }
+        e.setCancelled(false);
+        e.setItemStack(Items.tag(e.getItemStack()));
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onBlockExplode(org.bukkit.event.block.BlockExplodeEvent e) {
+        if (eventWorld(e.getBlock().getWorld())) e.blockList().clear();
+    }
+
+    // ------------------------------------------------------------ kit items only work while the game runs
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onConsume(org.bukkit.event.player.PlayerItemConsumeEvent e) {
+        if (session(e.getPlayer()) && playing(e.getPlayer()) == null) e.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onLaunch(org.bukkit.event.entity.ProjectileLaunchEvent e) {
+        if (e.getEntity().getShooter() instanceof Player p && session(p) && playing(p) == null) e.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onBow(org.bukkit.event.entity.EntityShootBowEvent e) {
+        if (e.getEntity() instanceof Player p && session(p) && playing(p) == null) e.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onSpear(org.bukkit.event.entity.EntityPlaceEvent e) {
+        if (e.getPlayer() != null && session(e.getPlayer()) && playing(e.getPlayer()) == null) e.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onCraft(org.bukkit.event.inventory.CraftItemEvent e) {
+        if (e.getWhoClicked() instanceof Player p && (session(p) || eventWorld(p.getWorld()))) e.setCancelled(true);
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onPrepareCraft(org.bukkit.event.inventory.PrepareItemCraftEvent e) {
+        if (e.getView().getPlayer() instanceof Player p && (session(p) || eventWorld(p.getWorld()))) e.getInventory().setResult(null);
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)
@@ -191,7 +260,11 @@ final class Guard implements Listener {
     public void onInteract(PlayerInteractEvent e) {
         if (e.getAction() == Action.PHYSICAL || !session(e.getPlayer())) return;
         String tool = Items.toolId(e.getItem());
-        if (tool == null) return;
+        if (tool == null) {
+            // kit items (food, pearls, crystals, buckets, wind charges, ...) only while playing
+            if (playing(e.getPlayer()) == null && (e.getItem() != null || e.getAction() == Action.RIGHT_CLICK_BLOCK)) e.setCancelled(true);
+            return;
+        }
         e.setCancelled(true);
         if (e.getAction() != Action.RIGHT_CLICK_AIR && e.getAction() != Action.RIGHT_CLICK_BLOCK) return;
         EventGame g = game();
@@ -213,8 +286,9 @@ final class Guard implements Listener {
         if (!(e.getWhoClicked() instanceof Player p) || !session(p)) return;
         if (e.getInventory().getHolder() instanceof Gui) return;
         EventGame g = game();
-        // keep the team helmet on
-        if (g.s.type == GameType.TEAMS && e.getSlotType() == InventoryType.SlotType.ARMOR) e.setCancelled(true);
+        // kit armour stays on, no crafting
+        if (g.mode != null && g.mode.kit() != null && e.getSlotType() == InventoryType.SlotType.ARMOR) e.setCancelled(true);
+        if (e.getSlotType() == InventoryType.SlotType.RESULT) e.setCancelled(true);
         if (e.getView().getTopInventory().getType() != InventoryType.CRAFTING && e.getView().getTopInventory().getType() != InventoryType.PLAYER) e.setCancelled(true);
     }
 

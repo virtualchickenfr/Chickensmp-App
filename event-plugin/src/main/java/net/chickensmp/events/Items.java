@@ -21,12 +21,14 @@ import org.bukkit.persistence.PersistentDataType;
 final class Items {
     static NamespacedKey KIT;
     static NamespacedKey TOOL;
+    static NamespacedKey KSLOT;
 
     private Items() {}
 
     static void init(EventsPlugin plugin) {
         KIT = new NamespacedKey(plugin, "kit");
         TOOL = new NamespacedKey(plugin, "tool");
+        KSLOT = new NamespacedKey(plugin, "kslot");
     }
 
     static ItemStack icon(Material m, String name, List<String> lore) {
@@ -122,30 +124,13 @@ final class Items {
         return n;
     }
 
-    // ------------------------------------------------------------ kits
-
-    static final String[] TIER_NAMES = {"Iron", "Diamond", "Netherite"};
-
-    /** PvP kit. tier 0 iron, 1 diamond, 2 netherite. team colour = dyed helmet. */
-    static void pvp(Player p, int tier, Color team) {
-        PlayerInventory inv = p.getInventory();
-        inv.clear();
-        Material[] armor = switch (tier) {
-            case 0 -> new Material[]{Material.IRON_HELMET, Material.IRON_CHESTPLATE, Material.IRON_LEGGINGS, Material.IRON_BOOTS};
-            case 2 -> new Material[]{Material.NETHERITE_HELMET, Material.NETHERITE_CHESTPLATE, Material.NETHERITE_LEGGINGS, Material.NETHERITE_BOOTS};
-            default -> new Material[]{Material.DIAMOND_HELMET, Material.DIAMOND_CHESTPLATE, Material.DIAMOND_LEGGINGS, Material.DIAMOND_BOOTS};
-        };
-        Material sword = tier == 0 ? Material.IRON_SWORD : tier == 2 ? Material.NETHERITE_SWORD : Material.DIAMOND_SWORD;
-        int prot = tier + 1;
-        inv.setHelmet(team != null ? dyed(Material.LEATHER_HELMET, team, Math.min(4, prot + 1)) : kit(armor[0], 1, Enchantment.PROTECTION, prot));
-        inv.setChestplate(kit(armor[1], 1, Enchantment.PROTECTION, prot));
-        inv.setLeggings(kit(armor[2], 1, Enchantment.PROTECTION, prot));
-        inv.setBoots(kit(armor[3], 1, Enchantment.PROTECTION, prot, Enchantment.FEATHER_FALLING, 2));
-        inv.setItem(0, kit(sword, 1, Enchantment.SHARPNESS, tier + 1));
-        inv.setItem(1, tier == 0 ? kit(Material.BOW, 1) : kit(Material.BOW, 1, Enchantment.POWER, tier));
-        inv.setItem(2, kit(Material.GOLDEN_APPLE, 3 + tier * 2));
-        inv.setItem(8, kit(Material.ARROW, 12 + tier * 6));
-        inv.setItemInOffHand(kit(Material.SHIELD, 1));
-        inv.setHeldItemSlot(0);
+    /** Marks an item as an event item (e.g. the empty bucket after placing water). */
+    static ItemStack tag(ItemStack it) {
+        if (it == null || it.getType().isAir()) return it;
+        ItemMeta meta = it.getItemMeta();
+        if (meta == null) return it;
+        meta.getPersistentDataContainer().set(KIT, PersistentDataType.BYTE, (byte) 1);
+        it.setItemMeta(meta);
+        return it;
     }
 }

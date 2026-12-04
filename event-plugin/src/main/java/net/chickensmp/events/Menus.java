@@ -23,7 +23,6 @@ final class Menus implements Listener {
     private final EventsPlugin plugin;
     private final Map<UUID, Settings> drafts = new HashMap<>();
     private final Map<UUID, Long> confirm = new HashMap<>();
-    private static final int[] GAME_SLOTS = {20, 22, 24, 29, 31, 33};
 
     Menus(EventsPlugin plugin) {
         this.plugin = plugin;
@@ -40,8 +39,11 @@ final class Menus implements Listener {
 
     // ------------------------------------------------------------ host: pick a game
 
+    private static final int[] PVP_SLOTS = {10, 11};
+    private static final int[] MINI_SLOTS = {13, 14, 15, 16};
+
     void host(Player p) {
-        Gui gui = new Gui(6, "Events");
+        Gui gui = new Gui(5, "Event host");
         gui.refresh = () -> renderHost(gui, p);
         renderHost(gui, p);
         gui.open(p);
@@ -49,57 +51,111 @@ final class Menus implements Listener {
     }
 
     private void renderHost(Gui gui, Player p) {
-        gui.clearActions();
-        gui.frame();
+        gui.bg();
         EventGame g = plugin.current;
-        List<String> head = new ArrayList<>(List.of("&7Host a game for the whole server.", "&7A fresh arena is built for every", "&7event and removed afterwards.", ""));
-        head.add(g == null ? Text.GREEN + "● &fNo event running" : Text.ORANGE + "● &f" + g.s.type.display + " &7- " + stateText(g));
-        gui.set(4, Items.glow(Items.icon(Material.NETHER_STAR, Text.ORANGE + "&lEVENTS", head)));
-        GameType[] types = GameType.values();
-        for (int i = 0; i < types.length; i++) {
-            GameType t = types[i];
+        for (int i : new int[]{1, 2, 19, 20}) gui.label(i, Material.RED_STAINED_GLASS_PANE, Text.RED + "&l⚔ PVP BATTLES", "&7Fresh vanilla world every time,", "&7pick one of the tier kits.");
+        for (int i : new int[]{4, 5, 6, 7, 22, 23, 24, 25}) gui.label(i, Material.LIME_STAINED_GLASS_PANE, Text.GREEN + "&l✦ MINIGAMES", "&7Built arenas, no kit needed.");
+        GameType[] pvp = {GameType.TEAMS, GameType.FFA};
+        GameType[] mini = {GameType.SPLEEF, GameType.SUMO, GameType.TNTRUN, GameType.PARKOUR};
+        for (int i = 0; i < pvp.length; i++) gameCard(gui, p, PVP_SLOTS[i], pvp[i], g);
+        for (int i = 0; i < mini.length; i++) gameCard(gui, p, MINI_SLOTS[i], mini[i], g);
+
+        gui.label(27, Material.ORANGE_STAINED_GLASS_PANE, Text.ORANGE + "&lKITS", "&7Click a kit to see what's inside.");
+        Kit[] kits = Kit.values();
+        for (int i = 0; i < kits.length; i++) {
+            Kit k = kits[i];
             List<String> lore = new ArrayList<>();
-            for (String a : t.about) lore.add("&7" + a);
+            for (String a : k.about) lore.add("&7" + a);
             lore.add("");
-            lore.add("&7Players: &f2+" + (t == GameType.SUMO ? " &7(1v1 rounds)" : ""));
-            if (t.pvp) lore.add("&7Kit: &fIron, Diamond or Netherite");
+            lore.addAll(k.summary());
             lore.add("");
-            lore.add(g == null ? Text.YELLOW + "▶ CLICK &7to set up" : Text.RED + "An event is already running.");
-            ItemStack icon = Items.icon(t.icon, t.title(), lore);
-            gui.set(GAME_SLOTS[i], icon, e -> {
-                if (plugin.current != null) { deny(p, "An event is already running."); return; }
-                click(p);
-                Settings st = drafts.get(p.getUniqueId());
-                if (st == null || st.type != t) {
-                    st = new Settings(t);
-                    st.join = plugin.getConfig().getInt("default-join-seconds", 60);
-                    drafts.put(p.getUniqueId(), st);
-                }
-                setup(p, st);
-            });
+            lore.add(Text.YELLOW + "▶ CLICK &7to preview");
+            gui.set(28 + i, Items.icon(k.icon, k.title(), lore), e -> { click(p); preview(p, k, () -> host(p)); });
         }
-        if (g != null) {
-            gui.set(49, Items.glow(Items.icon(Material.CLOCK, Text.ORANGE + "&lMANAGE EVENT", "&7Start, revive, rekit, kick,", "&7pause or end the running event.", "", Text.YELLOW + "▶ CLICK &7to open")), e -> {
-                click(p);
-                manage(p);
-            });
+
+        gui.set(38, Items.icon(Material.ENDER_PEARL, Text.BLUE + "&lEVENT LOBBY", "&7Teleport to the event lobby.", "", Text.YELLOW + "▶ CLICK"), e -> {
+            click(p);
+            p.closeInventory();
+            plugin.lobby.send(p);
+        });
+        List<String> st = new ArrayList<>();
+        if (g == null) {
+            st.add(Text.GREEN + "● &fNo event running");
+            st.add("");
+            st.add("&7Pick a game above to set one up.");
+            gui.set(40, Items.icon(Material.NETHER_STAR, Text.ORANGE + "&lEVENTS", st));
         } else {
-            gui.set(49, Items.icon(Material.BARRIER, Text.RED + "&lCLOSE"), e -> p.closeInventory());
+            st.add(Text.ORANGE + "● &f" + g.s.type.display + " &7- " + stateText(g));
+            if (g.mode != null && g.mode.kit() != null) st.add("&7Kit: " + g.mode.kit().title());
+            st.add("&7Players: &f" + g.countPlaying() + " &7• Watching: &f" + g.watchers.size());
+            st.add("");
+            st.add(Text.YELLOW + "▶ CLICK &7to manage");
+            gui.set(40, Items.glow(Items.icon(Material.CLOCK, Text.ORANGE + "&lMANAGE EVENT", st)), e -> { click(p); manage(p); });
         }
-        gui.fill();
+        gui.set(42, Items.icon(Material.BARRIER, Text.RED + "&lCLOSE"), e -> p.closeInventory());
+    }
+
+    private void gameCard(Gui gui, Player p, int slot, GameType t, EventGame g) {
+        List<String> lore = new ArrayList<>();
+        for (String a : t.about) lore.add("&7" + a);
+        lore.add("");
+        if (t.pvp) {
+            lore.add("&8• &7Map: &fnew vanilla world");
+            lore.add("&8• &7Border shrinks during the game");
+            lore.add("&8• &7Kit: &f6 tier kits to choose");
+        } else {
+            lore.add("&8• &7Map: &fbuilt arena");
+        }
+        lore.add("&8• &7Players: &f2+" + (t == GameType.SUMO ? " &7(1v1 rounds)" : ""));
+        lore.add("");
+        lore.add(g == null ? Text.YELLOW + "▶ CLICK &7to set up" : Text.RED + "An event is already running.");
+        gui.set(slot, Items.icon(t.icon, t.title(), lore), e -> {
+            if (plugin.current != null) { deny(p, "An event is already running."); return; }
+            click(p);
+            Settings st = drafts.get(p.getUniqueId());
+            if (st == null || st.type != t) {
+                st = new Settings(t);
+                st.join = plugin.getConfig().getInt("default-join-seconds", 60);
+                drafts.put(p.getUniqueId(), st);
+            }
+            setup(p, st);
+        });
+    }
+
+    // ------------------------------------------------------------ kit preview
+
+    void preview(Player p, Kit k, Runnable back) {
+        Gui gui = new Gui(6, k.display + " kit");
+        gui.bg();
+        ItemStack[] c = k.contents();
+        for (int i = 9; i < 36; i++) gui.set(i - 9, c[i] == null ? null : c[i].clone());
+        for (int i = 0; i < 9; i++) gui.set(27 + i, c[i] == null ? null : c[i].clone());
+        gui.label(36, Material.GRAY_STAINED_GLASS_PANE, "&7&lARMOUR &8→");
+        int[] armor = {Kit.HELMET, Kit.CHEST, Kit.LEGS, Kit.BOOTS};
+        for (int i = 0; i < 4; i++) gui.set(37 + i, c[armor[i]] == null ? null : c[armor[i]].clone());
+        gui.label(42, Material.GRAY_STAINED_GLASS_PANE, "&7&lOFF HAND &8→");
+        gui.set(43, c[Kit.OFFHAND] == null ? null : c[Kit.OFFHAND].clone());
+        gui.set(45, Items.icon(Material.ARROW, "&f&lBACK"), e -> { click(p); back.run(); });
+        List<String> lore = new ArrayList<>();
+        for (String a : k.about) lore.add("&7" + a);
+        lore.add("");
+        lore.add("&7Rows 1-3: inventory, row 4: hotbar.");
+        lore.add("&7Players sort it in the event lobby -");
+        lore.add("&7their order is saved for next time.");
+        gui.set(49, Items.glow(Items.icon(k.icon, k.title(), lore)));
+        gui.open(p);
     }
 
     // ------------------------------------------------------------ host: setup
 
     void setup(Player p, Settings st) {
-        Gui gui = new Gui(5, st.type.display + " setup");
+        Gui gui = new Gui(6, st.type.display + " setup");
         renderSetup(gui, p, st);
         gui.open(p);
     }
 
     private void renderSetup(Gui gui, Player p, Settings st) {
-        gui.clearActions();
-        gui.frame();
+        gui.bg();
         GameType t = st.type;
         List<String> about = new ArrayList<>();
         for (String a : t.about) about.add("&7" + a);
@@ -107,25 +163,51 @@ final class Menus implements Listener {
         for (String h : t.howTo) about.add("&8• &7" + h);
         gui.set(4, Items.glow(Items.icon(t.icon, t.title(), about)));
 
-        List<Object[]> opts = new ArrayList<>(); // {item, action(dir)}
         if (t.pvp) {
-            Material[] ic = {Material.IRON_CHESTPLATE, Material.DIAMOND_CHESTPLATE, Material.NETHERITE_CHESTPLATE};
-            opts.add(new Object[]{option(ic[st.kit], "KIT", Items.TIER_NAMES, st.kit, "&7Armour, sword, bow, arrows,", "&7golden apples and a shield."),
-                (java.util.function.IntConsumer) d -> st.kit = Math.floorMod(st.kit + d, 3)});
+            gui.label(9, Material.ORANGE_STAINED_GLASS_PANE, Text.ORANGE + "&lKIT &8→", "&7Pick the kit everyone gets.");
+            Kit[] kits = Kit.values();
+            for (int i = 0; i < kits.length; i++) {
+                Kit k = kits[i];
+                boolean sel = st.kit == i;
+                List<String> lore = new ArrayList<>();
+                for (String a : k.about) lore.add("&7" + a);
+                lore.add("");
+                lore.addAll(k.summary());
+                lore.add("");
+                lore.add(sel ? Text.GREEN + "✔ SELECTED &8• " + Text.YELLOW + "RIGHT-CLICK &7preview" : Text.YELLOW + "LEFT-CLICK &7select &8• " + Text.YELLOW + "RIGHT-CLICK &7preview");
+                ItemStack icon = Items.icon(k.icon, (sel ? Text.GREEN + "&l✔ " : "") + k.title(), lore);
+                if (sel) Items.glow(icon);
+                int idx = i;
+                gui.set(10 + i, icon, e -> {
+                    click(p);
+                    if (e.isRightClick()) { preview(p, k, () -> setup(p, st)); return; }
+                    st.kit = idx;
+                    renderSetup(gui, p, st);
+                });
+                gui.label(19 + i, sel ? Material.LIME_STAINED_GLASS_PANE : Material.GRAY_STAINED_GLASS_PANE, sel ? Text.GREEN + "&l▲ SELECTED" : " ");
+            }
+        } else {
+            List<String> how = new ArrayList<>();
+            for (String h : t.howTo) how.add("&8• &7" + h);
+            gui.set(13, Items.icon(Material.BOOK, Text.ORANGE + "&lHOW IT WORKS", how));
         }
+
+        gui.label(27, Material.LIGHT_BLUE_STAINED_GLASS_PANE, Text.BLUE + "&lSETTINGS &8→", "&7Left-click next, right-click back.");
+        List<Object[]> opts = new ArrayList<>();
         if (t == GameType.TEAMS) {
             String[] names = {"2 teams", "3 teams", "4 teams"};
             ItemStack it = option(Material.WHITE_BANNER, "TEAMS", names, st.teams - 2, "&7Players are split evenly.");
             it.setAmount(st.teams);
             opts.add(new Object[]{it, (java.util.function.IntConsumer) d -> st.teams = 2 + Math.floorMod(st.teams - 2 + d, 3)});
         }
-        String[] sizes = t == GameType.PARKOUR ? new String[]{"Short", "Medium", "Long"} : Settings.SIZES;
-        opts.add(new Object[]{option(Material.MAP, t == GameType.PARKOUR ? "COURSE LENGTH" : "ARENA SIZE", sizes, st.size, "&7Pick a size that fits", "&7the number of players."),
+        String[] sizes = t == GameType.PARKOUR ? new String[]{"Short", "Medium", "Long"} : t.pvp ? new String[]{"Small (110 blocks)", "Medium (170 blocks)", "Large (240 blocks)"} : Settings.SIZES;
+        opts.add(new Object[]{option(t.pvp ? Material.FILLED_MAP : Material.MAP, t == GameType.PARKOUR ? "COURSE LENGTH" : t.pvp ? "BORDER SIZE" : "ARENA SIZE", sizes, st.size,
+            t.pvp ? "&7Start size of the world border." : "&7Pick a size that fits", t.pvp ? "&7It shrinks during the game." : "&7the number of players."),
             (java.util.function.IntConsumer) d -> st.size = Math.floorMod(st.size + d, 3)});
         String[] joins = new String[Settings.JOIN_TIMES.length];
         int ji = 0;
         for (int i = 0; i < joins.length; i++) { joins[i] = Settings.JOIN_TIMES[i] + " seconds"; if (Settings.JOIN_TIMES[i] == st.join) ji = i; }
-        opts.add(new Object[]{option(Material.CLOCK, "JOIN TIME", joins, ji, "&7How long players can join", "&7before the game starts."),
+        opts.add(new Object[]{option(Material.CLOCK, "JOIN TIME", joins, ji, "&7How long players can join", t.pvp ? "&7and sort their kit." : "&7before the game starts."),
             (java.util.function.IntConsumer) d -> st.join = Settings.cycle(Settings.JOIN_TIMES, st.join, d)});
         String[] max = new String[Settings.MAX_PLAYERS.length];
         int mi = 0;
@@ -135,12 +217,9 @@ final class Menus implements Listener {
         ItemStack prize = option(st.prize ? Material.GOLD_INGOT : Material.IRON_NUGGET, "PRIZE", new String[]{"On", "Off"}, st.prize ? 0 : 1,
             "&7Prize: " + plugin.getConfig().getString("prize-text", "&fyes"));
         opts.add(new Object[]{prize, (java.util.function.IntConsumer) d -> st.prize = !st.prize});
-
         int n = opts.size();
-        int[] slots = n <= 4 ? new int[]{20, 22, 24, 21, 23}
-            : n == 5 ? new int[]{20, 21, 22, 23, 24} : new int[]{19, 20, 21, 23, 24, 25};
-        if (n == 3) slots = new int[]{20, 22, 24};
-        if (n == 4) slots = new int[]{19, 21, 23, 25};
+        int[] slots = n == 5 ? new int[]{29, 30, 31, 32, 33} : new int[]{29, 31, 33, 30, 32};
+        if (n == 4) slots = new int[]{29, 30, 32, 33};
         for (int i = 0; i < n; i++) {
             Object[] o = opts.get(i);
             java.util.function.IntConsumer act = (java.util.function.IntConsumer) o[1];
@@ -150,27 +229,29 @@ final class Menus implements Listener {
                 renderSetup(gui, p, st);
             });
         }
+
         List<String> sum = new ArrayList<>();
         sum.add("&7Game: " + t.title());
-        if (t.pvp) sum.add("&7Kit: &f" + Items.TIER_NAMES[st.kit]);
+        if (t.pvp) sum.add("&7Kit: " + Kit.values()[st.kit].title());
+        if (t.pvp) sum.add("&7Map: &fnew vanilla world");
         if (t == GameType.TEAMS) sum.add("&7Teams: &f" + st.teams);
-        sum.add("&7" + (t == GameType.PARKOUR ? "Course" : "Arena") + ": &f" + sizes[st.size]);
+        sum.add("&7" + (t == GameType.PARKOUR ? "Course" : t.pvp ? "Border" : "Arena") + ": &f" + sizes[st.size]);
         sum.add("&7Join time: &f" + st.join + "s");
         sum.add("&7Max players: &f" + (st.maxPlayers == 0 ? "No limit" : st.maxPlayers));
         sum.add("&7Prize: &f" + (st.prize ? "On" : "Off"));
         sum.add("");
-        sum.add("&7Builds a fresh arena and");
-        sum.add("&7announces the event to everyone.");
+        sum.add("&7Everyone in the event lobby");
+        sum.add("&7joins automatically.");
         sum.add("");
         sum.add(Text.GREEN + "▶ CLICK &7to start");
-        gui.set(40, Items.glow(Items.icon(Material.EMERALD_BLOCK, Text.GREEN + "&l▶ START EVENT", sum)), e -> {
+        gui.set(49, Items.glow(Items.icon(Material.EMERALD_BLOCK, Text.GREEN + "&l▶ START EVENT", sum)), e -> {
             if (plugin.current != null) { deny(p, "An event is already running."); return; }
             p.closeInventory();
             p.playSound(p.getLocation(), Sound.BLOCK_BEACON_ACTIVATE, 0.7f, 1.4f);
             plugin.create(p, st);
         });
-        gui.set(36, Items.icon(Material.ARROW, "&f&lBACK"), e -> { click(p); host(p); });
-        gui.fill();
+        gui.set(45, Items.icon(Material.ARROW, "&f&lBACK"), e -> { click(p); host(p); });
+        gui.set(53, Items.icon(Material.BARRIER, Text.RED + "&lCLOSE"), e -> p.closeInventory());
     }
 
     private static ItemStack option(Material m, String title, String[] values, int current, String... info) {
@@ -187,7 +268,7 @@ final class Menus implements Listener {
 
     static String stateText(EventGame g) {
         return switch (g.state) {
-            case BUILDING -> "building the arena";
+            case BUILDING -> "preparing the map";
             case OPEN -> "joining (" + g.joinLeft + "s, " + g.countPlaying() + " players)";
             case COUNTDOWN -> "starting";
             case RUNNING -> (g.paused ? "paused" : "running") + " (" + g.alive().size() + " alive, " + Text.time(g.secondsLeft()) + " left)";
@@ -204,25 +285,29 @@ final class Menus implements Listener {
     }
 
     private void renderManage(Gui gui, Player p) {
-        gui.clearActions();
-        gui.frame();
+        gui.bg();
         EventGame g = plugin.current;
         if (g == null) {
             gui.set(22, Items.icon(Material.BARRIER, Text.RED + "&lNO EVENT", "&7The event has ended."));
             gui.set(49, Items.icon(Material.ARROW, "&f&lBACK"), e -> { click(p); host(p); });
-            gui.fill();
             return;
         }
         boolean open = g.state == EventGame.State.OPEN, running = g.state == EventGame.State.RUNNING;
         int out = 0;
         for (Participant pa : g.players.values()) if (!pa.alive && !pa.left) out++;
-        gui.set(4, Items.glow(Items.icon(g.s.type.icon, g.s.type.title(),
-            "&7State: &f" + stateText(g),
-            "&7Players: &f" + g.countPlaying() + (g.s.maxPlayers > 0 ? "/" + g.s.maxPlayers : ""),
-            "&7Alive: &f" + g.alive().size() + " &7• Out: &f" + out,
-            "&7Watching: &f" + g.watchers.size(),
-            "&7Joining: " + (g.locked ? Text.RED + "locked" : Text.GREEN + "open"),
-            "&7Host: &f" + g.host)));
+        List<String> head = new ArrayList<>();
+        head.add("&7State: &f" + stateText(g));
+        if (g.mode != null && g.mode.kit() != null) head.add("&7Kit: " + g.mode.kit().title());
+        head.add("&7Players: &f" + g.countPlaying() + (g.s.maxPlayers > 0 ? "/" + g.s.maxPlayers : ""));
+        head.add("&7Alive: &f" + g.alive().size() + " &7• Out: &f" + out);
+        head.add("&7Watching: &f" + g.watchers.size());
+        head.add("&7Joining: " + (g.locked ? Text.RED + "locked" : Text.GREEN + "open"));
+        head.add("&7Host: &f" + g.host);
+        gui.set(4, Items.glow(Items.icon(g.s.type.icon, g.s.type.title(), head)));
+
+        gui.label(18, Material.YELLOW_STAINED_GLASS_PANE, Text.YELLOW + "&lJOINING &8→");
+        gui.label(27, Material.LIGHT_BLUE_STAINED_GLASS_PANE, Text.BLUE + "&lGAME &8→");
+        gui.label(36, Material.LIME_STAINED_GLASS_PANE, Text.GREEN + "&lPLAYERS &8→");
 
         gui.set(19, button(Material.LIME_DYE, Text.GREEN + "&lSTART NOW", open, "&7Skip the rest of the join time."), e -> {
             if (!open) { deny(p, "Only while players are joining."); return; }
@@ -246,13 +331,6 @@ final class Menus implements Listener {
             click(p);
             g.announce(false);
         });
-        gui.set(23, button(g.paused ? Material.MAGMA_CREAM : Material.BLUE_ICE, g.paused ? Text.GREEN + "&lRESUME" : Text.BLUE + "&lPAUSE", running,
-            g.paused ? "&7Continue the game." : "&7Freezes all players and the timer."), e -> {
-            if (!running) { deny(p, "The game is not running."); return; }
-            click(p);
-            g.setPaused(!g.paused);
-            renderManage(gui, p);
-        });
         boolean inside = g.inSession(p.getUniqueId());
         gui.set(24, button(inside ? Material.RED_DYE : Material.ENDER_EYE, inside ? Text.RED + "&lLEAVE EVENT" : Text.PURPLE + "&lSPECTATE",
             g.state != EventGame.State.BUILDING, inside ? "&7Back with your items." : "&7Fly around the arena.", "&7Your items are saved."), e -> {
@@ -269,40 +347,59 @@ final class Menus implements Listener {
             list(p, "Players", pa -> !pa.left, null);
         });
 
-        gui.set(28, button(Material.TOTEM_OF_UNDYING, Text.GREEN + "&lREVIVE PLAYER", running && !g.mode.race(), "&7Bring someone back into the game."), e -> {
-            if (!running || g.mode.race()) { deny(p, "Only while a knock-out game is running."); return; }
-            click(p);
-            list(p, "Revive", pa -> !pa.left && !pa.alive, (h, pa) -> {
-                if (g.revive(pa)) Text.msg(h, "Revived " + pa.name + "."); else deny(h, pa.name + " can't be revived.");
-            });
-        });
-        gui.set(29, button(Material.BEACON, Text.GREEN + "&lREVIVE ALL", running && !g.mode.race(), "&7Everyone who is out comes back."), e -> {
-            if (!running || g.mode.race()) { deny(p, "Only while a knock-out game is running."); return; }
-            click(p);
-            int n = 0;
-            for (Participant pa : new ArrayList<>(g.players.values())) if (g.revive(pa)) n++;
-            Text.msg(p, "Revived " + n + " players.");
-        });
-        gui.set(30, button(Material.ENDER_CHEST, Text.BLUE + "&lREKIT PLAYER", running, "&7Give one player a fresh kit."), e -> {
+        gui.set(28, button(g.paused ? Material.MAGMA_CREAM : Material.BLUE_ICE, g.paused ? Text.GREEN + "&lRESUME" : Text.BLUE + "&lPAUSE", running,
+            g.paused ? "&7Continue the game." : "&7Freezes all players and the timer."), e -> {
             if (!running) { deny(p, "The game is not running."); return; }
             click(p);
-            list(p, "Rekit", pa -> !pa.left && pa.alive, (h, pa) -> {
-                if (g.rekit(pa)) Text.msg(h, "New kit for " + pa.name + "."); else deny(h, pa.name + " is not playing.");
-            });
+            g.setPaused(!g.paused);
+            renderManage(gui, p);
         });
-        gui.set(31, button(Material.CHEST, Text.BLUE + "&lREKIT ALL", running, "&7Fresh kit for everyone alive."), e -> {
+        gui.set(29, button(Material.GOLDEN_APPLE, Text.YELLOW + "&lHEAL ALL", running, "&7Full health for everyone alive."), e -> {
+            if (!running) { deny(p, "The game is not running."); return; }
+            click(p);
+            g.healAll();
+        });
+        gui.set(30, button(Material.CHEST, Text.BLUE + "&lREKIT ALL", running, "&7Fresh kit for everyone alive."), e -> {
             if (!running) { deny(p, "The game is not running."); return; }
             click(p);
             int n = 0;
             for (Participant pa : g.alive()) if (g.rekit(pa)) n++;
             Text.msg(p, "Gave " + n + " players a new kit.");
         });
-        gui.set(32, button(Material.GOLDEN_APPLE, Text.YELLOW + "&lHEAL ALL", running, "&7Full health for everyone alive."), e -> {
+        gui.set(31, button(Material.BEACON, Text.GREEN + "&lREVIVE ALL", running && !g.mode.race(), "&7Everyone who is out comes back."), e -> {
+            if (!running || g.mode.race()) { deny(p, "Only while a knock-out game is running."); return; }
+            click(p);
+            int n = 0;
+            for (Participant pa : new ArrayList<>(g.players.values())) if (g.revive(pa)) n++;
+            Text.msg(p, "Revived " + n + " players.");
+        });
+        gui.set(33, button(Material.GOLD_BLOCK, Text.YELLOW + "&lEND NOW", running, "&7Ends the game now -", "&7the best players win and get the prize.", "&8Click twice."), e -> {
+            if (!running) { deny(p, "The game is not running."); return; }
+            if (!confirmed(p, "end")) { deny(p, "Click again to end the game now."); return; }
+            click(p);
+            g.timeUp();
+        });
+        gui.set(34, button(Material.BARRIER, Text.RED + "&lCANCEL EVENT", true, "&7Stops everything, no prize.", "&7Everyone gets their items back.", "&8Click twice."), e -> {
+            if (!confirmed(p, "cancel")) { deny(p, "Click again to cancel the event."); return; }
+            p.closeInventory();
+            g.cancel("Cancelled by " + p.getName() + ".");
+        });
+
+        gui.set(37, button(Material.TOTEM_OF_UNDYING, Text.GREEN + "&lREVIVE PLAYER", running && !g.mode.race(), "&7Bring someone back into the game."), e -> {
+            if (!running || g.mode.race()) { deny(p, "Only while a knock-out game is running."); return; }
+            click(p);
+            list(p, "Revive", pa -> !pa.left && !pa.alive, (h, pa) -> {
+                if (g.revive(pa)) Text.msg(h, "Revived " + pa.name + "."); else deny(h, pa.name + " can't be revived.");
+            });
+        });
+        gui.set(38, button(Material.ENDER_CHEST, Text.BLUE + "&lREKIT PLAYER", running, "&7Give one player a fresh kit."), e -> {
             if (!running) { deny(p, "The game is not running."); return; }
             click(p);
-            g.healAll();
+            list(p, "Rekit", pa -> !pa.left && pa.alive, (h, pa) -> {
+                if (g.rekit(pa)) Text.msg(h, "New kit for " + pa.name + "."); else deny(h, pa.name + " is not playing.");
+            });
         });
-        gui.set(33, button(Material.IRON_BOOTS, Text.RED + "&lKICK PLAYER", true, "&7Remove someone from the event.", "&7They get their items back."), e -> {
+        gui.set(39, button(Material.IRON_BOOTS, Text.RED + "&lKICK PLAYER", true, "&7Remove someone from the event.", "&7They get their items back."), e -> {
             click(p);
             list(p, "Kick", pa -> !pa.left, (h, pa) -> {
                 Player t = pa.player();
@@ -311,25 +408,12 @@ final class Menus implements Listener {
                 Text.msg(h, "Removed " + pa.name + ".");
             });
         });
-        gui.set(34, button(Material.WITHER_ROSE, Text.RED + "&lKNOCK OUT", running, "&7Put a player out of the game", "&7(they can still watch)."), e -> {
+        gui.set(40, button(Material.WITHER_ROSE, Text.RED + "&lKNOCK OUT", running, "&7Put a player out of the game", "&7(they can still watch)."), e -> {
             if (!running) { deny(p, "The game is not running."); return; }
             click(p);
             list(p, "Knock out", pa -> !pa.left && pa.alive, (h, pa) -> g.eliminate(pa, null, "removed by staff"));
         });
-
-        gui.set(39, button(Material.GOLD_BLOCK, Text.YELLOW + "&lEND NOW", running, "&7Ends the game now -", "&7the best players win and get the prize."), e -> {
-            if (!running) { deny(p, "The game is not running."); return; }
-            if (!confirmed(p, "end")) { deny(p, "Click again to end the game now."); return; }
-            click(p);
-            g.timeUp();
-        });
-        gui.set(41, button(Material.BARRIER, Text.RED + "&lCANCEL EVENT", true, "&7Stops everything, no prize.", "&7Everyone gets their items back."), e -> {
-            if (!confirmed(p, "cancel")) { deny(p, "Click again to cancel the event."); return; }
-            p.closeInventory();
-            g.cancel("Cancelled by " + p.getName() + ".");
-        });
         gui.set(49, Items.icon(Material.ARROW, "&f&lBACK"), e -> { click(p); host(p); });
-        gui.fill();
     }
 
     private boolean confirmed(Player p, String what) {
@@ -349,7 +433,7 @@ final class Menus implements Listener {
         for (String i : info) lore.add(i);
         lore.add("");
         lore.add(available ? Text.YELLOW + "▶ CLICK" : "&8Not available right now");
-        return Items.icon(m, name, lore);
+        return Items.icon(available ? m : Material.GRAY_DYE, available ? name : "&8&l" + Text.plain(name), lore);
     }
 
     /** A list of event players (heads). action null = just show. */

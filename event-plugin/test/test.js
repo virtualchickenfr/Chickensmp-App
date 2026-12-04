@@ -355,14 +355,19 @@ function restored(b, item, n, x, z, label) {
     await stock(B, 'emerald', 4, 12, 70);
     con('op Alpha');
     await sleep(800);
-    A.chat('/event');
+    A.chat('/event host');
     await waitFor(() => A.currentWindow, 4000);
-    ok(A.currentWindow && /ᴇᴠᴇɴᴛꜱ/.test(JSON.stringify(A.currentWindow.title)), 'gui: host menu opens');
+    ok(A.currentWindow && /ᴇᴠᴇɴᴛ ʜᴏꜱᴛ/.test(JSON.stringify(A.currentWindow.title)), 'gui: host menu opens');
+    await A.clickWindow(28, 0, 0); // kit preview
+    await sleep(800);
+    ok(A.currentWindow && /ᴋɪᴛ/.test(JSON.stringify(A.currentWindow.title)), 'gui: kit preview opens');
+    await A.clickWindow(45, 0, 0); // back
+    await sleep(800);
     setMark();
-    await A.clickWindow(22, 0, 0); // FFA
+    await A.clickWindow(14, 0, 0); // Sumo
     await sleep(800);
     ok(A.currentWindow && /ꜱᴇᴛᴜᴘ/.test(JSON.stringify(A.currentWindow.title)), 'gui: setup menu opens');
-    await A.clickWindow(40, 0, 0); // start
+    await A.clickWindow(49, 0, 0); // start
     ok(await waitLog(/is open for joining/, 20000), 'gui: event created from the menu');
     B.chat('/event');
     await waitFor(() => B.currentWindow, 4000);
@@ -381,15 +386,15 @@ function restored(b, item, n, x, z, label) {
     B.chat('/event leave');
     await sleep(1500);
     restored(B, 'emerald', 4, 12, 70, 'gui spectate leave');
-    A.chat('/event');
+    A.chat('/event host');
     await waitFor(() => A.currentWindow, 4000);
-    await A.clickWindow(49, 0, 0); // manage
+    await A.clickWindow(40, 0, 0); // manage
     await sleep(800);
     ok(A.currentWindow && /ᴍᴀɴᴀɢᴇ/.test(JSON.stringify(A.currentWindow.title)), 'gui: manage menu opens');
     setMark();
-    await A.clickWindow(41, 0, 0);
+    await A.clickWindow(34, 0, 0);
     await sleep(300);
-    await A.clickWindow(41, 0, 0); // cancel (confirm)
+    await A.clickWindow(34, 0, 0); // cancel (confirm)
     ok(await ended(), 'gui: cancel from the menu deletes the world');
     con('deop Alpha');
     await sleep(1000);

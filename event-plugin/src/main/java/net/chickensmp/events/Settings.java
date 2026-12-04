@@ -7,7 +7,7 @@ final class Settings {
     static final String[] SIZES = {"Small", "Medium", "Large"};
 
     GameType type;
-    int kit = 1;          // 0 iron, 1 diamond, 2 netherite
+    int kit = Kit.SWORD.ordinal(); // index in Kit.values()
     int teams = 2;        // 2..4
     int join = 60;        // seconds
     int maxPlayers = 0;   // 0 = no limit

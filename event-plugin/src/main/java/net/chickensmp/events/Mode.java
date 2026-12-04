@@ -53,6 +53,25 @@ abstract class Mode {
         return false;
     }
 
+    boolean canPlace(Participant p, Block b) {
+        return false;
+    }
+
+    /** Fresh vanilla terrain instead of a built arena. */
+    boolean natural() {
+        return false;
+    }
+
+    /** Natural modes: find and load the arena, then run done (main thread). */
+    void prepareTerrain(Runnable done) {
+        done.run();
+    }
+
+    /** The PvP kit of this game, or null (no kit sorting in the lobby). */
+    Kit kit() {
+        return null;
+    }
+
     /** Kit for a player who is (back) in the game. */
     void kit(Player p, Participant pa) {
         p.getInventory().clear();

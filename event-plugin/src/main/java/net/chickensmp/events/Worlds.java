@@ -62,6 +62,29 @@ final class Worlds {
             Files.writeString(new File(w.getWorldFolder(), MARKER).toPath(), "Temporary ChickenSMP event world - deleted automatically.\n");
         } catch (IOException ignored) {
         }
+        settings(w);
+        return w;
+    }
+
+    /** A normal vanilla world with a random seed (no structures) for the PvP events. */
+    static World createNatural(String name) {
+        World w = new WorldCreator(name)
+            .environment(World.Environment.NORMAL)
+            .type(org.bukkit.WorldType.NORMAL)
+            .seed(new Random().nextLong())
+            .generateStructures(false)
+            .keepSpawnLoaded(TriState.FALSE)
+            .createWorld();
+        if (w == null) return null;
+        try {
+            Files.writeString(new File(w.getWorldFolder(), MARKER).toPath(), "Temporary ChickenSMP event world - deleted automatically.\n");
+        } catch (IOException ignored) {
+        }
+        settings(w);
+        return w;
+    }
+
+    private static void settings(World w) {
         w.setAutoSave(false);
         w.setDifficulty(Difficulty.NORMAL);
         w.setPVP(true);
@@ -87,7 +110,6 @@ final class Worlds {
         rule(w, GameRules.MOB_DROPS, false);
         rule(w, GameRules.PROJECTILES_CAN_BREAK_BLOCKS, false);
         rule(w, GameRules.FIRE_SPREAD_RADIUS_AROUND_PLAYER, 0);
-        return w;
     }
 
     private static <T> void rule(World w, org.bukkit.GameRule<T> r, T v) {

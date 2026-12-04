@@ -4,29 +4,49 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
-import org.bukkit.Color;
+import java.util.Random;
+import org.bukkit.Bukkit;
+import org.bukkit.HeightMap;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.Sound;
+import org.bukkit.WorldBorder;
+import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.entity.EntityDamageEvent;
 
-/** Free For All and Team Fight: round arena with cover, PvP kit, last player / team standing. */
+/**
+ * Free For All and Team Fight on fresh vanilla terrain: a new random world for every event,
+ * a world border around a land spot that shrinks during the game, the chosen PvP kit.
+ */
 final class FightMode extends Mode {
     static final String[] TEAM_NAMES = {"Red", "Blue", "Green", "Yellow"};
     static final String[] TEAM_COLORS = {Text.RED, Text.BLUE, Text.GREEN, Text.YELLOW};
-    static final Color[] TEAM_RGB = {Color.fromRGB(0xFC0000), Color.fromRGB(0x00A4FC), Color.fromRGB(0x00FC00), Color.fromRGB(0xFCE300)};
-    static final Material[] TEAM_FLOOR = {Material.RED_CONCRETE, Material.BLUE_CONCRETE, Material.LIME_CONCRETE, Material.YELLOW_CONCRETE};
 
     private final boolean teams;
-    private final double r;
+    private final int r;
     private int teamCount;
+    private final Random rnd = new Random();
+    int cx, cz;
+    private boolean shrinking;
 
     FightMode(EventGame g) {
         super(g);
         teams = g.s.type == GameType.TEAMS;
-        r = new double[]{14, 20, 26}[g.s.size] + (teams ? 2 : 0);
+        r = new int[]{55, 85, 120}[Math.max(0, Math.min(2, g.s.size))] + (teams ? 10 : 0);
         teamCount = Math.max(2, Math.min(4, g.s.teams));
-        voidY = 54;
+        voidY = -80;
+    }
+
+    @Override
+    boolean natural() {
+        return true;
+    }
+
+    @Override
+    Kit kit() {
+        Kit[] k = Kit.values();
+        return k[Math.max(0, Math.min(k.length - 1, g.s.kit))];
     }
 
     int teamCount() {
@@ -37,88 +57,139 @@ final class FightMode extends Mode {
         return t < 0 ? "?" : TEAM_COLORS[t] + "&l" + TEAM_NAMES[t].toUpperCase();
     }
 
-    private int sector(int x, int z) {
-        double a = Math.atan2(z, x);
-        if (a < 0) a += Math.PI * 2;
-        return (int) Math.round(a / (Math.PI * 2 / teamCount)) % teamCount;
-    }
-
     @Override
     void build(Build b) {
-        int y = 64;
-        b.disk(y, r + 0.5, (p, d) -> {
-            int x = p[0], z = p[1];
-            if (d > r - 1.5) return Material.POLISHED_BLACKSTONE_BRICKS;
-            if (d < 1.5) return Material.SHROOMLIGHT;
-            if (d < 3.5) return Material.ORANGE_CONCRETE;
-            if (Math.abs(d - r * 0.5) < 0.6) return Material.ORANGE_CONCRETE;
-            if (teams && d > r * 0.62) return TEAM_FLOOR[sector(x, z)];
-            if (Math.floorMod(x, 6) == 0 && Math.floorMod(z, 6) == 0 && d < r - 3) return Material.SEA_LANTERN;
-            return ((x + z) & 1) == 0 ? Material.POLISHED_DEEPSLATE : Material.DEEPSLATE_TILES;
-        });
-        // wall + invisible fence
-        b.ring(0, 0, r + 0.5, r + 1.6, y, y + 2, Material.DEEPSLATE_BRICKS);
-        b.ring(0, 0, r + 0.5, r + 1.6, y + 3, y + 3, Material.ORANGE_STAINED_GLASS);
-        b.ring(0, 0, r + 0.5, r + 1.6, y + 4, y + 9, Material.BARRIER);
-        // cover pillars
-        int pillars = g.s.size == 0 ? 4 : 6;
-        for (int i = 0; i < pillars; i++) {
-            double a = Math.PI / pillars + i * Math.PI * 2 / pillars;
-            int px = (int) Math.round(Math.cos(a) * r * 0.55), pz = (int) Math.round(Math.sin(a) * r * 0.55);
-            for (int dx = 0; dx < 2; dx++) for (int dz = 0; dz < 2; dz++) {
-                for (int h = 1; h <= 3; h++) b.set(px + dx, y + h, pz + dz, h == 3 ? Material.CHISELED_POLISHED_BLACKSTONE : Material.POLISHED_BLACKSTONE);
-            }
-        }
-        // floating island with a rock rim and glowing pylons around the wall
-        Deco.island(b, 0, y, 0, r + 4.5, (int) (r * 0.6) + 5, Deco.DARK_ROCK, Material.POLISHED_BLACKSTONE, Deco.seed(g));
-        for (int i = 0; i < 8; i++) {
-            double ang = i * Math.PI / 4 + Math.PI / 8;
-            int px = (int) Math.round(Math.cos(ang) * (r + 3.2)), pz = (int) Math.round(Math.sin(ang) * (r + 3.2));
-            Material glass = teams ? teamGlass(sectorAt(px, pz)) : Material.ORANGE_STAINED_GLASS;
-            Deco.pylon(b, px, pz, y, y + 6, Material.POLISHED_BLACKSTONE_BRICKS, Material.CHISELED_POLISHED_BLACKSTONE, Material.SHROOMLIGHT, glass);
-        }
-        spectate = look(0.5, y + r * 0.7, -r - 1, 0.5, y, 0.5);
+        // nothing to build - the arena is the generated terrain
     }
 
-    private int sectorAt(int x, int z) {
-        return sector(x, z);
+    // ------------------------------------------------------------ terrain
+
+    /** Finds a land spot (not ocean) near the world spawn, loads it off the main thread, sets the border. */
+    @Override
+    void prepareTerrain(Runnable done) {
+        Location sp = g.world.getSpawnLocation();
+        int step = r * 3;
+        int[][] offs = {{0, 0}, {step, 0}, {-step, 0}, {0, step}, {0, -step}, {step, step}, {-step, -step}, {step, -step}};
+        tryCandidate(sp.getBlockX(), sp.getBlockZ(), offs, 0, done);
     }
 
-    private static Material teamGlass(int t) {
-        return switch (t) {
-            case 0 -> Material.RED_STAINED_GLASS;
-            case 1 -> Material.BLUE_STAINED_GLASS;
-            case 2 -> Material.LIME_STAINED_GLASS;
-            default -> Material.YELLOW_STAINED_GLASS;
-        };
+    private void tryCandidate(int bx, int bz, int[][] offs, int i, Runnable done) {
+        int x = bx + offs[i][0], z = bz + offs[i][1];
+        int d = (int) (r * 0.6);
+        int[][] pts = {{0, 0}, {d, 0}, {-d, 0}, {0, d}, {0, -d}, {d, d}, {-d, -d}, {d, -d}, {-d, d}};
+        int[] left = {pts.length};
+        for (int[] p : pts) {
+            int px = x + p[0], pz = z + p[1];
+            g.world.getChunkAtAsync(px >> 4, pz >> 4, true).whenComplete((c, err) -> Bukkit.getScheduler().runTask(g.plugin, () -> {
+                if (--left[0] > 0 || g.state != EventGame.State.BUILDING) return;
+                int wet = 0;
+                for (int[] q : pts) if (bad(g.world.getHighestBlockAt(x + q[0], z + q[1], HeightMap.MOTION_BLOCKING_NO_LEAVES))) wet++;
+                if (wet <= 2 || i + 1 >= offs.length) {
+                    g.plugin.getLogger().info("Event arena at " + x + " " + z + " (" + wet + "/9 water samples), loading the area...");
+                    loadArea(x, z, done);
+                } else tryCandidate(bx, bz, offs, i + 1, done);
+            }));
+        }
     }
+
+    private void loadArea(int x, int z, Runnable done) {
+        cx = x;
+        cz = z;
+        int pad = r + 16;
+        int c0x = (x - pad) >> 4, c1x = (x + pad) >> 4, c0z = (z - pad) >> 4, c1z = (z + pad) >> 4;
+        int[] left = {(c1x - c0x + 1) * (c1z - c0z + 1)};
+        for (int a = c0x; a <= c1x; a++) for (int b = c0z; b <= c1z; b++) {
+            int ca = a, cb = b;
+            g.world.getChunkAtAsync(ca, cb, true).whenComplete((c, err) -> Bukkit.getScheduler().runTask(g.plugin, () -> {
+                if (g.world.equals(Bukkit.getWorld(g.world.getName()))) g.world.addPluginChunkTicket(ca, cb, g.plugin);
+                if (--left[0] == 0 && g.state == EventGame.State.BUILDING) ready(done);
+            }));
+        }
+    }
+
+    /** The border goes up when the game starts (the waiting lobby is somewhere else in this world). */
+    private void border() {
+        WorldBorder wb = g.world.getWorldBorder();
+        wb.setCenter(cx + 0.5, cz + 0.5);
+        wb.setSize(r * 2);
+        wb.setDamageBuffer(0);
+        wb.setDamageAmount(1.0);
+        wb.setWarningDistance(10);
+    }
+
+    private void ready(Runnable done) {
+        int top = g.world.getHighestBlockYAt(cx, cz, HeightMap.MOTION_BLOCKING_NO_LEAVES);
+        spectate = look(cx + 0.5, top + 38, cz - r * 0.55, cx + 0.5, top, cz + 0.5);
+        done.run();
+    }
+
+    private static boolean bad(Block b) {
+        Material m = b.getType();
+        return b.isLiquid() || m == Material.WATER || m == Material.LAVA || m == Material.ICE || m == Material.PACKED_ICE
+            || m == Material.BLUE_ICE || m == Material.KELP || m == Material.SEAGRASS || m == Material.TALL_SEAGRASS || m == Material.BUBBLE_COLUMN;
+    }
+
+    private static boolean unsafe(Block b) {
+        Material m = b.getType();
+        return bad(b) || m == Material.CACTUS || m == Material.MAGMA_BLOCK || m == Material.POWDER_SNOW || m == Material.FIRE
+            || m == Material.CAMPFIRE || m == Material.SWEET_BERRY_BUSH || m == Material.POINTED_DRIPSTONE || Tag(m);
+    }
+
+    private static boolean Tag(Material m) {
+        return org.bukkit.Tag.LEAVES.isTagged(m);
+    }
+
+    /** A safe standing spot on the surface near angle/radius around the centre, looking at the centre. */
+    Location safeSpot(double angle, double rad) {
+        double bs = g.world.getWorldBorder().getSize();
+        double max = Math.max(4, Math.min(r, bs / 2) - 4);
+        rad = Math.min(rad, max);
+        for (int t = 0; t < 60; t++) {
+            double a = t == 0 ? angle : angle + (rnd.nextDouble() - 0.5) * (0.3 + t * 0.03);
+            double rr = t == 0 ? rad : rad * (0.4 + rnd.nextDouble() * 0.6);
+            int x = (int) Math.floor(cx + 0.5 + Math.cos(a) * rr), z = (int) Math.floor(cz + 0.5 + Math.sin(a) * rr);
+            Block b = g.world.getHighestBlockAt(x, z, HeightMap.MOTION_BLOCKING_NO_LEAVES);
+            if (unsafe(b)) continue;
+            Block up = b.getRelative(0, 1, 0), up2 = b.getRelative(0, 2, 0);
+            if (!up.isPassable() || !up2.isPassable() || up.isLiquid()) continue;
+            return look(x + 0.5, b.getY() + 1, z + 0.5, cx + 0.5, b.getY() + 1.6, cz + 0.5);
+        }
+        int y = g.world.getHighestBlockYAt(cx, cz, HeightMap.MOTION_BLOCKING_NO_LEAVES) + 1;
+        return look(cx + 0.5, y, cz + 0.5, cx + 3.5, y, cz + 0.5);
+    }
+
+    // ------------------------------------------------------------ game
 
     @Override
     void place(List<Participant> alive) {
+        border();
         List<Participant> list = new ArrayList<>(alive);
         Collections.shuffle(list);
+        double rad = r * 0.62;
+        double start = rnd.nextDouble() * Math.PI * 2;
         if (teams) {
             teamCount = Math.max(2, Math.min(teamCount, list.size()));
             for (int i = 0; i < list.size(); i++) list.get(i).team = i % teamCount;
             for (int t = 0; t < teamCount; t++) {
-                List<Participant> members = new ArrayList<>();
-                for (Participant p : list) if (p.team == t) members.add(p);
-                double base = t * Math.PI * 2 / teamCount;
-                for (int k = 0; k < members.size(); k++) {
-                    double spread = (k - (members.size() - 1) / 2.0) * 0.12;
-                    Location l = spot(base + spread, r - 3.5);
-                    send(members.get(k), l);
-                }
+                double base = start + t * Math.PI * 2 / teamCount;
+                Location home = safeSpot(base, rad);
+                for (Participant p : list) if (p.team == t) send(p, nearby(home));
             }
         } else {
-            List<Location> spots = circle(list.size(), r - 3, 65, Math.random() * Math.PI * 2);
-            for (int i = 0; i < list.size(); i++) send(list.get(i), spots.get(i));
+            for (int i = 0; i < list.size(); i++) send(list.get(i), safeSpot(start + i * Math.PI * 2 / Math.max(1, list.size()), rad));
         }
     }
 
-    private Location spot(double angle, double rad) {
-        double x = Math.cos(angle) * rad, z = Math.sin(angle) * rad;
-        return look(Math.floor(x) + 0.5, 65, Math.floor(z) + 0.5, 0.5, 65, 0.5);
+    /** A spot a few blocks from home (team members stand together). */
+    private Location nearby(Location home) {
+        for (int t = 0; t < 20; t++) {
+            int x = home.getBlockX() + rnd.nextInt(7) - 3, z = home.getBlockZ() + rnd.nextInt(7) - 3;
+            Block b = g.world.getHighestBlockAt(x, z, HeightMap.MOTION_BLOCKING_NO_LEAVES);
+            if (unsafe(b) || Math.abs(b.getY() + 1 - home.getY()) > 3) continue;
+            if (!b.getRelative(0, 1, 0).isPassable() || !b.getRelative(0, 2, 0).isPassable()) continue;
+            return look(x + 0.5, b.getY() + 1, z + 0.5, cx + 0.5, b.getY() + 1.6, cz + 0.5);
+        }
+        return home.clone();
     }
 
     private void send(Participant pa, Location l) {
@@ -134,31 +205,63 @@ final class FightMode extends Mode {
 
     @Override
     void kit(Player p, Participant pa) {
-        Items.pvp(p, g.s.kit, teams && pa.team >= 0 ? TEAM_RGB[pa.team] : null);
-        p.setSaturation(0);
+        g.plugin.layouts.give(p, kit());
+        p.setSaturation(5);
+    }
+
+    @Override
+    org.bukkit.GameMode gameMode() {
+        return org.bukkit.GameMode.SURVIVAL;
     }
 
     @Override
     boolean damage(Participant victim, Participant attacker, EntityDamageEvent e) {
-        if (teams && attacker != null && attacker != victim && attacker.team == victim.team) return false;
-        return true;
+        return !(teams && attacker != null && attacker != victim && attacker.team == victim.team);
+    }
+
+    private boolean inside(Block b) {
+        return g.world.getWorldBorder().isInside(b.getLocation()) && b.getY() > g.world.getMinHeight() && b.getY() < 260;
+    }
+
+    @Override
+    boolean canBreak(Participant p, Block b) {
+        return inside(b);
+    }
+
+    @Override
+    boolean canPlace(Participant p, Block b) {
+        return inside(b);
     }
 
     @Override
     Location revivePoint(Participant pa) {
-        if (teams && pa.team >= 0) return spot(pa.team * Math.PI * 2 / teamCount, r - 3.5);
-        return spot(Math.random() * Math.PI * 2, r - 3);
+        return safeSpot(rnd.nextDouble() * Math.PI * 2, r * 0.5);
     }
 
     @Override
     void tick() {
-        if (g.tick % 20 != 0 || !teams) return;
+        long shrinkAt = (long) (g.maxTicks * 0.3);
+        if (!shrinking && g.runTicks >= shrinkAt) {
+            shrinking = true;
+            long ticks = Math.max(200, (long) (g.maxTicks * 0.6));
+            g.world.getWorldBorder().changeSize(24, ticks);
+            g.toEvent(p -> {
+                p.showTitle(net.kyori.adventure.title.Title.title(Text.c(Text.RED + "&lBORDER"), Text.c("&fThe border is shrinking!")));
+                p.playSound(p.getLocation(), Sound.BLOCK_BEACON_DEACTIVATE, 0.8f, 0.7f);
+            });
+        }
+        if (g.tick % 20 != 0) return;
         for (Participant pa : g.alive()) {
             Player p = pa.player();
             if (p == null) continue;
-            int mates = 0;
-            for (Participant o : g.alive()) if (o.team == pa.team) mates++;
-            p.sendActionBar(Text.c("&fTeam " + teamName(pa.team) + " &7• &f" + mates + " alive &7• &fKills " + Text.YELLOW + pa.kills));
+            String border = "&7Border &f" + (int) g.world.getWorldBorder().getSize();
+            if (teams) {
+                int mates = 0;
+                for (Participant o : g.alive()) if (o.team == pa.team) mates++;
+                p.sendActionBar(Text.c("&fTeam " + teamName(pa.team) + " &7• &f" + mates + " alive &7• &fKills " + Text.YELLOW + pa.kills + " &7• " + border));
+            } else {
+                p.sendActionBar(Text.c("&fKills " + Text.YELLOW + pa.kills + " &7• " + border));
+            }
         }
     }
 

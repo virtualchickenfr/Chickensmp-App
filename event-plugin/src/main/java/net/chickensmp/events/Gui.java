@@ -55,6 +55,19 @@ final class Gui implements InventoryHolder {
         for (int i : new int[]{0, 8, inv.getSize() - 9, inv.getSize() - 1}) inv.setItem(i, corner);
     }
 
+    /** Every slot dark glass - buttons are placed on top. */
+    void bg() {
+        ItemStack black = Items.pane(Material.BLACK_STAINED_GLASS_PANE);
+        for (int i = 0; i < inv.getSize(); i++) inv.setItem(i, black);
+        actions.clear();
+    }
+
+    /** A coloured pane used as a section label. */
+    void label(int slot, Material pane, String name, String... lore) {
+        inv.setItem(slot, Items.icon(pane, name, lore));
+        actions.remove(slot);
+    }
+
     /** Inner slots stay empty so the buttons stand out. */
     void fill() {
     }
