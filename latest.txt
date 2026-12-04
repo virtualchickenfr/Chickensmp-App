@@ -1,208 +1,34 @@
-run 47394874863 – check hard
+run 47395047550 – event check
 
-[18:10:42] server state: running, ram 2.8 GB, disk 38.5 GB
-[18:10:45] > list
-    list
-    [19:10:43 INFO]: There are 2 of a max of 500 players online: Fuzed_d, CARBON2834
-[18:10:46] > difficulty
-    difficulty
-    [19:10:45 INFO]: The difficulty is Hard
-[18:10:48] > mv info Spawn1
-    mv info Spawn1
-    [19:10:47 INFO]: ---- World Info: Spawn1 ----
-    [19:10:47 INFO]: World Key: minecraft:spawn1
-    [19:10:47 INFO]: World Name: Spawn1
-    [19:10:47 INFO]: World Alias: empty
-    [19:10:47 INFO]: World UID: 8d05dd17-2b05-4be1-8f32-8f3a6c7ece7f
-    [19:10:47 INFO]: Game Mode: SURVIVAL
-    [19:10:47 INFO]: Difficulty: HARD
-    [19:10:47 INFO]: Spawn Location: X: -174 Y: -51 Z: 423 P: -0.6 Y: 90.9
-    [19:10:47 INFO]: Respawn World: empty
-    [19:10:47 INFO]: Bed Respawn: true
-    [19:10:47 INFO]: Anchor Respawn: true
-    [19:10:47 INFO]: Seed: 8212742871426307548
-    [19:10:47 INFO]: Environment: NORMAL
-    [19:10:47 INFO]: World Type: FLAT
-    [19:10:47 INFO]: Biome: empty
-    [19:10:47 INFO]: Generator: empty
-    [19:10:47 INFO]: Generator Settings: empty
-    [19:10:47 INFO]: Generate Structures: true
-    [19:10:47 INFO]: Auto Load: true
-    [19:10:47 INFO]: Keep Spawn In Memory: false
-    [19:10:47 INFO]: Entry Fee: FREE!
-    [19:10:47 INFO]: World Scale: 1.0
-    [19:10:47 INFO]: Weather Enabled: true
-    [19:10:47 INFO]: Allow Flight: false
-    [19:10:47 INFO]: Grant Advancements: true
-    [19:10:47 INFO]: Auto Heal: true
-    [19:10:47 INFO]: Hunger Depletes: true
-    [19:10:47 INFO]: PVP Enabled: true
-    [19:10:47 INFO]: Portal Form: ALL
-    [19:10:47 INFO]: Player Limit: -1
-    [19:10:47 INFO]: World Blacklist: empty
-[18:10:50] > mv info afk
-    mv info afk
-    [19:10:48 INFO]: ---- World Info: afk ----
-    [19:10:48 INFO]: World Key: minecraft:afk
-    [19:10:48 INFO]: World Name: afk
-    [19:10:48 INFO]: World Alias: empty
-    [19:10:48 INFO]: World UID: e9619ef2-0fc0-442d-815e-d520ce38c6f8
-    [19:10:48 INFO]: Game Mode: SURVIVAL
-    [19:10:48 INFO]: Difficulty: HARD
-    [19:10:48 INFO]: Spawn Location: X: 0 Y: -60 Z: 0 P: 0 Y: 0
-    [19:10:48 INFO]: Respawn World: empty
-    [19:10:48 INFO]: Bed Respawn: true
-    [19:10:48 INFO]: Anchor Respawn: true
-    [19:10:48 INFO]: Seed: 4013168212904651434
-    [19:10:48 INFO]: Environment: NORMAL
-    [19:10:48 INFO]: World Type: FLAT
-    [19:10:48 INFO]: Biome: empty
-    [19:10:48 INFO]: Generator: empty
-    [19:10:48 INFO]: Generator Settings: empty
-    [19:10:48 INFO]: Generate Structures: true
-    [19:10:48 INFO]: Auto Load: true
-    [19:10:48 INFO]: Keep Spawn In Memory: false
-    [19:10:48 INFO]: Entry Fee: FREE!
-    [19:10:48 INFO]: World Scale: 1.0
-    [19:10:48 INFO]: Weather Enabled: true
-    [19:10:48 INFO]: Allow Flight: false
-    [19:10:48 INFO]: Grant Advancements: true
-    [19:10:48 INFO]: Auto Heal: true
-    [19:10:48 INFO]: Hunger Depletes: true
-    [19:10:48 INFO]: PVP Enabled: true
-    [19:10:48 INFO]: Portal Form: ALL
-    [19:10:48 INFO]: Player Limit: -1
-    [19:10:48 INFO]: World Blacklist: empty
-[18:10:52] > mv info event_lobby
-    mv info event_lobby
-    [19:10:50 INFO]: ---- World Info: event_lobby ----
-    [19:10:50 INFO]: World Key: minecraft:event_lobby
-    [19:10:50 INFO]: World Name: event_lobby
-    [19:10:50 INFO]: World Alias: empty
-    [19:10:50 INFO]: World UID: 738c1903-cdae-4bad-9a80-83616547ca68
-    [19:10:50 INFO]: Game Mode: SURVIVAL
-    [19:10:50 INFO]: Difficulty: HARD
-    [19:10:50 INFO]: Spawn Location: X: 8 Y: -63 Z: 8 P: 0 Y: 0
-    [19:10:50 INFO]: Respawn World: empty
-    [19:10:50 INFO]: Bed Respawn: true
-    [19:10:50 INFO]: Anchor Respawn: true
-    [19:10:50 INFO]: Seed: -5100582178522251629
-    [19:10:50 INFO]: Environment: NORMAL
-    [19:10:50 INFO]: World Type: FLAT
-    [19:10:50 INFO]: Biome: empty
-    [19:10:50 INFO]: Generator: empty
-    [19:10:50 INFO]: Generator Settings: {"layers":[{"block":"minecraft:air","height":1}],"biome":"minecraft:the_void","structure_overrides":[]}
-    [19:10:50 INFO]: Generate Structures: false
-    [19:10:50 INFO]: Auto Load: true
-    [19:10:50 INFO]: Keep Spawn In Memory: false
-    [19:10:50 INFO]: Entry Fee: FREE!
-    [19:10:50 INFO]: World Scale: 1.0
-    [19:10:50 INFO]: Weather Enabled: true
-    [19:10:50 INFO]: Allow Flight: false
-    [19:10:50 INFO]: Grant Advancements: true
-    [19:10:50 INFO]: Auto Heal: true
-    [19:10:50 INFO]: Hunger Depletes: true
-    [19:10:50 INFO]: PVP Enabled: true
-    [19:10:50 INFO]: Portal Form: ALL
-    [19:10:50 INFO]: Player Limit: -1
-    [19:10:50 INFO]: World Blacklist: empty
-[18:10:53] > mv info world
-    mv info world
-    [19:10:52 INFO]: ---- World Info: world ----
-    [19:10:52 INFO]: World Key: minecraft:overworld
-    [19:10:52 INFO]: World Name: world
-    [19:10:52 INFO]: World Alias: empty
-    [19:10:52 INFO]: World UID: a1241e90-996d-4fbb-89bb-cde94c9b47f9
-    [19:10:52 INFO]: Game Mode: SURVIVAL
-    [19:10:52 INFO]: Difficulty: HARD
-    [19:10:52 INFO]: Spawn Location: X: 0 Y: 64 Z: 0 P: 0 Y: 0
-    [19:10:52 INFO]: Respawn World: empty
-    [19:10:52 INFO]: Bed Respawn: true
-    [19:10:52 INFO]: Anchor Respawn: true
-    [19:10:52 INFO]: Seed: -8380245655029299001
-    [19:10:52 INFO]: Environment: NORMAL
-    [19:10:52 INFO]: World Type: DEFAULT
-    [19:10:52 INFO]: Biome: empty
-    [19:10:52 INFO]: Generator: empty
-    [19:10:52 INFO]: Generator Settings: empty
-    [19:10:52 INFO]: Generate Structures: true
-    [19:10:52 INFO]: Auto Load: true
-    [19:10:52 INFO]: Keep Spawn In Memory: false
-    [19:10:52 INFO]: Entry Fee: FREE!
-    [19:10:52 INFO]: World Scale: 1.0
-    [19:10:52 INFO]: Weather Enabled: true
-    [19:10:52 INFO]: Allow Flight: false
-    [19:10:52 INFO]: Grant Advancements: true
-    [19:10:52 INFO]: Auto Heal: true
-    [19:10:52 INFO]: Hunger Depletes: true
-    [19:10:52 INFO]: PVP Enabled: true
-    [19:10:52 INFO]: Portal Form: ALL
-    [19:10:52 INFO]: Player Limit: -1
-    [19:10:52 INFO]: World Blacklist: empty
-[18:10:55] > mv info world_nether
-    mv info world_nether
-    [19:10:53 INFO]: ---- World Info: world_nether ----
-    [19:10:53 INFO]: World Key: minecraft:the_nether
-    [19:10:53 INFO]: World Name: world_nether
-    [19:10:53 INFO]: World Alias: empty
-    [19:10:53 INFO]: World UID: db8c4518-e407-4e5e-b267-8f816e6bc03f
-    [19:10:53 INFO]: Game Mode: SURVIVAL
-    [19:10:53 INFO]: Difficulty: HARD
-    [19:10:53 INFO]: Spawn Location: X: 41 Y: 34 Z: 22 P: 0 Y: 0
-    [19:10:53 INFO]: Respawn World: empty
-    [19:10:53 INFO]: Bed Respawn: true
-    [19:10:53 INFO]: Anchor Respawn: true
-    [19:10:53 INFO]: Seed: -8380245655029299001
-    [19:10:53 INFO]: Environment: NETHER
-    [19:10:53 INFO]: World Type: DEFAULT
-    [19:10:53 INFO]: Biome: empty
-    [19:10:53 INFO]: Generator: empty
-    [19:10:53 INFO]: Generator Settings: empty
-    [19:10:53 INFO]: Generate Structures: true
-    [19:10:53 INFO]: Auto Load: true
-    [19:10:53 INFO]: Keep Spawn In Memory: false
-    [19:10:53 INFO]: Entry Fee: FREE!
-    [19:10:53 INFO]: World Scale: 8.0
-    [19:10:53 INFO]: Weather Enabled: true
-    [19:10:53 INFO]: Allow Flight: false
-    [19:10:53 INFO]: Grant Advancements: true
-    [19:10:53 INFO]: Auto Heal: true
-    [19:10:53 INFO]: Hunger Depletes: true
-    [19:10:53 INFO]: PVP Enabled: true
-    [19:10:53 INFO]: Portal Form: ALL
-    [19:10:53 INFO]: Player Limit: -1
-    [19:10:53 INFO]: World Blacklist: empty
-[18:10:57] > mv info world_the_end
-    mv info world_the_end
-    [19:10:55 INFO]: ---- World Info: world_the_end ----
-    [19:10:55 INFO]: World Key: minecraft:the_end
-    [19:10:55 INFO]: World Name: world_the_end
-    [19:10:55 INFO]: World Alias: empty
-    [19:10:55 INFO]: World UID: 650517ca-cb4d-453f-93d1-4a642b3611e6
-    [19:10:55 INFO]: Game Mode: SURVIVAL
-    [19:10:55 INFO]: Difficulty: HARD
-    [19:10:55 INFO]: Spawn Location: X: 0 Y: 60 Z: 0 P: 0 Y: 0
-    [19:10:55 INFO]: Respawn World: empty
-    [19:10:55 INFO]: Bed Respawn: true
-    [19:10:55 INFO]: Anchor Respawn: true
-    [19:10:55 INFO]: Seed: -8380245655029299001
-    [19:10:55 INFO]: Environment: THE_END
-    [19:10:55 INFO]: World Type: DEFAULT
-    [19:10:55 INFO]: Biome: empty
-    [19:10:55 INFO]: Generator: empty
-    [19:10:55 INFO]: Generator Settings: empty
-    [19:10:55 INFO]: Generate Structures: true
-    [19:10:55 INFO]: Auto Load: true
-    [19:10:55 INFO]: Keep Spawn In Memory: false
-    [19:10:55 INFO]: Entry Fee: FREE!
-    [19:10:55 INFO]: World Scale: 1.0
-    [19:10:55 INFO]: Weather Enabled: true
-    [19:10:55 INFO]: Allow Flight: false
-    [19:10:55 INFO]: Grant Advancements: true
-    [19:10:55 INFO]: Auto Heal: true
-    [19:10:55 INFO]: Hunger Depletes: true
-    [19:10:55 INFO]: PVP Enabled: true
-    [19:10:55 INFO]: Portal Form: ALL
-    [19:10:55 INFO]: Player Limit: -1
-    [19:10:55 INFO]: World Blacklist: empty
-[18:10:59] waited 2s
+[18:11:51] server state: running, ram 3.5 GB, disk 38.5 GB
+[18:11:53] > event status
+    event status
+    [19:11:51 INFO]: EVENT » Event teams state=RUNNING players=2 alive=2 watchers=0 world=chickensmp_event_mx9asrxb
+    bukkit:help ChickenSMPRestart
+    [19:11:51 INFO]: --------- Help: ChickenSMPRestart ---------------------
+    [19:11:51 INFO]: Below is a list of all ChickenSMPRestart commands:
+    [19:11:51 INFO]: /serverrestart: Show, start, cancel or skip server restarts
+    bukkit:help ChickenSMPSign
+    [19:11:53 INFO]: --------- Help: ChickenSMPSign ------------------------
+    [19:11:53 INFO]: Below is a list of all ChickenSMPSign commands:
+    [19:11:53 INFO]: /sign: Sign the item in your hand.
+    [19:11:53 INFO]: /unsign: Remove your signature from the item in your hand.
+[18:11:55] > mv list
+    mv list
+    [19:11:53 INFO]: ====[ Multiverse World List ]====
+    [19:11:53 INFO]: Spawn1 - NORMAL
+    [19:11:53 INFO]: afk - NORMAL
+    [19:11:53 INFO]: event_lobby - NORMAL
+    [19:11:53 INFO]: world - NORMAL
+    [19:11:53 INFO]: world_nether - NETHER
+    [19:11:53 INFO]: world_the_end - THE_END
+    bukkit:help ChickenSMPSpawn
+    [19:11:54 INFO]: --------- Help: ChickenSMPSpawn -----------------------
+    [19:11:54 INFO]: Below is a list of all ChickenSMPSpawn commands:
+    [19:11:54 INFO]: /setspawn: Set the spawn to where you stand
+    [19:11:54 INFO]: /spawn: Teleport to spawn
+[18:11:56] waited 1s
+    bukkit:help ChickenSMPStocks
+    [19:11:55 INFO]: --------- Help: ChickenSMPStocks ----------------------
+    [19:11:55 INFO]: Below is a list of all ChickenSMPStocks commands:
+    [19:11:55 INFO]: /stocks: Open the stock market.
