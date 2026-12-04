@@ -1,16 +1,25 @@
-run 47378951013 – TAB footer
+run 47381112152 – events 1.2.0
 
-[16:42:33] server state: running, ram 2.1 GB, disk 38.5 GB
-[16:42:33] wrote server-config/TAB/config.yml -> /plugins/TAB/config.yml (9579 chars)
-[16:42:35] > tab reload
-    tab reload
-    [17:42:34 INFO]: [TAB] Disabled in 0ms
-    [17:42:34 INFO]: [TAB] [Hint] [config.yml] Layout feature automatically includes prevent-spectator-effect, therefore the feature can be disabled for better performance, as it is not needed at all (assuming it is configured to always display some layout).
-    [17:42:34 INFO]: [TAB] [WARN] [animations.yml] .footer_glow: Animation "footer_glow" has refresh interval of 120, which is not divisible by 50! Using 100.
-    [17:42:34 INFO]: [TAB] [WARN] [animations.yml] .owner-enchant: Animation "owner-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
-    [17:42:34 INFO]: [TAB] [WARN] [animations.yml] .dev-enchant: Animation "dev-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
-    [17:42:34 INFO]: [TAB] [WARN] [animations.yml] .teamleader-enchant: Animation "teamleader-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
-    [17:42:34 INFO]: [TAB] [WARN] Found a total of 4 issues.
-    [17:42:34 INFO]: [TAB] Enabled in 12ms
-    [17:42:34 INFO]: [TAB] [TAB] Successfully reloaded
-[16:42:39] waited 4s
+[16:54:21] server state: running, ram 2.1 GB, disk 38.5 GB
+[16:54:23] > list
+    list
+    [17:54:21 INFO]: There are 0 of a max of 500 players online: 
+[16:54:23] renamed /plugins/ChickenSMPEvents.jar -> ChickenSMPEvents.jar.bak-2026-12-04
+[16:54:24] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/45a79a010a8dda6d0998b7ba7dd0c49072531704/ChickenSMPEvents.jar -> /plugins/ChickenSMPEvents.jar
+[16:54:25] players: [17:54:24 INFO]: There are 0 of a max of 500 players online: 
+[16:54:25] restart sent
+[16:55:05] seen: [17:55:04 INFO]: [Geyser-Spigot] Done (3.53s)! Run /geyser help for help!
+[16:55:25] waited 20s
+    [17:55:05 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Successfully authenticated as chickensmpp (2535460896743868) with 0/1000 friends
+    [17:55:05 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Creating Xbox LIVE session...
+    [17:55:05 INFO]: [PlaceholderAPI] Successfully registered external expansion: server [2.7.3]
+    [17:55:05 INFO]: [PlaceholderAPI] Successfully registered external expansion: player [2.0.9]
+    [17:55:05 INFO]: [PlaceholderAPI] Successfully registered external expansion: statistic [2.0.2]
+    [17:55:05 INFO]: [PlaceholderAPI] Successfully registered external expansion: luckperms [5.4-R2]
+    [17:55:05 INFO]: 4 placeholder hook(s) registered!
+    [17:55:06 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] NetherNet signaling started on ID: 8776142156074257197
+    [17:55:08 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Creation of Xbox LIVE session was successful!
+[16:55:27] > event status
+    event status
+    [17:55:25 INFO]: EVENT » No event. Pending restores: 0
+[16:55:29] waited 2s
