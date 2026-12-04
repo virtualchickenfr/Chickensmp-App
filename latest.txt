@@ -1,21 +1,70 @@
-run 47393098467 – hard
+run 47393292089 – mv hard
 
-[18:00:46] server state: running, ram 2.5 GB, disk 38.5 GB
-[18:00:48] > list
-    list
-    [19:00:47 INFO]: There are 2 of a max of 500 players online: CARBON2834, Fuzed_d
-[18:00:48] backup /server.properties -> /server.properties.bak-2026-12-04
-[18:00:50] replace /server.properties: ^difficulty=.*$ -> difficulty=hard
-[18:00:51] > difficulty hard
-    difficulty hard
-    [19:00:50 INFO]: The difficulty has been set to Hard
-[18:00:53] > mv list
-    mv list
-    [19:00:52 INFO]: ====[ Multiverse World List ]====
-    [19:00:52 INFO]: Spawn1 - NORMAL
-    [19:00:52 INFO]: afk - NORMAL
-    [19:00:52 INFO]: event_lobby - NORMAL
-    [19:00:52 INFO]: world - NORMAL
-    [19:00:52 INFO]: world_nether - NETHER
-    [19:00:52 INFO]: world_the_end - THE_END
-[18:00:55] waited 2s
+[18:01:48] server state: running, ram 2.5 GB, disk 38.5 GB
+[18:01:50] > mv modify Spawn1 set difficulty hard
+    mv modify Spawn1 set difficulty hard
+    [19:01:48 INFO]: Successfully set 'difficulty' to 'HARD' in world Spawn1.
+[18:01:52] > mv modify afk set difficulty hard
+    mv modify afk set difficulty hard
+    [19:01:50 INFO]: Successfully set 'difficulty' to 'HARD' in world afk.
+[18:01:53] > mv modify event_lobby set difficulty hard
+    mv modify event_lobby set difficulty hard
+    [19:01:52 INFO]: Successfully set 'difficulty' to 'HARD' in world event_lobby.
+    [19:01:52 INFO]: [ChickenSMPEvents] Restored Fuzed_d (0 stacks, sent back).
+    [19:01:52 INFO]: [ChickenSMPEvents] Restored CARBON2834 (0 stacks, sent back).
+    [19:01:52 INFO]: [FancyHolograms] (FancyHolograms-Holograms) INFO: Unloading holograms for world chickensmp_event_mx9adr5g
+    [19:01:52 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'chickensmp_event_mx9adr5g'
+    [19:01:52 INFO]: [ChunkHolderManager] Halted chunk system for world 'chickensmp_event_mx9adr5g'
+    [19:01:52 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'chickensmp_event_mx9adr5g'
+    [19:01:52 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'chickensmp_event_mx9adr5g'
+    [19:01:52 INFO]: [ChickenSMPEvents] Event world chickensmp_event_mx9adr5g deleted.
+[18:01:55] > mv modify world set difficulty hard
+    [19:01:53 INFO]: [ChickenSMPBoards] Click area for 'playtime' at Spawn1 -169.5 -49.8 441.6 (4.6 x 4.0)
+    [19:01:53 INFO]: [ChickenSMPBoards] Click area for 'shards' at Spawn1 -163.5 -51.8 405.5 (4.6 x 4.0)
+    [19:01:53 INFO]: [ChickenSMPBoards] Click area for 'balance' at Spawn1 -179.4 -51.8 415.5 (4.6 x 4.0)
+    mv modify world set difficulty hard
+    [19:01:53 INFO]: Successfully set 'difficulty' to 'HARD' in world world.
+[18:01:57] > mv modify world_nether set difficulty hard
+    mv modify world_nether set difficulty hard
+    [19:01:55 INFO]: Successfully set 'difficulty' to 'HARD' in world world_nether.
+[18:01:58] > mv modify world_the_end set difficulty hard
+    mv modify world_the_end set difficulty hard
+    [19:01:57 INFO]: Successfully set 'difficulty' to 'HARD' in world world_the_end.
+    [19:01:58 INFO]: Fuzed_d issued server command: /event host
+[18:02:00] waited 2s
+[18:02:02] > mv info event_lobby
+    mv info event_lobby
+    [19:02:01 INFO]: ---- World Info: event_lobby ----
+    [19:02:01 INFO]: World Key: minecraft:event_lobby
+    [19:02:01 INFO]: World Name: event_lobby
+    [19:02:01 INFO]: World Alias: empty
+    [19:02:01 INFO]: World UID: 738c1903-cdae-4bad-9a80-83616547ca68
+    [19:02:01 INFO]: Game Mode: SURVIVAL
+    [19:02:01 INFO]: Difficulty: HARD
+    [19:02:01 INFO]: Spawn Location: X: 8 Y: -63 Z: 8 P: 0 Y: 0
+    [19:02:01 INFO]: Respawn World: empty
+    [19:02:01 INFO]: Bed Respawn: true
+    [19:02:01 INFO]: Anchor Respawn: true
+    [19:02:01 INFO]: Seed: -5100582178522251629
+    [19:02:01 INFO]: Environment: NORMAL
+    [19:02:01 INFO]: World Type: FLAT
+    [19:02:01 INFO]: Biome: empty
+    [19:02:01 INFO]: Generator: empty
+    [19:02:01 INFO]: Generator Settings: {"layers":[{"block":"minecraft:air","height":1}],"biome":"minecraft:the_void","structure_overrides":[]}
+    [19:02:01 INFO]: Generate Structures: false
+    [19:02:01 INFO]: Auto Load: true
+    [19:02:01 INFO]: Keep Spawn In Memory: false
+    [19:02:01 INFO]: Entry Fee: FREE!
+    [19:02:01 INFO]: World Scale: 1.0
+    [19:02:01 INFO]: Weather Enabled: true
+    [19:02:01 INFO]: Allow Flight: false
+    [19:02:01 INFO]: Grant Advancements: true
+    [19:02:01 INFO]: Auto Heal: true
+    [19:02:01 INFO]: Hunger Depletes: true
+    [19:02:01 INFO]: PVP Enabled: true
+    [19:02:01 INFO]: Portal Form: ALL
+    [19:02:01 INFO]: Player Limit: -1
+    [19:02:01 INFO]: World Blacklist: empty
+[18:02:04] waited 2s
+[18:02:04] renamed /plugins/ChickenSMPEvents.jar -> ChickenSMPEvents.jar.bak-2026-12-04d
+[18:02:05] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/3846e2aee389ac803e99defcdbdac87c5796f5af/ChickenSMPEvents.jar -> /plugins/ChickenSMPEvents.jar
