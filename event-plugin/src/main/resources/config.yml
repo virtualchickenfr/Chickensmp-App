@@ -3,6 +3,20 @@
 # Players' items, XP, health, effects and position are saved to plugins/ChickenSMPEvents/saves/
 # before they join and given back when they leave (also after a crash: on their next join).
 
+# Event lobby: /event (players) teleports there, falling into the void brings you back,
+# no damage/hunger, only chickensmp.events.lobby.build may build. Everyone in the lobby
+# joins automatically when an event opens (and anyone who arrives while it is open).
+event-lobby:
+  enabled: true
+  world: event_lobby
+  x: -17.5
+  y: -43
+  z: 92.5
+  yaw: 180
+  pitch: 0
+  void-y: -70
+  auto-join: true
+
 # Join time pre-selected in the setup menu (seconds).
 default-join-seconds: 60
 # Countdown after the join time, players are frozen on their start spots.

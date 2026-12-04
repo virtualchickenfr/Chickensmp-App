@@ -190,6 +190,7 @@ final class EventGame {
         updateBars();
         announce(true);
         plugin.getLogger().info("Event " + s.type.id + " is open for joining (" + s.join + " s).");
+        plugin.lobby.eventOpened(this);
     }
 
     void showJoinBar(Player p) {

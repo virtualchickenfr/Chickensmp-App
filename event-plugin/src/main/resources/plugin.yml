@@ -7,9 +7,12 @@ description: Server events (Team Fight, FFA, Spleef, Sumo, TNT Run, Parkour Race
 commands:
   event:
     description: Join, watch or host server events.
-    usage: /event [join|leave|spectate]
+    usage: /event [lobby|join|leave|spectate|menu]
     aliases: [events]
 permissions:
   chickensmp.events.host:
     description: Create and manage events (/event menu, revive, rekit, kick, ...)
+    default: op
+  chickensmp.events.lobby.build:
+    description: Build in the event lobby
     default: op

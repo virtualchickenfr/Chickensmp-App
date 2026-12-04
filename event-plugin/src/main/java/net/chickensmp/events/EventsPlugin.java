@@ -21,6 +21,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class EventsPlugin extends JavaPlugin {
     PlayerStore store;
     Menus menus;
+    Lobby lobby;
     EventGame current;
     private final Set<UUID> teleportOk = new HashSet<>();
     private final Map<String, Integer> pendingDelete = new HashMap<>();
@@ -35,6 +36,8 @@ public final class EventsPlugin extends JavaPlugin {
         if (cleaned > 0) getLogger().info("Deleted " + cleaned + " old event world(s) left over from a crash.");
         getServer().getPluginManager().registerEvents(new Guard(this), this);
         getServer().getPluginManager().registerEvents(menus, this);
+        lobby = new Lobby(this);
+        getServer().getPluginManager().registerEvents(lobby, this);
         // after a /reload: put back anyone who is still saved
         for (Player p : Bukkit.getOnlinePlayers()) if (store.has(p.getUniqueId())) {
             store.restore(p, true, true);
@@ -157,7 +160,8 @@ public final class EventsPlugin extends JavaPlugin {
         Player p = s instanceof Player pl ? pl : null;
         if (a.length == 0) {
             if (p == null) { status(s); return true; }
-            if (host(p)) menus.host(p); else menus.player(p);
+            if (host(p) || current != null && current.inSession(p.getUniqueId()) || !lobby.enabled()) { if (host(p)) menus.host(p); else menus.player(p); }
+            else lobby.send(p);
             return true;
         }
         String sub = a[0].toLowerCase(Locale.ROOT);
@@ -180,6 +184,15 @@ public final class EventsPlugin extends JavaPlugin {
                 if (g == null || !g.leave(p, false, false)) Text.msg(p, "You are not in an event.");
             }
             case "status", "info" -> status(s);
+            case "lobby", "spawn" -> {
+                if (p == null) return true;
+                if (g != null && g.inSession(p.getUniqueId())) { Text.msg(p, "Leave the event first with " + Text.YELLOW + "/event leave&f."); return true; }
+                lobby.send(p);
+            }
+            case "menu" -> {
+                if (p == null) return true;
+                if (host(p)) menus.host(p); else menus.player(p);
+            }
             default -> {
                 if (!host(s)) { Text.msg(s, "Use " + Text.YELLOW + "/event join&f, " + Text.YELLOW + "/event spectate &for " + Text.YELLOW + "/event leave&f."); return true; }
                 hostCommand(s, sub, a, g);
@@ -304,7 +317,7 @@ public final class EventsPlugin extends JavaPlugin {
     public List<String> onTabComplete(CommandSender s, Command cmd, String alias, String[] a) {
         List<String> out = new ArrayList<>();
         if (a.length == 1) {
-            List<String> subs = new ArrayList<>(List.of("join", "leave", "spectate", "status"));
+            List<String> subs = new ArrayList<>(List.of("join", "leave", "spectate", "status", "lobby", "menu"));
             if (host(s)) subs.addAll(List.of("create", "start", "stop", "end", "pause", "resume", "lock", "unlock", "extend", "announce", "heal", "revive", "rekit", "kick", "out", "reload"));
             for (String x : subs) if (x.startsWith(a[0].toLowerCase(Locale.ROOT))) out.add(x);
         } else if (a.length == 2 && host(s)) {
