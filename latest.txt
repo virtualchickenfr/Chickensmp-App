@@ -1,10 +1,28 @@
-run 47382222409 – events 1.2.1
+run 47390624166 – events 1.3.0
 
-[17:00:35] server state: running, ram 2.0 GB, disk 38.5 GB
-[17:00:36] > list
+[17:46:58] server state: running, ram 1.9 GB, disk 38.5 GB
+[17:47:00] > list
     list
-    [18:00:35 INFO]: There are 1 of a max of 500 players online: Fuzed_d
-[17:00:37] renamed /plugins/ChickenSMPEvents.jar -> ChickenSMPEvents.jar.bak-2026-12-04b
-[17:00:38] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/ed2926c37269af7b497cd7bacb71d3dc7cfd5735/ChickenSMPEvents.jar -> /plugins/ChickenSMPEvents.jar
-[17:00:39] players: [18:00:38 INFO]: There are 1 of a max of 500 players online: Fuzed_d
-[17:00:39] ERROR restart refused: players online or count unknown
+    [18:46:59 INFO]: There are 0 of a max of 500 players online: 
+[17:47:02] > event status
+    event status
+    [18:47:00 INFO]: EVENT » No event. Pending restores: 0
+[17:47:02] renamed /plugins/ChickenSMPEvents.jar -> ChickenSMPEvents.jar.bak-2026-12-04c
+[17:47:03] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/977cd893c690c560ece1c0ede1d702b3d79cc72b/ChickenSMPEvents.jar -> /plugins/ChickenSMPEvents.jar
+[17:47:04] players: [18:47:03 INFO]: There are 0 of a max of 500 players online: 
+[17:47:04] restart sent
+[17:47:43] seen: [18:47:42 INFO]: [Geyser-Spigot] Done (3.141s)! Run /geyser help for help!
+[17:48:03] waited 20s
+    [18:47:43 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Successfully authenticated as chickensmpp (2535460896743868) with 0/1000 friends
+    [18:47:43 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Creating Xbox LIVE session...
+    [18:47:44 INFO]: [PlaceholderAPI] Successfully registered external expansion: server [2.7.3]
+    [18:47:44 INFO]: [PlaceholderAPI] Successfully registered external expansion: player [2.0.9]
+    [18:47:44 INFO]: [PlaceholderAPI] Successfully registered external expansion: statistic [2.0.2]
+    [18:47:44 INFO]: [PlaceholderAPI] Successfully registered external expansion: luckperms [5.4-R2]
+    [18:47:44 INFO]: 4 placeholder hook(s) registered!
+    [18:47:45 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] NetherNet signaling started on ID: 3140007883822483953
+    [18:47:46 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Creation of Xbox LIVE session was successful!
+[17:48:05] > event status
+    event status
+    [18:48:04 INFO]: EVENT » No event. Pending restores: 0
+[17:48:07] waited 2s
