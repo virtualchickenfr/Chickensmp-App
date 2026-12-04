@@ -1,0 +1,21 @@
+run 47393098467 – hard
+
+[18:00:46] server state: running, ram 2.5 GB, disk 38.5 GB
+[18:00:48] > list
+    list
+    [19:00:47 INFO]: There are 2 of a max of 500 players online: CARBON2834, Fuzed_d
+[18:00:48] backup /server.properties -> /server.properties.bak-2026-12-04
+[18:00:50] replace /server.properties: ^difficulty=.*$ -> difficulty=hard
+[18:00:51] > difficulty hard
+    difficulty hard
+    [19:00:50 INFO]: The difficulty has been set to Hard
+[18:00:53] > mv list
+    mv list
+    [19:00:52 INFO]: ====[ Multiverse World List ]====
+    [19:00:52 INFO]: Spawn1 - NORMAL
+    [19:00:52 INFO]: afk - NORMAL
+    [19:00:52 INFO]: event_lobby - NORMAL
+    [19:00:52 INFO]: world - NORMAL
+    [19:00:52 INFO]: world_nether - NETHER
+    [19:00:52 INFO]: world_the_end - THE_END
+[18:00:55] waited 2s
