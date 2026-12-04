@@ -1,9 +1,28 @@
-run 47350108138 – remove /aura
+run 47358484855 – remove aura
 
-[14:04:47] server state: running, ram 2.0 GB, disk 38.5 GB
-[14:04:47] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/a85c5a8/ChickenSMPAC-plus.jar -> /plugins/ChickenSMPAC-plus.jar
-[14:04:49] > list
+[14:52:07] server state: running, ram 1.9 GB, disk 38.5 GB
+[14:52:07] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/e7d8cf0/ChickenSMPAC-plus.jar -> /plugins/ChickenSMPAC-plus.jar
+[14:52:09] > list
     list
-    [15:04:48 INFO]: There are 2 of a max of 500 players online: CARBON2834, Fuzed_d
-[14:04:50] players: [15:04:49 INFO]: There are 2 of a max of 500 players online: CARBON2834, Fuzed_d
-[14:04:50] ERROR restart refused: players online or count unknown
+    [15:52:08 INFO]: There are 0 of a max of 500 players online: 
+[14:52:10] players: [15:52:09 INFO]: There are 0 of a max of 500 players online: 
+[14:52:10] restart sent
+[14:54:48] not seen within 150s: Timings Reset
+[14:54:53] waited 5s
+[14:54:55] > cutscene
+    cutscene
+    [15:54:53 INFO]: CUTSCENE » /cutscene event [text] | /cutscene join [player] | /cutscene stop
+    [15:54:54 INFO]: Fuzed_d issued server command: /mv create event_lobby normal --world-type flat
+    [15:54:54 ERROR]: No key layers in MapLike[{}]
+    [15:54:54 INFO]: Selecting spawn point for world 'minecraft:event_lobby'...
+    [15:54:54 INFO]: Loading 0 persistent chunks for world 'minecraft:event_lobby'...
+    [15:54:54 INFO]: Preparing spawn area: 100%
+    [15:54:54 INFO]: Prepared spawn area in 315 ms
+    [15:54:54 INFO]: [WorldGuard] Default configuration file written: config_world.yml
+    [15:54:54 INFO]: [WorldGuard] Default configuration file written: blacklist.txt
+    [15:54:54 INFO]: [WorldGuard] (event_lobby) TNT ignition is PERMITTED.
+    [15:54:54 INFO]: [WorldGuard] (event_lobby) Lighters are PERMITTED.
+    [15:54:54 INFO]: [WorldGuard] (event_lobby) Lava fire is PERMITTED.
+    [15:54:54 INFO]: [WorldGuard] (event_lobby) Fire spread is UNRESTRICTED.
+    [15:54:54 INFO]: [WorldGuard] Loaded configuration for world 'event_lobby'
+    [15:54:54 INFO]: [FancyHolograms] (FancyHolograms-Holograms) INFO: Loading holograms for world event_lobby
