@@ -1,12 +1,6 @@
-run 47374939279 – get tab jars
+run 47375117125 – get papi exp
 
-[16:21:13] server state: running, ram 2.2 GB, disk 38.5 GB
-[16:21:13] ls /plugins/PlaceholderAPI/expansions
-           18961  2026-09-29T22:59  Expansion-luckperms.jar
-           22463  2026-09-29T22:48  Expansion-player.jar
-           20218  2026-10-26T18:29  Expansion-server.jar
-           13805  2026-09-29T22:48  Expansion-statistic.jar
-[16:21:15] saved /plugins/TAB v6.0.3 - Vanilla.jar (8360195 bytes) -> files/tab.jar
-[16:21:15] saved /plugins/LuckPerms-Bukkit-5.5.53.jar (1490252 bytes) -> files/lp.jar
-[16:21:15] saved /plugins/PlaceholderAPI-2.12.3.jar (1160690 bytes) -> files/papi.jar
-[16:21:15] saved /plugins/TAB/animations.yml (121277 bytes) -> files/tab_anim.yml
+[16:22:22] server state: running, ram 2.2 GB, disk 38.5 GB
+[16:22:23] saved /plugins/PlaceholderAPI/expansions/Expansion-luckperms.jar (18961 bytes) -> files/exp_lp.jar
+[16:22:23] saved /plugins/PlaceholderAPI/expansions/Expansion-server.jar (20218 bytes) -> files/exp_server.jar
+[16:22:23] saved /plugins/PlaceholderAPI/expansions/Expansion-player.jar (22463 bytes) -> files/exp_player.jar
