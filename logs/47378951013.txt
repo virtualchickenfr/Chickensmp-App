@@ -1,0 +1,16 @@
+run 47378951013 – TAB footer
+
+[16:42:33] server state: running, ram 2.1 GB, disk 38.5 GB
+[16:42:33] wrote server-config/TAB/config.yml -> /plugins/TAB/config.yml (9579 chars)
+[16:42:35] > tab reload
+    tab reload
+    [17:42:34 INFO]: [TAB] Disabled in 0ms
+    [17:42:34 INFO]: [TAB] [Hint] [config.yml] Layout feature automatically includes prevent-spectator-effect, therefore the feature can be disabled for better performance, as it is not needed at all (assuming it is configured to always display some layout).
+    [17:42:34 INFO]: [TAB] [WARN] [animations.yml] .footer_glow: Animation "footer_glow" has refresh interval of 120, which is not divisible by 50! Using 100.
+    [17:42:34 INFO]: [TAB] [WARN] [animations.yml] .owner-enchant: Animation "owner-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
+    [17:42:34 INFO]: [TAB] [WARN] [animations.yml] .dev-enchant: Animation "dev-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
+    [17:42:34 INFO]: [TAB] [WARN] [animations.yml] .teamleader-enchant: Animation "teamleader-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
+    [17:42:34 INFO]: [TAB] [WARN] Found a total of 4 issues.
+    [17:42:34 INFO]: [TAB] Enabled in 12ms
+    [17:42:34 INFO]: [TAB] [TAB] Successfully reloaded
+[16:42:39] waited 4s
