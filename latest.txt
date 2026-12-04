@@ -1,30 +1,63 @@
-run 47395205280 – event hard
+run 47395589144 – restart hard
 
-[18:12:31] server state: running, ram 3.5 GB, disk 38.5 GB
-[18:12:33] > execute in minecraft:chickensmp_event_mx9asrxb run difficulty hard
-    bukkit:help Tidal
-    [19:12:31 INFO]: --------- Help: Tidal ---------------------------------
-    [19:12:31 INFO]: Below is a list of all Tidal commands:
-    [19:12:31 INFO]: /fish: Tidal fishing menu and commands
-    execute in minecraft:chickensmp_event_mx9asrxb run difficulty hard
-    [19:12:31 INFO]: The difficulty has been set to Hard
-    bukkit:help Vault
-    [19:12:33 INFO]: --------- Help: Vault ---------------------------------
-    [19:12:33 INFO]: Below is a list of all Vault commands:
-    [19:12:33 INFO]: /vault-convert: Converts all data in economy1 and dumps it into economy2
-    [19:12:33 INFO]: /vault-info: Displays information about Vault
-[18:12:35] > execute in minecraft:chickensmp_event_mx9asrxb run difficulty
-    execute in minecraft:chickensmp_event_mx9asrxb run difficulty
-    [19:12:33 INFO]: The difficulty is Hard
-    bukkit:help ViaVersion
-    [19:12:34 INFO]: --------- Help: ViaVersion ----------------------------
-    [19:12:34 INFO]: Below is a list of all ViaVersion commands:
-    [19:12:34 INFO]: /viaversion: Shows ViaVersion Version and more.
-[18:12:36] waited 1s
-    bukkit:help AxiomPaper
-    [19:12:35 INFO]: --------- Help: AxiomPaper ----------------------------
-    [19:12:35 INFO]: Below is a list of all AxiomPaper commands:
-    [19:12:35 INFO]: /axiompaper:axiompaperdebug: 
-    [19:12:35 INFO]: /axiompaper:axiompapermigrateconfig: 
-    [19:12:35 INFO]: /axiompaperdebug: 
-    [19:12:35 INFO]: /axiompapermigrateconfig: 
+[18:14:42] server state: running, ram 3.1 GB, disk 38.5 GB
+[18:14:44] > event cancel
+    event cancel
+    [19:14:42 INFO]: EVENT » TEAM FIGHT was cancelled. Cancelled by CONSOLE.
+    [19:14:42 INFO]: [ChickenSMPEvents] Event teams cancelled: Cancelled by CONSOLE.
+    [19:14:42 INFO]: [ChickenSMPEvents] Restored Fuzed_d (0 stacks, sent back).
+    [19:14:42 INFO]: [ChickenSMPEvents] Restored CARBON2834 (0 stacks, sent back).
+    [19:14:42 INFO]: [FancyHolograms] (FancyHolograms-Holograms) INFO: Unloading holograms for world chickensmp_event_mx9ay3yg
+    [19:14:42 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'chickensmp_event_mx9ay3yg'
+    [19:14:42 INFO]: [ChunkHolderManager] Halted chunk system for world 'chickensmp_event_mx9ay3yg'
+    [19:14:42 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'chickensmp_event_mx9ay3yg'
+    [19:14:42 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'chickensmp_event_mx9ay3yg'
+    [19:14:42 INFO]: EVENT » Event cancelled - everyone got their items back.
+    [19:14:42 INFO]: [ChickenSMPEvents] Event world chickensmp_event_mx9ay3yg deleted.
+[18:14:47] waited 3s
+[18:14:48] players: [19:14:47 INFO]: There are 2 of a max of 500 players online: CARBON2834, Fuzed_d
+[18:14:48] restart sent
+[18:15:27] seen: [19:15:26 INFO]: [Geyser-Spigot] Done (3.194s)! Run /geyser help for help!
+[18:15:47] waited 20s
+    [19:15:27 WARN]: [Maintenance] Newest version available: Version 5.1.1, you're on 5.1.0
+    [19:15:27 WARN]: [SimpleScore] New version (v4.3.1) available. Download at:
+    [19:15:27 WARN]: [SimpleScore] https://modrinth.com/plugin/simplescore
+    [19:15:27 INFO]: /91.42.231.201:64724 lost connection: Disconnected
+    [19:15:27 WARN]: [ViaVersion] There is a newer plugin version available: 5.12.3, you're on: 5.12.2
+    [19:15:27 INFO]: [PlaceholderAPI] Successfully registered external expansion: server [2.7.3]
+    [19:15:27 INFO]: [PlaceholderAPI] Successfully registered external expansion: player [2.0.9]
+    [19:15:27 INFO]: New GrimAC version found! Version 2.3.75-e42fa43 is available to be downloaded here: https://modrinth.com/plugin/grimac
+    [19:15:27 WARN]: *************************************************************************************
+    [19:15:27 WARN]: You are running the latest build for your Minecraft version (1.21.11)
+    [19:15:27 WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
+    [19:15:27 WARN]: It is recommended that you update as soon as possible
+    [19:15:27 WARN]: https://papermc.io/downloads/paper
+    [19:15:27 WARN]: *************************************************************************************
+    [19:15:27 INFO]: [PlaceholderAPI] Successfully registered external expansion: statistic [2.0.2]
+    [19:15:27 INFO]: [PlaceholderAPI] Successfully registered external expansion: luckperms [5.4-R2]
+    [19:15:27 INFO]: 4 placeholder hook(s) registered!
+    [19:15:27 INFO]: /80.171.242.19:65080 lost connection: Disconnected
+    [19:15:27 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Successfully authenticated as chickensmpp (2535460896743868) with 0/1000 friends
+    [19:15:27 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Creating Xbox LIVE session...
+    [19:15:29 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] NetherNet signaling started on ID: 1729917242215764543
+    [19:15:30 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Creation of Xbox LIVE session was successful!
+    [19:15:32 INFO]: [ChickenSMPAuth] Premium account verified: Fuzed_d (8aae6529-3b81-4583-b85a-dc5da92c6ddd)
+    [19:15:32 INFO]: UUID of player Fuzed_d is 8aae6529-3b81-4583-b85a-dc5da92c6ddd
+    [19:15:32 INFO]: [HorriblePlayerLoginEventHack] You have plugins listening to the PlayerLoginEvent, this will cause re-configuration APIs to be unavailable: [LuckPerms, Maintenance, WorldGuard]
+    [19:15:35 INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+    [19:15:35 INFO]: [+] Fuzed_d
+    [19:15:35 INFO]: Fuzed_d[/91.42.231.201:64813] logged in with entity id 19 at ([event_lobby]-24.283986652344257, -24.121198966693395, 86.2852981551646)
+    [19:15:42 INFO]: Fuzed_d issued server command: /event host
+[18:15:49] > difficulty
+    [19:15:47 INFO]: [ChickenSMPAuth] Premium account verified: CARBON2834 (6a291609-f975-45de-98eb-6c5bc40cf258)
+    [19:15:47 INFO]: UUID of player CARBON2834 is 6a291609-f975-45de-98eb-6c5bc40cf258
+    difficulty
+    [19:15:47 INFO]: The difficulty is Hard
+[18:15:50] > version ChickenSMPEvents
+    version ChickenSMPEvents
+    [19:15:49 INFO]: ChickenSMPEvents version 1.3.1
+    Server events (Team Fight, FFA, Spleef, Sumo, TNT Run, Parkour Race) in temporary worlds.
+    Author: ChickenSMP
+    [19:15:49 INFO]: [+] CARBON2834
+    [19:15:49 INFO]: CARBON2834[/80.171.242.19:62087] logged in with entity id 22 at ([event_lobby]-9.0021970635235, -26.026001592410825, 81.7712479649734)
+[18:15:52] waited 2s
