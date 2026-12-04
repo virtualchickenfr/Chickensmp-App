@@ -1,0 +1,3 @@
+kill @e[type=text_display,tag=eltitle]
+summon text_display -17.5 -31.4 78.6 {billboard:"vertical",text:{text:"EVENTS",color:"#A303F9",bold:true},background:0,shadow:1b,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[4f,4f,4f]},Tags:["eltitle"]}
+summon text_display -17.5 -32.1 78.6 {billboard:"vertical",text:{text:"Type /event to join",color:"#FCE300"},background:0,shadow:1b,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.5f,1.5f,1.5f]},Tags:["eltitle"]}
