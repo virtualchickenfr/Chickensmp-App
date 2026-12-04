@@ -32,7 +32,7 @@ commands:
     description: Cutscenes - aura (cameras orbit one player), event announcement, join flight.
     usage: /cutscene aura <player> [me] | event [text] | join [player] | stop
     permission: chickensmp.acplus.cutscene
-    aliases: [cs, aura]
+    aliases: [cs]
 permissions:
   chickensmp.acplus.cutscene:
     description: Play cutscenes

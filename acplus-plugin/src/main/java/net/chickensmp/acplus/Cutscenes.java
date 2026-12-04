@@ -67,9 +67,6 @@ public final class Cutscenes implements Listener, CommandExecutor, TabCompleter 
     public boolean onCommand(CommandSender s0, Command cmd, String label, String[] a) {
         CommandSender s = s0;
         if (s instanceof org.bukkit.command.ProxiedCommandSender px && px.getCallee() instanceof Player cp) s = cp;   // execute as <player>
-        if (label.equalsIgnoreCase("aura") && (a.length == 0 || !List.of("aura", "event", "join", "stop").contains(a[0].toLowerCase(Locale.ROOT)))) {
-            String[] b = new String[a.length + 1]; b[0] = "aura"; System.arraycopy(a, 0, b, 1, a.length); a = b;
-        }
         return run(s, a);
     }
 
