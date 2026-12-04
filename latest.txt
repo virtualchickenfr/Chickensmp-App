@@ -1,23 +1,31 @@
-run 47365413471 – fetch event_lobby 2
+run 47367289515 – build event_lobby v2
 
-[15:29:48] server state: running, ram 2.3 GB, disk 38.5 GB
-[15:29:49] > list
+[15:39:57] server state: running, ram 2.2 GB, disk 38.5 GB
+[15:39:59] > list
     list
-    [16:29:48 INFO]: There are 0 of a max of 500 players online: 
-[15:29:51] > save-all flush
-    save-all flush
-    [16:29:50 INFO]: Saving the game (this may take a moment!)
-    [16:29:50 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
-    [16:29:50 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
-    [16:29:50 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
-    [16:29:50 INFO]: ThreadedAnvilChunkStorage (afk): All chunks are saved
-    [16:29:50 INFO]: ThreadedAnvilChunkStorage (Spawn1): All chunks are saved
-    [16:29:50 INFO]: ThreadedAnvilChunkStorage (chickenauth_limbo): All chunks are saved
-    [16:29:50 INFO]: ThreadedAnvilChunkStorage (event_lobby): All chunks are saved
-    [16:29:50 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
-    [16:29:50 INFO]: Saved the game
-[15:29:55] waited 4s
-[15:29:57] saved /event_lobby/region/r.-1.0.mca (3324583 bytes) -> files/el2_r.-1.0.mca
-[15:29:58] saved /event_lobby/region/r.-1.-1.mca (2105751 bytes) -> files/el2_r.-1.-1.mca
-[15:29:58] saved /event_lobby/region/r.0.0.mca (2958642 bytes) -> files/el2_r.0.0.mca
-[15:29:58] saved /event_lobby/region/r.0.-1.mca (1876376 bytes) -> files/el2_r.0.-1.mca
+    [16:39:57 INFO]: There are 0 of a max of 500 players online: 
+[15:39:59] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/30b8e80539613ff781722393cd85929871a9e862/eventlobby2.nbt -> /world/generated/minecraft/structures/eventlobby2.nbt
+[15:40:01] > execute in minecraft:event_lobby run forceload add -44 74 6 108
+    execute in minecraft:event_lobby run forceload add -44 74 6 108
+    [16:40:00 INFO]: Marked 12 chunks in minecraft:event_lobby from [-3, 4] to [0, 6] to be force loaded
+[15:40:04] waited 3s
+[15:40:06] > execute in minecraft:event_lobby run place template minecraft:eventlobby2 -41 -63 76
+    execute in minecraft:event_lobby run place template minecraft:eventlobby2 -41 -63 76
+    [16:40:05 INFO]: Loaded template "minecraft:eventlobby2" at -41, -63, 76
+[15:40:08] waited 2s
+[15:40:10] > execute in minecraft:event_lobby run kill @e[type=item,x=-19,y=-50,z=90,distance=..60]
+    execute in minecraft:event_lobby run kill @e[type=item,x=-19,y=-50,z=90,distance=..60]
+    [16:40:08 INFO]: Killed 16 entities
+[15:40:11] > execute in minecraft:event_lobby run kill @e[type=text_display,tag=eltitle]
+    execute in minecraft:event_lobby run kill @e[type=text_display,tag=eltitle]
+    [16:40:10 INFO]: Killed 2 entities
+[15:40:13] > execute in minecraft:event_lobby run summon text_display -17.5 -29.9 78.5 {billboard:"vertical",text:{text:"EVENTS",color:"#A303F9",bold:true},background:0,shadow:1b,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[4f,4f,4f]},Tags:["eltitle"]}
+    execute in minecraft:event_lobby run summon text_display -17.5 -29.9 78.5 {billboard:"vertical",text:{text:"EVENTS",color:"#A303F9",bold:true},background:0,shadow:1b,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[4f,4f,4f]},Tags:["eltitle"]}
+    [16:40:12 INFO]: Summoned new Text Display
+[15:40:15] > execute in minecraft:event_lobby run summon text_display -17.5 -30.6 78.5 {billboard:"vertical",text:{text:"Type /event to join",color:"#FCE300"},background:0,shadow:1b,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.5f,1.5f,1.5f]},Tags:["eltitle"]}
+    execute in minecraft:event_lobby run summon text_display -17.5 -30.6 78.5 {billboard:"vertical",text:{text:"Type /event to join",color:"#FCE300"},background:0,shadow:1b,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.5f,1.5f,1.5f]},Tags:["eltitle"]}
+    [16:40:13 INFO]: Summoned new Text Display
+[15:40:17] > execute in minecraft:event_lobby run forceload remove -44 74 6 108
+    execute in minecraft:event_lobby run forceload remove -44 74 6 108
+    [16:40:15 INFO]: Unmarked 12 chunks in minecraft:event_lobby from [-3, 4] to [0, 6] for force loading
+[15:40:19] waited 2s
