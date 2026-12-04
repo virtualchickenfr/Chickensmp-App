@@ -1,0 +1,10 @@
+run 47382222409 – events 1.2.1
+
+[17:00:35] server state: running, ram 2.0 GB, disk 38.5 GB
+[17:00:36] > list
+    list
+    [18:00:35 INFO]: There are 1 of a max of 500 players online: Fuzed_d
+[17:00:37] renamed /plugins/ChickenSMPEvents.jar -> ChickenSMPEvents.jar.bak-2026-12-04b
+[17:00:38] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/ed2926c37269af7b497cd7bacb71d3dc7cfd5735/ChickenSMPEvents.jar -> /plugins/ChickenSMPEvents.jar
+[17:00:39] players: [18:00:38 INFO]: There are 1 of a max of 500 players online: Fuzed_d
+[17:00:39] ERROR restart refused: players online or count unknown
