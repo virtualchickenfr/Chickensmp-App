@@ -122,6 +122,12 @@ try {
       fs.mkdirSync('/tmp/log/files', { recursive: true });
       fs.writeFileSync('/tmp/log/files/' + op.as, buf);
       log(`fetched ${op.fetch} (${buf.length} bytes) -> files/${op.as}`);
+    } else if (op.replace) {
+      // in-place text edit of a server file: {replace: path, from: regex, to: text}
+      const t = await api('/files/contents?file=' + enc(op.replace));
+      const n = t.replace(new RegExp(op.from, 'm'), op.to);
+      if (n === t) log(`replace ${op.replace}: no match for ${op.from}`);
+      else { await api('/files/write?file=' + enc(op.replace), { method: 'POST', body: n, raw: true }); log(`replace ${op.replace}: ${op.from} -> ${op.to}`); }
     } else if (op.pull) {
       await api('/files/pull', { method: 'POST', body: JSON.stringify({ url: op.pull.url, directory: op.pull.dir, filename: op.pull.name, use_header: false, foreground: true }) });
       log(`pulled ${op.pull.url} -> ${op.pull.dir}/${op.pull.name}`);

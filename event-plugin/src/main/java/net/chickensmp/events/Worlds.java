@@ -86,7 +86,7 @@ final class Worlds {
 
     private static void settings(World w) {
         w.setAutoSave(false);
-        w.setDifficulty(Difficulty.NORMAL);
+        w.setDifficulty(Difficulty.HARD);
         w.setPVP(true);
         w.setTime(6000);
         w.setStorm(false);
