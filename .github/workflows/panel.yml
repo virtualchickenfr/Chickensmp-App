@@ -47,6 +47,7 @@ jobs:
           mkdir -p logs
           { echo "run ${{ github.run_id }} – ${{ inputs.note }}"; echo; cat /tmp/log/out.txt; } > logs/${{ github.run_id }}.txt
           cp logs/${{ github.run_id }}.txt latest.txt
-          git add logs latest.txt
+          if [ -d /tmp/log/files ]; then mkdir -p files && cp -r /tmp/log/files/. files/; fi
+          git add logs latest.txt; [ -d files ] && git add files
           git commit -q -m "panel run ${{ github.run_id }}"
           git push -q origin panel-log

@@ -108,6 +108,14 @@ try {
       if (op.grep) t = t.split('\n').filter((l) => new RegExp(op.grep, 'i').test(l)).join('\n');
       log(`log ${op.log} (${t.length} chars${op.grep ? ', grep ' + op.grep : ''})`);
       out.push('-----8<-----', t.length > 200000 ? t.slice(-200000) : t, '-----8<-----');
+    } else if (op.save) {
+      // download a (binary) server file into the repo checkout; the workflow pushes it to panel-log/files/
+      const u = JSON.parse(await api('/files/download?file=' + enc(op.save))).attributes.url;
+      const buf = Buffer.from(await (await fetch(u)).arrayBuffer());
+      fs.mkdirSync('/tmp/log/files', { recursive: true });
+      const name = op.as || op.save.split('/').filter(Boolean).join('__');
+      fs.writeFileSync('/tmp/log/files/' + name, buf);
+      log(`saved ${op.save} (${buf.length} bytes) -> files/${name}`);
     } else if (op.pull) {
       await api('/files/pull', { method: 'POST', body: JSON.stringify({ url: op.pull.url, directory: op.pull.dir, filename: op.pull.name, use_header: false, foreground: true }) });
       log(`pulled ${op.pull.url} -> ${op.pull.dir}/${op.pull.name}`);
