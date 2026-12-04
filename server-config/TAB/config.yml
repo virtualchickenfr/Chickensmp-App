@@ -42,7 +42,7 @@ scoreboard-teams:
 
 # https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Playerlist-Objective
 playerlist-objective:
-  enabled: true
+  enabled: false
   value: "%ping%"
   fancy-value: "&#F97603⭐ &f%ping%&#AAAAAAms"
   title: "TAB" # Only visible on Bedrock Edition
