@@ -1,0 +1,15 @@
+run 47359461777 – where is Fuzed_d
+
+[14:57:38] server state: running, ram 2.2 GB, disk 38.5 GB
+[14:57:40] > list
+    list
+    [15:57:38 INFO]: There are 1 of a max of 500 players online: Fuzed_d
+[14:57:41] > data get entity Fuzed_d Dimension
+    data get entity Fuzed_d Dimension
+    [15:57:40 INFO]: Fuzed_d has the following entity data: "minecraft:event_lobby"
+[14:57:43] > data get entity Fuzed_d Pos
+    data get entity Fuzed_d Pos
+    [15:57:41 INFO]: Fuzed_d has the following entity data: [-28.155903157618802d, -42.8091671603353d, 85.74308578804967d]
+[14:57:45] > data get entity CARBON2834 Dimension
+    data get entity CARBON2834 Dimension
+    [15:57:43 INFO]: No entity was found
