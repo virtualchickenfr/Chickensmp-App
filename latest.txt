@@ -1,34 +1,30 @@
-run 47395047550 – event check
+run 47395205280 – event hard
 
-[18:11:51] server state: running, ram 3.5 GB, disk 38.5 GB
-[18:11:53] > event status
-    event status
-    [19:11:51 INFO]: EVENT » Event teams state=RUNNING players=2 alive=2 watchers=0 world=chickensmp_event_mx9asrxb
-    bukkit:help ChickenSMPRestart
-    [19:11:51 INFO]: --------- Help: ChickenSMPRestart ---------------------
-    [19:11:51 INFO]: Below is a list of all ChickenSMPRestart commands:
-    [19:11:51 INFO]: /serverrestart: Show, start, cancel or skip server restarts
-    bukkit:help ChickenSMPSign
-    [19:11:53 INFO]: --------- Help: ChickenSMPSign ------------------------
-    [19:11:53 INFO]: Below is a list of all ChickenSMPSign commands:
-    [19:11:53 INFO]: /sign: Sign the item in your hand.
-    [19:11:53 INFO]: /unsign: Remove your signature from the item in your hand.
-[18:11:55] > mv list
-    mv list
-    [19:11:53 INFO]: ====[ Multiverse World List ]====
-    [19:11:53 INFO]: Spawn1 - NORMAL
-    [19:11:53 INFO]: afk - NORMAL
-    [19:11:53 INFO]: event_lobby - NORMAL
-    [19:11:53 INFO]: world - NORMAL
-    [19:11:53 INFO]: world_nether - NETHER
-    [19:11:53 INFO]: world_the_end - THE_END
-    bukkit:help ChickenSMPSpawn
-    [19:11:54 INFO]: --------- Help: ChickenSMPSpawn -----------------------
-    [19:11:54 INFO]: Below is a list of all ChickenSMPSpawn commands:
-    [19:11:54 INFO]: /setspawn: Set the spawn to where you stand
-    [19:11:54 INFO]: /spawn: Teleport to spawn
-[18:11:56] waited 1s
-    bukkit:help ChickenSMPStocks
-    [19:11:55 INFO]: --------- Help: ChickenSMPStocks ----------------------
-    [19:11:55 INFO]: Below is a list of all ChickenSMPStocks commands:
-    [19:11:55 INFO]: /stocks: Open the stock market.
+[18:12:31] server state: running, ram 3.5 GB, disk 38.5 GB
+[18:12:33] > execute in minecraft:chickensmp_event_mx9asrxb run difficulty hard
+    bukkit:help Tidal
+    [19:12:31 INFO]: --------- Help: Tidal ---------------------------------
+    [19:12:31 INFO]: Below is a list of all Tidal commands:
+    [19:12:31 INFO]: /fish: Tidal fishing menu and commands
+    execute in minecraft:chickensmp_event_mx9asrxb run difficulty hard
+    [19:12:31 INFO]: The difficulty has been set to Hard
+    bukkit:help Vault
+    [19:12:33 INFO]: --------- Help: Vault ---------------------------------
+    [19:12:33 INFO]: Below is a list of all Vault commands:
+    [19:12:33 INFO]: /vault-convert: Converts all data in economy1 and dumps it into economy2
+    [19:12:33 INFO]: /vault-info: Displays information about Vault
+[18:12:35] > execute in minecraft:chickensmp_event_mx9asrxb run difficulty
+    execute in minecraft:chickensmp_event_mx9asrxb run difficulty
+    [19:12:33 INFO]: The difficulty is Hard
+    bukkit:help ViaVersion
+    [19:12:34 INFO]: --------- Help: ViaVersion ----------------------------
+    [19:12:34 INFO]: Below is a list of all ViaVersion commands:
+    [19:12:34 INFO]: /viaversion: Shows ViaVersion Version and more.
+[18:12:36] waited 1s
+    bukkit:help AxiomPaper
+    [19:12:35 INFO]: --------- Help: AxiomPaper ----------------------------
+    [19:12:35 INFO]: Below is a list of all AxiomPaper commands:
+    [19:12:35 INFO]: /axiompaper:axiompaperdebug: 
+    [19:12:35 INFO]: /axiompaper:axiompapermigrateconfig: 
+    [19:12:35 INFO]: /axiompaperdebug: 
+    [19:12:35 INFO]: /axiompapermigrateconfig: 

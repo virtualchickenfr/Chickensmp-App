@@ -1,0 +1,30 @@
+run 47395205280 – event hard
+
+[18:12:31] server state: running, ram 3.5 GB, disk 38.5 GB
+[18:12:33] > execute in minecraft:chickensmp_event_mx9asrxb run difficulty hard
+    bukkit:help Tidal
+    [19:12:31 INFO]: --------- Help: Tidal ---------------------------------
+    [19:12:31 INFO]: Below is a list of all Tidal commands:
+    [19:12:31 INFO]: /fish: Tidal fishing menu and commands
+    execute in minecraft:chickensmp_event_mx9asrxb run difficulty hard
+    [19:12:31 INFO]: The difficulty has been set to Hard
+    bukkit:help Vault
+    [19:12:33 INFO]: --------- Help: Vault ---------------------------------
+    [19:12:33 INFO]: Below is a list of all Vault commands:
+    [19:12:33 INFO]: /vault-convert: Converts all data in economy1 and dumps it into economy2
+    [19:12:33 INFO]: /vault-info: Displays information about Vault
+[18:12:35] > execute in minecraft:chickensmp_event_mx9asrxb run difficulty
+    execute in minecraft:chickensmp_event_mx9asrxb run difficulty
+    [19:12:33 INFO]: The difficulty is Hard
+    bukkit:help ViaVersion
+    [19:12:34 INFO]: --------- Help: ViaVersion ----------------------------
+    [19:12:34 INFO]: Below is a list of all ViaVersion commands:
+    [19:12:34 INFO]: /viaversion: Shows ViaVersion Version and more.
+[18:12:36] waited 1s
+    bukkit:help AxiomPaper
+    [19:12:35 INFO]: --------- Help: AxiomPaper ----------------------------
+    [19:12:35 INFO]: Below is a list of all AxiomPaper commands:
+    [19:12:35 INFO]: /axiompaper:axiompaperdebug: 
+    [19:12:35 INFO]: /axiompaper:axiompapermigrateconfig: 
+    [19:12:35 INFO]: /axiompaperdebug: 
+    [19:12:35 INFO]: /axiompapermigrateconfig: 
