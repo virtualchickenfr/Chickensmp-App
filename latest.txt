@@ -1,99 +1,15 @@
-run 47360105885 – event_lobby -> void
+run 47360353470 – check Fuzed_d
 
-[15:01:14] server state: running, ram 2.1 GB, disk 38.5 GB
-[15:01:15] > execute in minecraft:spawn1 run minecraft:tp Fuzed_d -187.5 -51 425.5
-    execute in minecraft:spawn1 run minecraft:tp Fuzed_d -187.5 -51 425.5
-    [16:01:14 INFO]: Teleported Fuzed_d to -187.500000, -51.000000, 425.500000
-    [16:01:15 INFO]: [ChickenSMPBoards] Click area for 'playtime' at Spawn1 -169.5 -49.8 441.6 (4.6 x 4.0)
-    [16:01:15 INFO]: [ChickenSMPBoards] Click area for 'shards' at Spawn1 -163.5 -51.8 405.5 (4.6 x 4.0)
-    [16:01:15 INFO]: [ChickenSMPBoards] Click area for 'balance' at Spawn1 -179.4 -51.8 415.5 (4.6 x 4.0)
-[15:01:17] waited 2s
-[15:01:19] > mv unload event_lobby
-    mv unload event_lobby
-    [16:01:17 INFO]: Unloading world 'event_lobby'...
-    [16:01:17 INFO]: [FancyHolograms] (FancyHolograms-Holograms) INFO: Unloading holograms for world event_lobby
-    [16:01:18 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'event_lobby'
-    [16:01:18 INFO]: [ChunkHolderManager] Halted chunk system for world 'event_lobby'
-    [16:01:18 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'event_lobby'
-    [16:01:18 INFO]: [ChunkHolderManager] Saved 995 block chunks, 25 entity chunks, 0 poi chunks in world 'event_lobby' in 0.23s
-    [16:01:18 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'event_lobby'
-    [16:01:18 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'event_lobby'
-    [16:01:18 INFO]: World 'event_lobby' unloaded!
-[15:01:22] waited 3s
-[15:01:24] > mv remove event_lobby
-    mv remove event_lobby
-    [16:01:23 INFO]: World 'event_lobby' removed!
-[15:01:26] waited 2s
-[15:01:26] renamed //event_lobby -> event_lobby.bak-2026-12-04
-[15:01:29] > mv create event_lobby normal --world-type flat --no-structures --generator-settings {"layers":[{"block":"minecraft:air","height":1}],"biome":"minecraft:the_void","structure_overrides":[]}
-    mv create event_lobby normal --world-type flat --no-structures --generator-settings {"layers":[{"block":"minecraft:air","height":1}],"biome":"minecraft:the_void","structure_overrides":[]}
-    [16:01:27 INFO]: Creating world event_lobby with the following properties:
-    [16:01:27 INFO]: - Environment: NORMAL
-    [16:01:27 INFO]: - Seed: RANDOM
-    [16:01:27 INFO]: - World Type: FLAT
-    [16:01:27 INFO]: - Adjust Spawn: true
-    [16:01:27 INFO]: - Generator Settings: {"layers":[{"block":"minecraft:air","height":1}],"biome":"minecraft:the_void","structure_overrides":[]}
-    [16:01:27 INFO]: - Structures: false
-    [16:01:27 INFO]: Creating world...
-    [16:01:27 INFO]: Selecting spawn point for world 'minecraft:event_lobby'...
-    [16:01:27 INFO]: Loading 0 persistent chunks for world 'minecraft:event_lobby'...
-    [16:01:27 INFO]: Preparing spawn area: 100%
-    [16:01:27 INFO]: Prepared spawn area in 265 ms
-    [16:01:27 INFO]: [FancyHolograms] (FancyHolograms-Holograms) INFO: Loading holograms for world event_lobby
-    [16:01:27 WARN]: [Multiverse-Core] Spawn location from world.dat file was unsafe. Adjusting...
-    [16:01:27 WARN]: [Multiverse-Core] Original Location: X: 8 Y: -63 Z: 8 P: 0 Y: 0 
-    [16:01:27 ERROR]: [Multiverse-Core] Safe spawn NOT found!!!
-    [16:01:27 INFO]: World 'event_lobby' created!
-[15:01:37] waited 8s
-[15:01:39] > execute in minecraft:event_lobby run setblock -29 -44 85 minecraft:stone
-    execute in minecraft:event_lobby run setblock -29 -44 85 minecraft:stone
-    [16:01:37 INFO]: That position is not loaded
-[15:01:40] > execute in minecraft:event_lobby run setworldspawn -29 -43 85
-    execute in minecraft:event_lobby run setworldspawn -29 -43 85
-    [16:01:39 INFO]: Set the world spawn point to -29, -43, 85 [0.0, 0.0] in minecraft:event_lobby
-[15:01:42] > execute in minecraft:event_lobby run minecraft:tp Fuzed_d -28.5 -43 85.5
-    execute in minecraft:event_lobby run minecraft:tp Fuzed_d -28.5 -43 85.5
-    [16:01:41 INFO]: Teleported Fuzed_d to -28.500000, -43.000000, 85.500000
-[15:01:44] waited 2s
-[15:01:46] > execute in minecraft:event_lobby run fill -40 -64 74 -18 -30 96 minecraft:air replace minecraft:stone
-    execute in minecraft:event_lobby run fill -40 -64 74 -18 -30 96 minecraft:air replace minecraft:stone
-    [16:01:44 INFO]: No blocks were filled
-[15:01:48] > execute in minecraft:event_lobby run setblock -29 -44 85 minecraft:stone
-    execute in minecraft:event_lobby run setblock -29 -44 85 minecraft:stone
-    [16:01:46 INFO]: Changed the block at -29, -44, 85
-[15:01:49] > mv info event_lobby
-    mv info event_lobby
-    [16:01:48 INFO]: ---- World Info: event_lobby ----
-    [16:01:48 INFO]: World Key: minecraft:event_lobby
-    [16:01:48 INFO]: World Name: event_lobby
-    [16:01:48 INFO]: World Alias: empty
-    [16:01:48 INFO]: World UID: 738c1903-cdae-4bad-9a80-83616547ca68
-    [16:01:48 INFO]: Game Mode: SURVIVAL
-    [16:01:48 INFO]: Difficulty: EASY
-    [16:01:48 INFO]: Spawn Location: X: 8 Y: -63 Z: 8 P: 0 Y: 0
-    [16:01:48 INFO]: Respawn World: empty
-    [16:01:48 INFO]: Bed Respawn: true
-    [16:01:48 INFO]: Anchor Respawn: true
-    [16:01:48 INFO]: Seed: -5100582178522251629
-    [16:01:48 INFO]: Environment: NORMAL
-    [16:01:48 INFO]: World Type: FLAT
-    [16:01:48 INFO]: Biome: empty
-    [16:01:48 INFO]: Generator: empty
-    [16:01:48 INFO]: Generator Settings: {"layers":[{"block":"minecraft:air","height":1}],"biome":"minecraft:the_void","structure_overrides":[]}
-    [16:01:48 INFO]: Generate Structures: false
-    [16:01:48 INFO]: Auto Load: true
-    [16:01:48 INFO]: Keep Spawn In Memory: false
-    [16:01:48 INFO]: Entry Fee: FREE!
-    [16:01:48 INFO]: World Scale: 1.0
-    [16:01:48 INFO]: Weather Enabled: true
-    [16:01:48 INFO]: Allow Flight: false
-    [16:01:48 INFO]: Grant Advancements: true
-    [16:01:48 INFO]: Auto Heal: true
-    [16:01:48 INFO]: Hunger Depletes: true
-    [16:01:48 INFO]: PVP Enabled: true
-    [16:01:48 INFO]: Portal Form: ALL
-    [16:01:48 INFO]: Player Limit: -1
-    [16:01:48 INFO]: World Blacklist: empty
-[15:01:51] > data get entity Fuzed_d Dimension
+[15:02:36] server state: running, ram 2.3 GB, disk 38.5 GB
+[15:02:38] > data get entity Fuzed_d Dimension
     data get entity Fuzed_d Dimension
-    [16:01:49 INFO]: Fuzed_d has the following entity data: "minecraft:event_lobby"
+    [16:02:36 INFO]: Fuzed_d has the following entity data: "minecraft:event_lobby"
+[15:02:39] > data get entity Fuzed_d Pos
+    data get entity Fuzed_d Pos
+    [16:02:38 INFO]: Fuzed_d has the following entity data: [-28.690285040336832d, -43.0d, 85.49296327781447d]
+[15:02:41] > data get entity Fuzed_d Health
+    data get entity Fuzed_d Health
+    [16:02:40 INFO]: Fuzed_d has the following entity data: 20.0f
+[15:02:43] > data get entity Fuzed_d playerGameType
+    data get entity Fuzed_d playerGameType
+    [16:02:41 INFO]: Fuzed_d has the following entity data: 1

@@ -1,0 +1,15 @@
+run 47360353470 – check Fuzed_d
+
+[15:02:36] server state: running, ram 2.3 GB, disk 38.5 GB
+[15:02:38] > data get entity Fuzed_d Dimension
+    data get entity Fuzed_d Dimension
+    [16:02:36 INFO]: Fuzed_d has the following entity data: "minecraft:event_lobby"
+[15:02:39] > data get entity Fuzed_d Pos
+    data get entity Fuzed_d Pos
+    [16:02:38 INFO]: Fuzed_d has the following entity data: [-28.690285040336832d, -43.0d, 85.49296327781447d]
+[15:02:41] > data get entity Fuzed_d Health
+    data get entity Fuzed_d Health
+    [16:02:40 INFO]: Fuzed_d has the following entity data: 20.0f
+[15:02:43] > data get entity Fuzed_d playerGameType
+    data get entity Fuzed_d playerGameType
+    [16:02:41 INFO]: Fuzed_d has the following entity data: 1
