@@ -4,24 +4,16 @@ header-footer:
   designs:
     default:
       header:
-        - "%server_online%"
         - ""
+        - "<#00A4FC>&lCHICKENSMP</#A0DCFE>"
+        - "&7Season II"
         - ""
-        - ""
-        - "Ⓜ"
-        - "%animation:csmp_season%"
-        - ""
-        - "&#FCE300☻ &fWelcome back, &#FCE300&l%player%"
-        - "%animation:csmp_divider%"
-        - ""
-        - "&#FCE300☻ &fOnline: &#FCE300%online%&#AAAAAA/%server_max_players%   &#AAAAAA¦   &#F97603⭐ &fPing: &#F97603%ping%ms   &#AAAAAA¦   &#FC00E3✹ &fJoined: &#FC00E3%server_unique_joins%"
+        - "&fWelcome back, &#FCE300%player%"
+        - "&#FCE300☻ &fOnline: &#FCE300%online%&#AAAAAA/%server_max_players%   &8┃   &#F97603★ &fPing: &#F97603%ping%ms   &8┃   &#FC00E3✹ &fJoined: &#FC00E3%server_unique_joins%"
         - ""
       footer:
-        - ""
-        - "%animation:csmp_info%"
         - ""
-        - "%animation:csmp_divider%"
-        - "%animation:csmp_ip%"
+        - "&#00A4FC&l✦ STORE &8» &fstore.chickensmp.net      &#A303F9&l✉ DISCORD &8» &f/discord"
         - ""
 # https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Tablist-name-formatting
 tablist-name-formatting:
@@ -128,7 +120,7 @@ layout:
   default-skin: mineskin:37e93c8e12cd426cb28fce31969e0674
   enable-remaining-players-text: true
   remaining-players-text: '&7... and &#FCE300%s &7more'
-  empty-slot-ping-value: 1000
+  empty-slot-ping-value: 0
   layouts:
     default:
       slot-count: 80
