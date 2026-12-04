@@ -1,27 +1,20 @@
-run 47362311947 – fetch event_lobby
+run 47362534724 – fetch event_lobby saved
 
-[15:13:03] server state: running, ram 2.3 GB, disk 38.5 GB
-[15:13:05] > data get entity Fuzed_d Dimension
-    data get entity Fuzed_d Dimension
-    [16:13:03 INFO]: Fuzed_d has the following entity data: "minecraft:event_lobby"
-[15:13:07] > data get entity Fuzed_d Pos
-    data get entity Fuzed_d Pos
-    [16:13:05 INFO]: Fuzed_d has the following entity data: [-18.10015727700553d, -4.824811400504501d, 86.4404333811864d]
-[15:13:07] ls /event_lobby/region
-         1483221  2026-12-04T16:10  r.-1.-1.mca
-         1811105  2026-12-04T16:11  r.-1.0.mca
-         1528217  2026-12-04T16:12  r.0.-1.mca
-         1835477  2026-12-04T16:12  r.0.0.mca
-[15:13:07] ls /event_lobby
-    d       4096  2026-12-04T16:02  data
-    d       4096  2026-12-04T16:01  region
-            1660  2026-12-04T16:12  level.dat
-            1661  2026-12-04T16:07  level.dat_old
-             336  2026-12-04T16:01  paper-world.yml
-               3  2026-12-04T16:01  session.lock
-              16  2026-12-04T16:01  uid.dat
-[15:13:09] saved /event_lobby/region/r.-1.0.mca (1811105 bytes) -> files/el_r.-1.0.mca
-[15:13:09] saved /event_lobby/region/r.-1.-1.mca (1483221 bytes) -> files/el_r.-1.-1.mca
-[15:13:09] saved /event_lobby/region/r.0.0.mca (1835477 bytes) -> files/el_r.0.0.mca
-[15:13:10] saved /event_lobby/region/r.0.-1.mca (1528217 bytes) -> files/el_r.0.-1.mca
-[15:13:10] saved /event_lobby/level.dat (1660 bytes) -> files/el_level.dat
+[15:14:19] server state: running, ram 2.3 GB, disk 38.5 GB
+[15:14:21] > save-all flush
+    save-all flush
+    [16:14:20 INFO]: Saving the game (this may take a moment!)
+    [16:14:20 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+    [16:14:20 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+    [16:14:20 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+    [16:14:20 INFO]: ThreadedAnvilChunkStorage (afk): All chunks are saved
+    [16:14:20 INFO]: ThreadedAnvilChunkStorage (Spawn1): All chunks are saved
+    [16:14:20 INFO]: ThreadedAnvilChunkStorage (chickenauth_limbo): All chunks are saved
+    [16:14:20 INFO]: ThreadedAnvilChunkStorage (event_lobby): All chunks are saved
+    [16:14:20 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+    [16:14:20 INFO]: Saved the game
+[15:14:25] waited 4s
+[15:14:27] saved /event_lobby/region/r.-1.0.mca (1811105 bytes) -> files/el_r.-1.0.mca
+[15:14:28] saved /event_lobby/region/r.-1.-1.mca (1483221 bytes) -> files/el_r.-1.-1.mca
+[15:14:28] saved /event_lobby/region/r.0.0.mca (1840166 bytes) -> files/el_r.0.0.mca
+[15:14:28] saved /event_lobby/region/r.0.-1.mca (1528217 bytes) -> files/el_r.0.-1.mca
