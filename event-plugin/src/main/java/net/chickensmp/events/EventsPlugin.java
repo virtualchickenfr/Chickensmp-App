@@ -160,8 +160,11 @@ public final class EventsPlugin extends JavaPlugin {
         Player p = s instanceof Player pl ? pl : null;
         if (a.length == 0) {
             if (p == null) { status(s); return true; }
-            if (host(p) || current != null && current.inSession(p.getUniqueId()) || !lobby.enabled()) { if (host(p)) menus.host(p); else menus.player(p); }
-            else lobby.send(p);
+            if (current != null && current.inSession(p.getUniqueId()) || !lobby.enabled()) { if (host(p) && !lobby.enabled()) menus.host(p); else menus.player(p); }
+            else {
+                lobby.send(p);
+                if (host(p)) Text.msg(p, "Host menu: " + Text.YELLOW + "/event host");
+            }
             return true;
         }
         String sub = a[0].toLowerCase(Locale.ROOT);
@@ -191,7 +194,12 @@ public final class EventsPlugin extends JavaPlugin {
             }
             case "menu" -> {
                 if (p == null) return true;
-                if (host(p)) menus.host(p); else menus.player(p);
+                menus.player(p);
+            }
+            case "host", "panel" -> {
+                if (p == null) return true;
+                if (!host(p)) { Text.msg(p, "You can't host events."); return true; }
+                menus.host(p);
             }
             default -> {
                 if (!host(s)) { Text.msg(s, "Use " + Text.YELLOW + "/event join&f, " + Text.YELLOW + "/event spectate &for " + Text.YELLOW + "/event leave&f."); return true; }
@@ -219,7 +227,7 @@ public final class EventsPlugin extends JavaPlugin {
                 Text.msg(s, "Config reloaded.");
             }
             default -> {
-                if (g == null) { Text.msg(s, "There is no event right now. Start one with " + Text.YELLOW + "/event&f."); return; }
+                if (g == null) { Text.msg(s, "There is no event right now. Start one with " + Text.YELLOW + "/event host&f."); return; }
                 Participant target = a.length > 1 ? find(g, a[1]) : null;
                 switch (sub) {
                     case "start" -> {
@@ -318,7 +326,7 @@ public final class EventsPlugin extends JavaPlugin {
         List<String> out = new ArrayList<>();
         if (a.length == 1) {
             List<String> subs = new ArrayList<>(List.of("join", "leave", "spectate", "status", "lobby", "menu"));
-            if (host(s)) subs.addAll(List.of("create", "start", "stop", "end", "pause", "resume", "lock", "unlock", "extend", "announce", "heal", "revive", "rekit", "kick", "out", "reload"));
+            if (host(s)) subs.addAll(List.of("host", "create", "start", "stop", "end", "pause", "resume", "lock", "unlock", "extend", "announce", "heal", "revive", "rekit", "kick", "out", "reload"));
             for (String x : subs) if (x.startsWith(a[0].toLowerCase(Locale.ROOT))) out.add(x);
         } else if (a.length == 2 && host(s)) {
             String sub = a[0].toLowerCase(Locale.ROOT);
