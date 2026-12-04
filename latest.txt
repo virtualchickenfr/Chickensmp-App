@@ -1,31 +1,356 @@
-run 47367289515 – build event_lobby v2
+run 47367928482 – read TAB
 
-[15:39:57] server state: running, ram 2.2 GB, disk 38.5 GB
-[15:39:59] > list
-    list
-    [16:39:57 INFO]: There are 0 of a max of 500 players online: 
-[15:39:59] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/30b8e80539613ff781722393cd85929871a9e862/eventlobby2.nbt -> /world/generated/minecraft/structures/eventlobby2.nbt
-[15:40:01] > execute in minecraft:event_lobby run forceload add -44 74 6 108
-    execute in minecraft:event_lobby run forceload add -44 74 6 108
-    [16:40:00 INFO]: Marked 12 chunks in minecraft:event_lobby from [-3, 4] to [0, 6] to be force loaded
-[15:40:04] waited 3s
-[15:40:06] > execute in minecraft:event_lobby run place template minecraft:eventlobby2 -41 -63 76
-    execute in minecraft:event_lobby run place template minecraft:eventlobby2 -41 -63 76
-    [16:40:05 INFO]: Loaded template "minecraft:eventlobby2" at -41, -63, 76
-[15:40:08] waited 2s
-[15:40:10] > execute in minecraft:event_lobby run kill @e[type=item,x=-19,y=-50,z=90,distance=..60]
-    execute in minecraft:event_lobby run kill @e[type=item,x=-19,y=-50,z=90,distance=..60]
-    [16:40:08 INFO]: Killed 16 entities
-[15:40:11] > execute in minecraft:event_lobby run kill @e[type=text_display,tag=eltitle]
-    execute in minecraft:event_lobby run kill @e[type=text_display,tag=eltitle]
-    [16:40:10 INFO]: Killed 2 entities
-[15:40:13] > execute in minecraft:event_lobby run summon text_display -17.5 -29.9 78.5 {billboard:"vertical",text:{text:"EVENTS",color:"#A303F9",bold:true},background:0,shadow:1b,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[4f,4f,4f]},Tags:["eltitle"]}
-    execute in minecraft:event_lobby run summon text_display -17.5 -29.9 78.5 {billboard:"vertical",text:{text:"EVENTS",color:"#A303F9",bold:true},background:0,shadow:1b,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[4f,4f,4f]},Tags:["eltitle"]}
-    [16:40:12 INFO]: Summoned new Text Display
-[15:40:15] > execute in minecraft:event_lobby run summon text_display -17.5 -30.6 78.5 {billboard:"vertical",text:{text:"Type /event to join",color:"#FCE300"},background:0,shadow:1b,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.5f,1.5f,1.5f]},Tags:["eltitle"]}
-    execute in minecraft:event_lobby run summon text_display -17.5 -30.6 78.5 {billboard:"vertical",text:{text:"Type /event to join",color:"#FCE300"},background:0,shadow:1b,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.5f,1.5f,1.5f]},Tags:["eltitle"]}
-    [16:40:13 INFO]: Summoned new Text Display
-[15:40:17] > execute in minecraft:event_lobby run forceload remove -44 74 6 108
-    execute in minecraft:event_lobby run forceload remove -44 74 6 108
-    [16:40:15 INFO]: Unmarked 12 chunks in minecraft:event_lobby from [-3, 4] to [0, 6] for force loading
-[15:40:19] waited 2s
+[15:43:27] server state: running, ram 2.2 GB, disk 38.5 GB
+[15:43:27] ls /plugins/TAB
+          121277  2026-11-24T20:21  animations.yml
+          137276  2026-10-30T17:57  animations.yml.bak
+          105595  2026-11-22T17:38  animations.yml.bak-2026-11-22
+          121277  2026-11-24T19:34  animations.yml.bak-2026-11-24
+          121277  2026-11-24T20:21  animations.yml.bak-2026-11-24b
+         3199031  2026-10-25T22:21  anti-override.log
+            9286  2026-11-24T20:21  config.yml
+            8723  2026-10-30T17:57  config.yml.bak
+            9286  2026-11-24T20:21  config.yml.bak-2026-11-24
+            8770  2026-10-30T23:49  config.yml.bak2
+            8918  2026-10-30T23:57  config.yml.bak3
+            8924  2026-10-31T00:03  config.yml.bak4
+             844  2026-11-25T20:35  groups.yml
+             598  2026-11-25T20:35  groups.yml.bak-2026-11-25
+            4943  2026-09-29T20:30  messages.yml
+           10353  2026-09-29T20:30  placeholder-errors.log
+              16  2026-11-12T20:10  playerdata.yml
+               0  2026-09-29T20:30  skincache.yml
+             154  2026-09-29T20:30  users.yml
+[15:43:28] read /plugins/TAB/config.yml (9226 chars)
+-----8<-----
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Header-&-Footer
+header-footer:
+  enabled: true
+  designs:
+    default:
+      header:
+        - "%server_online%"
+        - ""
+        - ""
+        - ""
+        - "Ⓜ"
+        - "%animation:csmp_season%"
+        - ""
+        - "&#FCE300☻ &fWelcome back, &#FCE300&l%player%"
+        - "%animation:csmp_divider%"
+        - ""
+        - "&#FCE300☻ &fOnline: &#FCE300%online%&#AAAAAA/%server_max_players%   &#AAAAAA¦   &#F97603⭐ &fPing: &#F97603%ping%ms   &#AAAAAA¦   &#FC00E3✹ &fJoined: &#FC00E3%server_unique_joins%"
+        - ""
+      footer:
+        - ""
+        - "%animation:csmp_info%"
+        - ""
+        - "%animation:csmp_divider%"
+        - "%animation:csmp_ip%"
+        - ""
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Tablist-name-formatting
+tablist-name-formatting:
+  enabled: true
+  disable-condition: '%world%=disabledworld'
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Nametags
+scoreboard-teams:
+  enabled: true
+  enable-collision: true
+  invisible-nametags: false
+  # https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Sorting-players-in-tablist
+  sorting-types:
+    - "PLACEHOLDER_HIGH_TO_LOW:%luckperms_highest_group_weight%"
+  case-sensitive-sorting: true
+  can-see-friendly-invisibles: false
+  disable-condition: '%world%=disabledworld'
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Playerlist-Objective
+playerlist-objective:
+  enabled: true
+  value: "%ping%"
+  fancy-value: "&#F97603⭐ &f%ping%&#AAAAAAms"
+  title: "TAB" # Only visible on Bedrock Edition
+  render-type: INTEGER
+  disable-condition: '%world%=disabledworld'
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Belowname
+belowname-objective:
+  enabled: true
+  value: "0"
+  fancy-value: "%animation:below_wechsel%"
+  fancy-value-default: ""
+  title: ""
+  disable-condition: '%world%=disabledworld'
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Spectator-fix
+prevent-spectator-effect:
+  enabled: true
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Bossbar
+bossbar:
+  enabled: true
+  toggle-command: /bossbar
+  remember-toggle-choice: true
+  hidden-by-default: false
+  bars:
+    ChickenSMPLogo:
+      style: "PROGRESS"
+      color: "WHITE"
+      progress: "100"
+      text: ""
+      display-condition: "%bedrock%=false"
+    ChickenSMP:
+      style: "PROGRESS"
+      color: "%animation:csmp_bar_color%"
+      progress: "%animation:csmp_bar_progress%"
+      text: "%animation:csmp_bar_text%"
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Scoreboard
+scoreboard:
+  enabled: false
+  toggle-command: /sb
+  remember-toggle-choice: false
+  hidden-by-default: false
+  delay-on-join-milliseconds: 0
+  scoreboards:
+    scoreboard-1.20.3+:
+      title: "<#E0B11E>MyServer</#FF0000>"
+      display-condition: "%player-version-id%>=765;%bedrock%=false" # Only display it to players using 1.20.3+ AND NOT bedrock edition
+      lines:
+        - "&7%date%"
+        - "%animation:MyAnimation1%"
+        - "&6Online:"
+        - "* &eOnline&7:||%online%"
+        - "* &eCurrent World&7:||%worldonline%"
+        - "* &eStaff&7:||%staffonline%"
+        - ""
+        - "&6Personal Info:"
+        - "* &bRank&7:||%group%"
+        - "* &bPing&7:||%ping%&8ms"
+        - "* &bWorld&7:||%world%"
+        - "%animation:MyAnimation1%"
+    scoreboard:
+      title: "<#E0B11E>MyServer</#FF0000>"
+      lines:
+        - "&7%date%"
+        - "%animation:MyAnimation1%"
+        - "&6Online:"
+        - "* &eOnline&7: &f%online%"
+        - "* &eCurrent World&7: &f%worldonline%"
+        - "* &eStaff&7: &f%staffonline%"
+        - ""
+        - "&6Personal Info:"
+        - "* &bRank&7: &f%group%"
+        - "* &bPing&7: &f%ping%&8ms"
+        - "* &bWorld&7: &f%world%"
+        - "%animation:MyAnimation1%"
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Layout
+layout:
+  enabled: false
+  direction: COLUMNS
+  default-skin: mineskin:37e93c8e12cd426cb28fce31969e0674
+  enable-remaining-players-text: true
+  remaining-players-text: '... and %s more'
+  empty-slot-ping-value: 1000
+  layouts:
+    default:
+      slot-count: 80
+      fixed-slots:
+        - '1|&3Website&f:'
+        - '2|&bmyserver.net'
+        - '3|&8&m                       '
+        - '4|&3Name&f:'
+        - '5|&b%player%'
+        - '7|&3Rank&f:'
+        - '8|Rank: %group%'
+        - '10|&3World&f:'
+        - '11|&b%world%'
+        - '13|&3Time&f:'
+        - '14|&b%time%'
+        - '21|&3Teamspeak&f:'
+        - '22|&bts.myserver.net'
+        - '23|&8&m                       '
+        - '41|&3Store&f:'
+        - '42|&bshop.myserver.net'
+        - '43|&8&m                       '
+      groups:
+        staff:
+          display-condition: permission:tab.staff
+          slots:
+            - 24-40
+        players:
+          slots:
+            - 44-80
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Ping-Spoof
+ping-spoof:
+  enabled: false
+  value: 0
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Global-playerlist
+global-playerlist:
+  enabled: false
+  display-others-as-spectators: false
+  display-vanished-players-as-spectators: true
+  isolate-unlisted-servers: false
+  update-latency: false
+  spy-servers:
+    - spyserver1
+    - spyserver2
+  server-groups:
+    lobbies:
+      - lobby1
+      - lobby2
+    group2:
+      - server1
+      - server2
+
+placeholders:
+  date-format: "dd.MM.yyyy"
+  time-format: "[HH:mm:ss / h:mm a]"
+  time-offset: 0
+  register-tab-expansion: false
+  locale: en-US
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Placeholder-output-replacements
+placeholder-output-replacements:
+  "%server_online%":
+    "1": ""
+    "2": ""
+    "3": ""
+    "4": ""
+    "5": ""
+    "6": ""
+    "7": ""
+    "8": ""
+    "9": ""
+    "10": ""
+    "11": ""
+    "12": ""
+    "13": ""
+    "14": ""
+    "15": ""
+    "16": ""
+    "17": ""
+    "18": ""
+    "19": ""
+    "20": ""
+    "else": ""
+  "%essentials_vanished%":
+    "yes": "&7| Vanished"
+    "no": ""
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Conditional-placeholders
+conditions:
+  nick: # use it with %condition:nick%
+    conditions:
+      - "%player%=%essentials_nickname%"
+    true: "%player%"
+    false: "~%essentials_nickname%"
+
+placeholder-refresh-intervals:
+  default-refresh-interval: 500
+  "%server_uptime%": 1000
+  "%server_tps_1_colored%": 1000
+  "%server_unique_joins%": 5000
+  "%player_health%": 200
+  "%player_ping%": 1000
+  "%vault_prefix%": 1000
+  "%rel_factionsuuid_relation_color%": 1000
+
+# assigning groups by permission nodes instead of taking them from permission plugin
+assign-groups-by-permissions: false
+
+# if the option above is true, all groups are taken based on permissions and the one higher in this list is used as primary
+# Warning! This is not sorting list and has nothing to do with sorting players in tablist!
+primary-group-finding-list:
+  - Owner
+  - Admin
+  - Mod
+  - Helper
+  - default
+
+# Refresh interval (in milliseconds) of:
+# - Permission checks in conditions / sorting
+# - Group retrieving from permission plugin for sorting / per-group properties
+permission-refresh-interval: 1000
+
+# Unlocks extra console messages
+debug: false
+
+# https://github.com/NEZNAMY/TAB/wiki/MySQL
+mysql:
+  enabled: false
+  host: 127.0.0.1
+  port: 3306
+  database: tab
+  username: user
+  password: password
+  useSSL: true
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Multi-server-support
+proxy-support:
+  enabled: true
+  channel-name-suffix: "TAB"
+  # Supported types: PLUGIN, REDIS, RABBITMQ
+  type: PLUGIN
+  plugin:
+    # Compatible plugins: RedisBungee
+    # If enabled and compatible plugin is found, hook is enabled to work with proxied players
+    name: RedisBungee
+  redis:
+    url: 'redis://:password@localhost:6379/0'
+  rabbitmq:
+    exchange: 'plugin'
+    url: 'amqp://guest:guest@localhost:5672/%2F'
+
+components:
+  minimessage-support: true
+  disable-shadow-for-heads: true
+
+# Internal value, do not change this
+config-version: 6
+
+########################################################################
+# BUKKIT ONLY - THE FOLLOWING SECTION IS ONLY FOR BACKEND INSTALLATION #
+########################################################################
+
+# https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Per-world-playerlist
+per-world-playerlist:
+  enabled: false
+  # players with tab.staff will always see all players
+  allow-bypass-permission: false
+  # players in these worlds will always see all players
+  ignore-effect-in-worlds:
+    - ignoredworld
+    - build
+  shared-playerlist-world-groups:
+    lobby:
+      - lobby1
+      - lobby2
+    minigames:
+      - paintball
+      - bedwars
+
+compensate-for-packetevents-bug: false
+
+#####################################################################
+# PROXY ONLY - THE FOLLOWING SECTION IS ONLY FOR PROXY INSTALLATION #
+#####################################################################
+
+# Take permissions and groups from backend server instead of proxy
+use-bukkit-permissions-manager: false
+
+# Sometimes server might be using offline uuids in tablist instead of online, such as disabling waterfall's tablist rewrite option
+# If you experience tablist formatting not working, toggle this option (set it to opposite value)
+# Only affects proxies with online mode enabled
+use-online-uuid-in-tablist: true
+-----8<-----
+[15:43:29] > version TAB
+    version TAB
+    [16:43:28 INFO]: TAB version 6.0.3
+    An all-in-one solution that works
+    Website: https://github.com/NEZNAMY/TAB
+    Author: NEZNAMY
