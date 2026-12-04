@@ -116,6 +116,12 @@ try {
       const name = op.as || op.save.split('/').filter(Boolean).join('__');
       fs.writeFileSync('/tmp/log/files/' + name, buf);
       log(`saved ${op.save} (${buf.length} bytes) -> files/${name}`);
+    } else if (op.fetch) {
+      // download any URL into panel-log/files/ (e.g. the resource pack)
+      const buf = Buffer.from(await (await fetch(op.fetch)).arrayBuffer());
+      fs.mkdirSync('/tmp/log/files', { recursive: true });
+      fs.writeFileSync('/tmp/log/files/' + op.as, buf);
+      log(`fetched ${op.fetch} (${buf.length} bytes) -> files/${op.as}`);
     } else if (op.pull) {
       await api('/files/pull', { method: 'POST', body: JSON.stringify({ url: op.pull.url, directory: op.pull.dir, filename: op.pull.name, use_header: false, foreground: true }) });
       log(`pulled ${op.pull.url} -> ${op.pull.dir}/${op.pull.name}`);
