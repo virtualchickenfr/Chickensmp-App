@@ -1,19 +1,9 @@
-run 47216241498 – tour + event intro
+run 47350108138 – remove /aura
 
-[22:20:16] server state: running, ram 1.8 GB, disk 38.5 GB
-[22:20:17] renamed /plugins/ChickenSMPEvents.jar -> ChickenSMPEvents.jar.bak-2026-12-03
-[22:20:17] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/8624f03/ChickenSMPEvents.jar -> /plugins/ChickenSMPEvents.jar
-[22:20:18] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/8624f03/ChickenSMPAC-plus.jar -> /plugins/ChickenSMPAC-plus.jar
-[22:20:20] > list
+[14:04:47] server state: running, ram 2.0 GB, disk 38.5 GB
+[14:04:47] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/a85c5a8/ChickenSMPAC-plus.jar -> /plugins/ChickenSMPAC-plus.jar
+[14:04:49] > list
     list
-    [23:20:18 INFO]: There are 0 of a max of 500 players online: 
-[22:20:20] players: [23:20:20 INFO]: There are 0 of a max of 500 players online: 
-[22:20:21] restart sent
-[22:22:58] not seen within 150s: Timings Reset
-[22:23:03] waited 5s
-[22:23:05] > event status
-    event status
-    [23:23:04 INFO]: EVENT » No event. Pending restores: 0
-[22:23:07] > cutscene
-    cutscene
-    [23:23:05 INFO]: CUTSCENE » /cutscene aura <player> [me] | /cutscene event [text] | /cutscene join [player] | /cutscene stop
+    [15:04:48 INFO]: There are 2 of a max of 500 players online: CARBON2834, Fuzed_d
+[14:04:50] players: [15:04:49 INFO]: There are 2 of a max of 500 players online: CARBON2834, Fuzed_d
+[14:04:50] ERROR restart refused: players online or count unknown

@@ -1,0 +1,9 @@
+run 47350108138 – remove /aura
+
+[14:04:47] server state: running, ram 2.0 GB, disk 38.5 GB
+[14:04:47] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/a85c5a8/ChickenSMPAC-plus.jar -> /plugins/ChickenSMPAC-plus.jar
+[14:04:49] > list
+    list
+    [15:04:48 INFO]: There are 2 of a max of 500 players online: CARBON2834, Fuzed_d
+[14:04:50] players: [15:04:49 INFO]: There are 2 of a max of 500 players online: CARBON2834, Fuzed_d
+[14:04:50] ERROR restart refused: players online or count unknown
