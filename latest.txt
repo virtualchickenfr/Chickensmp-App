@@ -1,41 +1,48 @@
-run 47562691660 – afk find
+run 47562773973 – afk cfg
 
-[19:59:17] server state: running, ram 1.9 GB, disk 38.5 GB
-[19:59:19] > list
-    list
-    [20:59:18 INFO]: There are 1 of a max of 500 players online: Fuzed_d
-[19:59:21] > help afk
-    help afk
-    [20:59:19 INFO]: Only players can open menus.
-[19:59:23] > help setafk
-    help setafk
-    [20:59:21 INFO]: Only players can open menus.
-[19:59:23] ls /plugins/EconomyCore/economy
-    d       4096  2026-11-13T16:09  afk
-    d       4096  2026-11-17T14:43  announcement
-    d       4096  2026-11-13T16:09  bounty
-    d       4096  2026-11-26T14:16  chat
-    d       4096  2026-11-13T16:09  combat
-    d       4096  2026-11-22T16:17  homes
-    d       4096  2026-11-13T16:09  keyall
-    d       4096  2026-11-13T16:09  kits
-    d       4096  2026-11-13T16:09  leaderboard
-    d       4096  2026-11-26T16:13  menus
-    d       4096  2026-11-13T16:09  mythictools
-    d       4096  2026-11-13T16:09  pay
-    d       4096  2026-11-21T10:26  rtp
-    d       4096  2026-11-21T10:26  rtpqueue
-    d       4096  2026-11-21T10:26  rtpzone
-    d       4096  2026-11-13T16:09  sell
-    d       4096  2026-11-13T16:09  sellmulti
-    d       4096  2026-11-13T16:09  settings
-    d       4096  2026-11-13T16:09  shop
-    d       4096  2026-11-13T16:09  skins
-    d       4096  2026-11-13T16:09  spawn
-    d       4096  2026-11-13T16:09  stats
-    d       4096  2026-12-01T19:12  tags
-    d       4096  2026-11-13T16:09  team
-    d       4096  2026-11-13T16:09  tpa
-    d       4096  2026-11-13T16:09  util
-    d       4096  2026-11-13T16:09  worth
-[19:59:24] waited 1s
+[20:00:21] server state: running, ram 1.9 GB, disk 38.5 GB
+[20:00:21] ls /plugins/EconomyCore/economy/afk
+            1722  2026-09-29T20:26  config.yml
+             944  2026-09-29T20:26  messages.yml
+             124  2026-09-29T20:26  sounds.yml
+[20:00:21] read /plugins/EconomyCore/economy/afk/config.yml (1719 chars)
+-----8<-----
+afk:
+  teleport-delay: 5
+  reward:
+    # enabled: false = players get NO shards while standing in an AFK zone.
+    enabled: true
+    interval-seconds: 60
+    shards-per-interval: 1
+
+# Shards everywhere: earn shards anywhere on the server, not just in AFK zones.
+# Disabled by default. Even with enabled: true, a player only earns if they hold
+#   economy.shards.everywhere.amount.<N>
+# That node is the SOLE gate: it both grants the earning and sets shards-per-interval
+# to <N> (opt-in per rank). There is no separate on/off node. If several are granted
+# the HIGHEST value wins. This amount also applies inside AFK zones (it beats
+# afk.reward.shards-per-interval there too).
+shards-everywhere:
+  enabled: false
+  interval-seconds: 60
+  shards-per-interval: 1
+
+# Shards on kill: killing another player awards shards. There is a per-victim
+# cooldown so farming the same target does nothing until it expires. Each
+# (killer, victim) pair has its own cooldown, so killing player A does not
+# delay the reward for killing player B. Cooldowns live on the killer's player
+# document (`kill-cooldowns` field, victim UUID → expiry epoch millis) and
+# survive restarts. Suicides never reward, and neither does a kill that has no
+# player killer (mob, environment, /kill).
+shards-per-kill:
+  enabled: true
+  amount: 10
+  cooldown-seconds: 86400
+  # Sent to the killer only when shards are actually awarded. Nothing is sent
+  # when the kill is skipped because the victim is still on the killer's
+  # cooldown, so cooldown-blocked kills stay silent.
+  # Placeholders: %amount% = shards granted, %player% = victim name.
+  message: "&#A303F9&lSHARDS &r&7» &fYou earned &#A303F9%amount% shards &ffrom killing &#FCE300%player%&f."
+
+-----8<-----
+[20:00:22] ERROR incorrect header check
