@@ -1,0 +1,10 @@
+run 47566723442 – events 1.4.0
+
+[20:40:04] server state: running, ram 1.8 GB, disk 38.5 GB
+[20:40:06] > list
+    list
+    [21:40:04 INFO]: There are 0 of a max of 500 players online: 
+[20:40:08] > event status
+    event status
+    [21:40:06 INFO]: EVENT » No event. Pending restores: 0
+[20:40:08] ERROR PUT /files/rename -> 422 {"errors":[{"code":"ValidationException","status":"422","detail":"The root field is required.","meta":{"source_field":"root","rule":"required"}}]}

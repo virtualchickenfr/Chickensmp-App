@@ -1,31 +1,10 @@
-run 47565179245 – restart worldloader
+run 47566723442 – events 1.4.0
 
-[20:24:12] server state: running, ram 1.9 GB, disk 38.5 GB
-[20:24:14] > list
+[20:40:04] server state: running, ram 1.8 GB, disk 38.5 GB
+[20:40:06] > list
     list
-    [21:24:12 INFO]: There are 0 of a max of 500 players online: 
-[20:24:15] > event status
+    [21:40:04 INFO]: There are 0 of a max of 500 players online: 
+[20:40:08] > event status
     event status
-    [21:24:14 INFO]: EVENT » No event. Pending restores: 0
-[20:24:17] > event cancel
-    event cancel
-    [21:24:15 INFO]: EVENT » There is no event right now. Start one with /event host.
-[20:24:20] waited 3s
-[20:24:21] players: [21:24:21 INFO]: There are 0 of a max of 500 players online: 
-[20:24:22] restart sent
-[20:25:00] seen: [21:25:00 INFO]: [Geyser-Spigot] Done (3.234s)! Run /geyser help for help!
-[20:25:20] waited 20s
-    [21:25:01 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Successfully authenticated as chickensmpp (2535460896743868) with 0/1000 friends
-    [21:25:01 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Creating Xbox LIVE session...
-    [21:25:02 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] NetherNet signaling started on ID: 7933090691819185793
-    [21:25:03 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Creation of Xbox LIVE session was successful!
-[20:25:22] log /logs/latest.log (620 chars, grep (Enabling (EconomyCore|Multiverse-Core|ChickenSMPWorldLoader)|WorldLoader\]))
------8<-----
-[21:24:38] [Server thread/INFO]: [ChickenSMPWorldLoader] Loading server plugin ChickenSMPWorldLoader v1.0.0
-[21:24:48] [Server thread/INFO]: [ChickenSMPWorldLoader] Enabling ChickenSMPWorldLoader v1.0.0
-[21:24:48] [Server thread/INFO]: [ChickenSMPWorldLoader] Loaded afk early (85 ms).
-[21:24:49] [Server thread/INFO]: [ChickenSMPWorldLoader] Loaded Spawn1 early (84 ms).
-[21:24:49] [Server thread/INFO]: [ChickenSMPWorldLoader] Loaded event_lobby early (36 ms).
-[21:24:49] [Server thread/INFO]: [EconomyCore] Enabling EconomyCore v1.0.9
-[21:24:52] [Server thread/INFO]: [Multiverse-Core] Enabling Multiverse-Core v5.8.1
------8<-----
+    [21:40:06 INFO]: EVENT » No event. Pending restores: 0
+[20:40:08] ERROR PUT /files/rename -> 422 {"errors":[{"code":"ValidationException","status":"422","detail":"The root field is required.","meta":{"source_field":"root","rule":"required"}}]}
