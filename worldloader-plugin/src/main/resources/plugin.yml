@@ -1,0 +1,7 @@
+name: ChickenSMPWorldLoader
+version: '${project.version}'
+main: net.chickensmp.worldloader.WorldLoader
+api-version: '1.21'
+load: POSTWORLD
+description: Loads the extra worlds (afk, Spawn1, event_lobby) before EconomyCore and Multiverse so saved locations in them survive restarts.
+loadbefore: [EconomyCore, Multiverse-Core, Multiverse-Inventories, Multiverse-Portals]

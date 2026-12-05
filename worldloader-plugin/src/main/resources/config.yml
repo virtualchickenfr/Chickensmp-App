@@ -1,0 +1,7 @@
+# Worlds loaded before EconomyCore starts. EconomyCore reads saved locations (like /afk)
+# at startup; if the world isn't loaded yet the location is lost until it is set again.
+# Each world must already exist as a folder - nothing new is created.
+worlds:
+  - afk
+  - Spawn1
+  - event_lobby
