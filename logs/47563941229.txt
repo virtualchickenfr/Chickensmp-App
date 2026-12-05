@@ -1,0 +1,9 @@
+run 47563941229 – worldloader
+
+[20:11:49] server state: running, ram 1.9 GB, disk 38.5 GB
+[20:11:50] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/7e927ae44248e48196df842de5502115adc16d04/ChickenSMPWorldLoader.jar -> /plugins/ChickenSMPWorldLoader.jar
+[20:11:52] > list
+    list
+    [21:11:50 INFO]: There are 1 of a max of 500 players online: Fuzed_d
+[20:11:53] players: [21:11:52 INFO]: There are 1 of a max of 500 players online: Fuzed_d
+[20:11:53] ERROR restart refused: players online or count unknown
