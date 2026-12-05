@@ -1,0 +1,5 @@
+run 47563416327 – mv jar
+
+[20:06:30] server state: running, ram 1.9 GB, disk 38.5 GB
+[20:06:32] saved /plugins/multiverse-core-5.8.1.jar (4627993 bytes) -> files/mv.jar
+[20:06:33] saved /plugins/Vault.jar (272259 bytes) -> files/vault.jar
