@@ -1,0 +1,22 @@
+run 47563060840 – afk log
+
+[20:02:59] server state: running, ram 1.9 GB, disk 38.5 GB
+[20:03:00] log /logs/latest.log (1190 chars, grep (Enabling (EconomyCore|Multiverse)|afk|Loading world|Preparing (level|start region)|Loaded world))
+-----8<-----
+[12:10:24] [Server thread/INFO]: Preparing level "world"
+[12:10:25] [Server thread/INFO]: Done preparing level "world" (0.793s)
+[12:10:28] [Server thread/INFO]: [EconomyCore] Enabling EconomyCore v1.0.9
+[12:10:29] [Server thread/INFO]: [Multiverse-Core] Enabling Multiverse-Core v5.8.1
+[12:10:30] [Server thread/INFO]: Loading 0 persistent chunks for world 'minecraft:afk'...
+[12:10:30] [Server thread/INFO]: [WorldGuard] (afk) TNT ignition is PERMITTED.
+[12:10:30] [Server thread/INFO]: [WorldGuard] (afk) Lighters are PERMITTED.
+[12:10:30] [Server thread/INFO]: [WorldGuard] (afk) Lava fire is PERMITTED.
+[12:10:30] [Server thread/INFO]: [WorldGuard] (afk) Fire spread is UNRESTRICTED.
+[12:10:30] [Server thread/INFO]: [WorldGuard] Loaded configuration for world 'afk'
+[12:10:32] [Server thread/INFO]: [Multiverse-Inventories] Enabling Multiverse-Inventories v5.3.6
+[12:10:32] [Server thread/INFO]: [Multiverse-Portals] Enabling Multiverse-Portals v5.3.0
+[12:10:33] [Server thread/INFO]: [RayGuard] Anti-Xray is OFF for: afk, event_lobby, Spawn1
+[20:57:07] [Server thread/INFO]: Fuzed_d issued server command: /afk
+[20:57:12] [Server thread/INFO]: Fuzed_d issued server command: /mvtp afk
+-----8<-----
+[20:03:00] saved /plugins/EconomyCore/database.db (331776 bytes) -> files/ecdb.db
