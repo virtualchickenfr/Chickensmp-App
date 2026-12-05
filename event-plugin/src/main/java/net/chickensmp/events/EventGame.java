@@ -102,13 +102,92 @@ final class EventGame {
         return true;
     }
 
+    /** Waiting lobby: a floating plaza with a stage, tip boards and a live board (see openBoard). */
     private void buildLobby(Build b) {
         int y = lobbyY;
-        b.disk(y, 6.5, (p, d) -> d > 5.6 ? Material.ORANGE_STAINED_GLASS : d < 1.5 ? Material.ORANGE_STAINED_GLASS : Material.WHITE_STAINED_GLASS);
-        b.ring(0, 0, 6.5, 7.6, y + 1, y + 4, Material.BARRIER);
-        b.disk(y + 5, 7.6, (p, d) -> Material.BARRIER);
-        String kitLine = mode.kit() != null ? "\n&fKit: " + mode.kit().title() + "\n&7Sort your inventory now!" : "";
-        b.label(0.5, y + 2.6, -5.0, Text.ORANGE + "&lEVENT\n" + s.type.title() + "\n&7" + s.type.about.get(0) + kitLine, 1.0f);
+        double R = 11.5;
+        // floor: dark tiles, quartz rings, glowing centre emblem, lamps set into the floor
+        b.disk(y, R, (p, d) -> {
+            int x = p[0], z = p[1];
+            if (d < 1.2) return Material.OCHRE_FROGLIGHT;
+            if (d < 2.3) return Material.ORANGE_CONCRETE;
+            if (d < 3.0) return Material.SMOOTH_QUARTZ;
+            if (d > 6.7 && d < 7.5) return Material.SMOOTH_QUARTZ;
+            if (d > 10.4) return Material.POLISHED_BLACKSTONE_BRICKS;
+            if (Math.abs(d - 8.9) < 0.5 && (x == 0 || z == 0 || Math.abs(x) == Math.abs(z))) return Material.SEA_LANTERN;
+            if (x == 0 || z == 0 || Math.abs(x) == Math.abs(z)) return Material.POLISHED_DEEPSLATE;
+            return ((x + z) & 1) == 0 ? Material.DEEPSLATE_TILES : Material.POLISHED_DEEPSLATE;
+        });
+        Deco.island(b, 0, y, 0, R, 11, Deco.DARK_ROCK, Material.POLISHED_BLACKSTONE, 31L);
+        // low rail around the edge
+        b.ring(0, 0, 10.4, R, y + 1, y + 1, Material.POLISHED_BLACKSTONE_SLAB);
+        // pillars with lanterns, leaving the stage side (north) open
+        for (int i = 0; i < 8; i++) {
+            double a = Math.PI / 8 + i * Math.PI / 4;
+            int px = (int) Math.round(Math.sin(a) * 9.6), pz = (int) Math.round(Math.cos(a) * 9.6);
+            if (pz < -6) continue;
+            for (int k = 1; k <= 4; k++) b.set(px, y + k, pz, k == 3 ? Material.CHISELED_POLISHED_BLACKSTONE : Material.POLISHED_BLACKSTONE_BRICKS);
+            b.set(px, y + 5, pz, Material.GILDED_BLACKSTONE);
+            b.set(px, y + 6, pz, Material.LANTERN);
+            int ox = px > 0 ? -1 : 1;
+            if (b.at(px + ox, y + 1, pz) == null) b.set(px + ox, y + 1, pz, Material.FLOWERING_AZALEA);
+        }
+        // stage backdrop on the north edge
+        for (int x = -5; x <= 5; x++) for (int k = 1; k <= 6; k++) {
+            boolean edge = Math.abs(x) == 5 || k == 6;
+            boolean glow = !edge && k >= 2 && k <= 5 && Math.abs(x) <= 3 && (k == 2 || k == 5 || Math.abs(x) == 3);
+            b.set(x, y + k, -10, edge ? Material.POLISHED_BLACKSTONE_BRICKS : glow ? Material.OCHRE_FROGLIGHT : Material.BLACKSTONE);
+            if (edge || k == 1) b.set(x, y + k, -11, Material.POLISHED_BLACKSTONE_BRICKS);
+        }
+        for (int x = -5; x <= 5; x++) b.set(x, y + 7, -10, Math.abs(x) % 2 == 1 ? Material.GILDED_BLACKSTONE : Material.POLISHED_BLACKSTONE_SLAB);
+        b.set(-5, y + 8, -10, Material.LANTERN);
+        b.set(5, y + 8, -10, Material.LANTERN);
+        for (int x = -4; x <= 4; x++) for (int z = -9; z <= -8; z++) b.set(x, y, z, Material.POLISHED_BLACKSTONE_BRICKS);
+        // invisible walls and roof so nobody falls or gets out
+        b.ring(0, 0, R, R + 1.3, y + 1, y + 9, Material.BARRIER);
+        b.disk(y + 10, R + 1.3, (p, d) -> Material.BARRIER);
+        // boards
+        b.label(0.5, y + 3.9, -8.4, Text.ORANGE + "&lEVENT\n" + s.type.title() + "\n&7" + s.type.about.get(0), 1.6f);
+        String tips;
+        if (mode.kit() != null) {
+            tips = Text.YELLOW + "&lKIT: &f" + mode.kit().title()
+                + "\n\n&fSort your inventory now" + "\n&7Your order is saved for this kit"
+                + "\n&7and used for every revive and rekit." + "\n\n&7Items work once the game starts.";
+        } else {
+            List<String> how = s.type.howTo;
+            StringBuilder sb = new StringBuilder(Text.YELLOW + "&lHOW TO PLAY");
+            for (int i = 0; i < Math.min(4, how.size()); i++) sb.append("\n&f").append(how.get(i));
+            tips = sb.toString();
+        }
+        b.label(-6.5, y + 2.4, -5.5, tips, 1.0f);
+        String rules = Text.YELLOW + "&lRULES\n" + (s.type == GameType.FFA ? "\n&fNo teaming" : "") + "\n&fNo leaving to dodge a loss\n&7You get all your items back"
+            + "\n&7when the event ends." + (s.prize ? "\n\n" + Text.YELLOW + "&lPRIZE &f" + plugin.getConfig().getString("prize-text", "yes") : "");
+        b.label(7.5, y + 2.4, -5.5, rules, 1.0f);
+    }
+
+    private org.bukkit.entity.TextDisplay board;
+
+    /** Live board in the lobby: players joined and time left. */
+    private void updateBoard() {
+        if (world == null) return;
+        if (state != State.OPEN) {
+            if (board != null) { board.remove(); board = null; }
+            return;
+        }
+        if (board == null || !board.isValid()) {
+            board = world.spawn(new Location(world, 0.5, lobbyY + 2.2, -8.4), org.bukkit.entity.TextDisplay.class, d -> {
+                d.setPersistent(false);
+                d.setBillboard(org.bukkit.entity.Display.Billboard.CENTER);
+                d.setShadowed(true);
+                d.setBackgroundColor(org.bukkit.Color.fromARGB(150, 10, 12, 16));
+                d.setBrightness(new org.bukkit.entity.Display.Brightness(15, 15));
+                d.setTransformation(new org.bukkit.util.Transformation(new org.joml.Vector3f(), new org.joml.Quaternionf(),
+                    new org.joml.Vector3f(1.3f, 1.3f, 1.3f), new org.joml.Quaternionf()));
+            });
+        }
+        String max = s.maxPlayers > 0 ? "&7/" + s.maxPlayers : "";
+        board.text(Text.c("&f" + players.size() + max + " &7players  &8|  &fStarts in " + Text.YELLOW + Math.max(0, joinLeft) + "s"
+            + (players.size() < minPlayers() ? "\n&7Needs " + Text.YELLOW + minPlayers() + " &7players" : "")));
     }
 
     // ------------------------------------------------------------ main loop
@@ -131,9 +210,10 @@ final class EventGame {
                             else cancel("Not enough players joined (" + players.size() + "/" + minPlayers() + ").");
                         }
                     }
-                    if (tick % 10 == 0) updateBars();
+                    if (tick % 10 == 0) { updateBars(); updateBoard(); }
                 }
                 case COUNTDOWN -> {
+                    if (board != null) updateBoard();
                     if (intro != null && intro.tick()) break;
                     if (tick % 20 == 0) {
                         if (countdown > 0) {
@@ -761,8 +841,8 @@ final class EventGame {
 
     /** Southern half of the lobby, looking at the sign on the north edge. */
     private Location lobbySpot() {
-        double x = 0.5 + (Math.random() * 6 - 3), z = 1.0 + Math.random() * 3.5;
-        return mode.look(x, lobbyY + 1, z, 0.5, lobbyY + 2.6, -5.0);
+        double x = 0.5 + (Math.random() * 10 - 5), z = 0.5 + Math.random() * 6;
+        return mode.look(x, lobbyY + 1, z, 0.5, lobbyY + 3.0, -8.4);
     }
 
     private void lobbyItems(Player p) {
