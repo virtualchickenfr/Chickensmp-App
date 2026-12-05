@@ -1,0 +1,10 @@
+run 47562959129 – ec jar
+
+[20:02:01] server state: running, ram 1.9 GB, disk 38.5 GB
+[20:02:03] saved /plugins/EconomyCore-1.0.9.jar (2747246 bytes) -> files/economycore.jar
+[20:02:03] ls /plugins/EconomyCore
+    d       4096  2026-11-13T16:20  config
+    d       4096  2026-11-13T16:09  economy
+          331776  2026-12-05T12:10  database.db
+           32768  2026-12-05T12:10  database.db-shm
+               0  2026-12-05T12:10  database.db-wal
