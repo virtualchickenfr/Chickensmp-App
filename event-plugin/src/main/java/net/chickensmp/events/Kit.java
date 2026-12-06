@@ -102,7 +102,7 @@ enum Kit {
                 c[CHEST] = it(Material.NETHERITE_CHESTPLATE, 1, P, 4, U, 3, M, 1);
                 c[LEGS] = it(Material.NETHERITE_LEGGINGS, 1, Enchantment.BLAST_PROTECTION, 4, U, 3, M, 1);
                 c[BOOTS] = it(Material.NETHERITE_BOOTS, 1, P, 4, Enchantment.FEATHER_FALLING, 4, U, 3, M, 1);
-                c[0] = it(Material.NETHERITE_SWORD, 1, S, 5, U, 3, M, 1);
+                c[0] = it(Material.NETHERITE_SWORD, 1, S, 5, Enchantment.KNOCKBACK, 1, U, 3, M, 1);
                 c[1] = it(Material.ENDER_PEARL, 16);
                 c[2] = it(Material.GOLDEN_APPLE, 64);
                 c[3] = it(Material.OBSIDIAN, 64);

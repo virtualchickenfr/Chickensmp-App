@@ -80,6 +80,15 @@ function bot(name) {
   con('execute in ' + (log().match(/created by \S+ in world (chickensmp_event_\w+)/g).pop().split(' ').pop().replace('chickensmp', 'minecraft:chickensmp')) + ' run worldborder get');
   await sleep(800);
   ok(/border is currently (\d+)/.test(since()) && +since().match(/border is currently ([\d.]+)/)[1] < 200, 'world border set: ' + (since().match(/border is currently [^\n]*/) || [''])[0]);
+  // explosions break blocks in the game (inside the border)
+  con('execute at Alpha run fill ~6 ~ ~-1 ~8 ~2 ~1 minecraft:stone');
+  await sleep(500);
+  con('execute at Alpha run summon minecraft:tnt ~7 ~1 ~ {fuse:1}');
+  await sleep(1500);
+  setMark();
+  con('execute at Alpha unless block ~7 ~1 ~ minecraft:stone run seed');
+  await sleep(800);
+  ok(/Seed:/.test(since()), 'explosion broke blocks');
   // cancel -> everything back
   // second lethal hit without totem in hand -> out (not dead)
   setMark();

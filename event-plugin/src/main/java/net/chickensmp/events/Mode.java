@@ -57,6 +57,11 @@ abstract class Mode {
         return false;
     }
 
+    /** Blocks that explosions (crystals, anchors, TNT) may destroy while the game runs. */
+    boolean explodable(Block b) {
+        return b.getY() < 110; // never the waiting lobby (y 120 / 300)
+    }
+
     /** Fresh vanilla terrain instead of a built arena. */
     boolean natural() {
         return false;

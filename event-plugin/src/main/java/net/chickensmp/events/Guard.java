@@ -182,7 +182,7 @@ final class Guard implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onBlockExplode(org.bukkit.event.block.BlockExplodeEvent e) {
-        if (eventWorld(e.getBlock().getWorld())) e.blockList().clear();
+        if (eventWorld(e.getBlock().getWorld())) { explosion(e.blockList()); e.setYield(0f); }
     }
 
     // ------------------------------------------------------------ kit items only work while the game runs
@@ -234,9 +234,16 @@ final class Guard implements Listener {
         if (eventWorld(e.getBlock().getWorld())) e.setCancelled(true);
     }
 
+    /** Explosions break blocks only while the game runs and only where the mode allows it. No drops. */
+    private void explosion(java.util.List<org.bukkit.block.Block> blocks) {
+        EventGame g = game();
+        if (g == null || g.state != EventGame.State.RUNNING || g.mode == null) { blocks.clear(); return; }
+        blocks.removeIf(b -> !g.mode.explodable(b));
+    }
+
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onExplode(EntityExplodeEvent e) {
-        if (eventWorld(e.getLocation().getWorld())) e.blockList().clear();
+        if (eventWorld(e.getLocation().getWorld())) { explosion(e.blockList()); e.setYield(0f); }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)

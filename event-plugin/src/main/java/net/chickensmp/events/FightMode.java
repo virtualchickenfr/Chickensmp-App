@@ -234,6 +234,11 @@ final class FightMode extends Mode {
     }
 
     @Override
+    boolean explodable(Block b) {
+        return inside(b);
+    }
+
+    @Override
     Location revivePoint(Participant pa) {
         return safeSpot(rnd.nextDouble() * Math.PI * 2, r * 0.5);
     }
