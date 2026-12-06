@@ -60,7 +60,6 @@ final class Menus implements Listener {
         for (int i = 0; i < pvp.length; i++) gameCard(gui, p, PVP_SLOTS[i], pvp[i], g);
         for (int i = 0; i < mini.length; i++) gameCard(gui, p, MINI_SLOTS[i], mini[i], g);
 
-        gui.label(27, Material.ORANGE_STAINED_GLASS_PANE, Text.ORANGE + "&lKITS", "&7Click a kit to see what's inside.");
         Kit[] kits = Kit.values();
         for (int i = 0; i < kits.length; i++) {
             Kit k = kits[i];
@@ -70,7 +69,7 @@ final class Menus implements Listener {
             lore.addAll(k.summary());
             lore.add("");
             lore.add(Text.YELLOW + "▶ CLICK &7to preview");
-            gui.set(28 + i, Items.icon(k.icon, k.title(), lore), e -> { click(p); preview(p, k, () -> host(p)); });
+            gui.set(27 + i, Items.icon(k.icon, k.title(), lore), e -> { click(p); preview(p, k, () -> host(p)); });
         }
 
         gui.set(38, Items.icon(Material.ENDER_PEARL, Text.BLUE + "&lEVENT LOBBY", "&7Teleport to the event lobby.", "", Text.YELLOW + "▶ CLICK"), e -> {
@@ -102,7 +101,7 @@ final class Menus implements Listener {
         if (t.pvp) {
             lore.add("&8• &7Map: &fnew vanilla world");
             lore.add("&8• &7Border shrinks during the game");
-            lore.add("&8• &7Kit: &f6 tier kits to choose");
+            lore.add("&8• &7Kit: &f9 PvP Club kits to choose");
         } else {
             lore.add("&8• &7Map: &fbuilt arena");
         }
@@ -164,7 +163,6 @@ final class Menus implements Listener {
         gui.set(4, Items.glow(Items.icon(t.icon, t.title(), about)));
 
         if (t.pvp) {
-            gui.label(9, Material.ORANGE_STAINED_GLASS_PANE, Text.ORANGE + "&lKIT &8→", "&7Pick the kit everyone gets.");
             Kit[] kits = Kit.values();
             for (int i = 0; i < kits.length; i++) {
                 Kit k = kits[i];
@@ -178,13 +176,13 @@ final class Menus implements Listener {
                 ItemStack icon = Items.icon(k.icon, (sel ? Text.GREEN + "&l✔ " : "") + k.title(), lore);
                 if (sel) Items.glow(icon);
                 int idx = i;
-                gui.set(10 + i, icon, e -> {
+                gui.set(9 + i, icon, e -> {
                     click(p);
                     if (e.isRightClick()) { preview(p, k, () -> setup(p, st)); return; }
                     st.kit = idx;
                     renderSetup(gui, p, st);
                 });
-                gui.label(19 + i, sel ? Material.LIME_STAINED_GLASS_PANE : Material.GRAY_STAINED_GLASS_PANE, sel ? Text.GREEN + "&l▲ SELECTED" : " ");
+                gui.label(18 + i, sel ? Material.LIME_STAINED_GLASS_PANE : Material.GRAY_STAINED_GLASS_PANE, sel ? Text.GREEN + "&l▲ SELECTED" : " ");
             }
         } else {
             List<String> how = new ArrayList<>();

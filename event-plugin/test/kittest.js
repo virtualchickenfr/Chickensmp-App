@@ -37,10 +37,10 @@ function bot(name) {
   await sleep(2000);
   ok(A.entity.position.y > 299, 'in the sky lobby (y ' + A.entity.position.y.toFixed(1) + ')');
   ok(has(A, 'end_crystal') && has(A, 'totem_of_undying') && has(A, 'respawn_anchor') && !has(A, 'diamond'), 'crystal kit preview in the lobby: ' + names(A).slice(0, 8).join(','));
-  ok(slotName(A, 36) === 'netherite_sword' && slotName(A, 37) === 'end_crystal', 'default layout: sword slot 1, crystal slot 2');
+  ok(slotName(A, 36) === 'netherite_sword' && slotName(A, 37) === 'ender_pearl', 'default layout: sword slot 1, pearl slot 2');
   // sort: swap hotbar 1 and 2 (window slots 36/37)
   await A.clickWindow(36, 0, 0); await sleep(300); await A.clickWindow(37, 0, 0); await sleep(300); await A.clickWindow(36, 0, 0); await sleep(500);
-  ok(slotName(A, 36) === 'end_crystal' && slotName(A, 37) === 'netherite_sword', 'Alpha swapped sword and crystal');
+  ok(slotName(A, 36) === 'ender_pearl' && slotName(A, 37) === 'netherite_sword', 'Alpha swapped sword and pearl');
   // armour locked
   await A.clickWindow(6, 0, 0); await sleep(500); // chestplate slot
   ok(A.inventory.slots[6] && A.inventory.slots[6].name === 'netherite_chestplate', 'armour stays on (' + (A.inventory.slots[6] || {}).name + ')');
@@ -49,19 +49,20 @@ function bot(name) {
   // items don't work in the lobby: pearl
   const pearlSlot = A.inventory.slots.findIndex((s) => s && s.name === 'ender_pearl');
   const y1 = A.entity.position.y;
+  const pearls0 = A.inventory.items().filter((i) => i.name === 'ender_pearl').reduce((a, i) => a + i.count, 0);
   if (pearlSlot >= 36 && pearlSlot <= 44) { A.setQuickBarSlot(pearlSlot - 36); await sleep(300); A.activateItem(); await sleep(1500); }
-  ok(A.inventory.items().filter((i) => i.name === 'ender_pearl').reduce((a, i) => a + i.count, 0) === 16, 'pearl can not be thrown in the lobby');
+  ok(A.inventory.items().filter((i) => i.name === 'ender_pearl').reduce((a, i) => a + i.count, 0) === pearls0, 'pearl can not be thrown in the lobby');
   // drop blocked
   A.setQuickBarSlot(0); await sleep(200); A.tossStack(A.inventory.slots[36]).catch(() => {}); await sleep(800);
-  ok(slotName(A, 36) === 'end_crystal', 'dropping blocked');
+  ok(slotName(A, 36) === 'ender_pearl', 'dropping blocked');
   setMark();
   con('event start');
   ok(await waitLog(/has started with/, 10000), 'started');
   await sleep(9500);
-  ok(slotName(A, 36) === 'end_crystal' && slotName(A, 37) === 'netherite_sword', 'Alpha got the kit in HIS order: ' + slotName(A, 36) + ',' + slotName(A, 37));
+  ok(slotName(A, 36) === 'ender_pearl' && slotName(A, 37) === 'netherite_sword', 'Alpha got the kit in HIS order: ' + slotName(A, 36) + ',' + slotName(A, 37));
   ok(slotName(B, 36) === 'netherite_sword', 'Bravo default order');
   const lay = 'plugins/ChickenSMPEvents/layouts/' + A.player.uuid + '.yml';
-  ok(fs.existsSync(lay) && /crystal:/.test(fs.readFileSync(lay, 'utf8')), 'layout saved: ' + (fs.existsSync(lay) ? fs.readFileSync(lay, 'utf8').replace(/\n/g, ' ').slice(0, 80) : 'missing'));
+  ok(fs.existsSync(lay) && /crystal_v2:/.test(fs.readFileSync(lay, 'utf8')), 'layout saved: ' + (fs.existsSync(lay) ? fs.readFileSync(lay, 'utf8').replace(/\n/g, ' ').slice(0, 80) : 'missing'));
   ok(A.entity.position.y < 260 && A.entity.position.y > -60, 'players on the terrain (y ' + A.entity.position.y.toFixed(1) + ')');
   con('execute as Alpha at @s run data get block ~ ~-1 ~'); 
   ok(A.game.gameMode === 'survival', 'survival mode in game');

@@ -22,6 +22,11 @@ final class Layouts {
         dir.mkdirs();
     }
 
+    /** Kits got new contents (PvP Club kits, v2), so older sortings are ignored. */
+    private static String key(Kit kit) {
+        return kit.id + "_v2";
+    }
+
     private File file(UUID id) {
         return new File(dir, id + ".yml");
     }
@@ -31,7 +36,7 @@ final class Layouts {
         Map<Integer, Integer> out = new HashMap<>();
         File f = file(id);
         if (!f.isFile()) return out;
-        ConfigurationSection s = YamlConfiguration.loadConfiguration(f).getConfigurationSection(kit.id);
+        ConfigurationSection s = YamlConfiguration.loadConfiguration(f).getConfigurationSection(key(kit));
         if (s == null) return out;
         for (String k : s.getKeys(false)) {
             try {
@@ -58,8 +63,8 @@ final class Layouts {
         if (map.isEmpty()) return;
         File f = file(p.getUniqueId());
         YamlConfiguration y = f.isFile() ? YamlConfiguration.loadConfiguration(f) : new YamlConfiguration();
-        y.set(kit.id, null);
-        for (Map.Entry<Integer, Integer> e : map.entrySet()) y.set(kit.id + "." + e.getKey(), e.getValue());
+        y.set(key(kit), null);
+        for (Map.Entry<Integer, Integer> e : map.entrySet()) y.set(key(kit) + "." + e.getKey(), e.getValue());
         try {
             y.save(f);
         } catch (IOException e) {

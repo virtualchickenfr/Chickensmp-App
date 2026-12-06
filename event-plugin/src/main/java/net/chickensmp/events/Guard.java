@@ -189,7 +189,14 @@ final class Guard implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onConsume(org.bukkit.event.player.PlayerItemConsumeEvent e) {
-        if (session(e.getPlayer()) && playing(e.getPlayer()) == null) e.setCancelled(true);
+        if (session(e.getPlayer()) && playing(e.getPlayer()) == null) { e.setCancelled(true); return; }
+        if (Kit.isGoldenHead(e.getItem())) {
+            Player p = e.getPlayer();
+            org.bukkit.Bukkit.getScheduler().runTask(plugin, () -> {
+                p.addPotionEffect(new org.bukkit.potion.PotionEffect(org.bukkit.potion.PotionEffectType.REGENERATION, 9 * 20, 1));
+                p.addPotionEffect(new org.bukkit.potion.PotionEffect(org.bukkit.potion.PotionEffectType.SPEED, 10 * 20, 0));
+            });
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)
