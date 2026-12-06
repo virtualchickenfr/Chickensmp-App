@@ -1,0 +1,47 @@
+run 47681356207 – events 1.5.0
+
+[17:48:45] server state: running, ram 2.5 GB, disk 38.5 GB
+[17:48:47] > list
+    list
+    [18:48:45 INFO]: There are 0 of a max of 500 players online: 
+[17:48:49] > event status
+    event status
+    [18:48:47 INFO]: EVENT » No event. Pending restores: 0
+[17:48:49] renamed /plugins/ChickenSMPEvents.jar -> ChickenSMPEvents.jar.bak-2026-12-06
+[17:48:50] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/9441f08eb32cf06a352dc93f7f22006eac68fc27/ChickenSMPEvents.jar -> /plugins/ChickenSMPEvents.jar
+[17:48:55] waited 5s
+[17:48:56] players: [18:48:55 INFO]: There are 0 of a max of 500 players online: 
+[17:48:56] restart sent
+[17:49:37] seen: [18:49:37 INFO]: [Geyser-Spigot] Done (3.231s)! Run /geyser help for help!
+[17:49:52] waited 15s
+    [18:49:37 INFO]: Running delayed init tasks
+    [18:49:37 INFO]: [Chunky] No tasks to continue.
+    [18:49:37 INFO]: [ViaVersion] Finished mapping loading, shutting down loader executor.
+    [18:49:37 INFO]: Done (37.452s)! For help, type "help"
+    [18:49:37 INFO]: [Vault] Checking for Updates ... 
+    [18:49:37 WARN]: [SimpleScore] New version (v4.4.0) available. Download at:
+    [18:49:37 WARN]: [SimpleScore] https://modrinth.com/plugin/simplescore
+    [18:49:37 INFO]: [Vault] No new version available
+    [18:49:37 WARN]: [Maintenance] Newest version available: Version 5.1.1, you're on 5.1.0
+    [18:49:37 WARN]: [ViaVersion] There is a newer plugin version available: 5.12.3, you're on: 5.12.2
+    [18:49:37 INFO]: [PlaceholderAPI] Successfully registered external expansion: server [2.7.3]
+    [18:49:37 INFO]: [PlaceholderAPI] Successfully registered external expansion: player [2.0.9]
+    [18:49:37 INFO]: [PlaceholderAPI] Successfully registered external expansion: statistic [2.0.2]
+    [18:49:37 INFO]: [PlaceholderAPI] Successfully registered external expansion: luckperms [5.4-R2]
+    [18:49:37 INFO]: 4 placeholder hook(s) registered!
+    [18:49:37 WARN]: *************************************************************************************
+    [18:49:37 WARN]: You are running the latest build for your Minecraft version (1.21.11)
+    [18:49:37 WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
+    [18:49:37 WARN]: It is recommended that you update as soon as possible
+    [18:49:37 WARN]: https://papermc.io/downloads/paper
+    [18:49:37 WARN]: *************************************************************************************
+    [18:49:37 INFO]: New GrimAC version found! Version 2.3.75-76b0fb4 is available to be downloaded here: https://modrinth.com/plugin/grimac
+    [18:49:37 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Successfully authenticated as chickensmpp (2535460896743868) with 0/1000 friends
+    [18:49:37 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Creating Xbox LIVE session...
+    [18:49:39 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] NetherNet signaling started on ID: 5640589671049215825
+    [18:49:40 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Creation of Xbox LIVE session was successful!
+[17:49:53] log /logs/latest.log (182 chars, grep ChickenSMPEvents v)
+-----8<-----
+[18:49:18] [Server thread/INFO]: [ChickenSMPEvents] Loading server plugin ChickenSMPEvents v1.5.0
+[18:49:31] [Server thread/INFO]: [ChickenSMPEvents] Enabling ChickenSMPEvents v1.5.0
+-----8<-----
