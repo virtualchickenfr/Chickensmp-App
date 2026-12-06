@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+    
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <meta name="theme-color" content="#111419">
+<link rel="icon" href="/favicon.ico"/><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ChickenSMP"><meta name="theme-color" content="#111419">
+<style>
+html,body{background:#111419}
+::selection{background:rgba(0,164,252,.4);color:#fff}
+*{-webkit-tap-highlight-color:transparent}
+img{-webkit-user-drag:none;user-drag:none}
+/* photo overlays */
+[data-fade=down]{background-image:linear-gradient(180deg,rgba(17,20,25,0) 0%,rgba(17,20,25,.35) 45%,rgba(17,20,25,.85) 80%,#111419 100%)}
+[data-fade=top]{background-image:linear-gradient(0deg,rgba(17,20,25,0) 0%,rgba(17,20,25,.6) 100%)}
+[data-fade=left]{background-image:linear-gradient(90deg,rgba(17,20,25,.92) 0%,rgba(17,20,25,.7) 38%,rgba(17,20,25,.15) 72%,rgba(17,20,25,0) 100%)}
+[data-fade=hero]{background-image:linear-gradient(180deg,rgba(17,20,25,.55) 0%,rgba(17,20,25,0) 26%,rgba(17,20,25,0) 70%,#111419 100%)}
+[data-fade=shot]{background-image:linear-gradient(180deg,rgba(17,20,25,.7) 0%,rgba(17,20,25,0) 40%,rgba(17,20,25,0) 70%,rgba(17,20,25,.4) 100%)}
+[data-fade=band]{background-image:linear-gradient(90deg,rgba(17,20,25,.9) 0%,rgba(17,20,25,.55) 55%,rgba(17,20,25,.2) 100%)}
+[data-mcbg]{background-image:linear-gradient(180deg,rgba(17,20,25,.55) 0%,rgba(17,20,25,.1) 40%,rgba(17,20,25,.55) 100%),url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAB3klEQVR42k2S0Y7VMAxEp3bctGmruxeKAPEB/P9X8QIr3d1L0sRxwkNAwk+WH0YzxzPdv3xnlpLj7IObQ04PZnFzqCWaKbMAMNNwfM3xJwDy641kCcdppq03ZiFZcnoAYBYz9eFkFqvRzcFMeb9/M03NlIhzesOEVotfb1pi782qluvBTogFALmZyXlMcH7rrWKCVRVZtERmqZoBhOMEcbneyvWc/ebCceb0ENkVMFMAAKzqsCqyx/cf4zL7kNODl+1OxKYxpzeRhd3w/WKaqiZiJjcv60dyXDUBYL/dnd8mdjRNQ56Iq6Z5Oaxm9FY1aXmKrORmvX6TX2800fV8BUCylBxJFqs6QAHw641ZaolNr9kHlmVHb+wEwMg99S7rIbKiNzO1mntvROzD2dEI/2c1BeDD2fSqJZIsQ96vNwBW43BxWFUzHX+1qlZjydFMm17sAsnSevPhZBeu5yuv2wcfblbzaAEmWM29NR9eqibQXxI5/mqW2QkBqCUO6j6cAzmAptdYrufrQAKg5Mh+u6/7Z7Os17uWpyxHLWn2AQA7mdit2yd0XffPHa2WxOt+ErNpImLnN5pIfABx1eT8JrLn+NNMtTyn3n24OQCj0iSLXu8DPP7NKKkDRttR4h/cFDVPjDzWAAAAAABJRU5ErkJggg==)!important;background-size:auto,72px 72px;image-rendering:pixelated}
+/* buttons: solid with a darker bottom edge that presses in */
+[data-btn]{cursor:pointer;transition:filter .15s ease}
+[data-btn]:hover{filter:brightness(1.1)}
+/* 3D tilt toward the pointer + grow on hover (vars set by the script below) */
+[data-tilt]{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--ts,1));transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .5s ease;will-change:transform}
+[data-tilt]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(520px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.14),rgba(255,255,255,0) 45%);opacity:0;transition:opacity .4s ease;z-index:5}
+[data-tilt="3"]::after{display:none}
+[data-pop]{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+[data-zoomimg]{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover) and (pointer:fine){
+[data-tilt]:hover{--ts:1.045;z-index:3;transition:transform .18s ease-out,box-shadow .4s ease;box-shadow:0 34px 70px -24px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.07)}
+[data-tilt="2"]:hover{--ts:1.02}
+[data-tilt="3"]:hover{--ts:1.06;box-shadow:none}
+[data-tilt]:hover::after{opacity:1}
+[data-tilt]:hover [data-pop]{transform:translateY(-3px) scale(1.14) rotate(-6deg)}
+[data-glow=plus]:hover{box-shadow:0 34px 70px -26px rgba(59,155,255,.7),0 0 0 1px rgba(59,155,255,.45)}
+[data-glow=elite]:hover{box-shadow:0 34px 70px -26px rgba(31,211,124,.6),0 0 0 1px rgba(31,211,124,.45)}
+[data-glow=supreme]:hover{box-shadow:0 34px 70px -26px rgba(255,105,67,.65),0 0 0 1px rgba(255,105,67,.45)}
+[data-glow=prestige]:hover{box-shadow:0 34px 70px -26px rgba(160,88,255,.7),0 0 0 1px rgba(160,88,255,.45)}
+[data-btn]:hover{transform:translateY(-2px)!important;box-shadow:0 10px 22px -10px rgba(0,0,0,.8)}
+[data-zoom]:hover [data-zoomimg]{transform:scale(1.06)}
+[data-step]:hover [data-pop]{transform:scale(1.12) rotate(-6deg)}
+[data-nav]{transition:background-color .2s ease}
+[data-nav]:hover{background-color:rgba(255,255,255,.05)}
+[data-nav]:hover [data-pop],[data-nav]:hover svg{transform:translateY(-1px)}
+}
+/* scroll reveal: only once the script runs (html.rv), so pre-rendered text never hides */
+.rv [data-rv]{opacity:0;transform:translateY(32px) scale(.985);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv [data-rv][data-in]{opacity:1;transform:none}
+.rv [data-rv="1"]{transition-delay:.07s}.rv [data-rv="2"]{transition-delay:.14s}.rv [data-rv="3"]{transition-delay:.21s}.rv [data-rv="4"]{transition-delay:.28s}
+/* hero: slow camera drift, pointer + scroll parallax, floating logo, light sweep, scroll cue */
+[data-kb]{animation:kb 26s ease-in-out infinite alternate;transform-origin:60% 45%}
+@keyframes kb{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.11) translate3d(-1.6%,-1%,0)}}
+[data-par]{transform:translate3d(var(--px,0px),calc(var(--py,0px) + var(--sy,0px)),0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+[data-float]{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+[data-bob]{animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(8px);opacity:1}}
+[data-sweep]{background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,236,190,.10) 50%,rgba(255,255,255,0) 60%);background-size:250% 100%;background-repeat:no-repeat;animation:sweep 9s ease-in-out 1.6s infinite;mix-blend-mode:screen}
+@keyframes sweep{0%{background-position:130% 0}45%,100%{background-position:-60% 0}}
+
+[data-btn]:active{transform:translateY(2px)!important;border-bottom-width:2px!important;margin-bottom:2px}
+[data-card]{transition:border-color .2s ease}
+[data-card]:hover{border-color:#4a5363!important}
+:focus-visible{outline:2px solid #4dc0ff;outline-offset:3px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#2c323d;border-radius:10px;border:2px solid #111419}::-webkit-scrollbar-track{background:transparent}
+@media (prefers-reduced-motion:reduce){[data-btn],[data-card],[data-zoomimg],[data-tilt],[data-pop],[data-par]{transition:none!important}[data-kb],[data-float],[data-bob],[data-sweep]{animation:none!important}[data-tilt],[data-zoom]:hover [data-zoomimg]{transform:none!important}}
+</style>
+<script>
+(function(){
+var d=document,h=d.documentElement,mm=function(q){return window.matchMedia&&matchMedia(q).matches};
+if(mm('(prefers-reduced-motion: reduce)'))return;
+h.classList.add('rv');
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.setAttribute('data-in','');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'}):null;
+var q=0;function scan(){q=0;d.querySelectorAll('[data-rv]:not([data-seen])').forEach(function(el){el.setAttribute('data-seen','');if(io)io.observe(el);else el.setAttribute('data-in','')})}
+new MutationObserver(function(){if(!q)q=requestAnimationFrame(scan)}).observe(h,{childList:true,subtree:true});
+if(!mm('(hover: hover) and (pointer: fine)'))return;
+var cur=null,raf=0,ev=null;
+function off(el){el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')}
+function frame(){raf=0;var e=ev,t=e.target,el=t&&t.closest?t.closest('[data-tilt]'):null;
+ if(cur&&cur!==el)off(cur);cur=el;
+ if(el){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,k={'1':10,'2':4,'3':14}[el.getAttribute('data-tilt')]||8;
+  el.style.setProperty('--ry',((x-.5)*2*k).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-y)*2*k).toFixed(2)+'deg');
+  el.style.setProperty('--mx',(x*100).toFixed(1)+'%');el.style.setProperty('--my',(y*100).toFixed(1)+'%')}
+ var vx=e.clientX/innerWidth-.5,vy=e.clientY/innerHeight-.5;
+ d.querySelectorAll('[data-par]').forEach(function(p){p.style.setProperty('--px',(-vx*26).toFixed(1)+'px');p.style.setProperty('--py',(-vy*18).toFixed(1)+'px')})}
+d.addEventListener('pointermove',function(e){ev=e;if(!raf)raf=requestAnimationFrame(frame)},{passive:true});
+d.addEventListener('pointerleave',function(){if(cur)off(cur);cur=null});
+d.addEventListener('scroll',function(e){var t=e.target&&e.target.scrollTop!=null?e.target:d.scrollingElement;var y=t?t.scrollTop:0;
+ d.querySelectorAll('[data-par]').forEach(function(p){p.style.setProperty('--sy',Math.min(y*.35,260).toFixed(1)+'px')})},{passive:true,capture:true});
+})();
+</script>
+<title>Support ticket – ChickenSMP</title><meta name="description" content="Your ticket goes straight to the team on Discord. We answer there."><link rel="canonical" href="https://store.chickensmp.net/tickets"><meta name="robots" content="noindex, follow"><meta property="og:type" content="website"><meta property="og:site_name" content="ChickenSMP"><meta property="og:locale" content="en_US"><meta property="og:title" content="Support ticket – ChickenSMP"><meta property="og:description" content="Your ticket goes straight to the team on Discord. We answer there."><meta property="og:url" content="https://store.chickensmp.net/tickets"><meta property="og:image" content="https://store.chickensmp.net/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ChickenSMP logo – Minecraft survival server, IP chickensmp.net"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Support ticket – ChickenSMP"><meta name="twitter:description" content="Your ticket goes straight to the team on Discord. We answer there."><meta name="twitter:image" content="https://store.chickensmp.net/og.jpg"><style>#root>main a{color:#7cc4ff;text-decoration:none}#root>main h1{color:#fff;font-size:40px;line-height:1.15;margin:28px 0 10px}#root>main h2{color:#fff;margin:34px 0 8px}#root>main h3{color:#fff;margin:18px 0 4px}#root>main figure{margin:18px 0}</style><script>document.documentElement.classList.add("js")</script><style>.js #root>main{visibility:hidden}#boot{position:fixed;inset:0;z-index:9999;background:#111419;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:opacity .45s ease}#boot.done{opacity:0;pointer-events:none}#boot img{width:260px;height:auto;animation:bootIn .6s cubic-bezier(.2,.8,.2,1) both}#boot .bar{width:140px;height:3px;border-radius:3px;background:#232833;overflow:hidden}#boot .bar i{display:block;width:40%;height:100%;background:#00a4fc;border-radius:3px;animation:bootBar 1.1s ease-in-out infinite}@keyframes bootIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes bootBar{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}@media (prefers-reduced-motion:reduce){#boot img,#boot .bar i{animation:none}}</style><meta name="google-site-verification" content="DNRtOhqYqc6V0-c2CnfOMdaCOsFu6KpTIL8cL_SvFJc"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ChickenSMP","item":"https://store.chickensmp.net/"},{"@type":"ListItem","position":2,"name":"Support ticket","item":"https://store.chickensmp.net/tickets"}]}</script></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    
+    <!-- The root element for your Expo app. -->
+    <div id="boot" aria-hidden="true"><img src="/boot-logo.png" alt="" width="260" height="112"><div class="bar"><i></i></div></div><div id="root"><main style="max-width:760px;margin:0 auto;padding:88px 20px 60px;font-family:Poppins,system-ui,sans-serif;color:#c9d5ea;line-height:1.6"><h1>ChickenSMP support ticket</h1><p>Your ticket goes straight to the team on Discord. We answer there.</p><nav style="display:flex;gap:18px;flex-wrap:wrap;margin:28px 0"><a href="/">Home</a><a href="/join">How to join</a><a href="/store">Store</a><a href="/community">Community</a></nav><p style="font-size:13px;color:#8c9bb8">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p></main></div>
+  <script src="/_expo/static/js/web/index-804690ba91e0e97da42a412ca0f82e7b.js" defer></script>
+</body>
+</html>
