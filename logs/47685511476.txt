@@ -1,0 +1,14 @@
+run 47685511476 – events 1.5.1
+
+[18:28:56] server state: running, ram 4.5 GB, disk 38.5 GB
+[18:28:58] > list
+    list
+    [19:28:56 INFO]: There are 3 of a max of 500 players online: Fuzed_d, ItzPinguTime, CARBON2834
+[18:29:00] > event status
+    event status
+    [19:28:58 INFO]: EVENT » Event ffa state=RUNNING players=3 alive=3 watchers=0 world=chickensmp_event_mxc6c95u
+[18:29:00] renamed /plugins/ChickenSMPEvents.jar -> ChickenSMPEvents.jar.bak-2026-12-06b
+[18:29:01] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/5fc07df19d281fa81e6b63e5f201805c8a0f40ea/ChickenSMPEvents.jar -> /plugins/ChickenSMPEvents.jar
+[18:29:06] waited 5s
+[18:29:07] players: [19:29:06 INFO]: There are 3 of a max of 500 players online: Fuzed_d, ItzPinguTime, CARBON2834
+[18:29:07] ERROR restart refused: players online or count unknown
