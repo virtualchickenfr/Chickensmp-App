@@ -1,0 +1,7 @@
+run 48333667996 – tab cfg
+
+[15:14:08] server state: running, ram 1.9 GB, disk 38.6 GB
+[15:14:09] saved /plugins/TAB/config.yml (9758 bytes) -> files/plugins__TAB__config.yml
+[15:14:11] > list
+    list
+    [16:14:09 INFO]: There are 1 of a max of 500 players online: Fuzed_d

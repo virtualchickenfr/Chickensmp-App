@@ -1,9 +1,7 @@
-run 48282870938 – npc labels
+run 48333667996 – tab cfg
 
-[10:36:38] server state: running, ram 1.8 GB, disk 38.6 GB
-[10:36:39] backup /plugins/ChickenSMPBoards/config.yml -> /plugins/ChickenSMPBoards/config.yml.bak-2026-12-09
-[10:36:39] wrote server-config/ChickenSMPBoards/config.yml -> /plugins/ChickenSMPBoards/config.yml (20113 chars)
-[10:36:41] > chickenboards reload
-    chickenboards reload
-    [11:36:39 INFO]: ChickenSMPBoards reloaded (3 boards).
-[10:36:44] waited 3s
+[15:14:08] server state: running, ram 1.9 GB, disk 38.6 GB
+[15:14:09] saved /plugins/TAB/config.yml (9758 bytes) -> files/plugins__TAB__config.yml
+[15:14:11] > list
+    list
+    [16:14:09 INFO]: There are 1 of a max of 500 players online: Fuzed_d
