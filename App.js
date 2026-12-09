@@ -1067,7 +1067,7 @@ function CommunityScreen({ go }) {
         <Text style={{ color: C.sky, fontFamily: F.b }}>store.chickensmp.net</Text>
       </Pressable>
       <Text style={[styles.note, { textAlign: 'center' }]}>© {new Date().getFullYear()} ChickenSMP · {t('disclaimer')}</Text>
-      <Text style={[styles.note, { textAlign: 'center', marginTop: 4 }]}>Hosted by <Text style={{ color: C.sky, fontFamily: F.b }} onPress={() => Linking.openURL(PENGUHOST)}>PenguHost</Text></Text>
+      <Text style={[styles.note, { textAlign: 'center', marginTop: 4 }]}>Hosted by <Text style={{ color: C.sky, fontFamily: F.b }} onPress={() => Linking.openURL(PENGUHOST)}>PenguHost</Text> · Code <Text style={{ color: C.yellow, fontFamily: F.b }}>CHICKEN</Text> = 15% off</Text>
     </View>
   );
 }
@@ -1204,7 +1204,7 @@ function DeskFooter({ go }) {
       <View style={{ flex: 1.4 }}>
         <Image source={require('./assets/logo.png')} style={{ width: 130, height: 40 }} resizeMode="contain" />
         <Text style={[styles.note, { maxWidth: 380 }]}>© {new Date().getFullYear()} ChickenSMP · {t('disclaimer')}</Text>
-        <Text style={[styles.note, { maxWidth: 380, marginTop: 4 }]}>Hosted by <Text style={{ color: C.sky, fontFamily: F.b }} onPress={() => Linking.openURL(PENGUHOST)}>PenguHost</Text></Text>
+        <Text style={[styles.note, { maxWidth: 380, marginTop: 4 }]}>Hosted by <Text style={{ color: C.sky, fontFamily: F.b }} onPress={() => Linking.openURL(PENGUHOST)}>PenguHost</Text> · Code <Text style={{ color: C.yellow, fontFamily: F.b }}>CHICKEN</Text> = 15% off</Text>
       </View>
       <View style={{ flex: 1, gap: 8 }}>
         {TABS.map((x) => (
