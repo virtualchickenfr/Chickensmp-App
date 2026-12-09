@@ -17,6 +17,8 @@ header-footer:
         - ""
         - " &8» &#00A4FC&lꜱᴛᴏʀᴇ.ᴄʜɪᴄᴋᴇɴꜱᴍᴘ.ɴᴇᴛ"
         - ""
+        - "&7Hosted by &#5BC0FF&lᴘᴇɴɢᴜʜᴏꜱᴛ"
+        - ""
 # https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Tablist-name-formatting
 tablist-name-formatting:
   enabled: true
