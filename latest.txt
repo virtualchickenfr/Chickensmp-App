@@ -1,14 +1,27 @@
-run 47685511476 – events 1.5.1
+run 48282559631 – boards config
 
-[18:28:56] server state: running, ram 4.5 GB, disk 38.5 GB
-[18:28:58] > list
+[10:35:04] server state: running, ram 1.8 GB, disk 38.6 GB
+[10:35:04] ls /plugins/ChickenSMPBoards
+           20320  2026-12-04T20:15  config.yml
+            2851  2026-10-30T17:34  config.yml.bak
+           15939  2026-11-26T12:53  config.yml.bak-2026-11-26
+           16697  2026-12-01T20:42  config.yml.bak-2026-12-01-afk
+           19920  2026-12-04T15:21  config.yml.bak-2026-12-04-ahorder
+           19920  2026-12-04T20:15  config.yml.bak-2026-12-04-redirects
+           13383  2026-11-23T11:41  config.yml.bak10
+           13649  2026-11-23T11:47  config.yml.bak11
+           13820  2026-11-23T11:57  config.yml.bak12
+           15347  2026-11-23T12:04  config.yml.bak13
+            6328  2026-10-31T01:34  config.yml.bak2
+           11747  2026-10-31T02:03  config.yml.bak3
+            3980  2026-10-31T00:36  config.yml.bak4
+            5540  2026-10-31T00:45  config.yml.bak5
+            5742  2026-10-31T01:05  config.yml.bak6
+           12689  2026-10-31T17:25  config.yml.bak7
+           12968  2026-11-23T11:18  config.yml.bak8
+           13114  2026-11-23T11:27  config.yml.bak9
+[10:35:05] saved /plugins/ChickenSMPBoards/config.yml (20320 bytes) -> files/plugins__ChickenSMPBoards__config.yml
+[10:35:06] saved /plugins/FancyNpcs/npcs.yml (12811 bytes) -> files/plugins__FancyNpcs__npcs.yml
+[10:35:08] > list
     list
-    [19:28:56 INFO]: There are 3 of a max of 500 players online: Fuzed_d, ItzPinguTime, CARBON2834
-[18:29:00] > event status
-    event status
-    [19:28:58 INFO]: EVENT » Event ffa state=RUNNING players=3 alive=3 watchers=0 world=chickensmp_event_mxc6c95u
-[18:29:00] renamed /plugins/ChickenSMPEvents.jar -> ChickenSMPEvents.jar.bak-2026-12-06b
-[18:29:01] pulled https://raw.githubusercontent.com/virtualchickenfr/Chickensmp-App/5fc07df19d281fa81e6b63e5f201805c8a0f40ea/ChickenSMPEvents.jar -> /plugins/ChickenSMPEvents.jar
-[18:29:06] waited 5s
-[18:29:07] players: [19:29:06 INFO]: There are 3 of a max of 500 players online: Fuzed_d, ItzPinguTime, CARBON2834
-[18:29:07] ERROR restart refused: players online or count unknown
+    [11:35:06 INFO]: There are 0 of a max of 500 players online: 
