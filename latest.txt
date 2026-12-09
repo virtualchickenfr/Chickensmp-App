@@ -1,19 +1,31 @@
-run 48343680144 – bossbar off
+run 48343807352 – logo cfg
 
-[16:01:36] server state: running, ram 1.9 GB, disk 38.6 GB
-[16:01:36] backup /plugins/TAB/config.yml -> /plugins/TAB/config.yml.bak-2026-12-09b
-[16:01:37] wrote server-config/TAB/config.yml -> /plugins/TAB/config.yml (9763 chars)
-[16:01:38] > tab reload
-    tab reload
-    [17:01:37 INFO]: [TAB] Disabled in 1ms
-    [17:01:37 INFO]: [TAB] [Hint] [config.yml] Layout feature automatically includes prevent-spectator-effect, therefore the feature can be disabled for better performance, as it is not needed at all (assuming it is configured to always display some layout).
-    [17:01:37 INFO]: [TAB] [WARN] [animations.yml] .footer_glow: Animation "footer_glow" has refresh interval of 120, which is not divisible by 50! Using 100.
-    [17:01:37 INFO]: [TAB] [WARN] [animations.yml] .owner-enchant: Animation "owner-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
-    [17:01:37 INFO]: [TAB] [WARN] [animations.yml] .dev-enchant: Animation "dev-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
-    [17:01:37 INFO]: [TAB] [WARN] [animations.yml] .teamleader-enchant: Animation "teamleader-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
-    [17:01:37 INFO]: [TAB] [WARN] Found a total of 4 issues.
-    [17:01:37 INFO]: [TAB] Enabled in 18ms
-    [17:01:37 INFO]: [TAB] [TAB] Successfully reloaded
-[16:01:41] waited 3s
-[16:01:42] ls /plugins/ChickenSMPLogo
-            1048  2026-12-04T19:37  config.yml
+[16:02:13] server state: running, ram 1.9 GB, disk 38.6 GB
+[16:02:13] read /plugins/ChickenSMPLogo/config.yml (1048 chars)
+-----8<-----
+# ============================================================
+#  ChickenSMPLogo - the Chicken SMP logo anywhere, without special characters
+#  (the picture comes from ChickenSMP-ResourcePack)
+#
+#  CHAT / COMMANDS:  just write  :logo:   ->  logo appears
+#  SCOREBOARD / TAB / other plugins (PlaceholderAPI):
+#     %chickensmp_logo_large%   big logo  (scoreboard title)
+#     %chickensmp_logo_medium%  medium
+#     %chickensmp_logo_small%   small     (tab list, bossbar)
+#     %chickensmp_logo%         chat size (prefixes)
+#     add _raw (e.g. %chickensmp_logo_large_raw%) = without the white colour code
+#     %chickensmp_space_-8%     moves the following text 8 pixels left (+8 = right)
+#  /logo  test in chat     /logo title  big logo on screen
+# ============================================================
+
+# Words that are turned into the logo -> size: chat, small, medium, large
+words:
+  ":logo:": chat
+  ":chickensmp:": chat
+
+# Replace the words in chat messages
+chat: true
+# ... and in commands (/msg, /me, /broadcast, ...)
+commands: true
+
+-----8<-----

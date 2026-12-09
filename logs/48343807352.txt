@@ -1,0 +1,31 @@
+run 48343807352 – logo cfg
+
+[16:02:13] server state: running, ram 1.9 GB, disk 38.6 GB
+[16:02:13] read /plugins/ChickenSMPLogo/config.yml (1048 chars)
+-----8<-----
+# ============================================================
+#  ChickenSMPLogo - the Chicken SMP logo anywhere, without special characters
+#  (the picture comes from ChickenSMP-ResourcePack)
+#
+#  CHAT / COMMANDS:  just write  :logo:   ->  logo appears
+#  SCOREBOARD / TAB / other plugins (PlaceholderAPI):
+#     %chickensmp_logo_large%   big logo  (scoreboard title)
+#     %chickensmp_logo_medium%  medium
+#     %chickensmp_logo_small%   small     (tab list, bossbar)
+#     %chickensmp_logo%         chat size (prefixes)
+#     add _raw (e.g. %chickensmp_logo_large_raw%) = without the white colour code
+#     %chickensmp_space_-8%     moves the following text 8 pixels left (+8 = right)
+#  /logo  test in chat     /logo title  big logo on screen
+# ============================================================
+
+# Words that are turned into the logo -> size: chat, small, medium, large
+words:
+  ":logo:": chat
+  ":chickensmp:": chat
+
+# Replace the words in chat messages
+chat: true
+# ... and in commands (/msg, /me, /broadcast, ...)
+commands: true
+
+-----8<-----
