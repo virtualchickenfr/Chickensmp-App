@@ -1,16 +1,19 @@
-run 48341186859 – tab code
+run 48343680144 – bossbar off
 
-[15:49:41] server state: running, ram 1.9 GB, disk 38.6 GB
-[15:49:41] wrote server-config/TAB/config.yml -> /plugins/TAB/config.yml (9714 chars)
-[15:49:43] > tab reload
+[16:01:36] server state: running, ram 1.9 GB, disk 38.6 GB
+[16:01:36] backup /plugins/TAB/config.yml -> /plugins/TAB/config.yml.bak-2026-12-09b
+[16:01:37] wrote server-config/TAB/config.yml -> /plugins/TAB/config.yml (9763 chars)
+[16:01:38] > tab reload
     tab reload
-    [16:49:41 INFO]: [TAB] Disabled in 1ms
-    [16:49:41 INFO]: [TAB] [Hint] [config.yml] Layout feature automatically includes prevent-spectator-effect, therefore the feature can be disabled for better performance, as it is not needed at all (assuming it is configured to always display some layout).
-    [16:49:41 INFO]: [TAB] [WARN] [animations.yml] .footer_glow: Animation "footer_glow" has refresh interval of 120, which is not divisible by 50! Using 100.
-    [16:49:41 INFO]: [TAB] [WARN] [animations.yml] .owner-enchant: Animation "owner-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
-    [16:49:41 INFO]: [TAB] [WARN] [animations.yml] .dev-enchant: Animation "dev-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
-    [16:49:41 INFO]: [TAB] [WARN] [animations.yml] .teamleader-enchant: Animation "teamleader-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
-    [16:49:41 INFO]: [TAB] [WARN] Found a total of 4 issues.
-    [16:49:41 INFO]: [TAB] Enabled in 22ms
-    [16:49:41 INFO]: [TAB] [TAB] Successfully reloaded
-[15:49:46] waited 3s
+    [17:01:37 INFO]: [TAB] Disabled in 1ms
+    [17:01:37 INFO]: [TAB] [Hint] [config.yml] Layout feature automatically includes prevent-spectator-effect, therefore the feature can be disabled for better performance, as it is not needed at all (assuming it is configured to always display some layout).
+    [17:01:37 INFO]: [TAB] [WARN] [animations.yml] .footer_glow: Animation "footer_glow" has refresh interval of 120, which is not divisible by 50! Using 100.
+    [17:01:37 INFO]: [TAB] [WARN] [animations.yml] .owner-enchant: Animation "owner-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
+    [17:01:37 INFO]: [TAB] [WARN] [animations.yml] .dev-enchant: Animation "dev-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
+    [17:01:37 INFO]: [TAB] [WARN] [animations.yml] .teamleader-enchant: Animation "teamleader-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
+    [17:01:37 INFO]: [TAB] [WARN] Found a total of 4 issues.
+    [17:01:37 INFO]: [TAB] Enabled in 18ms
+    [17:01:37 INFO]: [TAB] [TAB] Successfully reloaded
+[16:01:41] waited 3s
+[16:01:42] ls /plugins/ChickenSMPLogo
+            1048  2026-12-04T19:37  config.yml
