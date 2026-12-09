@@ -66,12 +66,12 @@ bossbar:
   remember-toggle-choice: true
   hidden-by-default: false
   bars:
-    ChickenSMPLogo:
-      style: "PROGRESS"
-      color: "WHITE"
-      progress: "100"
-      text: ""
-      display-condition: "%bedrock%=false"
+    # (top logo bar off, owner 2026-12-09) ChickenSMPLogo:
+    #   style: "PROGRESS"
+    #   color: "WHITE"
+    #   progress: "100"
+    #   text: ""
+    #   display-condition: "%bedrock%=false"
     ChickenSMP:
       style: "PROGRESS"
       color: "%animation:csmp_bar_color%"
