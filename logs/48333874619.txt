@@ -1,0 +1,17 @@
+run 48333874619 – tab penguhost
+
+[15:15:15] server state: running, ram 1.9 GB, disk 38.6 GB
+[15:15:15] backup /plugins/TAB/config.yml -> /plugins/TAB/config.yml.bak-2026-12-09
+[15:15:15] wrote server-config/TAB/config.yml -> /plugins/TAB/config.yml (9636 chars)
+[15:15:17] > tab reload
+    tab reload
+    [16:15:16 INFO]: [TAB] Disabled in 2ms
+    [16:15:16 INFO]: [TAB] [Hint] [config.yml] Layout feature automatically includes prevent-spectator-effect, therefore the feature can be disabled for better performance, as it is not needed at all (assuming it is configured to always display some layout).
+    [16:15:16 INFO]: [TAB] [WARN] [animations.yml] .footer_glow: Animation "footer_glow" has refresh interval of 120, which is not divisible by 50! Using 100.
+    [16:15:16 INFO]: [TAB] [WARN] [animations.yml] .owner-enchant: Animation "owner-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
+    [16:15:16 INFO]: [TAB] [WARN] [animations.yml] .dev-enchant: Animation "dev-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
+    [16:15:16 INFO]: [TAB] [WARN] [animations.yml] .teamleader-enchant: Animation "teamleader-enchant" has refresh interval of 120, which is not divisible by 50! Using 100.
+    [16:15:16 INFO]: [TAB] [WARN] Found a total of 4 issues.
+    [16:15:16 INFO]: [TAB] Enabled in 46ms
+    [16:15:16 INFO]: [TAB] [TAB] Successfully reloaded
+[15:15:20] waited 3s
