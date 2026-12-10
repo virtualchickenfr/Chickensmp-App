@@ -8,6 +8,7 @@
 //      {"copy":{"path":"/plugins/x/config.yml","to":"config.yml.bak-2026-12-03"}}      (backup next to it)
 //      {"restart":true}  only if nobody is online (add "force":true to skip the check)
 //      {"log":"/logs/2026-12-03-3.log.gz","grep":"regex"}  download (gunzip) a log, optional filter
+//      {"api":{"method":"GET","path":"/backups"}}  raw client API call (path relative to the server, '' = server)
 //      {"until":"Done (","timeout":240}  wait for a console line
 import fs from 'node:fs';
 import WebSocket from 'ws';
@@ -122,6 +123,10 @@ try {
       fs.mkdirSync('/tmp/log/files', { recursive: true });
       fs.writeFileSync('/tmp/log/files/' + op.as, buf);
       log(`fetched ${op.fetch} (${buf.length} bytes) -> files/${op.as}`);
+    } else if (op.api) {
+      // raw client API call: {api:{method:'GET',path:'/backups',body:{...}}} (path relative to the server)
+      const r = await api(op.api.path, op.api.body ? { method: op.api.method || 'POST', body: JSON.stringify(op.api.body) } : { method: op.api.method || 'GET' });
+      log(`api ${op.api.method || 'GET'} ${op.api.path}`); out.push(r.slice(0, 20000));
     } else if (op.replace) {
       // in-place text edit of a server file: {replace: path, from: regex, to: text}
       const t = await api('/files/contents?file=' + enc(op.replace));
