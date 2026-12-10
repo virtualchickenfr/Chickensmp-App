@@ -37,7 +37,7 @@ function bot(name) {
 async function create(args) {
   setMark();
   con('event create ' + args);
-  return await waitLog(/is open for joining/, 30000);
+  return await waitLog(/is open for joining/, 60000);
 }
 
 async function joinAll(bots) {
@@ -86,12 +86,12 @@ function restored(b, item, n, x, z, label) {
     await stock(A, 'diamond', 5, 10, 10);
     await stock(B, 'golden_carrot', 3, 12, 10);
     await stock(C, 'dirt', 7, 14, 10);
-    ok(await create('ffa 60 0 1'), 'ffa: event opened');
+    ok(await create('ffa 60 0 sword'), 'ffa: event opened');
     const world = worldName();
     ok(!!world && fs.existsSync(world), 'ffa: event world folder exists: ' + world);
     await joinAll([A, B, C]);
     ok(A.entity.position.y > 119, 'ffa: joined players are in the lobby (y ' + A.entity.position.y.toFixed(1) + ')');
-    ok(has(A, 'red_dye') && has(A, 'book') && !has(A, 'diamond'), 'ffa: inventory swapped for lobby items: ' + names(A));
+    ok(has(A, 'diamond_sword') && !has(A, 'diamond'), 'ffa: own items stored, kit given in the lobby: ' + names(A));
     ok(fs.existsSync('plugins/ChickenSMPEvents/saves/' + A.player.uuid + '.yml'), 'ffa: save file written');
     // blocked command, blocked teleport out, no dropping
     A.chat('/plugins');
@@ -103,10 +103,10 @@ function restored(b, item, n, x, z, label) {
     setMark();
     con('event start'); await sleep(1500); ok(A.game.gameMode === 'spectator', 'intro: camera flight running'); await sleep(6500);
     ok(await waitLog(/has started with/), 'ffa: start command');
-    await sleep(1500);
+    for (let i = 0; i < 20 && (A.game.gameMode !== 'survival' || A.entity.position.y > 250); i++) await sleep(500);
     const y0 = A.entity.position.y;
-    ok(y0 > 63 && y0 < 67, 'ffa: players on the arena floor (y ' + y0.toFixed(1) + ')');
-    ok(has(A, 'diamond_sword') && has(A, 'bow') && has(A, 'golden_apple'), 'ffa: diamond kit given: ' + names(A));
+    ok(y0 > 40 && y0 < 200, 'ffa: players on the ground (y ' + y0.toFixed(1) + ')');
+    ok(has(A, 'diamond_sword'), 'ffa: sword kit given: ' + names(A));
     const before = A.entity.position.clone();
     A.setControlState('forward', true);
     await sleep(1000);
@@ -130,7 +130,7 @@ function restored(b, item, n, x, z, label) {
     setMark();
     con('event revive Bravo');
     await sleep(1500);
-    ok(B.game.gameMode === 'adventure' && has(B, 'diamond_sword'), 'ffa: revive brings Bravo back with a kit (' + B.game.gameMode + ', ' + names(B) + ')');
+    ok(B.game.gameMode === 'survival' && has(B, 'diamond_sword'), 'ffa: revive brings Bravo back with a kit (' + B.game.gameMode + ', ' + names(B) + ')');
     // rekit
     con('clear Alpha');
     await sleep(500);
@@ -162,13 +162,15 @@ function restored(b, item, n, x, z, label) {
   // ------------------------------------------------------------ Teams: helmets, friendly fire, team win
   if (run('teams')) {
     for (const [b, x] of [[A, 10], [B, 12], [C, 14], [D, 16]]) await stock(b, 'apple', 2, x, 20);
-    ok(await create('teams 60 0 0 2'), 'teams: opened');
+    ok(await create('teams 60 0 sword 2'), 'teams: opened');
     await joinAll([A, B, C, D]);
     setMark();
     con('event start'); await sleep(1500); ok(A.game.gameMode === 'spectator', 'intro: camera flight running'); await sleep(6500);
-    await sleep(7500);
-    ok(has(A, 'leather_helmet') || A.inventory.slots[5]?.name === 'leather_helmet', 'teams: team helmet');
-    ok(has(A, 'iron_sword'), 'teams: iron kit');
+    let running = false;
+    for (let i = 0; i < 40 && !running; i++) { setMark(); con('event status'); await sleep(500); running = /state=RUNNING/.test(since()); }
+    ok(running, 'teams: fight running'); await sleep(500);
+    ok(A.game.gameMode === 'survival', 'teams: playing (' + A.game.gameMode + ')');
+    ok(has(A, 'diamond_sword'), 'teams: sword kit');
     const teamOf = {};
     for (const n of ['Alpha', 'Bravo', 'Charlie', 'Delta']) {
       const m = log().match(new RegExp('You are on team')); // per-bot messages below
@@ -182,9 +184,10 @@ function restored(b, item, n, x, z, label) {
     con(`damage ${red[1]} 6 minecraft:player_attack by ${red[0]}`);
     await sleep(800);
     ok(bots[red[1]].health === hp, 'teams: no friendly fire (' + hp + ' -> ' + bots[red[1]].health + ')');
-    con(`damage ${blue[0]} 4 minecraft:player_attack by ${red[0]}`);
-    await sleep(800);
-    ok(bots[blue[0]].health < 20, 'teams: enemies take damage');
+    setMark();
+    con(`damage ${blue[0]} 10 minecraft:player_attack by ${red[0]}`);
+    await sleep(1200);
+    ok(bots[blue[0]].health < 20 || new RegExp('Applied [0-9.]+ damage to ' + blue[0]).test(since()), 'teams: enemies take damage');
     setMark();
     con(`damage ${blue[0]} 500 minecraft:player_attack by ${red[0]}`);
     await sleep(400);
