@@ -1,8 +1,8 @@
 export const IP = 'chickensmp.net';
 export const BEDROCK_PORT = '25018';
 export const VERSION = '1.21+';
-export const DISCORD = 'https://discord.gg/AfTVp4f88';
-export const DISCORD_INVITE_API = 'https://discord.com/api/v9/invites/AfTVp4f88?with_counts=true';
+export const DISCORD = 'https://discord.gg/yVQ9nsJUK';
+export const DISCORD_INVITE_API = 'https://discord.com/api/v9/invites/yVQ9nsJUK?with_counts=true';
 export const STATUS_API = 'https://api.mcsrvstat.us/3/chickensmp.net';
 export const STATUS_API_BACKUP = 'https://api.mcstatus.io/v2/status/java/chickensmp.net';
 export const WEBSITE = 'https://store.chickensmp.net';
