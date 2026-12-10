@@ -1,4 +1,11 @@
-run 48561644176 – s
+run 48561740310 – tab
 
-[13:55:18] server state: running, ram 1.9 GB, disk 38.6 GB
-[13:55:19] saved /plugins/TAB/config.yml (9957 bytes) -> files/plugins__TAB__config.yml
+[13:55:57] server state: running, ram 1.9 GB, disk 38.6 GB
+[13:55:57] backup /plugins/TAB/config.yml -> /plugins/TAB/config.yml.bak-2026-12-10
+[13:55:58] wrote server-config/TAB/config.yml -> /plugins/TAB/config.yml (9764 chars)
+[13:56:00] > tab reload
+    tab reload
+    [14:55:58 INFO]: [TAB] Disabled in 0ms
+    [14:55:58 INFO]: [TAB] Enabled in 14ms
+    [14:55:58 INFO]: [TAB] [TAB] Successfully reloaded
+[13:56:03] waited 3s
