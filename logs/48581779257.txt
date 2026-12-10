@@ -1,0 +1,12 @@
+run 48581779257 – backup
+
+[15:33:26] server state: running, ram 1.9 GB, disk 38.6 GB
+[15:33:28] > save-all
+    save-all
+    [16:33:26 INFO]: Saving the game (this may take a moment!)
+    [16:33:26 INFO]: Saved the game
+[15:33:38] waited 10s
+[15:33:38] api POST /backups
+{"object":"backup","attributes":{"uuid":"c22efb96-4863-4a52-b278-cfa7789bee05","is_successful":false,"is_locked":false,"name":"Before cleanup 2026-12-10","ignored_files":[],"checksum":null,"bytes":0,"created_at":"2026-12-10T15:33:38+00:00","completed_at":null}}
+[15:33:39] api POST /schedules
+{"object":"server_schedule","attributes":{"id":4344,"name":"Daily backup 04:07","cron":{"day_of_week":"*","day_of_month":"*","month":"*","hour":"4","minute":"7"},"is_active":true,"is_processing":false,"only_when_online":false,"last_run_at":null,"next_run_at":"2026-12-11T04:07:00+00:00","created_at":"2026-12-10T15:33:39+00:00","updated_at":"2026-12-10T15:33:39+00:00","relationships":{"tasks":{"object":"list","data":[]}}}}
