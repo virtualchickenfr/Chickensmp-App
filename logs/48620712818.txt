@@ -1,0 +1,12 @@
+run 48620712818 – chk
+
+[18:49:24] server state: running, ram 1.8 GB, disk 38.6 GB
+[18:49:25] > list
+    list
+    [19:49:24 INFO]: There are 0 of a max of 500 players online: 
+[18:49:27] > maintenance status
+    maintenance status
+    [19:49:25 INFO]: [Maintenance] Maintenance mode is currently enabled.
+[18:49:29] waited 2s
+[18:49:29] api GET /backups
+{"object":"list","data":[{"object":"backup","attributes":{"uuid":"c22efb96-4863-4a52-b278-cfa7789bee05","is_successful":true,"is_locked":false,"name":"Before cleanup 2026-12-10","ignored_files":[],"checksum":"sha1:45a8a6d513b840601e7fa6d5113fa9b715c35400","bytes":24590250989,"created_at":"2026-12-10T15:33:38+00:00","completed_at":"2026-12-10T16:17:15+00:00"}}],"meta":{"backup_count":1,"pagination":{"total":1,"count":1,"per_page":20,"current_page":1,"total_pages":1,"links":{}}}}
