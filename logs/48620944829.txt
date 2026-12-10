@@ -1,0 +1,7 @@
+run 48620944829 – j4
+
+[18:50:34] server state: running, ram 1.8 GB, disk 38.6 GB
+[18:50:35] log /logs/2026-12-10-4.log.gz (172 chars, grep (logged in with|joined the game))
+-----8<-----
+[16:30:41] [Server thread/INFO]: VillainsAreMade[/62.167.164.235:16237] logged in with entity id 248 at ([Spawn1]-167.74365534649513, -51.2032643993313, 426.75926642220776)
+-----8<-----
