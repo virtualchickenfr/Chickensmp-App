@@ -1,0 +1,5 @@
+run 48630803428 – ec
+
+[19:40:06] server state: offline, ram 0.0 GB, disk 38.9 GB
+[19:40:06] api POST /files/compress
+{"object":"file_object","attributes":{"name":"archive-2026-12-10T204006+0100.tar.gz","mode":"-rw-r--r--","mode_bits":"644","size":39470,"is_file":true,"is_symlink":false,"mimetype":"application\/tar+gzip","created_at":"2026-12-10T20:40:06+01:00","modified_at":"2026-12-10T20:40:06+01:00"}}
