@@ -146,7 +146,7 @@ export default function ProfileScreen({ ui }) {
      <View style={desk ? st.dLeft : null}>
       {!token ? (
         <>
-          <PageHead title={t('profileTitle')} intro={t('profileIntro')} icon="person" />
+          <PageHead title={t('profileTitle')} intro={t('profileIntro')} />
           <Glass style={{ padding: 20 }}>
             <View style={{ gap: 12 }}>
               {(step === 'app' ? [t('l1'), t('l2'), t('l3')] : [t('n1'), t('n2'), t('n3')]).map((x, i) => (
@@ -378,7 +378,7 @@ const st = StyleSheet.create({
   barFill: { height: '100%', borderRadius: 3 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 9, paddingHorizontal: 14, borderRadius: 12, marginHorizontal: 6 },
   rank: { width: 22, color: C.muted, fontFamily: F.x, fontSize: 15, textAlign: 'center' },
-  head: { width: 30, height: 30, borderRadius: 7 },
+  head: { width: 30, height: 30, borderRadius: 7, backgroundColor: 'rgba(255,255,255,0.06)' },
   rowName: { flex: 1, color: '#fff', fontFamily: F.b, fontSize: 15 },
   rowValue: { color: C.sky, fontFamily: F.x, fontSize: 14 },
 });

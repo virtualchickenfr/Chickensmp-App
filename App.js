@@ -267,7 +267,7 @@ function Eyebrow({ children, dot, center }) {
 }
 
 // Page header: the page title over a darkened screenshot of the spawn.
-const PAGE_ICONS = { 'game-controller': 'pickaxe', cart: 'storefront', people: 'account-group' };
+const PAGE_ICONS = { 'game-controller': 'pickaxe', cart: 'storefront', people: 'account-group', person: 'account-circle', chatbubbles: 'ticket-confirmation' };
 function PageHead({ title, intro, icon }) {
   const { desk } = useApp();
   const v = useIntro(900, 80);
