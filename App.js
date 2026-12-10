@@ -1629,7 +1629,7 @@ const styles = StyleSheet.create({
 
   teamGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: -6 },
   member: { width: '47.5%', alignItems: 'center', paddingVertical: 18, paddingHorizontal: 10 },
-  avatar: { width: 72, height: 72, borderRadius: 14, marginBottom: 10 },
+  avatar: { width: 72, height: 72, borderRadius: 14, marginBottom: 10, backgroundColor: C.surface2 },
   memberName: { color: '#fff', fontFamily: F.x, fontSize: 15 },
   role: { paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999, marginTop: 6, flexDirection: 'row', alignItems: 'center', gap: 5 },
   roleText: { fontFamily: F.x, fontSize: 10.5 },
