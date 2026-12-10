@@ -1,0 +1,18 @@
+run 48591066595 – restart-perf
+
+[16:18:40] server state: running, ram 1.8 GB, disk 38.6 GB
+[16:18:41] players: [17:18:40 INFO]: There are 0 of a max of 500 players online: 
+[16:18:41] restart sent
+[16:19:19] seen: [17:19:18 INFO]: [Geyser-Spigot] Done (3.431s)! Run /geyser help for help!
+[16:19:44] waited 25s
+    [17:19:19 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Successfully authenticated as chickensmpp (2535460896743868) with 0/1000 friends
+    [17:19:19 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Creating Xbox LIVE session...
+    [17:19:20 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] NetherNet signaling started on ID: 944477428918685404
+    [17:19:21 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Creation of Xbox LIVE session was successful!
+[16:19:45] log /logs/latest.log (0 chars, grep (ERROR|Exception|paper-world|Could not|Failed))
+-----8<-----
+
+-----8<-----
+[16:19:46] > tps
+    tps
+    [17:19:45 INFO]: TPS from last 1m, 5m, 15m: 20.0, 20.0, 20.0

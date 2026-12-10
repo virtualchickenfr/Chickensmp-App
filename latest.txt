@@ -1,5 +1,18 @@
-run 48590789397 – bk
+run 48591066595 – restart-perf
 
-[16:17:20] server state: running, ram 1.8 GB, disk 38.6 GB
-[16:17:20] api GET /backups
-{"object":"list","data":[{"object":"backup","attributes":{"uuid":"c22efb96-4863-4a52-b278-cfa7789bee05","is_successful":true,"is_locked":false,"name":"Before cleanup 2026-12-10","ignored_files":[],"checksum":"sha1:45a8a6d513b840601e7fa6d5113fa9b715c35400","bytes":24590250989,"created_at":"2026-12-10T15:33:38+00:00","completed_at":"2026-12-10T16:17:15+00:00"}}],"meta":{"backup_count":1,"pagination":{"total":1,"count":1,"per_page":20,"current_page":1,"total_pages":1,"links":{}}}}
+[16:18:40] server state: running, ram 1.8 GB, disk 38.6 GB
+[16:18:41] players: [17:18:40 INFO]: There are 0 of a max of 500 players online: 
+[16:18:41] restart sent
+[16:19:19] seen: [17:19:18 INFO]: [Geyser-Spigot] Done (3.431s)! Run /geyser help for help!
+[16:19:44] waited 25s
+    [17:19:19 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Successfully authenticated as chickensmpp (2535460896743868) with 0/1000 friends
+    [17:19:19 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Creating Xbox LIVE session...
+    [17:19:20 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] NetherNet signaling started on ID: 944477428918685404
+    [17:19:21 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Creation of Xbox LIVE session was successful!
+[16:19:45] log /logs/latest.log (0 chars, grep (ERROR|Exception|paper-world|Could not|Failed))
+-----8<-----
+
+-----8<-----
+[16:19:46] > tps
+    tps
+    [17:19:45 INFO]: TPS from last 1m, 5m, 15m: 20.0, 20.0, 20.0
