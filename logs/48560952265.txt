@@ -1,0 +1,11 @@
+run 48560952265 – lpexport
+
+[13:51:39] server state: running, ram 1.9 GB, disk 38.6 GB
+[13:51:40] > lp export cmdcheck --without-users
+    lp export cmdcheck --without-users
+    [14:51:39 INFO]: [LP] EXPORT > Gathering group data...
+    [14:51:39 INFO]: [LP] EXPORT > Gathering track data...
+    [14:51:39 INFO]: [LP] EXPORT > Finished gathering data, writing file...
+    [14:51:39 INFO]: [LP] Successfully exported to /home/container/plugins/LuckPerms/cmdcheck.json.gz.
+[13:51:45] waited 5s
+[13:51:46] saved /plugins/LuckPerms/cmdcheck.json.gz (3106 bytes) -> files/plugins__LuckPerms__cmdcheck.json.gz

@@ -1,6 +1,11 @@
-run 48560765026 – save
+run 48560952265 – lpexport
 
-[13:50:45] server state: running, ram 1.9 GB, disk 38.6 GB
-[13:50:46] saved /plugins/RayGuard/transparency.yml (1936 bytes) -> files/plugins__RayGuard__transparency.yml
-[13:50:46] saved /plugins/ChickenSMPAC-plus/commands-default.txt (72674 bytes) -> files/plugins__ChickenSMPAC-plus__commands-default.txt
-[13:50:47] saved /plugins/ChickenSMPAC-plus/config.yml (8608 bytes) -> files/plugins__ChickenSMPAC-plus__config.yml
+[13:51:39] server state: running, ram 1.9 GB, disk 38.6 GB
+[13:51:40] > lp export cmdcheck --without-users
+    lp export cmdcheck --without-users
+    [14:51:39 INFO]: [LP] EXPORT > Gathering group data...
+    [14:51:39 INFO]: [LP] EXPORT > Gathering track data...
+    [14:51:39 INFO]: [LP] EXPORT > Finished gathering data, writing file...
+    [14:51:39 INFO]: [LP] Successfully exported to /home/container/plugins/LuckPerms/cmdcheck.json.gz.
+[13:51:45] waited 5s
+[13:51:46] saved /plugins/LuckPerms/cmdcheck.json.gz (3106 bytes) -> files/plugins__LuckPerms__cmdcheck.json.gz
