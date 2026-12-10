@@ -51,8 +51,8 @@ world-settings:
     view-distance: default
     simulation-distance: default
     merge-radius:
-      item: 0.5
-      exp: -1.0
+      item: 2.0
+      exp: 3.0
     mob-spawn-range: 8
     item-despawn-rate: 6000
     arrow-despawn-rate: 1200
@@ -112,8 +112,8 @@ world-settings:
       villagers-work-immunity-after: 100
       villagers-work-immunity-for: 20
       villagers-active-for-panic: true
-      tick-inactive-villagers: true
-      ignore-spectators: false
+      tick-inactive-villagers: false
+      ignore-spectators: true
     entity-tracking-range:
       players: 128
       animals: 96

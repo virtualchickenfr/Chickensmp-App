@@ -1,0 +1,11 @@
+run 48589850393 – perf
+
+[16:12:54] server state: running, ram 1.8 GB, disk 38.6 GB
+[16:12:55] backup /config/paper-world-defaults.yml -> /config/paper-world-defaults.yml.bak-2026-12-10
+[16:12:55] backup /spigot.yml -> /spigot.yml.bak-2026-12-10
+[16:12:55] wrote server-config/paper/paper-world-defaults.yml -> /config/paper-world-defaults.yml (8579 chars)
+[16:12:56] replace /spigot.yml:       item: 0\.5\n      exp: -1\.0 ->       item: 2.0
+      exp: 3.0
+[16:12:56] replace /spigot.yml: tick-inactive-villagers: true -> tick-inactive-villagers: false
+[16:12:56] replace /spigot.yml: ignore-spectators: false -> ignore-spectators: true
+[16:12:57] saved /spigot.yml (4946 bytes) -> files/spigot.yml
