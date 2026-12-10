@@ -17,6 +17,9 @@ header-footer:
         - ""
         - " &8» &#00A4FC&lꜱᴛᴏʀᴇ.ᴄʜɪᴄᴋᴇɴꜱᴍᴘ.ɴᴇᴛ"
         - ""
+        - "&7Hosted by &#5BC0FF&lᴘᴇɴɢᴜʜᴏꜱᴛ"
+        - "&fCode &#FCE300&lCHICKEN &f= &#FCE300&l15% OFF &7at penguhost.com"
+        - ""
 # https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Tablist-name-formatting
 tablist-name-formatting:
   enabled: true
@@ -63,12 +66,12 @@ bossbar:
   remember-toggle-choice: true
   hidden-by-default: false
   bars:
-    ChickenSMPLogo:
-      style: "PROGRESS"
-      color: "WHITE"
-      progress: "100"
-      text: ""
-      display-condition: "%bedrock%=false"
+    # (top logo bar off, owner 2026-12-09) ChickenSMPLogo:
+    #   style: "PROGRESS"
+    #   color: "WHITE"
+    #   progress: "100"
+    #   text: ""
+    #   display-condition: "%bedrock%=false"
     ChickenSMP:
       style: "PROGRESS"
       color: "%animation:csmp_bar_color%"
