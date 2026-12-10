@@ -1,0 +1,10 @@
+run 48622551968 – gey
+
+[18:58:33] server state: offline, ram 0.0 GB, disk 38.9 GB
+[18:58:34] saved /plugins/Geyser-Spigot/config.yml (20034 bytes) -> files/plugins__Geyser-Spigot__config.yml
+[18:58:34] saved /server.properties (1929 bytes) -> files/server.properties
+[18:58:34] ls /plugins/voicechat
+            1602  2026-11-13T16:11  translations.properties
+            2607  2026-11-13T16:11  voicechat-server.properties
+            2610  2026-10-30T23:12  voicechat-server.properties.bak
+            2607  2026-11-13T16:17  voicechat-server.properties.bak-2026-11-13

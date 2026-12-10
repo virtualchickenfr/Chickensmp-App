@@ -1,5 +1,10 @@
-run 48621956213 – dl2
+run 48622551968 – gey
 
-[18:55:37] server state: offline, ram 0.0 GB, disk 38.9 GB
-[18:55:37] api GET /files/download?file=%2Farchive-2026-12-10T195500%2B0100.tar.gz
-{"object":"signed_url","attributes":{"url":"https:\/\/mc36.mc-host24.de:8080\/download\/file?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImp0aSI6IjRjMTVkNjc4YjQ0MmYxMGY1YTI5M2M4ZTNkNjc1ZTY3NWQ1YWE5YzFjZGM4OGI0NjgyY2VjZGUxMWU4NTg4ZjIifQ.eyJpc3MiOiJodHRwczovL21jLXBhbmVsLm1jLWhvc3QyNC5kZSIsImF1ZCI6WyJodHRwczovL21jMzYubWMtaG9zdDI0LmRlOjgwODAiXSwianRpIjoiNGMxNWQ2NzhiNDQyZjEwZjVhMjkzYzhlM2Q2NzVlNjc1ZDVhYTljMWNkYzg4YjQ2ODJjZWNkZTExZTg1ODhmMiIsImlhdCI6MTc5NjkyODkzNywibmJmIjoxNzk2OTI4NjM3LCJleHAiOjE3OTY5Mjk4MzcsImZpbGVfcGF0aCI6Ii9hcmNoaXZlLTIwMjYtMTItMTBUMTk1NTAwKzAxMDAudGFyLmd6Iiwic2VydmVyX3V1aWQiOiJmZjQ0Y2Q2Yi02N2Y0LTRlNDUtODAyOS00YmRjOWMwMWMyNTQiLCJzY29wZSI6ImZpbGUtZG93bmxvYWQiLCJ1c2VyX3V1aWQiOiI0N2RlODk3MS1jNzViLTQ5M2MtOThiMS1hYmFmZDYzNDAyNTciLCJ1bmlxdWVfaWQiOiJrS3hBMk1INjFTQ2JUSTJuIn0.obXxX-ibIM5eiGglsOoLabcX3rnMq1cLCJ6rDNzQS3g"}}
+[18:58:33] server state: offline, ram 0.0 GB, disk 38.9 GB
+[18:58:34] saved /plugins/Geyser-Spigot/config.yml (20034 bytes) -> files/plugins__Geyser-Spigot__config.yml
+[18:58:34] saved /server.properties (1929 bytes) -> files/server.properties
+[18:58:34] ls /plugins/voicechat
+            1602  2026-11-13T16:11  translations.properties
+            2607  2026-11-13T16:11  voicechat-server.properties
+            2610  2026-10-30T23:12  voicechat-server.properties.bak
+            2607  2026-11-13T16:17  voicechat-server.properties.bak-2026-11-13
