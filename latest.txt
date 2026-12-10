@@ -1,11 +1,5 @@
-run 48589850393 – perf
+run 48590789397 – bk
 
-[16:12:54] server state: running, ram 1.8 GB, disk 38.6 GB
-[16:12:55] backup /config/paper-world-defaults.yml -> /config/paper-world-defaults.yml.bak-2026-12-10
-[16:12:55] backup /spigot.yml -> /spigot.yml.bak-2026-12-10
-[16:12:55] wrote server-config/paper/paper-world-defaults.yml -> /config/paper-world-defaults.yml (8579 chars)
-[16:12:56] replace /spigot.yml:       item: 0\.5\n      exp: -1\.0 ->       item: 2.0
-      exp: 3.0
-[16:12:56] replace /spigot.yml: tick-inactive-villagers: true -> tick-inactive-villagers: false
-[16:12:56] replace /spigot.yml: ignore-spectators: false -> ignore-spectators: true
-[16:12:57] saved /spigot.yml (4946 bytes) -> files/spigot.yml
+[16:17:20] server state: running, ram 1.8 GB, disk 38.6 GB
+[16:17:20] api GET /backups
+{"object":"list","data":[{"object":"backup","attributes":{"uuid":"c22efb96-4863-4a52-b278-cfa7789bee05","is_successful":true,"is_locked":false,"name":"Before cleanup 2026-12-10","ignored_files":[],"checksum":"sha1:45a8a6d513b840601e7fa6d5113fa9b715c35400","bytes":24590250989,"created_at":"2026-12-10T15:33:38+00:00","completed_at":"2026-12-10T16:17:15+00:00"}}],"meta":{"backup_count":1,"pagination":{"total":1,"count":1,"per_page":20,"current_page":1,"total_pages":1,"links":{}}}}
