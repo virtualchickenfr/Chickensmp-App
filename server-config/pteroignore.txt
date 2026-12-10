@@ -1,0 +1,12 @@
+# Files left out of panel backups (Pterodactyl .pteroignore, same syntax as .gitignore)
+logs/
+cache/
+.cache/
+libraries/
+versions/
+chickenauth_limbo/
+chickensmp_event_*/
+plugins/spark/tmp/
+plugins/*.disabled
+plugins/*.MALWARE-disabled
+plugins/.paper-remapped/
