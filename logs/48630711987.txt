@@ -1,0 +1,35 @@
+run 48630711987 – oldls
+
+[19:39:38] server state: offline, ram 0.0 GB, disk 38.9 GB
+[19:39:39] ls /plugins/EconomyCore
+    d       4096  2026-11-13T16:20  config
+    d       4096  2026-11-13T16:09  economy
+          356352  2026-12-10T19:52  database.db
+[19:39:39] ls /plugins/CookieClicker
+              74  2026-11-26T13:10  blocks.yml
+           25037  2026-11-24T17:18  config.yml
+           26166  2026-10-30T21:16  config.yml.bak
+           26175  2026-11-20T17:34  config.yml.bak-2026-11-20
+           26963  2026-11-22T14:23  config.yml.bak-2026-11-22
+           27137  2026-11-24T17:18  config.yml.bak-2026-11-24
+           32768  2026-11-24T17:24  cookies copy.db
+           32768  2026-11-24T17:24  cookies copy.db-shm
+          568592  2026-11-24T17:24  cookies copy.db-wal
+           32768  2026-12-10T17:18  cookies.db
+[19:39:39] ls /plugins/Tidal
+           17052  2026-11-24T17:48  config.yml
+           16357  2026-10-30T21:57  config.yml.bak
+           16361  2026-11-20T17:34  config.yml.bak-2026-11-20
+           16735  2026-11-22T14:23  config.yml.bak-2026-11-22
+           16873  2026-11-24T17:48  config.yml.bak-2026-11-24
+           12279  2026-10-10T18:24  fish.yml
+             123  2026-10-10T18:26  regions.yml
+            1954  2026-10-10T18:24  rods.yml
+           36864  2026-11-24T17:50  tidal.db
+[19:39:39] ls /plugins/CoinFlip
+    d       4096  2026-11-18T16:11  logs
+           36864  2026-11-18T17:13  coinflip.db
+           14584  2026-11-22T14:23  config.yml
+           13984  2026-10-30T11:47  config.yml.bak
+           14001  2026-11-20T17:34  config.yml.bak-2026-11-20
+           14398  2026-11-22T14:23  config.yml.bak-2026-11-22
