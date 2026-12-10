@@ -196,6 +196,15 @@ command-filter:
   bypass-permission: chickensmp.acplus.commands.all
   always-show: []
   hide: []
+  # Staff commands that check their permission only when run: hidden for players without staff-permission
+  # (jr.helper and up have it). Running them still gives the plugin's own "no permission" answer.
+  staff-permission: chickensmp.app.codeonly
+  staff-only: [alts, announce, ban, banlist, broadcast, bc, chat, check, lookup, chickensmpac, csac, csmpac, echestsee, enderchestsee, endersee,
+    fakebase, fb, feed, fly, flyspeed, freeze, ss, gamemode, gm, gma, gmc, gms, gmsp, heal, history, hist, invsee, ipban, kick, mute, near,
+    punish, refund, repair, reports, speed, spy, staffchat, staffhistory, tempban, tempmute, top, tp, tphere, tppos, unban, unmute, unpunish,
+    unwarn, vanish, warn, warns, back, randomtp, admin, chickenkeyall, logo, serverrestart, setspawn, cratemanager, keymanager, fancynpcs, npc,
+    npcconvert, geyser, mcxboxbroadcast, gl, grim, grimac, lowestprefix, luckperms, lp, moddetector, mv, mvinv, mvp, placeholderapi, papi,
+    simplescore, tab, god, ungod, slay, floodgate, fwhitelist, advancedserverlist, asl, axiompaperdebug, axiompapermigrateconfig, bossbar]
   # Blocked for players without the bypass permission (hidden AND can't be run, also as bukkit:pl etc.).
   # Commands of other plugins with their own permission (lp, grim, we, ...) are already hidden/denied by that permission.
   block: [pl, plugins, ver, version, about, icanhasbukkit, "?"]

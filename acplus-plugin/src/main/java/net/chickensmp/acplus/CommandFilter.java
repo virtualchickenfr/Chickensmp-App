@@ -32,6 +32,8 @@ public final class CommandFilter implements Listener, CommandExecutor {
     private final Set<String> hide = new HashSet<>();
     private final Set<String> keep = new HashSet<>();
     private final Set<String> block = new HashSet<>();
+    private final Set<String> staffOnly = new HashSet<>();
+    private String staffPerm = "chickensmp.app.codeonly";
     private String blockMsg;
 
     private static final net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer LEGACY =
@@ -52,6 +54,9 @@ public final class CommandFilter implements Listener, CommandExecutor {
         blockMsg = c.getString("command-filter.block-message", "&#FC0000Unknown command. &fType &#FCE300/help &ffor help.");
         keep.clear();
         for (String s : c.getStringList("command-filter.always-show")) keep.add(s.toLowerCase(Locale.ROOT));
+        staffOnly.clear();
+        for (String s : c.getStringList("command-filter.staff-only")) staffOnly.add(s.toLowerCase(Locale.ROOT));
+        staffPerm = c.getString("command-filter.staff-permission", "chickensmp.app.codeonly");
     }
 
     boolean hidden(String label, Player p) {
@@ -60,6 +65,7 @@ public final class CommandFilter implements Listener, CommandExecutor {
         if (hideNamespaced && l.contains(":")) return true;
         if (keep.contains(base)) return false;
         if (hide.contains(base) || block.contains(base)) return true;
+        if (staffOnly.contains(base) && !p.hasPermission(staffPerm)) return true;
         Command cmd = Bukkit.getCommandMap().getCommand(l);
         return cmd != null && !cmd.testPermissionSilent(p);
     }
