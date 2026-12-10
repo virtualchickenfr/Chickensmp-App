@@ -27,5 +27,8 @@ cp ../src/content.js ../content.mjs
 CONTENT="$(cd .. && pwd)/content.mjs" SRC="$(cd .. && pwd)" GOOGLE_VERIFY="${GOOGLE_VERIFY:-DNRtOhqYqc6V0-c2CnfOMdaCOsFu6KpTIL8cL_SvFJc}" node "$(cd ../.. && pwd)/scripts/seo.mjs"
 # Google Search Console ownership file (property https://store.chickensmp.net/)
 echo "google-site-verification: google2eeacf3c4ce10a95.html" > google2eeacf3c4ce10a95.html
+# Terms + privacy pages (/terms, /privacy) from scripts/legal/*.md
+cp ../assets/logo.png legal-logo.png
+node "$(cd ../.. && pwd)/scripts/legal/page.mjs"
 touch .nojekyll
 cp index.html 404.html

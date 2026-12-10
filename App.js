@@ -915,6 +915,7 @@ function StoreScreen() {
         <View style={[styles.tab, { backgroundColor: C.blue }]} />
         <Text style={[styles.h2, { textAlign: 'center' }]}>{t('howTitle')}</Text>
         <Steps items={[t('h1'), t('h2'), t('h3'), t('h4')]} />
+        <Text style={[styles.note, { textAlign: 'center', marginTop: 12 }]}>{t('buyTerms')} <Text style={{ color: C.sky, fontFamily: F.b }} onPress={() => Linking.openURL(WEBSITE + '/terms')}>{t('terms')}</Text></Text>
       </Glass>
     </View>
   );
@@ -1073,6 +1074,9 @@ function CommunityScreen({ go }) {
       </Pressable>
       <Text style={[styles.note, { textAlign: 'center' }]}>© {new Date().getFullYear()} ChickenSMP · {t('disclaimer')}</Text>
       <Text style={[styles.note, { textAlign: 'center', marginTop: 4 }]}>Hosted by <Text style={{ color: C.sky, fontFamily: F.b }} onPress={() => Linking.openURL(PENGUHOST)}>PenguHost</Text> · Code <Text style={{ color: C.yellow, fontFamily: F.b }}>CHICKEN</Text> = 15% off</Text>
+      <Text style={[styles.note, { textAlign: 'center', marginTop: 4 }]}>
+        <Text style={{ color: C.sky }} onPress={() => Linking.openURL(WEBSITE + '/terms')}>{t('terms')}</Text> · <Text style={{ color: C.sky }} onPress={() => Linking.openURL(WEBSITE + '/privacy')}>{t('privacy')}</Text>
+      </Text>
     </View>
   );
 }
@@ -1219,6 +1223,8 @@ function DeskFooter({ go }) {
       <View style={{ flex: 1, gap: 8 }}>
         <Pressable onPress={() => Linking.openURL(DISCORD)}><Text style={styles.dFootLink}>Discord</Text></Pressable>
         <Pressable onPress={() => go('tickets')}><Text style={styles.dFootLink}>{t('tkCard')}</Text></Pressable>
+        <Pressable onPress={() => Linking.openURL(WEBSITE + '/terms')}><Text style={styles.dFootLink}>{t('terms')}</Text></Pressable>
+        <Pressable onPress={() => Linking.openURL(WEBSITE + '/privacy')}><Text style={styles.dFootLink}>{t('privacy')}</Text></Pressable>
         <Text style={[styles.dFootLink, { color: C.muted }]}>{IP}</Text>
       </View>
     </View>
