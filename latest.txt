@@ -1,10 +1,8 @@
-run 48581927981 – sched
+run 48582383910 – bk
 
-[15:34:11] server state: running, ram 1.9 GB, disk 38.6 GB
-[15:34:12] api POST /schedules/4344/tasks
-{"object":"schedule_task","attributes":{"id":6330,"sequence_id":1,"action":"command","payload":"save-all","time_offset":0,"is_queued":false,"continue_on_failure":false,"created_at":"2026-12-10T15:34:12+00:00","updated_at":"2026-12-10T15:34:12+00:00"}}
-[15:34:12] api POST /schedules/4344/tasks
-{"object":"schedule_task","attributes":{"id":6331,"sequence_id":2,"action":"backup","payload":"","time_offset":20,"is_queued":false,"continue_on_failure":false,"created_at":"2026-12-10T15:34:12+00:00","updated_at":"2026-12-10T15:34:12+00:00"}}
-[15:35:12] waited 60s
-[15:35:13] api GET /backups
+[15:36:20] server state: running, ram 1.9 GB, disk 38.6 GB
+[15:36:20] api GET /backups
 {"object":"list","data":[{"object":"backup","attributes":{"uuid":"c22efb96-4863-4a52-b278-cfa7789bee05","is_successful":false,"is_locked":false,"name":"Before cleanup 2026-12-10","ignored_files":[],"checksum":null,"bytes":0,"created_at":"2026-12-10T15:33:38+00:00","completed_at":null}}],"meta":{"backup_count":1,"pagination":{"total":1,"count":1,"per_page":20,"current_page":1,"total_pages":1,"links":{}}}}
+[15:36:22] > list
+    list
+    [16:36:20 INFO]: There are 0 of a max of 500 players online: 
