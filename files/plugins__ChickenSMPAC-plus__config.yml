@@ -1,0 +1,207 @@
+# ------------------------------------------------------------
+#  ChickenSMPAC-plus - suspicious player tracker (GrimAC flags)
+# ------------------------------------------------------------
+# Every Vulcan flag adds points to a player's "sus score".
+# Points never expire. An entry is deleted automatically when the player gets banned,
+# or by staff with /sus clear <player> (or the [Delete] button).
+
+# Points per flag, by check category (combat = Reach, Aim, AutoClicker ...; movement = Simulation, Timer, NoFall ...). Anything not listed uses "default".
+weights:
+  combat: 2.0
+  movement: 0.5
+  player: 1.0
+  # X-ray alerts below (Grim can't see X-ray)
+  xray: 5.0
+  default: 1.0
+
+# Experimental checks only count this much (0.5 = half).
+experimental-multiplier: 0.5
+
+# Checks to ignore completely (check names, case-insensitive), e.g. ["BadPackets", "Timer"].
+ignored-checks:
+- TimerLimit
+- AimModulo360
+
+# Score needed to show up as SUSPICIOUS (red) and to alert staff.
+sus-score: 40
+# Score shown as "watch" (yellow) in /sus.
+watch-score: 15
+
+# Minimum minutes between two staff alerts for the same player.
+alert-cooldown-minutes: 5
+
+# How many players /sus shows.
+list-size: 10
+
+# Sound for staff when a player becomes suspicious ("" = none).
+alert-sound: BLOCK_NOTE_BLOCK_PLING
+
+# Discord webhook for suspicious player alerts ("" = off).
+discord-webhook-url: ''
+discord-username: ChickenSMP Sus
+
+# Messages (MiniMessage format). Placeholders are shown in {braces}.
+messages:
+  prefix: '<color:#00A4FC><bold>SUS</bold></color> <gray>»</gray> '
+  alert: <red><bold>{player}</bold></red> <white>looks suspicious:</white> <color:#FCE300>{score}</color>
+    <white>points</white> <gray>(</gray><color:#FCE300>{top}</color><gray>)</gray>
+    <click:run_command:'/sus {player}'><color:#00A4FC>[Info]</color></click> <click:run_command:'/sus
+    tp {player}'><color:#00FC00>[TP]</color></click> <click:run_command:'/sus watch
+    {player}'><color:#00A4FC>[Watch]</color></click>
+  list-header: <white>Most flagged players:</white>
+  list-line: <gray>{rank}.</gray> <click:run_command:'/sus {player}'><hover:show_text:'<white>Click
+    for details'>{color}{player}</hover></click> <gray>-</gray> <color:#FCE300>{score}</color>
+    <white>pts</white> <gray>|</gray> <color:#FCE300>{top}</color>{online} <click:run_command:'/sus
+    clear {player}'><hover:show_text:'<white>Delete entry'><color:#FC0000>[x]</color></hover></click>
+  list-empty: <color:#00FC00>Nobody has been flagged yet.</color>
+  online-tag: ' <color:#00FC00>●</color>'
+  no-data: <white>No flags recorded for <color:#FCE300>{player}</color>.</white>
+  cleared: <color:#00FC00>Cleared all sus data of <color:#FCE300>{player}</color>.</color>
+  reloaded: <color:#00FC00>Config reloaded.</color>
+  not-online: <red>{player} is not online.</red>
+  teleported: <color:#00FC00>Staff mode on, teleported to <color:#FCE300>{player}</color>.</color>
+    <white>/staff to go back.</white>
+  watching: <color:#00FC00>Staff mode on, watching <color:#FCE300>{player}</color>.</color>
+    <white>Sneak to stop, /staff to go back.</white>
+  vulcan-missing: <color:#FCE300>No anticheat (GrimAC) is loaded - no flags are being
+    recorded.</color>
+  usage: <white>/sus</white> <gray>-</gray> list <gray>|</gray> <white>/sus <player></white>
+    <gray>|</gray> <white>/sus tp|watch <player></white> <gray>|</gray> <white>/sus
+    clear <player></white> <gray>|</gray> <white>/sus reload</white>
+
+# ------------------------------------------------------------
+#  Banhammer - /banhammer gives it. Right-click switches the mode,
+#  hitting a player catches them: CAUGHT! title, cage, then the punishment.
+# ------------------------------------------------------------
+# Per-player view distance (chunks). Everyone gets 'default'; chickensmp.acplus.viewdistance.<n>
+# (n from 'levels') gives more. The server.properties view-distance is the upper limit.
+view-distance:
+  enabled: true
+  default: 6
+  levels:
+  - 8
+  - 10
+
+# Menu opened on join (after the resource pack loaded, or after the fallback delay).
+join-menu:
+  enabled: true
+  # only the very first time a player joins the server
+  first-join-only: true
+  command: guide
+  fallback-delay-ticks: 100
+
+# Ban animation: /ban, /tempban, /ipban on an online player waits a few seconds while the player
+# is lifted into a red beam with a BANNED title, then the original command runs.
+ban-animation:
+  enabled: true
+  ticks: 70
+
+banhammer:
+  name: <gradient:#ff3b3b:#ff9a3b><bold>BANHAMMER</bold></gradient>
+  # Hit the same player twice within this many seconds to confirm (0 = first hit counts).
+  confirm-seconds: 4
+  # Seconds the caught player stays caged and frozen before the punishment runs.
+  cage-seconds: 60
+  # Blocks for the cage.
+  cage-bars: IRON_BARS
+  cage-floor: OBSIDIAN
+  cage-roof: RED_STAINED_GLASS
+  # Tell everyone who got caught ("" = off). {player} {staff} {mode}
+  broadcast: <dark_red><bold>CAUGHT!</bold></dark_red> <red>{player}</red> <gray>was
+    caught by the</gray> <gradient:#ff3b3b:#ff9a3b><bold>Banhammer</bold></gradient><gray>.</gray>
+  title: <dark_red><bold>CAUGHT!</bold></dark_red>
+  subtitle: <red>You were caught by {staff}</red>
+  # Modes, in the order right-click cycles through them.
+  # command: run as the staff member ({player} = target, "" = none). cage: play the cage animation first.
+  modes:
+  - name: Ban (permanent)
+    color: <dark_red>
+    command: ban {player} Caught cheating by the Banhammer
+    cage: true
+  - name: Ban (30 days)
+    color: <red>
+    command: ban {player} 30d Caught cheating by the Banhammer
+    cage: true
+  - name: Ban (7 days)
+    color: <gold>
+    command: ban {player} 7d Caught cheating by the Banhammer
+    cage: true
+  - name: Cage only (1 minute)
+    color: <color:#FCE300>
+    command: ''
+    cage: true
+  - name: Kick
+    color: <color:#00A4FC>
+    command: kick {player} Caught by the Banhammer
+    cage: false
+
+# ------------------------------------------------------------
+#  Staff mode - /staff: invisible for normal players, fly through blocks
+#  (spectator mode). Inventory, game mode and position come back on /staff.
+# ------------------------------------------------------------
+staff-mode:
+  actionbar: <gradient:#3b7bff:#7cc4ff><bold>STAFF MODE</bold></gradient> <gray>-
+    invisible, /staff to leave</gray>
+  enabled-message: <color:#00FC00>Staff mode on.</color> <gray>Only staff can see
+    you. You can fly through blocks.</gray>
+  disabled-message: <red>Staff mode off.</red> <gray>Your inventory and position are
+    back.</gray>
+  # Fake leave/join messages for normal players when toggling.
+  fake-messages: true
+  fake-quit: <color:#FCE300>{player} left the game</color>
+  fake-join: <color:#FCE300>{player} joined the game</color>
+
+# ------------------------------------------------------------
+#  PvP area - everything in "world" outside the WorldGuard region
+#  "safe-region" (the spawn) is a PvP area. Players can build there;
+#  their blocks disappear again after "block-lifetime-minutes".
+#  The map itself can't be broken (except by chickensmp.acplus.arena.bypass).
+# ------------------------------------------------------------
+arena:
+  enabled: true
+  world: Spawn1
+  safe-region: spawn
+  # Used if WorldGuard is missing: the safe zone as a box.
+  safe-min:
+  - -213
+  - -64
+  - 385
+  safe-max:
+  - -134
+  - 319
+  - 464
+  block-lifetime-minutes: 20
+  # Little particle puff when a block disappears.
+  vanish-effect: true
+  enter-title: <red><bold>PVP AREA</bold></red>
+  enter-subtitle: <gray>Blocks you place disappear after {minutes} minutes</gray>
+  leave-title: <color:#00FC00><bold>SAFE ZONE</bold></color>
+  leave-subtitle: <gray>No PvP at spawn</gray>
+  cant-break: <red>You can only break blocks that players placed here.</red>
+
+# ------------------------------------------------------------
+#  X-ray alerts - GrimAC can't detect X-ray, so we watch mining:
+#  too many separate ore veins in a short time = staff alert + "XRay" flag in /sus.
+#  (Paper's built-in anti-xray is also turned on in config/paper-world-defaults.yml.)
+# ------------------------------------------------------------
+xray-alerts:
+  enabled: true
+  window-minutes: 10
+  # Points per vein; alert when a player reaches alert-points within the window.
+  ores:
+    diamond_ore: 1.0
+    deepslate_diamond_ore: 1.0
+    ancient_debris: 2.0
+    emerald_ore: 0.5
+    deepslate_emerald_ore: 0.5
+  alert-points: 8
+  # Ores above this height are ignored (except ancient debris).
+  max-y: 32
+  alert-cooldown-minutes: 5
+stock-hologram:
+  enabled: true
+  location:
+    world: afk
+    x: -26.47
+    y: -59.0
+    z: 11.75

@@ -1,24 +1,6 @@
-run 48560636180 – inspect
+run 48560765026 – save
 
-[13:49:59] server state: running, ram 1.9 GB, disk 38.6 GB
-[13:49:59] ls /plugins/RayGuard
-    d       4096  2026-11-13T16:09  anti-xray
-            5021  2026-09-29T22:08  antifreecam.yml
-            2230  2026-10-04T21:22  config.yml
-            1936  2026-09-29T22:08  transparency.yml
-[13:50:00] saved /server.properties (1884 bytes) -> files/server.properties
-[13:50:01] saved /plugins/TAB/animations.yml (121277 bytes) -> files/plugins__TAB__animations.yml
-[13:50:03] > cmdfilter dump default
-    cmdfilter dump default
-    [14:50:01 INFO]: COMMANDS » Written to plugins/ChickenSMPAC-plus/commands-default.txt
-[13:50:06] waited 3s
-[13:50:06] ls /plugins/ChickenSMPAC-plus
-           72674  2026-12-10T14:50  commands-default.txt
-            8608  2026-12-01T22:53  config.yml
-            5494  2026-11-13T17:38  config.yml.bak-2026-11-13
-            5841  2026-11-13T17:47  config.yml.bak-2026-11-13b
-            6846  2026-11-13T18:13  config.yml.bak-2026-11-13c
-            7722  2026-11-20T17:34  config.yml.bak-2026-11-20
-            7824  2026-11-22T14:23  config.yml.bak-2026-11-22
-            7820  2026-11-25T15:04  config.yml.bak-2026-11-25
-           21869  2026-12-10T14:45  data.yml
+[13:50:45] server state: running, ram 1.9 GB, disk 38.6 GB
+[13:50:46] saved /plugins/RayGuard/transparency.yml (1936 bytes) -> files/plugins__RayGuard__transparency.yml
+[13:50:46] saved /plugins/ChickenSMPAC-plus/commands-default.txt (72674 bytes) -> files/plugins__ChickenSMPAC-plus__commands-default.txt
+[13:50:47] saved /plugins/ChickenSMPAC-plus/config.yml (8608 bytes) -> files/plugins__ChickenSMPAC-plus__config.yml
