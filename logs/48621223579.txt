@@ -1,0 +1,195 @@
+run 48621223579 – stop-old
+
+[18:51:53] server state: running, ram 1.8 GB, disk 38.6 GB
+[18:51:55] > list
+    list
+    [19:51:53 INFO]: There are 0 of a max of 500 players online: 
+[18:51:56] > save-all flush
+    save-all flush
+    [19:51:55 INFO]: Saving the game (this may take a moment!)
+    [19:51:55 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+    [19:51:55 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+    [19:51:55 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+    [19:51:55 INFO]: ThreadedAnvilChunkStorage (afk): All chunks are saved
+    [19:51:55 INFO]: ThreadedAnvilChunkStorage (Spawn1): All chunks are saved
+    [19:51:55 INFO]: ThreadedAnvilChunkStorage (event_lobby): All chunks are saved
+    [19:51:55 INFO]: ThreadedAnvilChunkStorage (chickenauth_limbo): All chunks are saved
+    [19:51:55 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+    [19:51:55 INFO]: Saved the game
+[18:52:11] waited 15s
+[18:52:12] api POST /power
+
+[18:53:12] waited 60s
+    [19:52:12 INFO]: Stopping the server
+    [19:52:12 INFO]: Stopping server
+    [19:52:12 INFO]: [ChickenSMPAuth] Disabling ChickenSMPAuth v1.1.0
+    [19:52:12 INFO]: [ChickenQuests] Disabling ChickenQuests v1.0.0
+    [19:52:12 INFO]: [ChickenSMPRestart] Disabling ChickenSMPRestart v1.0.0
+    [19:52:12 INFO]: [RayGuard] Disabling RayGuard v1.4.6
+    [19:52:12 INFO]: [RayGuard] RayGuard disabled.
+    [19:52:12 INFO]: [ChickenSMPDaily] Disabling ChickenSMPDaily v1.0.0
+    [19:52:12 INFO]: [ChickenSMPBoards] Disabling ChickenSMPBoards v1.17.2
+    [19:52:12 INFO]: [SimpleScore] Disabling SimpleScore v4.2.0
+    [19:52:12 INFO]: [ChickenSMPEnderchest] Disabling ChickenSMPEnderchest v1.0.0
+    [19:52:12 INFO]: [ChickenSMPCodes] Disabling ChickenSMPCodes v1.0.0
+    [19:52:12 INFO]: [Multiverse-Portals] Disabling Multiverse-Portals v5.3.0
+    [19:52:12 INFO]: [Multiverse-Portals] - Disabled
+    [19:52:12 INFO]: [ChickenSMPChickenRun] Disabling ChickenSMPChickenRun v1.0.0
+    [19:52:12 INFO]: [CookieClicker] Disabling CookieClicker v1.2.1
+    [19:52:12 INFO]: [Tidal] Disabling Tidal v1.0.1
+    [19:52:12 INFO]: [ChickenSMPAntiLag] Disabling ChickenSMPAntiLag v1.0.0
+    [19:52:12 INFO]: [ChickenSMPSign] Disabling ChickenSMPSign v1.3.0
+    [19:52:12 INFO]: [ChickenSMPSpawn] Disabling ChickenSMPSpawn v1.0.0
+    [19:52:12 INFO]: [ModDetector] Disabling ModDetector v1.0.1
+    [19:52:12 INFO]: [ModDetector] ModDetector disabled.
+    [19:52:12 INFO]: [Multiverse-Inventories] Disabling Multiverse-Inventories v5.3.6
+    [19:52:12 INFO]: [Multiverse-Inventories] - Disabled
+    [19:52:12 INFO]: [TAB] Disabling TAB v6.0.3
+    [19:52:12 INFO]: [TAB] Disabled in 1ms
+    [19:52:12 INFO]: [RtpLock] Disabling RtpLock v1.0.1
+    [19:52:12 INFO]: [ChickenSMPAC-plus] Disabling ChickenSMPAC-plus v1.9.0
+    [19:52:12 INFO]: [ChickenSMPEvents] Disabling ChickenSMPEvents v1.5.1
+    [19:52:12 INFO]: [ChickenSMPAdmin] Disabling ChickenSMPAdmin v1.0.0
+    [19:52:12 INFO]: [ChickenSMPKillEffects] Disabling ChickenSMPKillEffects v4.4.0
+    [19:52:12 INFO]: [AxiomPaper] Disabling AxiomPaper v6.0.1+1.21.11
+    [19:52:12 INFO]: [AdvancedServerList] Disabling AdvancedServerList v5.9.0
+    [19:52:12 INFO]: [AdvancedServerList] [-] Saving playercache.json file...
+    [19:52:12 INFO]: [AdvancedServerList] [✓] Successfully saved playercache.json file.
+    [19:52:12 INFO]: [AdvancedServerList] [-] Disabling Update Checker...
+    [19:52:12 INFO]: [AdvancedServerList] [✓] AdvancedServerList disabled!
+    [19:52:12 INFO]: [FakeMaxPlayers] Disabling FakeMaxPlayers v1.0
+    [19:52:12 INFO]: [AttributeSwapFixer] Disabling AttributeSwapFixer v1.0
+    [19:52:12 INFO]: [ChickenSMPReferral] Disabling ChickenSMPReferral v1.0.0
+    [19:52:12 INFO]: [CoinFlip] Disabling CoinFlip v2.1.0-chickensmp
+    [19:52:12 INFO]: [Auction] Disabling Auction v1.0.22
+    [19:52:12 INFO]: [com.zaxxer.hikari.HikariDataSource] Auction-sqlite - Shutdown initiated...
+    [19:52:12 INFO]: [com.zaxxer.hikari.HikariDataSource] Auction-sqlite - Shutdown completed.
+    [19:52:12 INFO]: [Auction] Auction disabled.
+    [19:52:12 INFO]: [Order] Disabling Order v1.0.24
+    [19:52:12 INFO]: [com.zaxxer.hikari.HikariDataSource] Order-sqlite - Shutdown initiated...
+    [19:52:12 INFO]: [com.zaxxer.hikari.HikariDataSource] Order-sqlite - Shutdown completed.
+    [19:52:12 INFO]: [Order] Order disabled.
+    [19:52:12 INFO]: [ChickenSMPStocks] Disabling ChickenSMPStocks v2.7.0
+    [19:52:12 INFO]: [LowestPrefix] Disabling LowestPrefix v1.1.0
+    [19:52:12 INFO]: [ChickenSMPLogo] Disabling ChickenSMPLogo v1.0.0
+    [19:52:12 INFO]: [ChickenSMPApp] Disabling ChickenSMPApp v1.3.0
+    [19:52:12 INFO]: [ChickenSMPMoneyBat] Disabling ChickenSMPMoneyBat v1.0.1
+    [19:52:12 INFO]: [Chunky] Disabling Chunky v1.4.40
+    [19:52:12 INFO]: [FancyHolograms] Disabling FancyHolograms v2.12.0
+    [19:52:12 INFO]: [Crates] Disabling Crates v1.0.1
+    [19:52:12 INFO]: [FancyHolograms] (Server thread) INFO: Successfully disabled FancyHolograms version 2.12.0
+    [19:52:12 INFO]: [com.zaxxer.hikari.HikariDataSource] Crates-sqlite - Shutdown initiated...
+    [19:52:12 INFO]: [com.zaxxer.hikari.HikariDataSource] Crates-sqlite - Shutdown completed.
+    [19:52:12 INFO]: [Multiverse-Core] Disabling Multiverse-Core v5.8.1
+    [19:52:12 INFO]: [Multiverse-Core] - Disabled
+    [19:52:12 INFO]: [ChickenSMPAC] Disabling ChickenSMPAC v2.1.2
+    [19:52:12 INFO]: [GrimAC] Disabling GrimAC v2.3.74
+    [19:52:12 INFO]: [GrimAC] Terminating PacketEvents...
+    [19:52:12 INFO]: [ChickenSMPKeyAll] Disabling ChickenSMPKeyAll v1.2.2
+    [19:52:12 INFO]: [Maintenance] Disabling Maintenance v5.1.0
+    [19:52:12 INFO]: [EconomyCore] Disabling EconomyCore v1.0.9
+    [19:52:12 INFO]: [com.zaxxer.hikari.HikariDataSource] EconomyCore-sqlite - Shutdown initiated...
+    [19:52:12 INFO]: [com.zaxxer.hikari.HikariDataSource] EconomyCore-sqlite - Shutdown completed.
+    [19:52:12 INFO]: [EconomyCore] EconomyCore disabled.
+    [19:52:12 INFO]: [FancyNpcs] Disabling FancyNpcs v2.12.1
+    [19:52:12 INFO]: [FancyNpcs] (Server thread) INFO: FancyNpcs has been disabled.
+    [19:52:12 INFO]: [mongodb-driver] Disabling mongodb-driver v5.8.0+2026-05-29
+    [19:52:12 INFO]: [packetevents] Disabling packetevents v2.14.0
+    [19:52:12 INFO]: [ChickenSMPWorldLoader] Disabling ChickenSMPWorldLoader v1.0.0
+    [19:52:12 INFO]: [WorldGuard] Disabling WorldGuard v7.0.17+2370-e42d8bc
+    [19:52:12 INFO]: [WorldGuard] Shutting down executor and cancelling any pending tasks...
+    [19:52:12 INFO]: [PlaceholderAPI] Disabling PlaceholderAPI v2.12.3
+    [19:52:12 INFO]: [ViaRewind] Disabling ViaRewind v4.2.0
+    [19:52:12 INFO]: [Geyser-Spigot] Disabling Geyser-Spigot v2.12.1-SNAPSHOT
+    [19:52:12 INFO]: [Geyser-Spigot] Shutting down Geyser.
+    [19:52:12 INFO]: [Geyser-Spigot] Disabled extension MCXboxBroadcast
+    [19:52:12 INFO]: [Geyser-Spigot] Geyser shutdown successfully.
+    [19:52:12 WARN]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Failed to update session information!
+    com.rtm516.mcxboxbroadcast.core.exceptions.SessionUpdateException
+    	at com.rtm516.mcxboxbroadcast.core.SessionManagerCore.updateSessionInternal(SessionManagerCore.java:366) ~[?:?]
+    	at com.rtm516.mcxboxbroadcast.core.SessionManager.updateSession(SessionManager.java:433) ~[?:?]
+    	at com.rtm516.mcxboxbroadcast.core.SessionManager.updateSession(SessionManager.java:361) ~[?:?]
+    	at com.rtm516.mcxboxbroadcast.bootstrap.geyser.MCXboxBroadcastExtension.tick(MCXboxBroadcastExtension.java:247) ~[?:?]
+    	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545) ~[?:?]
+    	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:369) ~[?:?]
+    	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:310) ~[?:?]
+    	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) ~[?:?]
+    	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614) ~[?:?]
+    	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+    [19:52:12 INFO]: [WorldEdit] Disabling WorldEdit v7.4.3+7515-78babeb
+    [19:52:12 INFO]: [Geyser-Spigot] The skin uploader has been closed
+    [19:52:12 INFO]: Unregistering com.sk89q.worldedit.bukkit.BukkitServerInterface from WorldEdit
+    [19:52:12 INFO]: [ViaBackwards] Disabling ViaBackwards v5.12.2
+    [19:52:12 INFO]: [floodgate] Disabling floodgate v2.2.5-SNAPSHOT (b141-81b65cc)
+    [19:52:12 INFO]: [Vault] Disabling Vault v1.7.3-b131
+    [19:52:12 INFO]: [LuckPerms] Disabling LuckPerms v5.5.53
+    [19:52:12 INFO]: [LuckPerms] Starting shutdown process...
+    [19:52:12 INFO]: [LuckPerms] Closing storage...
+    [19:52:12 INFO]: [LuckPerms] Goodbye!
+    [19:52:12 INFO]: [ViaVersion] Disabling ViaVersion v5.12.2
+    [19:52:12 INFO]: [ViaVersion] ViaVersion has been disabled; uninjected the platform and shut down the scheduler.
+    [19:52:12 INFO]: Saving players
+    [19:52:12 INFO]: Saving worlds
+    [19:52:12 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+    [19:52:12 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world'
+    [19:52:12 INFO]: [ChunkHolderManager] Halted chunk system for world 'world'
+    [19:52:12 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world'
+    [19:52:13 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world' in 0.03s
+    [19:52:13 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world'
+    [19:52:13 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world'
+    [19:52:13 INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
+    [19:52:13 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_nether'
+    [19:52:13 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_nether'
+    [19:52:13 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_nether'
+    [19:52:13 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_nether' in 0.00s
+    [19:52:13 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_nether'
+    [19:52:13 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_nether'
+    [19:52:13 INFO]: Saving chunks for level 'ServerLevel[world_the_end]'/minecraft:the_end
+    [19:52:13 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_the_end'
+    [19:52:13 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_the_end'
+    [19:52:13 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_the_end'
+    [19:52:13 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'world_the_end' in 0.00s
+    [19:52:13 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'world_the_end'
+    [19:52:13 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'world_the_end'
+    [19:52:13 INFO]: Saving chunks for level 'ServerLevel[afk]'/minecraft:afk
+    [19:52:13 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'afk'
+    [19:52:13 INFO]: [ChunkHolderManager] Halted chunk system for world 'afk'
+    [19:52:13 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'afk'
+    [19:52:13 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'afk' in 0.00s
+    [19:52:13 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'afk'
+    [19:52:13 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'afk'
+    [19:52:13 INFO]: Saving chunks for level 'ServerLevel[Spawn1]'/minecraft:spawn1
+    [19:52:13 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'Spawn1'
+    [19:52:13 INFO]: [ChunkHolderManager] Halted chunk system for world 'Spawn1'
+    [19:52:13 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'Spawn1'
+    [19:52:13 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'Spawn1' in 0.00s
+    [19:52:13 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'Spawn1'
+    [19:52:13 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'Spawn1'
+    [19:52:13 INFO]: Saving chunks for level 'ServerLevel[event_lobby]'/minecraft:event_lobby
+    [19:52:13 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'event_lobby'
+    [19:52:13 INFO]: [ChunkHolderManager] Halted chunk system for world 'event_lobby'
+    [19:52:13 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'event_lobby'
+    [19:52:13 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'event_lobby' in 0.00s
+    [19:52:13 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'event_lobby'
+    [19:52:13 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'event_lobby'
+    [19:52:13 INFO]: Saving chunks for level 'ServerLevel[chickenauth_limbo]'/minecraft:chickenauth_limbo
+    [19:52:13 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'chickenauth_limbo'
+    [19:52:13 INFO]: [ChunkHolderManager] Halted chunk system for world 'chickenauth_limbo'
+    [19:52:13 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'chickenauth_limbo'
+    [19:52:13 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'chickenauth_limbo' in 0.00s
+    [19:52:13 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'chickenauth_limbo'
+    [19:52:13 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'chickenauth_limbo'
+    [19:52:13 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+    [19:52:13 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+    [19:52:13 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+    [19:52:13 INFO]: ThreadedAnvilChunkStorage (afk): All chunks are saved
+    [19:52:13 INFO]: ThreadedAnvilChunkStorage (Spawn1): All chunks are saved
+    [19:52:13 INFO]: ThreadedAnvilChunkStorage (event_lobby): All chunks are saved
+    [19:52:13 INFO]: ThreadedAnvilChunkStorage (chickenauth_limbo): All chunks are saved
+    [19:52:13 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+    [19:52:13 INFO]: Waiting for all RegionFile I/O tasks to complete...
+    [19:52:13 INFO]: All RegionFile I/O tasks to complete
+    [19:52:13 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+    [19:52:13 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+[18:53:13] api GET /resources
+{"object":"stats","attributes":{"current_state":"offline","is_suspended":false,"resources":{"memory_bytes":0,"cpu_absolute":0,"disk_bytes":38565235510,"network_rx_bytes":0,"network_tx_bytes":0,"uptime":0}}}
