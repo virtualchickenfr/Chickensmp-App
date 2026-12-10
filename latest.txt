@@ -1,47 +1,13 @@
-run 48561891365 – restart
+run 48563632984 – x
 
-[13:56:36] server state: running, ram 1.9 GB, disk 38.6 GB
-[13:56:36] players: [14:56:36 INFO]: There are 0 of a max of 500 players online: 
-[13:56:37] restart sent
-[13:57:13] seen: [14:57:12 INFO]: [Geyser-Spigot] Done (3.557s)! Run /geyser help for help!
-[13:57:33] waited 20s
-    [14:57:13 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Successfully authenticated as chickensmpp (2535460896743868) with 0/1000 friends
-    [14:57:13 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Creating Xbox LIVE session...
-    [14:57:16 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] NetherNet signaling started on ID: 5491309595278535045
-    [14:57:17 INFO]: [Geyser-Spigot] [mcxboxbroadcast] [Primary Session] Creation of Xbox LIVE session was successful!
-[13:57:34] log /logs/latest.log (4163 chars, grep (ERROR|WARN|Exception|ChickenSMPAC-plus v|resource pack))
+[14:05:38] server state: running, ram 1.8 GB, disk 38.6 GB
+[14:05:38] log /plugins/EconomyCore/economy/menus/discord.yml (399 chars, grep discord)
 -----8<-----
-[14:56:56] [Server thread/INFO]: [ChickenSMPAC-plus] Loading server plugin ChickenSMPAC-plus v1.9.0
-[14:56:58] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
-[14:56:58] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
-[14:56:58] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
-[14:56:58] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
-[14:56:59] [Server thread/WARN]: [ViaVersion] The Vanilla protocol of Minecraft 1.20.5-1.21.4 is easily exploitable. If you don't need to support these versions, consider adding them to block-versions in the ViaVersion config: "1.20.5-1.20.6", "1.21-1.21.1", "1.21.2-1.21.3", "1.21.4"
-[14:57:02] [Server thread/WARN]: [org.mineskin.MineSkinClient] Creating MineSkinClient without API key - Please get an API key from https://account.mineskin.org/keys
-[14:57:04] [Server thread/WARN]: [GrimAC] GrimAC has detected that you have installed ViaBackwards on a 1.21.2+ server.
-[14:57:04] [Server thread/WARN]: [GrimAC] This setup is currently unsupported and you will experience issues with older clients using vehicles.
-[14:57:06] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] =======================================================================
-[14:57:06] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] You are running an outdated version of AdvancedServerList!
-[14:57:06] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] 
-[14:57:06] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] Your version: 5.9.0
-[14:57:06] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] Modrinth:     6.0.0-b1
-[14:57:06] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] 
-[14:57:06] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] WARNING!
-[14:57:06] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] This is a beta version and may contain breaking changes and/or bugs!
-[14:57:06] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] 
-[14:57:06] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] Download the latest version from here:
-[14:57:06] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] https://modrinth.com/plugin/advancedserverlist/version/NsDOoTYG
-[14:57:06] [ForkJoinPool.commonPool-worker-1/WARN]: [AdvancedServerList] =======================================================================
-[14:57:06] [Server thread/INFO]: [ChickenSMPAC-plus] Enabling ChickenSMPAC-plus v1.9.0
-[14:57:12] [MCXboxBroadcast Thread-1/WARN]: [Geyser-Spigot] Extension MCXboxBroadcast loads class reactor.netty.http.client.HttpClient from an external source. This can change at any time and break the extension, additionally to potentially causing unexpected behaviour!
-[14:57:13] [Craft Scheduler Thread - 1 - Maintenance/WARN]: [Maintenance] Newest version available: Version 5.1.1, you're on 5.1.0
-[14:57:13] [Server thread/WARN]: [ViaVersion] There is a newer plugin version available: 5.12.3, you're on: 5.12.2
-[14:57:13] [Paper Async Task Handler Thread - 1/WARN]: *************************************************************************************
-[14:57:13] [Paper Async Task Handler Thread - 1/WARN]: You are running the latest build for your Minecraft version (1.21.11)
-[14:57:13] [Paper Async Task Handler Thread - 1/WARN]: However, you are 6 release(s) behind the latest stable release (26.3)!
-[14:57:13] [Paper Async Task Handler Thread - 1/WARN]: It is recommended that you update as soon as possible
-[14:57:13] [Paper Async Task Handler Thread - 1/WARN]: https://papermc.io/downloads/paper
-[14:57:13] [Paper Async Task Handler Thread - 1/WARN]: *************************************************************************************
-[14:57:13] [Craft Scheduler Thread - 5 - SimpleScore/WARN]: [SimpleScore] New version (v4.4.0) available. Download at:
-[14:57:13] [Craft Scheduler Thread - 5 - SimpleScore/WARN]: [SimpleScore] https://modrinth.com/plugin/simplescore
+#  Menu: Discord
+  - discord
+    TITLE: "&#5865F2&lDISCORD"
+      - "&fJoin our &#5865F2Discord &fto chat with"
+      - "[msg]            &#5865F2&lDISCORD"
+      - "[msg] &fJoin our &#5865F2Discord &fto chat with the community."
+      - "[msg]         &#5865F2<click:open_url:'https://store.chickensmp.net'><hover:show_text:'&fClick to join our &#5865F2Discord'>▶ Click to join ◀</hover></click>  "
 -----8<-----

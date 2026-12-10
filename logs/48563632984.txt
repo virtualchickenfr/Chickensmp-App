@@ -1,0 +1,13 @@
+run 48563632984 – x
+
+[14:05:38] server state: running, ram 1.8 GB, disk 38.6 GB
+[14:05:38] log /plugins/EconomyCore/economy/menus/discord.yml (399 chars, grep discord)
+-----8<-----
+#  Menu: Discord
+  - discord
+    TITLE: "&#5865F2&lDISCORD"
+      - "&fJoin our &#5865F2Discord &fto chat with"
+      - "[msg]            &#5865F2&lDISCORD"
+      - "[msg] &fJoin our &#5865F2Discord &fto chat with the community."
+      - "[msg]         &#5865F2<click:open_url:'https://store.chickensmp.net'><hover:show_text:'&fClick to join our &#5865F2Discord'>▶ Click to join ◀</hover></click>  "
+-----8<-----
