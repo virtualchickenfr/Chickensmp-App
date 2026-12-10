@@ -1,5 +1,5 @@
-run 48630803428 – ec
+run 48630885868 – ecdl
 
-[19:40:06] server state: offline, ram 0.0 GB, disk 38.9 GB
-[19:40:06] api POST /files/compress
-{"object":"file_object","attributes":{"name":"archive-2026-12-10T204006+0100.tar.gz","mode":"-rw-r--r--","mode_bits":"644","size":39470,"is_file":true,"is_symlink":false,"mimetype":"application\/tar+gzip","created_at":"2026-12-10T20:40:06+01:00","modified_at":"2026-12-10T20:40:06+01:00"}}
+[19:40:34] server state: offline, ram 0.0 GB, disk 38.9 GB
+[19:40:34] api GET /files/download?file=%2Fplugins%2FEconomyCore%2Farchive-2026-12-10T204006%2B0100.tar.gz
+{"object":"signed_url","attributes":{"url":"https:\/\/mc36.mc-host24.de:8080\/download\/file?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImp0aSI6IjRjMTVkNjc4YjQ0MmYxMGY1YTI5M2M4ZTNkNjc1ZTY3NWQ1YWE5YzFjZGM4OGI0NjgyY2VjZGUxMWU4NTg4ZjIifQ.eyJpc3MiOiJodHRwczovL21jLXBhbmVsLm1jLWhvc3QyNC5kZSIsImF1ZCI6WyJodHRwczovL21jMzYubWMtaG9zdDI0LmRlOjgwODAiXSwianRpIjoiNGMxNWQ2NzhiNDQyZjEwZjVhMjkzYzhlM2Q2NzVlNjc1ZDVhYTljMWNkYzg4YjQ2ODJjZWNkZTExZTg1ODhmMiIsImlhdCI6MTc5NjkzMTYzNCwibmJmIjoxNzk2OTMxMzM0LCJleHAiOjE3OTY5MzI1MzQsImZpbGVfcGF0aCI6Ii9wbHVnaW5zL0Vjb25vbXlDb3JlL2FyY2hpdmUtMjAyNi0xMi0xMFQyMDQwMDYrMDEwMC50YXIuZ3oiLCJzZXJ2ZXJfdXVpZCI6ImZmNDRjZDZiLTY3ZjQtNGU0NS04MDI5LTRiZGM5YzAxYzI1NCIsInNjb3BlIjoiZmlsZS1kb3dubG9hZCIsInVzZXJfdXVpZCI6IjQ3ZGU4OTcxLWM3NWItNDkzYy05OGIxLWFiYWZkNjM0MDI1NyIsInVuaXF1ZV9pZCI6Iko2MTZ1eTFpdWdHWkl4OWgifQ.arJqgSTYRbhXU7gb9FVXfPosY3Gh1c4NToOrfKqtVvk"}}
