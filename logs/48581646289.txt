@@ -1,0 +1,28 @@
+run 48581646289 – cfg
+
+[15:32:48] server state: running, ram 1.9 GB, disk 38.6 GB
+[15:32:48] wrote server-config/pteroignore.txt -> /.pteroignore (259 chars)
+[15:32:49] saved /ops.json (409 bytes) -> files/ops.json
+[15:32:49] saved /bukkit.yml (1148 bytes) -> files/bukkit.yml
+[15:32:49] saved /spigot.yml (4947 bytes) -> files/spigot.yml
+[15:32:50] saved /purpur.yml (60441 bytes) -> files/purpur.yml
+[15:32:50] ls /config
+            4496  2026-12-10T14:56  paper-global.yml
+            8587  2026-12-10T14:56  paper-world-defaults.yml
+            8550  2026-11-13T21:53  paper-world-defaults.yml.bak-2026-11-13
+[15:32:50] saved /config/paper-global.yml (4496 bytes) -> files/config__paper-global.yml
+[15:32:51] saved /config/paper-world-defaults.yml (8587 bytes) -> files/config__paper-world-defaults.yml
+[15:32:52] > version
+    version
+    [16:32:51 INFO]: Checking version, please wait...
+    [16:32:51 INFO]: This server is running Paper version 1.21.11-132-ver/1.21.11@c5eb079 (2026-05-11T11:43:09Z) (Implementing API version 1.21.11-R0.1-SNAPSHOT)
+    You are running the latest version
+    Previous version: 1.21.11-128-1fdbce1 (MC: 1.21.11)
+[15:32:55] waited 3s
+[15:32:58] > tps
+    tps
+    [16:32:56 INFO]: TPS from last 1m, 5m, 15m: 19.9, 19.9, 19.9
+[15:33:00] > mspt
+    mspt
+    [16:32:58 INFO]: Server tick times (avg/min/max) from last 5s, 10s, 1m:
+    [16:32:58 INFO]: ◴ 0.4/0.0/2.0, 0.4/0.0/2.6, 0.5/0.0/87.6
