@@ -1,8 +1,8 @@
-run 48582875109 – bk
+run 48583894966 – bk
 
-[15:38:43] server state: running, ram 1.9 GB, disk 38.6 GB
-[15:38:43] api GET /backups
+[15:43:34] server state: running, ram 1.9 GB, disk 38.6 GB
+[15:43:34] api GET /backups
 {"object":"list","data":[{"object":"backup","attributes":{"uuid":"c22efb96-4863-4a52-b278-cfa7789bee05","is_successful":false,"is_locked":false,"name":"Before cleanup 2026-12-10","ignored_files":[],"checksum":null,"bytes":0,"created_at":"2026-12-10T15:33:38+00:00","completed_at":null}}],"meta":{"backup_count":1,"pagination":{"total":1,"count":1,"per_page":20,"current_page":1,"total_pages":1,"links":{}}}}
-[15:38:45] > list
+[15:43:36] > list
     list
-    [16:38:44 INFO]: There are 0 of a max of 500 players online: 
+    [16:43:34 INFO]: There are 0 of a max of 500 players online: 
