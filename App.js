@@ -861,8 +861,8 @@ function PackageCard({ it }) {
   }, [open, h]);
   const price = it.price === 'free' ? t('free') : it.price || t('askPrice');
   return (
-    <View dataSet={{ tilt: '1', glow: it.name.toLowerCase() }} style={{ borderRadius: 10 }}>
-    <Glass style={[styles.pkg, it.popular && styles.pkgPopular]} accent={it.popular ? 'rgba(255,140,50,0.6)' : null}>
+    <View dataSet={{ tilt: '1', glow: it.name.toLowerCase() }} style={{ borderRadius: 10, flexGrow: 1 }}>
+    <Glass style={[styles.pkg, { flexGrow: 1 }, it.popular && styles.pkgPopular]} accent={it.popular ? 'rgba(255,140,50,0.6)' : null}>
       {it.popular ? (
         <View style={styles.badge}><Ionicons name="flame" size={12} color="#fff" /><Text style={styles.badgeText}>{t('popular')}</Text></View>
       ) : null}
@@ -884,6 +884,7 @@ function PackageCard({ it }) {
           ))}
         </View>
       </Animated.View>
+      <View style={{ flexGrow: 1 }} />
       <View style={styles.pkgActions}>
         <Squish onPress={() => setOpen(!open)} style={styles.infoBtn}>
           <Ionicons name={open ? 'chevron-up' : 'information-circle-outline'} size={22} color={C.soft} />
@@ -945,10 +946,12 @@ function CommunityScreen({ go }) {
       </View>
       <Text style={styles.h2}>{t('discordTitle')}</Text>
       <Text style={[styles.body, { textAlign: 'center' }]}>{t('discordText')}</Text>
-      <View style={{ flexDirection: 'row', gap: 22, marginVertical: 14 }}>
-        <Count value={d.members} label={t('members')} />
-        <Count value={d.online} label={t('onlineNow')} dot />
-      </View>
+      {d.members != null ? (
+        <View style={{ flexDirection: 'row', gap: 22, marginVertical: 14 }}>
+          <Count value={d.members} label={t('members')} />
+          <Count value={d.online} label={t('onlineNow')} dot />
+        </View>
+      ) : <View style={{ height: 14 }} />}
       <Btn kind="discord" icon="logo-discord" label={t('joinDiscord')} onPress={() => Linking.openURL(DISCORD)} />
     </Glass>
   );
@@ -1025,10 +1028,12 @@ function CommunityScreen({ go }) {
         </View>
         <Text style={styles.h2}>{t('discordTitle')}</Text>
         <Text style={[styles.body, { textAlign: 'center' }]}>{t('discordText')}</Text>
-        <View style={{ flexDirection: 'row', gap: 22, marginVertical: 14 }}>
-          <Count value={d.members} label={t('members')} />
-          <Count value={d.online} label={t('onlineNow')} dot />
-        </View>
+        {d.members != null ? (
+          <View style={{ flexDirection: 'row', gap: 22, marginVertical: 14 }}>
+            <Count value={d.members} label={t('members')} />
+            <Count value={d.online} label={t('onlineNow')} dot />
+          </View>
+        ) : <View style={{ height: 14 }} />}
         <Btn kind="discord" icon="logo-discord" label={t('joinDiscord')} onPress={() => Linking.openURL(DISCORD)} />
       </Glass>
 
