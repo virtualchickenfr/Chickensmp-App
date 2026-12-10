@@ -1,0 +1,5 @@
+run 48621071536 – dl
+
+[18:51:08] server state: running, ram 1.8 GB, disk 38.6 GB
+[18:51:08] api GET /backups/c22efb96-4863-4a52-b278-cfa7789bee05/download
+{"object":"signed_url","attributes":{"url":"https:\/\/s3.mc-host24.dev\/minecraft-user-backups\/ff44cd6b-67f4-4e45-8029-4bdc9c01c254\/c22efb96-4863-4a52-b278-cfa7789bee05.tar.gz?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=mc-host24-minecraft%2F20261210%2FMaincubes%2Fs3%2Faws4_request&X-Amz-Date=20261210T185108Z&X-Amz-SignedHeaders=host&X-Amz-Expires=300&X-Amz-Signature=5ca80f9c0a869e0bb6c1cb2b63c23521c29a4e6b41628fedcd922f2f50a0b6ed"}}
