@@ -151,6 +151,7 @@ Results go to branches because artifacts can't be downloaded from the cloud cont
 7. ~~ChickenSMPApp 1.2.2~~ applied (loaded as 1.2.2 on the 2026-11-17 restart).
 
 ## Connection notes
+- **PenguHost without the PC (2026-12-11):** `scripts/panel.mjs` now targets `https://panel.penguhost.com` (real Pterodactyl panel behind penguhost.com; env `PANEL_HOST`/`PANEL_SERVER`, default server `b11147a6`). Owner has to create a client API key there (Account → API Credentials) and put it into the GitHub secret `PANNEL_KEY` (or `PANEL_KEY`); dispatch with `/tmp/run.sh '<ops json>' note` (output in branch `panel-log`). Until the key exists, only the browser route works.
 - **Without the owner's PC (2026-12-03):** workflow `panel.yml` (dispatch via REST, input `ops` = JSON list, see `scripts/panel.mjs`: cmd/cmds, ls, read, pull, rename, copy (backup), write (file from repo), restart (refused if players online), until) runs against the Pterodactyl client API with repo secret `PANNEL_KEY` (owner's spelling; `PANEL_KEY` also accepted) (owner creates the key in the panel under Account → API Credentials and stores it as GitHub secret himself). Output → branch `panel-log` (`latest.txt`, `logs/<run>.txt`).
 - Server panel and Discord are reached through the **built-in browser of the Claude desktop app** (or Claude in Chrome). If those tools are missing, the owner's PC isn't linked to the session – ask him to start a new task in the desktop app with his PC selected.
 - Discord in the built-in browser may be signed out; the owner signs in himself.
