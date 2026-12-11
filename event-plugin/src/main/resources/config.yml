@@ -68,3 +68,16 @@ prize:
   third:
     - "moneymanager add {player} 25000"
   everyone: []
+
+# PvP optimizer for running Team Fight / FFA / Sumo events (fighters only)
+pvp-optimizer:
+  # a hit on a player who is about to land counts as a ground hit, like the client sees it
+  knockback-sync: true
+  ping-offset-ms: 25
+  max-ping-ms: 350
+  # fighters' positions are sent every tick instead of every 2nd tick (fewer missed hits)
+  hit-registration: true
+  # needs PacketEvents: the attacker sees a hit crystal / exploding anchor vanish at once (server still decides, resyncs after)
+  fast-crystals: true
+  fast-anchors: true
+  crystal-reach: 6.0

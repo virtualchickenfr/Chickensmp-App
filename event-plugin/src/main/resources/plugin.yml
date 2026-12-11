@@ -3,6 +3,7 @@ version: ${project.version}
 main: net.chickensmp.events.EventsPlugin
 api-version: '1.21'
 author: ChickenSMP
+softdepend: [packetevents]
 description: Server events (Team Fight, FFA, Spleef, Sumo, TNT Run, Parkour Race) in temporary worlds.
 commands:
   event:
