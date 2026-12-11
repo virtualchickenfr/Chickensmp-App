@@ -19,6 +19,8 @@ final class Build {
     private final Map<Long, Material> blocks = new LinkedHashMap<>();
     private final List<long[]> order = new ArrayList<>();
     private final List<Object[]> labels = new ArrayList<>();
+    /** Optional block states ("minecraft:oak_stairs[facing=north]") for some positions. */
+    private final Map<Long, String> data = new java.util.HashMap<>();
     private int cursor;
 
     static long key(int x, int y, int z) {
@@ -27,7 +29,15 @@ final class Build {
 
     void set(int x, int y, int z, Material m) {
         long k = key(x, y, z);
+        data.remove(k);
         if (blocks.put(k, m) == null) order.add(new long[]{x, y, z});
+    }
+
+    /** Block with a state, e.g. data(x, y, z, "minecraft:lantern[hanging=true]"). */
+    void data(int x, int y, int z, String state) {
+        org.bukkit.block.data.BlockData bd = org.bukkit.Bukkit.createBlockData(state);
+        set(x, y, z, bd.getMaterial());
+        data.put(key(x, y, z), state);
     }
 
     /** Filled circle at height y. pick(x,z)/r → material or null to skip. */
@@ -120,7 +130,11 @@ final class Build {
         int end = Math.min(order.size(), cursor + max);
         for (; cursor < end; cursor++) {
             long[] b = order.get(cursor);
-            w.getBlockAt((int) b[0], (int) b[1], (int) b[2]).setType(blocks.get(key((int) b[0], (int) b[1], (int) b[2])), false);
+            long k = key((int) b[0], (int) b[1], (int) b[2]);
+            String st = data.get(k);
+            org.bukkit.block.Block blk = w.getBlockAt((int) b[0], (int) b[1], (int) b[2]);
+            if (st != null) blk.setBlockData(org.bukkit.Bukkit.createBlockData(st), false);
+            else blk.setType(blocks.get(k), false);
         }
         if (cursor < order.size()) return false;
         for (Object[] l : labels) {

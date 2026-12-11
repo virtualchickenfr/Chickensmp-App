@@ -24,6 +24,10 @@ final class FightMode extends Mode {
     static final String[] TEAM_COLORS = {Text.RED, Text.BLUE, Text.GREEN, Text.YELLOW};
 
     private final boolean teams;
+    /** Built arena (Arena.java) instead of vanilla terrain. */
+    final boolean arena;
+    private final int floorR;
+    private Build built;
     private final int r;
     private int teamCount;
     private final Random rnd = new Random();
@@ -33,14 +37,16 @@ final class FightMode extends Mode {
     FightMode(EventGame g) {
         super(g);
         teams = g.s.type == GameType.TEAMS;
-        r = new int[]{55, 85, 120}[Math.max(0, Math.min(2, g.s.size))] + (teams ? 10 : 0);
+        arena = g.s.arena;
+        floorR = Arena.radius(g.s.size);
+        r = arena ? floorR + 1 : new int[]{55, 85, 120}[Math.max(0, Math.min(2, g.s.size))] + (teams ? 10 : 0);
         teamCount = Math.max(2, Math.min(4, g.s.teams));
-        voidY = -80;
+        voidY = arena ? Arena.Y - 40 : -80;
     }
 
     @Override
     boolean natural() {
-        return true;
+        return !arena;
     }
 
     @Override
@@ -59,7 +65,12 @@ final class FightMode extends Mode {
 
     @Override
     void build(Build b) {
-        // nothing to build - the arena is the generated terrain
+        if (!arena) return; // the arena is the generated terrain
+        built = b;
+        Arena.build(b, floorR, teams ? teamCount : 4, Deco.seed(g));
+        cx = 0;
+        cz = 0;
+        spectate = look(0.5, Arena.Y + 26, -(floorR + 8), 0.5, Arena.Y + 1, 0.5);
     }
 
     // ------------------------------------------------------------ terrain
@@ -67,6 +78,7 @@ final class FightMode extends Mode {
     /** Finds a land spot (not ocean) near the world spawn, loads it off the main thread, sets the border. */
     @Override
     void prepareTerrain(Runnable done) {
+        if (arena) { done.run(); return; }
         Location sp = g.world.getSpawnLocation();
         int step = r * 3;
         int[][] offs = {{0, 0}, {step, 0}, {-step, 0}, {0, step}, {0, -step}, {step, step}, {-step, -step}, {step, -step}};
@@ -141,6 +153,7 @@ final class FightMode extends Mode {
 
     /** A safe standing spot on the surface near angle/radius around the centre, looking at the centre. */
     Location safeSpot(double angle, double rad) {
+        if (arena) return arenaSpot(angle, rad);
         double bs = g.world.getWorldBorder().getSize();
         double max = Math.max(4, Math.min(r, bs / 2) - 4);
         rad = Math.min(rad, max);
@@ -165,14 +178,14 @@ final class FightMode extends Mode {
         border();
         List<Participant> list = new ArrayList<>(alive);
         Collections.shuffle(list);
-        double rad = r * 0.62;
+        double rad = arena ? floorR * 0.72 : r * 0.62;
         double start = rnd.nextDouble() * Math.PI * 2;
         if (teams) {
             teamCount = Math.max(2, Math.min(teamCount, list.size()));
             for (int i = 0; i < list.size(); i++) list.get(i).team = i % teamCount;
             for (int t = 0; t < teamCount; t++) {
-                double base = start + t * Math.PI * 2 / teamCount;
-                Location home = safeSpot(base, rad);
+                double base = arena ? Arena.gateAngle(t, teamCount) : start + t * Math.PI * 2 / teamCount;
+                Location home = safeSpot(base, arena ? floorR - 4 : rad);
                 for (Participant p : list) if (p.team == t) send(p, nearby(home));
             }
         } else {
@@ -180,8 +193,36 @@ final class FightMode extends Mode {
         }
     }
 
+    /** A free spot on the arena floor (2 blocks of air), looking at the middle. */
+    private Location arenaSpot(double angle, double rad) {
+        double bs = g.world.getWorldBorder().getSize();
+        rad = Math.max(2, Math.min(rad, Math.min(floorR - 2, bs / 2 - 2)));
+        for (int t = 0; t < 80; t++) {
+            double a = t == 0 ? angle : angle + (rnd.nextDouble() - 0.5) * (0.2 + t * 0.03);
+            double rr = t == 0 ? rad : Math.max(2, rad * (0.5 + rnd.nextDouble() * 0.5));
+            int x = (int) Math.floor(Math.cos(a) * rr + 0.5), z = (int) Math.floor(Math.sin(a) * rr + 0.5);
+            for (int y = Arena.Y + 1; y <= Arena.Y + 2; y++) {
+                Block feet = g.world.getBlockAt(x, y, z);
+                Block below = feet.getRelative(0, -1, 0);
+                if (!below.getType().isSolid() || below.isPassable()) continue;
+                if (!feet.isEmpty() || !feet.getRelative(0, 1, 0).isEmpty()) continue;
+                return look(x + 0.5, y, z + 0.5, 0.5, Arena.Y + 1.6, 0.5);
+            }
+        }
+        return look(0.5, Arena.Y + 2, 0.5, 3.5, Arena.Y + 2, 0.5);
+    }
+
     /** A spot a few blocks from home (team members stand together). */
     private Location nearby(Location home) {
+        if (arena) {
+            for (int t = 0; t < 20; t++) {
+                int x = home.getBlockX() + rnd.nextInt(5) - 2, z = home.getBlockZ() + rnd.nextInt(5) - 2;
+                Block feet = g.world.getBlockAt(x, home.getBlockY(), z);
+                if (!feet.isEmpty() || !feet.getRelative(0, 1, 0).isEmpty() || feet.getRelative(0, -1, 0).isPassable()) continue;
+                return look(x + 0.5, home.getBlockY(), z + 0.5, 0.5, Arena.Y + 1.6, 0.5);
+            }
+            return home.clone();
+        }
         for (int t = 0; t < 20; t++) {
             int x = home.getBlockX() + rnd.nextInt(7) - 3, z = home.getBlockZ() + rnd.nextInt(7) - 3;
             Block b = g.world.getHighestBlockAt(x, z, HeightMap.MOTION_BLOCKING_NO_LEAVES);
@@ -220,22 +261,28 @@ final class FightMode extends Mode {
     }
 
     private boolean inside(Block b) {
+        if (arena && (b.getY() <= Arena.Y || b.getY() > Arena.Y + 30)) return false;
         return g.world.getWorldBorder().isInside(b.getLocation()) && b.getY() > g.world.getMinHeight() && b.getY() < 260;
+    }
+
+    /** Arena blocks can never be broken or blown up - only what players placed. */
+    private boolean ours(Block b) {
+        return arena && built != null && built.at(b.getX(), b.getY(), b.getZ()) != null;
     }
 
     @Override
     boolean canBreak(Participant p, Block b) {
-        return inside(b);
+        return inside(b) && !ours(b);
     }
 
     @Override
     boolean canPlace(Participant p, Block b) {
-        return inside(b);
+        return inside(b) && !ours(b);
     }
 
     @Override
     boolean explodable(Block b) {
-        return inside(b);
+        return inside(b) && !ours(b);
     }
 
     @Override

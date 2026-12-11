@@ -209,9 +209,16 @@ final class Menus implements Listener {
             it.setAmount(st.teams);
             opts.add(new Object[]{it, (java.util.function.IntConsumer) d -> st.teams = 2 + Math.floorMod(st.teams - 2 + d, 3)});
         }
-        String[] sizes = t == GameType.PARKOUR ? new String[]{"Short", "Medium", "Long"} : t.pvp ? new String[]{"Small (110 blocks)", "Medium (170 blocks)", "Large (240 blocks)"} : Settings.SIZES;
-        opts.add(new Object[]{option(t.pvp ? Material.FILLED_MAP : Material.MAP, t == GameType.PARKOUR ? "COURSE LENGTH" : t.pvp ? "BORDER SIZE" : "ARENA SIZE", sizes, st.size,
-            t.pvp ? "&7Start size of the world border." : "&7Pick a size that fits", t.pvp ? "&7It shrinks during the game." : "&7the number of players."),
+        if (t.pvp) {
+            ItemStack map = option(st.arena ? Material.CHISELED_POLISHED_BLACKSTONE : Material.GRASS_BLOCK, "MAP", new String[]{"Vanilla world", "Arena"}, st.arena ? 1 : 0,
+                "&7Vanilla world: a fresh random world,", "&7build and dig anywhere in the border.", "&7Arena: the ChickenSMP colosseum,", "&7only your own blocks can break.");
+            opts.add(new Object[]{map, (java.util.function.IntConsumer) d -> st.arena = !st.arena});
+        }
+        String[] sizes = t == GameType.PARKOUR ? new String[]{"Short", "Medium", "Long"}
+            : t.pvp && st.arena ? new String[]{"Small (60 blocks)", "Medium (80 blocks)", "Large (104 blocks)"}
+            : t.pvp ? new String[]{"Small (110 blocks)", "Medium (170 blocks)", "Large (240 blocks)"} : Settings.SIZES;
+        opts.add(new Object[]{option(t.pvp ? Material.FILLED_MAP : Material.MAP, t == GameType.PARKOUR ? "COURSE LENGTH" : t.pvp && st.arena ? "ARENA SIZE" : t.pvp ? "BORDER SIZE" : "ARENA SIZE", sizes, st.size,
+            t.pvp ? "&7Start size of the " + (st.arena ? "arena floor." : "world border.") : "&7Pick a size that fits", t.pvp ? "&7The border shrinks during the game." : "&7the number of players."),
             (java.util.function.IntConsumer) d -> st.size = Math.floorMod(st.size + d, 3)});
         String[] joins = new String[Settings.JOIN_TIMES.length];
         int ji = 0;
@@ -230,7 +237,7 @@ final class Menus implements Listener {
             : Items.icon(Material.IRON_NUGGET, Text.ORANGE + "&lPRIZE &7» &fOff", "&7Only staff events have prizes.", "&7Your event is just for fun.");
         opts.add(new Object[]{prize, (java.util.function.IntConsumer) d -> { if (staff) st.prize = !st.prize; }});
         int n = opts.size();
-        int[] slots = n == 5 ? new int[]{29, 30, 31, 32, 33} : new int[]{29, 31, 33, 30, 32};
+        int[] slots = n == 6 ? new int[]{29, 30, 31, 32, 33, 34} : n == 5 ? new int[]{29, 30, 31, 32, 33} : new int[]{29, 31, 33, 30, 32};
         if (n == 4) slots = new int[]{29, 30, 32, 33};
         for (int i = 0; i < n; i++) {
             Object[] o = opts.get(i);
@@ -245,9 +252,9 @@ final class Menus implements Listener {
         List<String> sum = new ArrayList<>();
         sum.add("&7Game: " + t.title());
         if (t.pvp) sum.add("&7Kit: " + Kit.values()[st.kit].title());
-        if (t.pvp) sum.add("&7Map: &fnew vanilla world");
+        if (t.pvp) sum.add("&7Map: &f" + (st.arena ? "Arena" : "new vanilla world"));
         if (t == GameType.TEAMS) sum.add("&7Teams: &f" + st.teams);
-        sum.add("&7" + (t == GameType.PARKOUR ? "Course" : t.pvp ? "Border" : "Arena") + ": &f" + sizes[st.size]);
+        sum.add("&7" + (t == GameType.PARKOUR ? "Course" : t.pvp && !st.arena ? "Border" : "Arena") + ": &f" + sizes[st.size]);
         sum.add("&7Join time: &f" + st.join + "s");
         sum.add("&7Max players: &f" + (st.maxPlayers == 0 ? "No limit" : st.maxPlayers));
         sum.add("&7Prize: &f" + (st.prize ? "On" : "Off"));

@@ -13,6 +13,7 @@ final class Settings {
     int maxPlayers = 0;   // 0 = no limit
     int size = 1;         // 0 small, 1 medium, 2 large
     boolean prize = true;
+    boolean arena = false;    // PvP: built arena instead of a vanilla world
 
     Settings(GameType type) {
         this.type = type;
@@ -26,6 +27,7 @@ final class Settings {
         s.maxPlayers = maxPlayers;
         s.size = size;
         s.prize = prize;
+        s.arena = arena;
         return s;
     }
 

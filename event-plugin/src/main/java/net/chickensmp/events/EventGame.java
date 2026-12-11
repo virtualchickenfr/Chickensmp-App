@@ -87,7 +87,7 @@ final class EventGame {
     boolean create() {
         String name = Worlds.PREFIX + Long.toString(System.currentTimeMillis(), 36);
         long t0 = System.nanoTime();
-        boolean natural = s.type == GameType.TEAMS || s.type == GameType.FFA;
+        boolean natural = (s.type == GameType.TEAMS || s.type == GameType.FFA) && !s.arena;
         world = natural ? Worlds.createNatural(name) : Worlds.create(name);
         if (natural) lobbyY = 300;
         if (world == null) return false;
@@ -299,6 +299,7 @@ final class EventGame {
         for (String a : s.type.about) lines.add(Text.c("&7  " + a));
         if (mode.kit() != null) lines.add(Text.c("&7  Kit: " + mode.kit().title() + (s.type == GameType.TEAMS ? " &7• Teams: &f" + s.teams : "")));
         if (mode.natural()) lines.add(Text.c("&7  Map: &fa fresh vanilla world"));
+        else if (s.arena && s.type.pvp) lines.add(Text.c("&7  Map: &fthe arena"));
         if (s.prize) lines.add(Text.c("&7  Prize: " + plugin.getConfig().getString("prize-text", "&fyes")));
         lines.add(Text.c("&7  Starts in " + Text.YELLOW + joinLeft + "s &7• &f/event join"));
         lines.add(Text.c("  ").append(join).append(Text.c("  ")).append(spec));
@@ -443,7 +444,7 @@ final class EventGame {
             if (w != null) tp(w, mode.spectate);
         }
         toEvent(this::bar);
-        if (plugin.getConfig().getBoolean("intro-cutscene", true)) {
+        if (plugin.getConfig().getBoolean("intro-cutscene", false)) {
             try {
                 intro = new Intro(this, plugin.getConfig().getInt("intro-seconds", 7));
                 intro.start();

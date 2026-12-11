@@ -251,6 +251,7 @@ public final class EventsPlugin extends JavaPlugin {
                 if (a.length > 4 && Kit.of(a[4]) != null) st.kit = Kit.of(a[4]).ordinal();
                 if (a.length > 5) st.teams = clamp(a[5], 2, 4, 2);
                 if (a.length > 6) st.prize = !a[6].equalsIgnoreCase("noprize");
+                for (String x : a) if (x.equalsIgnoreCase("arena")) st.arena = true;
                 create(s, st);
             }
             case "reload" -> {
