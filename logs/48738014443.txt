@@ -1,0 +1,4 @@
+run 48738014443 – npc
+
+[07:38:50] server state: offline, ram 0.0 GB, disk 38.9 GB
+[07:38:51] saved /plugins/FancyNpcs/npcs.yml (12811 bytes) -> files/plugins__FancyNpcs__npcs.yml
