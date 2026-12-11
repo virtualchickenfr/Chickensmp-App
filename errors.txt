@@ -1,0 +1,3 @@
+HOVER: locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-glow=supreme]').first()
