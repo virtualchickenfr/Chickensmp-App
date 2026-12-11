@@ -130,15 +130,15 @@ layout:
     default:
       slot-count: 80
       fixed-slots:
-        - '1|<#FF6B6B>&l☬ ꜱᴛᴀꜰꜰ</#FC0000>'
+        - '1|&#FC0000&l☬ ꜱᴛᴀꜰꜰ'
         - '11|&r'
-        - '12|<#FCE300>&l♛ ɪᴍᴍᴏʀᴛᴀʟ</#FC0000>'
-        - '21|<#FC00E3>&l✺ ᴍʏᴛʜɪᴄ</#A303F9>'
+        - '12|&#F97603&l♛ ɪᴍᴍᴏʀᴛᴀʟ'
+        - '21|&#A303F9&l✺ ᴍʏᴛʜɪᴄ'
         - '31|&r'
-        - '32|<#00FC99>&l❖ ᴛɪᴛᴀɴ</#00FC00>'
-        - '41|<#1EB8E9>&l✦ ʜᴇʀᴏ</#00A4FC>'
+        - '32|&#00FC00&l❖ ᴛɪᴛᴀɴ'
+        - '41|&#00A4FC&l✦ ʜᴇʀᴏ'
         - '51|&r'
-        - '52|<#DDDDDD>&l● ᴍᴇᴍʙᴇʀꜱ</#AAAAAA>'
+        - '52|&#AAAAAA&l● ᴍᴇᴍʙᴇʀꜱ'
       groups:
         staff:
           display-condition: "permission:chickensmp.app.codeonly"
