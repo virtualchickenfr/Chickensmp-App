@@ -227,7 +227,7 @@ cutscene:
       z: 425.5
     # places shown one after another (name = big title, text = subtitle)
     stops:
-      - {name: "RANKS", text: "Hero, Elite, Supreme & Prestige perks", x: -186.5, y: -52, z: 408.5}
+      - {name: "RANKS", text: "Hero, Titan, Mythic & Immortal perks", x: -186.5, y: -52, z: 408.5}
       - {name: "SHOP & DAILY", text: "Buy items and claim your daily reward", x: -179.5, y: -52, z: 415.5}
       - {name: "MARKET", text: "Auction house, orders, stocks and the store", x: -158.5, y: -52, z: 433.5}
       - {name: "RANDOM TELEPORT", text: "Jump into the wild and start your base", x: -175.6, y: -52, z: 434.2}

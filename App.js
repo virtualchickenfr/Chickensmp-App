@@ -626,7 +626,7 @@ function JoinSection({ go }) {
   );
 }
 
-const RANK_ICON = { Plus: 'shield-star', Elite: 'sword-cross', Supreme: 'crown', Prestige: 'diamond-stone' };
+const RANK_ICON = { Hero: 'shield-star', Titan: 'sword-cross', Mythic: 'diamond-stone', Immortal: 'crown' };
 function RankCard({ r, go, i }) {
   const { t, desk } = useApp();
   return (

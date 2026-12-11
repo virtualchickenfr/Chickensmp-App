@@ -152,7 +152,7 @@ reminders:
       - ""
       - "&fPut your &#FFC31Cname &fon the item in your hand with &#FFC31C/sign&f."
       - "&fAdd a message: &#FFC31C/sign <text>&f. Remove it with &#FFC31C/unsign&f."
-      - "&fSigns per day: &7Member &f1, &#99DAEDPlus &f3, &#D9D9D9Core &f5, &#FFC31CSupreme &f10."
+      - "&fSigns per day: &7Member &f1, &#00A4FCHero &f2, &#00FC00Titan &f4, &#A303F9Mythic &f6, &#F97603Immortal &funlimited."
       - ""
       - "      <click:suggest_command:'/sign '><hover:show_text:'&7Click, then add a message or just press enter'>&#FFC31C▶ /sign ◀</hover></click>"
 

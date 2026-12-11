@@ -15,10 +15,10 @@ messages:
 ranks:
   # colors: one hex colour, or "start:end" for a gradient; symbol = icon behind the name
   store:
-    hero:     { name: "Plus",     colors: "7FE7FF:3B9BFF", symbol: "✧", item: DIAMOND }
-    elite:    { name: "Elite",    colors: "7CFFB2:00C46A", symbol: "✦", item: EMERALD }
-    titan:    { name: "Supreme",  colors: "FFC48A:FF4B2B", symbol: "❖", item: NETHERITE_INGOT }
-    prestige: { name: "Prestige", colors: "E2B0FF:8A3BFF", symbol: "⚜", item: NETHER_STAR }
+    hero:     { name: "Hero",     colors: "1EB8E9:00A4FC", symbol: "✦", item: DIAMOND }
+    elite:    { name: "Titan",    colors: "00FC99:00FC00", symbol: "❖", item: EMERALD }
+    titan:    { name: "Mythic",   colors: "FC00E3:A303F9", symbol: "✺", item: NETHERITE_INGOT }
+    prestige: { name: "Immortal", colors: "FCE300:FC0000", symbol: "♛", item: NETHER_STAR }
   staff:
     jr.helper: { name: "Jr. Helper", colors: "00FC00", symbol: "✚", item: WOODEN_SWORD }
     helper:    { name: "Helper",     colors: "00FC00", symbol: "✚", item: STONE_SWORD }
