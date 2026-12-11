@@ -1,0 +1,49 @@
+run 48737523650 – rd
+
+[07:35:15] server state: offline, ram 0.0 GB, disk 38.9 GB
+[07:35:15] ls /plugins/EconomyCore/economy/menus
+            2843  2026-11-12T15:41  discord.yml
+            2860  2026-10-30T20:52  discord.yml.bak
+            2853  2026-11-12T15:41  discord.yml.bak-2026-11-12
+           11073  2026-11-26T16:13  guide.yml
+            3344  2026-11-12T15:04  guide.yml.bak
+            3343  2026-11-26T16:13  guide.yml.bak-2026-11-26
+            1930  2026-11-12T15:42  media.yml
+            1195  2026-10-31T00:40  media.yml.bak
+            1193  2026-11-12T15:42  media.yml.bak-2026-11-12
+            2127  2026-11-15T10:10  rankcore.yml.bak-2026-11-15
+            1480  2026-11-15T10:10  rankcore.yml.bak-2026-11-22
+            1677  2026-11-23T12:17  rankelite.yml
+            1689  2026-11-23T12:17  rankelite.yml.bak-texture
+            1300  2026-11-22T16:17  rankhero.yml.bak-2026-11-22b
+            1301  2026-11-22T19:10  rankhero.yml.bak-2026-11-22c
+            1291  2026-11-23T12:17  rankplus.yml
+            1943  2026-11-15T10:10  rankplus.yml.bak-2026-11-15
+            1192  2026-11-15T10:10  rankplus.yml.bak-2026-11-22
+            1301  2026-11-23T12:17  rankplus.yml.bak-texture
+            2492  2026-11-23T12:17  rankprestige.yml
+            2512  2026-11-23T12:17  rankprestige.yml.bak-texture
+            6775  2026-11-23T12:17  ranks.yml
+            3916  2026-11-22T16:07  ranks.yml.bak-2026-11-22
+            6775  2026-11-23T12:17  ranks.yml.bak-texture
+            2109  2026-11-23T12:17  ranksupreme.yml
+            2338  2026-11-15T10:10  ranksupreme.yml.bak-2026-11-15
+            1828  2026-11-15T10:10  ranksupreme.yml.bak-2026-11-22
+            2128  2026-11-23T12:17  ranksupreme.yml.bak-texture
+            2105  2026-11-22T16:17  ranktitan.yml.bak-2026-11-22b
+            2126  2026-11-22T19:10  ranktitan.yml.bak-2026-11-22c
+            3270  2026-11-12T15:42  rules.yml
+            3026  2026-11-12T15:42  rules.yml.bak-2026-11-12
+            1362  2026-11-22T17:36  store.yml
+            1237  2026-10-31T02:59  store.yml.bak
+            1235  2026-11-12T15:41  store.yml.bak-2026-11-12
+[07:35:16] ls /plugins/EconomyCore/economy/tags
+    d       4096  2026-11-23T11:18  gui
+            1007  2026-09-29T20:27  config.yml
+            1644  2026-09-29T20:27  messages.yml
+             257  2026-09-29T20:27  sounds.yml
+           23844  2026-12-01T19:12  tags.yml
+            7827  2026-11-22T19:12  tags.yml.bak-2026-11-22
+           23544  2026-12-01T19:12  tags.yml.bak-2026-12-01
+           23129  2026-11-23T11:17  tags.yml.bak-icons
+[07:35:16] saved /plugins/EconomyCore/economy/menus/media.yml (1930 bytes) -> files/plugins__EconomyCore__economy__menus__media.yml

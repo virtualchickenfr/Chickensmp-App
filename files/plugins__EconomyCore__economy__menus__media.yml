@@ -1,0 +1,48 @@
+# ============================================================================
+#  Menu: Media
+# ============================================================================
+#  See discord.yml for the full format and the list of available actions.
+#  Info-only panel: the item just plays a sound on click, the menu stays open.
+# ============================================================================
+
+command:
+  - media
+title: "&f\uEAF0\uEA49"
+rows: 3
+open-sound: "minecraft:block.note_block.pling|0.7|1.2"
+
+items:
+
+  info:
+    SLOT: 13
+    MATERIAL: MAGENTA_CANDLE
+    TITLE: "&#FC00E3&lMEDIA RANK"
+    LORE:
+      - "&7Creator"
+      - ""
+      - "&#FC00E3Requirements &7(only one needed)"
+      - "&#FC00E3&l| &r&fYouTube: 500+ subscribers,"
+      - "&#FC00E3&l  &r&f1 video per month about ChickenSMP"
+      - "&#FC00E3&l| &r&fTikTok: 1,000+ followers,"
+      - "&#FC00E3&l  &r&f2 videos per month"
+      - "&#FC00E3&l| &r&fTwitch: 100+ followers,"
+      - "&#FC00E3&l  &r&f2 streams per month on ChickenSMP"
+      - ""
+      - "&#FC00E3Rules"
+      - "&#FC00E3&l| &r&fIP chickensmp.net in the title or description"
+      - "&#FC00E3&l| &r&fRank is removed after 30 days without content"
+      - ""
+      - "&#FC00E3Perks"
+      - "&#FC00E3&l| &r&fAll Supreme perks + Media prefix"
+      - ""
+      - "&#FC00E3▶ &#FC00E3&l&nCLICK&r &#FC00E3to apply"
+    ACTIONS:
+      - "[sound] minecraft:ui.button.click volume=1 pitch=1"
+      - "[close]"
+      - "[msg]            &#FC00E3&lMEDIA RANK"
+      - "[msg] "
+      - "[msg] &fMake content about &#FC00E3ChickenSMP &fand get the &#FC00E3Media &frank for free."
+      - "[msg] &fApply with a &#FC00E3ticket &fin the app or on our website"
+      - "[msg] &fand add the link to your channel."
+      - "[msg] "
+      - "[msg]       &#FC00E3<click:open_url:'https://store.chickensmp.net'><hover:show_text:'&fClick to open a &#FC00E3ticket'>▶ Apply now ◀</hover></click>  "
