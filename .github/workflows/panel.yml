@@ -1,6 +1,6 @@
 name: Server panel
 # Works on the live server without the owner's PC: console commands, files, plugin installs, safe restarts.
-# Needs the repo secret PANEL_KEY (Pterodactyl client API key from mc-panel.mc-host24.de, created by the owner).
+# Needs the repo secret PANEL_KEY (client API key from panel.penguhost.com → Account → API Credentials, created by the owner).
 on:
   workflow_dispatch:
     inputs:

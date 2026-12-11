@@ -1,4 +1,4 @@
-// Runs a list of operations on the MC-HOST24 panel (Pterodactyl client API) from GitHub Actions.
+// Runs a list of operations on the PenguHost panel (Pterodactyl client API, panel.penguhost.com) from GitHub Actions.
 // Needs env PANEL_KEY (repo secret, set by the owner) and OPS (JSON array). Writes panel-out.txt.
 //
 // ops: {"cmd":"list"} | {"cmds":["a","b"]} | {"wait":5} | {"ls":"/plugins"} | {"read":"/plugins/x/config.yml"}
@@ -13,7 +13,8 @@
 import fs from 'node:fs';
 import WebSocket from 'ws';
 
-const BASE = 'https://mc-panel.mc-host24.de/api/client/servers/' + (process.env.PANEL_SERVER || 'ff44cd6b');
+const HOST = process.env.PANEL_HOST || 'https://panel.penguhost.com';
+const BASE = HOST + '/api/client/servers/' + (process.env.PANEL_SERVER || 'b11147a6');
 const KEY = process.env.PANEL_KEY;
 const out = [];
 const log = (s) => { const l = `[${new Date().toISOString().slice(11, 19)}] ${s}`; out.push(l); console.log(l); };
@@ -34,7 +35,7 @@ async function api(path, opt = {}) {
 let ws;
 async function connect() {
   const { data } = JSON.parse(await api('/websocket'));
-  ws = new WebSocket(data.socket, { origin: 'https://mc-panel.mc-host24.de' });
+  ws = new WebSocket(data.socket, { origin: HOST });
   ws.on('open', () => ws.send(JSON.stringify({ event: 'auth', args: [data.token] })));
   ws.on('message', async (m) => {
     const e = JSON.parse(m.toString());
