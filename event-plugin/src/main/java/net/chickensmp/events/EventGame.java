@@ -42,6 +42,10 @@ final class EventGame {
     final EventsPlugin plugin;
     final Settings s;
     final String host;
+    /** Player who created it; set for rank hosts, who are charged one monthly event when the countdown starts. */
+    UUID hostId;
+    boolean rankHost;
+    private boolean charged;
     World world;
     Mode mode;
     State state = State.BUILDING;
@@ -420,6 +424,7 @@ final class EventGame {
     void startCountdown() {
         if (state != State.OPEN) return;
         state = State.COUNTDOWN;
+        if (rankHost && !charged && hostId != null) { charged = true; plugin.quota.charge(hostId, host); }
         countdown = Math.max(3, plugin.getConfig().getInt("countdown-seconds", 5));
         if (joinBar != null) for (Player p : Bukkit.getOnlinePlayers()) p.hideBossBar(joinBar);
         joinBar = null;

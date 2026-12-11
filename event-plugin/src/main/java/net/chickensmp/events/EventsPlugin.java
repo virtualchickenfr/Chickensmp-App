@@ -23,6 +23,7 @@ public final class EventsPlugin extends JavaPlugin {
     Menus menus;
     Lobby lobby;
     Layouts layouts;
+    HostQuota quota;
     EventGame current;
     private final Set<UUID> teleportOk = new HashSet<>();
     private final Map<String, Integer> pendingDelete = new HashMap<>();
@@ -33,6 +34,7 @@ public final class EventsPlugin extends JavaPlugin {
         Items.init(this);
         store = new PlayerStore(this);
         layouts = new Layouts(this);
+        quota = new HostQuota(this);
         menus = new Menus(this);
         int cleaned = Worlds.cleanup();
         if (cleaned > 0) getLogger().info("Deleted " + cleaned + " old event world(s) left over from a crash.");
@@ -157,6 +159,23 @@ public final class EventsPlugin extends JavaPlugin {
         return s.hasPermission("chickensmp.events.host");
     }
 
+    /** A player whose rank lets them host a few events per month (not staff). */
+    boolean rankHost(Player p) {
+        return !host(p) && quota.limit(p) > 0;
+    }
+
+    /** True if this player may open the manage panel of the current event. */
+    boolean canManage(Player p, EventGame g) {
+        return host(p) || g != null && p.getUniqueId().equals(g.hostId);
+    }
+
+    void hostInfo(Player p) {
+        Text.msg(p, "Hosting events is a rank perk:");
+        Text.msg(p, getConfig().getString("rank-hosting-text", "&fPlus 1 &8• &fElite 2 &8• &fSupreme 3 &8• &fPrestige 5 &7events per month."));
+        Text.msg(p, "Get a rank at " + Text.YELLOW + "store.chickensmp.net&f.");
+    }
+
+
     @Override
     public boolean onCommand(CommandSender s, Command cmd, String label, String[] a) {
         Player p = s instanceof Player pl ? pl : null;
@@ -200,7 +219,13 @@ public final class EventsPlugin extends JavaPlugin {
             }
             case "host", "panel" -> {
                 if (p == null) return true;
-                if (!host(p)) { Text.msg(p, "You can't host events."); return true; }
+                if (host(p)) { menus.host(p); return true; }
+                int limit = quota.limit(p);
+                if (limit <= 0) { hostInfo(p); return true; }
+                if (quota.left(p) <= 0 && !(g != null && p.getUniqueId().equals(g.hostId))) {
+                    Text.msg(p, "You hosted all " + Text.YELLOW + limit + " &fevents for this month. New ones on the " + Text.YELLOW + "1st&f.");
+                    return true;
+                }
                 menus.host(p);
             }
             default -> {
@@ -292,7 +317,14 @@ public final class EventsPlugin extends JavaPlugin {
 
     void create(CommandSender s, Settings st) {
         if (current != null) { Text.msg(s, "An event is already running."); return; }
-        EventGame g = new EventGame(this, st.copy(), s.getName());
+        boolean rank = s instanceof Player rp && rankHost(rp);
+        if (rank && quota.left((Player) s) <= 0) { Text.msg(s, "You have no events left this month."); return; }
+        if (!host(s) && !rank) { Text.msg(s, "You can't host events."); return; }
+        Settings use = st.copy();
+        if (rank) use.prize = false;
+        EventGame g = new EventGame(this, use, s.getName());
+        if (s instanceof Player hp) g.hostId = hp.getUniqueId();
+        g.rankHost = rank;
         current = g;
         if (!g.create()) {
             current = null;
@@ -328,6 +360,7 @@ public final class EventsPlugin extends JavaPlugin {
         List<String> out = new ArrayList<>();
         if (a.length == 1) {
             List<String> subs = new ArrayList<>(List.of("join", "leave", "spectate", "status", "lobby", "menu"));
+            if (s instanceof Player tp && rankHost(tp)) subs.add("host");
             if (host(s)) subs.addAll(List.of("host", "create", "start", "stop", "end", "pause", "resume", "lock", "unlock", "extend", "announce", "heal", "revive", "rekit", "kick", "out", "reload"));
             for (String x : subs) if (x.startsWith(a[0].toLowerCase(Locale.ROOT))) out.add(x);
         } else if (a.length == 2 && host(s)) {

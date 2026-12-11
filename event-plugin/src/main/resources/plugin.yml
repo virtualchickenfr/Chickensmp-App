@@ -13,6 +13,7 @@ permissions:
   chickensmp.events.host:
     description: Create and manage events (/event menu, revive, rekit, kick, ...)
     default: op
+  # Rank perk: chickensmp.events.host.monthly.<n> = host up to n events per month (highest wins, no prizes, limited panel)
   chickensmp.events.lobby.build:
     description: Build in the event lobby
     default: op

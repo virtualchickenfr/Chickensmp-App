@@ -72,6 +72,11 @@ final class Menus implements Listener {
             gui.set(27 + i, Items.icon(k.icon, k.title(), lore), e -> { click(p); preview(p, k, () -> host(p)); });
         }
 
+        if (!plugin.host(p)) {
+            int lim = plugin.quota.limit(p), left = plugin.quota.left(p);
+            gui.set(36, Items.icon(Material.NAME_TAG, Text.ORANGE + "&lYOUR EVENTS", "&7Your rank lets you host", Text.YELLOW + lim + " &7events per month.", "",
+                "&7Left this month: " + (left > 0 ? Text.GREEN : Text.RED) + left, "&7An event counts when it starts.", "&7Rank events have no prize."));
+        }
         gui.set(38, Items.icon(Material.ENDER_PEARL, Text.BLUE + "&lEVENT LOBBY", "&7Teleport to the event lobby.", "", Text.YELLOW + "▶ CLICK"), e -> {
             click(p);
             p.closeInventory();
@@ -88,8 +93,13 @@ final class Menus implements Listener {
             if (g.mode != null && g.mode.kit() != null) st.add("&7Kit: " + g.mode.kit().title());
             st.add("&7Players: &f" + g.countPlaying() + " &7• Watching: &f" + g.watchers.size());
             st.add("");
-            st.add(Text.YELLOW + "▶ CLICK &7to manage");
-            gui.set(40, Items.glow(Items.icon(Material.CLOCK, Text.ORANGE + "&lMANAGE EVENT", st)), e -> { click(p); manage(p); });
+            if (plugin.canManage(p, g)) {
+                st.add(Text.YELLOW + "▶ CLICK &7to manage");
+                gui.set(40, Items.glow(Items.icon(Material.CLOCK, Text.ORANGE + "&lMANAGE EVENT", st)), e -> { click(p); manage(p); });
+            } else {
+                st.add("&7Host: &f" + g.host);
+                gui.set(40, Items.icon(Material.CLOCK, Text.ORANGE + "&lEVENT RUNNING", st));
+            }
         }
         gui.set(42, Items.icon(Material.BARRIER, Text.RED + "&lCLOSE"), e -> p.closeInventory());
     }
@@ -110,6 +120,7 @@ final class Menus implements Listener {
         lore.add(g == null ? Text.YELLOW + "▶ CLICK &7to set up" : Text.RED + "An event is already running.");
         gui.set(slot, Items.icon(t.icon, t.title(), lore), e -> {
             if (plugin.current != null) { deny(p, "An event is already running."); return; }
+            if (!plugin.host(p) && plugin.quota.left(p) <= 0) { deny(p, "You have no events left this month."); return; }
             click(p);
             Settings st = drafts.get(p.getUniqueId());
             if (st == null || st.type != t) {
@@ -212,9 +223,12 @@ final class Menus implements Listener {
         for (int i = 0; i < max.length; i++) { max[i] = Settings.MAX_PLAYERS[i] == 0 ? "No limit" : Settings.MAX_PLAYERS[i] + " players"; if (Settings.MAX_PLAYERS[i] == st.maxPlayers) mi = i; }
         opts.add(new Object[]{option(Material.ARMOR_STAND, "MAX PLAYERS", max, mi, "&7Joining closes when full."),
             (java.util.function.IntConsumer) d -> st.maxPlayers = Settings.cycle(Settings.MAX_PLAYERS, st.maxPlayers, d)});
-        ItemStack prize = option(st.prize ? Material.GOLD_INGOT : Material.IRON_NUGGET, "PRIZE", new String[]{"On", "Off"}, st.prize ? 0 : 1,
-            "&7Prize: " + plugin.getConfig().getString("prize-text", "&fyes"));
-        opts.add(new Object[]{prize, (java.util.function.IntConsumer) d -> st.prize = !st.prize});
+        boolean staff = plugin.host(p);
+        if (!staff) st.prize = false;
+        ItemStack prize = staff ? option(st.prize ? Material.GOLD_INGOT : Material.IRON_NUGGET, "PRIZE", new String[]{"On", "Off"}, st.prize ? 0 : 1,
+            "&7Prize: " + plugin.getConfig().getString("prize-text", "&fyes"))
+            : Items.icon(Material.IRON_NUGGET, Text.ORANGE + "&lPRIZE &7» &fOff", "&7Only staff events have prizes.", "&7Your event is just for fun.");
+        opts.add(new Object[]{prize, (java.util.function.IntConsumer) d -> { if (staff) st.prize = !st.prize; }});
         int n = opts.size();
         int[] slots = n == 5 ? new int[]{29, 30, 31, 32, 33} : new int[]{29, 31, 33, 30, 32};
         if (n == 4) slots = new int[]{29, 30, 32, 33};
@@ -242,8 +256,10 @@ final class Menus implements Listener {
         sum.add("&7joins automatically.");
         sum.add("");
         sum.add(Text.GREEN + "▶ CLICK &7to start");
+        if (!staff) { sum.add(""); sum.add("&7Uses 1 of your " + Text.YELLOW + plugin.quota.left(p) + " &7events left"); sum.add("&7this month (when it starts)."); }
         gui.set(49, Items.glow(Items.icon(Material.EMERALD_BLOCK, Text.GREEN + "&l▶ START EVENT", sum)), e -> {
             if (plugin.current != null) { deny(p, "An event is already running."); return; }
+            if (!staff && plugin.quota.left(p) <= 0) { deny(p, "You have no events left this month."); return; }
             p.closeInventory();
             p.playSound(p.getLocation(), Sound.BLOCK_BEACON_ACTIVATE, 0.7f, 1.4f);
             plugin.create(p, st);
@@ -276,6 +292,7 @@ final class Menus implements Listener {
     }
 
     void manage(Player p) {
+        if (!plugin.canManage(p, plugin.current)) { deny(p, "Only the host can manage this event."); return; }
         Gui gui = new Gui(6, "Manage event");
         gui.refresh = () -> renderManage(gui, p);
         renderManage(gui, p);
@@ -412,6 +429,11 @@ final class Menus implements Listener {
             list(p, "Knock out", pa -> !pa.left && pa.alive, (h, pa) -> g.eliminate(pa, null, "removed by staff"));
         });
         gui.set(49, Items.icon(Material.ARROW, "&f&lBACK"), e -> { click(p); host(p); });
+        if (!plugin.host(p)) {
+            // rank hosts run their own event but can't change the fight itself
+            for (int slot : new int[]{28, 29, 30, 31, 37, 38, 40})
+                gui.label(slot, Material.GRAY_STAINED_GLASS_PANE, "&7&lSTAFF ONLY", "&7Only staff can use this.");
+        }
     }
 
     private boolean confirmed(Player p, String what) {

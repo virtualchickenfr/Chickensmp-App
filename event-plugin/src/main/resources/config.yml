@@ -57,6 +57,8 @@ auth-limbo-world: chickenauth_limbo
 
 # Prizes (run by the console when "Prize" is on). {player} = name.
 # Team Fight: every player of the winning team gets "first".
+# Shown to players who can't host when they click the Event Host NPC (/event host)
+rank-hosting-text: "&#7FE7FF&lPlus &f1 &8• &#7CFFB2&lElite &f2 &8• &#FFC48A&lSupreme &f3 &8• &#E2B0FF&lPrestige &f5 &7events per month"
 prize-text: "&#FCE300$100,000 &7/ &f$50,000 &7/ &f$25,000"
 prize:
   first:
