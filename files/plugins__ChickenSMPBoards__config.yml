@@ -99,19 +99,22 @@ boards:
 npc-animations:
   discord:
     wave-every-ticks: 100000000 # waving disabled
-    title: ⚑ DISCORD ⚑
+    title: DISCORD
     title-style: '&l'
     color: '&#5865F2'
     light-color: '&#9AA6FF'
     shine-color: '&#FFFFFF'
     subtitle: |-
-      &#9AA6FF✦ &fJoin our community! &#9AA6FF✦
-      &7News, events & support
-      &#5865F2» &f&lClick to join &#5865F2«
+      &7ꜱᴇʀᴠᴇʀ ɴᴘᴄ
+
+      &#9AA6FF&lInformation
+      &f⚑ Command: &#5865F2/discord
+
+      &#5865F2&l▶ &n&lCLICK&r &#5865F2&l◀
     label-height: 1.55 # blocks above the NPC location
     label-bob: 0.08 # float up/down amplitude
     label-scale: 1.25
-    label-background-alpha: 140 # 0-255
+    label-background-alpha: 0 # 0-255
     look: # per player: grows + glows while you look at it
       enabled: true
       range: 8.0 # max distance in blocks
@@ -127,19 +130,22 @@ npc-animations:
   
   media:
     wave-every-ticks: 100000000 # waving disabled
-    title: ✦ MEDIA ✦
+    title: MEDIA
     title-style: '&l'
     color: '&#FF55FF'
     light-color: '&#FFAAFF'
     shine-color: '&#FFFFFF'
     subtitle: |-
-      &#FFAAFF☻ &fFor YouTubers & streamers
-      &7Create content for ChickenSMP
-      &#FF55FF» &f&lGet the Media Rank &#FF55FF«
+      &7ꜱᴇʀᴠᴇʀ ɴᴘᴄ
+
+      &#FFAAFF&lInformation
+      &f⚑ Command: &#FF55FF/media
+
+      &#FF55FF&l▶ &n&lCLICK&r &#FF55FF&l◀
     label-height: 2.35 # blocks above the NPC location (standing NPC)
     label-bob: 0.08
     label-scale: 1.3
-    label-background-alpha: 140
+    label-background-alpha: 0
     look:
       enabled: true
       range: 8.0
@@ -155,19 +161,22 @@ npc-animations:
       sound: true
   settings:
     wave-every-ticks: 100000000 # waving disabled
-    title: ⚙ SETTINGS ⚙
+    title: SETTINGS
     title-style: '&l'
     color: '&#5FD4F0'
     light-color: '&#A7ECFB'
     shine-color: '&#FFFFFF'
     subtitle: |-
-      &#A7ECFB☁ &fCustomize your experience
-      &7Your personal preferences
-      &#5FD4F0» &f&lClick to open &#5FD4F0«
+      &7ꜱᴇʀᴠᴇʀ ɴᴘᴄ
+
+      &#A7ECFB&lInformation
+      &f⚑ Command: &#5FD4F0/settings
+
+      &#5FD4F0&l▶ &n&lCLICK&r &#5FD4F0&l◀
     label-height: 2.35 # blocks above the NPC location (standing NPC)
     label-bob: 0.08
     label-scale: 1.3
-    label-background-alpha: 140
+    label-background-alpha: 0
     look:
       enabled: true
       range: 8.0
@@ -184,19 +193,22 @@ npc-animations:
   
   shop:
     wave-every-ticks: 100000000 # waving disabled
-    title: $ SHOP $
+    title: SHOP
     title-style: '&l'
     color: '&#00FC00'
     light-color: '&#7DFF7D'
     shine-color: '&#FFFFFF'
     subtitle: |-
-      &#7DFF7D✦ &fBuy & sell items
-      &7Blocks, gear, redstone & more
-      &#00FC00» &f&lClick to shop &#00FC00«
+      &7ꜱᴇʀᴠᴇʀ ɴᴘᴄ
+
+      &#7DFF7D&lInformation
+      &f⚑ Command: &#00FC00/shop
+
+      &#00FC00&l▶ &n&lCLICK&r &#00FC00&l◀
     label-height: 2.35 # blocks above the NPC location (standing NPC)
     label-bob: 0.08
     label-scale: 1.3
-    label-background-alpha: 140
+    label-background-alpha: 0
     look:
       enabled: true
       range: 8.0
@@ -213,19 +225,22 @@ npc-animations:
   
   ah:
     wave-every-ticks: 100000000 # waving disabled
-    title: ⚖ AUCTION HOUSE ⚖
+    title: AUCTION HOUSE
     title-style: '&l'
     color: '&#FFB800'
     light-color: '&#FFD36E'
     shine-color: '&#FFFFFF'
     subtitle: |-
-      &#FFD36E✦ &fBuy & sell with other players
-      &7Find deals or list your items
-      &#FFB800» &f&lClick to open &#FFB800«
+      &7ꜱᴇʀᴠᴇʀ ɴᴘᴄ
+
+      &#FFD36E&lInformation
+      &f⚑ Command: &#FFB800/ah
+
+      &#FFB800&l▶ &n&lCLICK&r &#FFB800&l◀
     label-height: 2.35 # blocks above the NPC location (standing NPC)
     label-bob: 0.08
     label-scale: 1.3
-    label-background-alpha: 140
+    label-background-alpha: 0
     look:
       enabled: true
       range: 8.0
@@ -242,19 +257,22 @@ npc-animations:
   
   daily:
     wave-every-ticks: 100000000 # waving disabled
-    title: ✦ DAILY REWARD ✦
+    title: DAILY REWARD
     title-style: '&l'
     color: '&#C13BFF'
     light-color: '&#DB86FF'
     shine-color: '&#FFFFFF'
     subtitle: |-
-      &#DB86FF☻ &fClaim your free reward
-      &7Come back every day for more
-      &#C13BFF» &f&lClick to claim &#C13BFF«
+      &7ꜱᴇʀᴠᴇʀ ɴᴘᴄ
+
+      &#DB86FF&lInformation
+      &f⚑ Command: &#C13BFF/daily
+
+      &#C13BFF&l▶ &n&lCLICK&r &#C13BFF&l◀
     label-height: 2.35 # blocks above the NPC location (standing NPC)
     label-bob: 0.08
     label-scale: 1.3
-    label-background-alpha: 140
+    label-background-alpha: 0
     look:
       enabled: true
       range: 8.0
@@ -271,19 +289,22 @@ npc-animations:
   
   orders:
     wave-every-ticks: 100000000 # waving disabled
-    title: ⚑ ORDERS ⚑
+    title: ORDERS
     title-style: '&l'
     color: '&#FF9F1C'
     light-color: '&#FFC266'
     shine-color: '&#FFFFFF'
     subtitle: |-
-      &#FFC266✹ &fRequest items from players
-      &7Or deliver orders & earn money
-      &#FF9F1C» &f&lClick to open &#FF9F1C«
+      &7ꜱᴇʀᴠᴇʀ ɴᴘᴄ
+
+      &#FFC266&lInformation
+      &f⚑ Command: &#FF9F1C/orders
+
+      &#FF9F1C&l▶ &n&lCLICK&r &#FF9F1C&l◀
     label-height: 2.35 # blocks above the NPC location (standing NPC)
     label-bob: 0.08
     label-scale: 1.3
-    label-background-alpha: 140
+    label-background-alpha: 0
     look:
       enabled: true
       range: 8.0
@@ -300,19 +321,22 @@ npc-animations:
   
   rtp:
     wave-every-ticks: 100000000 # waving disabled
-    title: ☁ RANDOM TELEPORT ☁
+    title: RANDOM TELEPORT
     title-style: '&l'
     color: '&#3E8EDB'
     light-color: '&#A7ECFB'
     shine-color: '&#FFFFFF'
     subtitle: |-
-      &#A7ECFB✦ &fExplore the world!
-      &7Teleport to a random place
-      &#5FD4F0» &f&lClick the globe &#5FD4F0«
+      &7ꜱᴇʀᴠᴇʀ ɴᴘᴄ
+
+      &#A7ECFB&lInformation
+      &f⚑ Command: &#3E8EDB/rtp
+
+      &#3E8EDB&l▶ &n&lCLICK&r &#3E8EDB&l◀
     label-height: 8.3 # NPC sits underground, globe top is ~8 blocks above it
     label-bob: 0.1
     label-scale: 1.3
-    label-background-alpha: 140
+    label-background-alpha: 0
     look:
       enabled: true
       range: 10.0
@@ -328,19 +352,22 @@ npc-animations:
   
   help:
     wave-every-ticks: 100000000 # waving disabled
-    title: ✚ HELP ✚
+    title: HELP
     title-style: '&l'
     color: '&#FF3B6B'
     light-color: '&#FF8FAE'
     shine-color: '&#FFFFFF'
     subtitle: |-
-      &#FF8FAE☻ &fNew here? We got you!
-      &7Commands, features & tips
-      &#FF3B6B» &f&lClick for help &#FF3B6B«
+      &7ꜱᴇʀᴠᴇʀ ɴᴘᴄ
+
+      &#FF8FAE&lInformation
+      &f⚑ Command: &#FF3B6B/help
+
+      &#FF3B6B&l▶ &n&lCLICK&r &#FF3B6B&l◀
     label-height: 2.35 # blocks above the NPC location (standing NPC)
     label-bob: 0.08
     label-scale: 1.3
-    label-background-alpha: 140
+    label-background-alpha: 0
     look:
       enabled: true
       range: 8.0
@@ -357,19 +384,22 @@ npc-animations:
   
   store:
     wave-every-ticks: 100000000 # waving disabled
-    title: ★ STORE ★
+    title: STORE
     title-style: '&l'
     color: '&#FCE300'
     light-color: '&#FFF27A'
     shine-color: '&#FFFFFF'
     subtitle: |-
-      &#FFF27A✦ &fSupport ChickenSMP
-      &7Check out our store
-      &#FCE300» &f&lClick to open &#FCE300«
+      &7ꜱᴇʀᴠᴇʀ ɴᴘᴄ
+
+      &#FFF27A&lInformation
+      &f⚑ Command: &#FCE300/store
+
+      &#FCE300&l▶ &n&lCLICK&r &#FCE300&l◀
     label-height: 2.35 # blocks above the NPC location (standing NPC)
     label-bob: 0.08
     label-scale: 1.3
-    label-background-alpha: 140
+    label-background-alpha: 0
     look:
       enabled: true
       range: 8.0
@@ -386,19 +416,22 @@ npc-animations:
   
   quests:
     wave-every-ticks: 100000000 # waving disabled
-    title: ✦ QUESTS ✦
+    title: QUESTS
     title-style: '&l'
     color: '&#5FD4F0'
     light-color: '&#A7ECFB'
     shine-color: '&#FFFFFF'
     subtitle: |-
-      &#A7ECFB⌚ &fHourly, daily & weekly quests
-      &7Earn money, shards & keys
-      &#5FD4F0» &f&lClick to open &#5FD4F0«
+      &7ꜱᴇʀᴠᴇʀ ɴᴘᴄ
+
+      &#A7ECFB&lInformation
+      &f⚑ Command: &#5FD4F0/quests
+
+      &#5FD4F0&l▶ &n&lCLICK&r &#5FD4F0&l◀
     label-height: 2.35 # blocks above the NPC location (standing NPC)
     label-bob: 0.08
     label-scale: 1.3
-    label-background-alpha: 140
+    label-background-alpha: 0
     look:
       enabled: true
       range: 8.0
@@ -415,19 +448,22 @@ npc-animations:
   
   killeffects:
     wave-every-ticks: 100000000 # waving disabled
-    title: ☠ KILL EFFECTS ☠
+    title: KILL EFFECTS
     title-style: '&l'
     color: '&#A303F9'
     light-color: '&#D18BFF'
     shine-color: '&#FFFFFF'
     subtitle: |-
-      &#D18BFF✦ &fShow off with every kill
-      &7Collect, preview & roll new effects
-      &#A303F9» &f&lClick to open &#A303F9«
+      &7ꜱᴇʀᴠᴇʀ ɴᴘᴄ
+
+      &#D18BFF&lInformation
+      &f⚑ Command: &#A303F9/ke
+
+      &#A303F9&l▶ &n&lCLICK&r &#A303F9&l◀
     label-height: 2.35 # blocks above the NPC location (standing NPC)
     label-bob: 0.08
     label-scale: 1.3
-    label-background-alpha: 140
+    label-background-alpha: 0
     look:
       enabled: true
       range: 8.0
@@ -709,17 +745,20 @@ model-npcs:
     particle-color: '#A303F9'
     face-yaw-offset: 0 # set to 180 if the face ever points away from players
     hitbox-width: 1.4
-    title: ✦ AFK ZONE ✦
+    title: AFK ZONE
     title-style: '&l'
     color: '&#A303F9'
     light-color: '&#D29BFF'
     shine-color: '&#FFFFFF'
     subtitle: |-
-      &#D29BFF⌚ &fEarn shards while AFK
-      &7Shardy keeps an eye on you
-      &#A303F9» &f&lClick to open &#A303F9«
+      &7ꜱᴇʀᴠᴇʀ ɴᴘᴄ
+
+      &#D29BFF&lInformation
+      &f⚑ Command: &#A303F9/afkmenu
+
+      &#A303F9&l▶ &n&lCLICK&r &#A303F9&l◀
     label-scale: 1.3
-    label-background-alpha: 140
+    label-background-alpha: 0
 
 # Commands that two plugins register: the typed command is rewritten to the plugin that should handle it
 # (players and console, arguments kept). The other plugin's version stays reachable with its prefix.
