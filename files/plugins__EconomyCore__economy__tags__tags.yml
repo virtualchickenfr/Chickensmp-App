@@ -1,0 +1,747 @@
+ # Every tag the server has. The key is the tag's id: it is only used to reference the
+# tag in commands, players never see it. DISPLAY is what they do see, appended to their
+# name through the %economy_tag% placeholder.
+#
+# MATERIAL   the icon shown in /tags. Defaults to NAME_TAG.
+# PERMISSION the node that grants the tag. Free-form, it does not have to follow any
+#            pattern. Left out it falls back to economycore.tag.<id>.
+#
+# /tagsmanager create|delete|edit rewrites this file, which drops these comments.
+tags:
+
+  berry:
+    MATERIAL: SWEET_BERRIES
+    DISPLAY: "&8[&#FF7AC6&lB&#E96CD4&lE&#D35EE2&lR&#BD50F0&lR&#A742FF&lY&8]"
+    PERMISSION: "economycore.tag.berry"
+
+  seawater:
+    MATERIAL: HEART_OF_THE_SEA
+    DISPLAY: "&8[&#00E5FF&lS&#00D1FF&lE&#00BCFF&lA&#00A8FF&lW&#0094FF&lA&#0080FF&lT&#006BFF&lE&#0057FF&lR&8]"
+    PERMISSION: "economycore.tag.seawater"
+
+  hacker:
+    MATERIAL: COMMAND_BLOCK
+    DISPLAY: "&8[&#00FF6A&lH&#00E45F&lA&#00CA54&lC&#00AF49&lK&#00953E&lE&#007A33&lR&8]"
+    PERMISSION: "economycore.tag.hacker"
+
+  cat:
+    MATERIAL: STRING
+    DISPLAY: "&8[&#FFB86B&lC&#FF8C65&lA&#FF5F5F&lT&8]"
+    PERMISSION: "economycore.tag.cat"
+
+  king:
+    MATERIAL: GOLDEN_HELMET
+    DISPLAY: "&8[&#FFE259&lK&#FFCE56&lI&#FFBB54&lN&#FFA751&lG&8]"
+    PERMISSION: "economycore.tag.king"
+
+  ghost:
+    MATERIAL: PHANTOM_MEMBRANE
+    DISPLAY: "&8[&#E0E0E0&lG&#C3C3CC&lH&#A6A6B8&lO&#8888A3&lS&#6B6B8F&lT&8]"
+    PERMISSION: "economycore.tag.ghost"
+
+  lava:
+    MATERIAL: LAVA_BUCKET
+    DISPLAY: "&8[&#FFD000&lL&#FF9A00&lA&#FF6400&lV&#FF2E00&lA&8]"
+    PERMISSION: "economycore.tag.lava"
+
+  frost:
+    MATERIAL: BLUE_ICE
+    DISPLAY: "&8[&#E8F9FF&lF&#C0EBFF&lR&#99DDFF&lO&#71CFFF&lS&#4AC1FF&lT&8]"
+    PERMISSION: "economycore.tag.frost"
+
+  toxic:
+    MATERIAL: SLIME_BALL
+    DISPLAY: "&8[&#C6FF00&lT&#A3E900&lO&#7FD400&lX&#5CBE00&lI&#38A800&lC&8]"
+    PERMISSION: "economycore.tag.toxic"
+
+  void:
+    MATERIAL: ENDER_EYE
+    DISPLAY: "&8[&#B14AFF&lV&#8A35CE&lO&#631F9C&lI&#3C0A6B&lD&8]"
+    PERMISSION: "economycore.tag.void"
+  fire:
+    MATERIAL: BLAZE_POWDER
+    DISPLAY: "&8[&#FFF200&lF&#FFA100&lI&#FF5100&lR&#FF0000&lE&8]"
+    PERMISSION: "economycore.tag.fire"
+
+  ocean:
+    MATERIAL: PRISMARINE_SHARD
+    DISPLAY: "&8[&#8CF6FF&lO&#69C5F2&lC&#4694E6&lE&#2364D9&lA&#0033CC&lN&8]"
+    PERMISSION: "economycore.tag.ocean"
+
+  sunset:
+    MATERIAL: ORANGE_TULIP
+    DISPLAY: "&8[&#FFC24A&lS&#FFA454&lU&#FF875F&lN&#FF6969&lS&#FF4C74&lE&#FF2E7E&lT&8]"
+    PERMISSION: "economycore.tag.sunset"
+
+  nature:
+    MATERIAL: OAK_SAPLING
+    DISPLAY: "&8[&#BFFF6B&lN&#9CE85F&lA&#79D053&lT&#55B946&lU&#32A13A&lR&#0F8A2E&lE&8]"
+    PERMISSION: "economycore.tag.nature"
+
+  blood:
+    MATERIAL: REDSTONE
+    DISPLAY: "&8[&#FF4646&lB&#DA3434&lL&#B52323&lO&#901212&lO&#6B0000&lD&8]"
+    PERMISSION: "economycore.tag.blood"
+
+  royal:
+    MATERIAL: GOLD_BLOCK
+    DISPLAY: "&8[&#FFF3A0&lR&#F4DE7E&lO&#EACA5C&lY&#DFB539&lA&#D4A017&lL&8]"
+    PERMISSION: "economycore.tag.royal"
+
+  mythic:
+    MATERIAL: AMETHYST_CLUSTER
+    DISPLAY: "&8[&#FF6BF2&lM&#E156F5&lY&#C440F7&lT&#A62BFA&lH&#8915FC&lI&#6B00FF&lC&8]"
+    PERMISSION: "economycore.tag.mythic"
+
+  legend:
+    MATERIAL: NETHER_STAR
+    DISPLAY: "&8[&#FFE873&lL&#FFD25C&lE&#FFBC45&lG&#FFA62E&lE&#FF9017&lN&#FF7A00&lD&8]"
+    PERMISSION: "economycore.tag.legend"
+
+  demon:
+    MATERIAL: WITHER_SKELETON_SKULL
+    DISPLAY: "&8[&#FF3B3B&lD&#CE2C39&lE&#9D1E37&lM&#6C0F35&lO&#3B0033&lN&8]"
+    PERMISSION: "economycore.tag.demon"
+
+  angel:
+    MATERIAL: FEATHER
+    DISPLAY: "&8[&#FFFFFF&lA&#FFF5DA&lN&#FFECB5&lG&#FFE290&lE&#FFD86B&lL&8]"
+    PERMISSION: "economycore.tag.angel"
+
+  storm:
+    MATERIAL: TRIDENT
+    DISPLAY: "&8[&#D9E6FF&lS&#B2BFFF&lT&#8A98FF&lO&#6272FF&lR&#3B4BFF&lM&8]"
+    PERMISSION: "economycore.tag.storm"
+
+  shadow:
+    MATERIAL: BLACK_DYE
+    DISPLAY: "&8[&#9B8BC4&lS&#8575AB&lH&#6E5E91&lA&#584878&lD&#41315E&lO&#2B1B45&lW&8]"
+    PERMISSION: "economycore.tag.shadow"
+
+  neon:
+    MATERIAL: GLOW_INK_SAC
+    DISPLAY: "&8[&#39FF14&lN&#26F562&lE&#13EAB1&lO&#00E0FF&lN&8]"
+    PERMISSION: "economycore.tag.neon"
+
+  candy:
+    MATERIAL: PINK_CANDLE
+    DISPLAY: "&8[&#FFB3E6&lC&#FF9AD2&lA&#FF80BD&lN&#FF66A8&lD&#FF4D94&lY&8]"
+    PERMISSION: "economycore.tag.candy"
+
+  gold:
+    MATERIAL: GOLD_INGOT
+    DISPLAY: "&8[&#FFF6B0&lG&#F5DA75&lO&#EABE3B&lL&#E0A200&lD&8]"
+    PERMISSION: "economycore.tag.gold"
+
+  emerald:
+    MATERIAL: EMERALD
+    DISPLAY: "&8[&#8CFFB0&lE&#75F0A0&lM&#5DE18F&lE&#46D27E&lR&#2FC26E&lA&#17B35E&lL&#00A44D&lD&8]"
+    PERMISSION: "economycore.tag.emerald"
+
+  diamond:
+    MATERIAL: DIAMOND
+    DISPLAY: "&8[&#B9F7FF&lD&#A1EFFA&lI&#89E7F5&lA&#72E0F0&lM&#5AD8EA&lO&#42D0E5&lN&#2AC8E0&lD&8]"
+    PERMISSION: "economycore.tag.diamond"
+
+  ruby:
+    MATERIAL: REDSTONE_BLOCK
+    DISPLAY: "&8[&#FF8080&lR&#EB555F&lU&#D82B3E&lB&#C4001D&lY&8]"
+    PERMISSION: "economycore.tag.ruby"
+
+  phoenix:
+    MATERIAL: FIRE_CHARGE
+    DISPLAY: "&8[&#FFE066&lP&#FFC355&lH&#FFA644&lO&#FF8A33&lE&#FF6D22&lN&#FF5011&lI&#FF3300&lX&8]"
+    PERMISSION: "economycore.tag.phoenix"
+
+  venom:
+    MATERIAL: SPIDER_EYE
+    DISPLAY: "&8[&#D6FF4D&lV&#A8E23A&lE&#7AC426&lN&#4DA713&lO&#1F8A00&lM&8]"
+    PERMISSION: "economycore.tag.venom"
+
+  arctic:
+    MATERIAL: SNOWBALL
+    DISPLAY: "&8[&#FFFFFF&lA&#DFF6FF&lR&#BFECFF&lC&#9FE3FF&lT&#7FD9FF&lI&#5FD0FF&lC&8]"
+    PERMISSION: "economycore.tag.arctic"
+
+  magma:
+    MATERIAL: MAGMA_CREAM
+    DISPLAY: "&8[&#FFA24A&lM&#E27D38&lA&#C45825&lG&#A73412&lM&#8A0F00&lA&8]"
+    PERMISSION: "economycore.tag.magma"
+
+  galaxy:
+    MATERIAL: END_CRYSTAL
+    DISPLAY: "&8[&#7A4DFF&lG&#954DF6&lA&#AF4DED&lL&#CA4DE4&lA&#E44DDB&lX&#FF4DD2&lY&8]"
+    PERMISSION: "economycore.tag.galaxy"
+
+  pirate:
+    MATERIAL: SPYGLASS
+    DISPLAY: "&8[&#E0C68A&lP&#C9AD75&lI&#B1945F&lR&#9A7C4A&lA&#826334&lT&#6B4A1F&lE&8]"
+    PERMISSION: "economycore.tag.pirate"
+
+  ninja:
+    MATERIAL: IRON_SWORD
+    DISPLAY: "&8[&#8A8A8A&lN&#6E6E6E&lI&#525252&lN&#363636&lJ&#1A1A1A&lA&8]"
+    PERMISSION: "economycore.tag.ninja"
+
+  dragon:
+    MATERIAL: DRAGON_HEAD
+    DISPLAY: "&8[&#B84DFF&lD&#9C3EDD&lR&#812EBC&lA&#651F9A&lG&#4A0F79&lO&#2E0057&lN&8]"
+    PERMISSION: "economycore.tag.dragon"
+
+  sniper:
+    MATERIAL: BOW
+    DISPLAY: "&8[&#A8FF8A&lS&#8DE16E&lN&#71C453&lI&#56A637&lP&#3A891C&lE&#1F6B00&lR&8]"
+    PERMISSION: "economycore.tag.sniper"
+
+  titan:
+    MATERIAL: NETHERITE_CHESTPLATE
+    DISPLAY: "&8[&#D6D6D6&lT&#BBBBBB&lI&#A0A0A0&lT&#868686&lA&#6B6B6B&lN&8]"
+    PERMISSION: "economycore.tag.titan"
+
+  rainbow:
+    MATERIAL: PRISMARINE_CRYSTALS
+    DISPLAY: "&8[&#FF0000&lR&#FF7F00&lA&#FFD500&lI&#4AFF00&lN&#00D5FF&lB&#4A4AFF&lO&#B14AFF&lW&8]"
+    PERMISSION: "economycore.tag.rainbow"
+
+  chill:
+    MATERIAL: ICE
+    DISPLAY: "&8[&#C4FFFB&lC&#A6E6FC&lH&#87CDFD&lI&#68B4FE&lL&#4A9BFF&lL&8]"
+    PERMISSION: "economycore.tag.chill"
+
+  hunter:
+    MATERIAL: CROSSBOW
+    DISPLAY: "&8[&#C4A46B&lH&#B08F59&lU&#9B7A46&lN&#876434&lT&#724F21&lE&#5E3A0F&lR&8]"
+    PERMISSION: "economycore.tag.hunter"
+
+  wither:
+    MATERIAL: WITHER_ROSE
+    DISPLAY: "&8[&#5E5E5E&lW&#4E4E4E&lI&#3E3E3E&lT&#2F2F2F&lH&#1F1F1F&lE&#0F0F0F&lR&8]"
+    PERMISSION: "economycore.tag.wither"
+
+  nether:
+    MATERIAL: NETHERRACK
+    DISPLAY: "&8[&#FF7A6B&lN&#E86859&lE&#D05646&lT&#B94334&lH&#A13121&lE&#8A1F0F&lR&8]"
+    PERMISSION: "economycore.tag.nether"
+
+  ender:
+    MATERIAL: ENDER_PEARL
+    DISPLAY: "&8[&#6BFFD6&lE&#54D7B3&lN&#3DAE90&lD&#26866D&lE&#0F5E4A&lR&8]"
+    PERMISSION: "economycore.tag.ender"
+
+  sakura:
+    MATERIAL: CHERRY_SAPLING
+    DISPLAY: "&8[&#FFD6E8&lS&#FFC1DB&lA&#FFABCE&lK&#FF96C2&lU&#FF80B5&lR&#FF6BA8&lA&8]"
+    PERMISSION: "economycore.tag.sakura"
+
+  cyber:
+    MATERIAL: OBSERVER
+    DISPLAY: "&8[&#00FFD1&lC&#00D9DC&lY&#00B2E8&lB&#008CF4&lE&#0066FF&lR&8]"
+    PERMISSION: "economycore.tag.cyber"
+
+  # --- 100 new tags (2026-11-22) ---
+
+  chicken:
+    MATERIAL: CHICKEN_SPAWN_EGG
+    DISPLAY: "&8[&#FFF6A0&lC&#FFEC85&lH&#FFE16B&lI&#FFD750&lC&#FFCD35&lK&#FFC21B&lE&#FFB800&lN&8]"
+    PERMISSION: "economycore.tag.chicken"
+
+  egg:
+    MATERIAL: EGG
+    DISPLAY: "&8[&#FFFFFF&lE&#F8ECD2&lG&#F2D9A6&lG&8]"
+    PERMISSION: "economycore.tag.egg"
+
+  rooster:
+    MATERIAL: COOKED_CHICKEN
+    DISPLAY: "&8[&#FF3B3B&lR&#FF5031&lO&#FF6527&lO&#FF7A1E&lS&#FF8E14&lT&#FFA30A&lE&#FFB800&lR&8]"
+    PERMISSION: "economycore.tag.rooster"
+
+  cluck:
+    MATERIAL: FEATHER
+    DISPLAY: "&8[&#FFE066&lC&#FFCA4C&lL&#FFB533&lU&#FFA01A&lC&#FF8A00&lK&8]"
+    PERMISSION: "economycore.tag.cluck"
+
+  nugget:
+    MATERIAL: GOLD_NUGGET
+    DISPLAY: "&8[&#FFD27A&lN&#F4C16B&lU&#E9AF5C&lG&#DD9E4E&lG&#D28C3F&lE&#C77B30&lT&8]"
+    PERMISSION: "economycore.tag.nugget"
+
+  goat:
+    MATERIAL: GOAT_HORN
+    DISPLAY: "&8[&#E8E8E8&lG&#C9C9C9&lO&#ABABAB&lA&#8C8C8C&lT&8]"
+    PERMISSION: "economycore.tag.goat"
+
+  og:
+    MATERIAL: CLOCK
+    DISPLAY: "&8[&#FFD84A&lO&#FF9A2A&lG&8]"
+    PERMISSION: "economycore.tag.og"
+
+  pro:
+    MATERIAL: DIAMOND_SWORD
+    DISPLAY: "&8[&#00E5FF&lP&#00A6FF&lR&#0066FF&lO&8]"
+    PERMISSION: "economycore.tag.pro"
+
+  noob:
+    MATERIAL: WOODEN_SWORD
+    DISPLAY: "&8[&#7CFF6B&lN&#62E757&lO&#48D042&lO&#2EB82E&lB&8]"
+    PERMISSION: "economycore.tag.noob"
+
+  tryhard:
+    MATERIAL: IRON_CHESTPLATE
+    DISPLAY: "&8[&#FF4D4D&lT&#EE4040&lR&#DD3333&lY&#CC2626&lH&#BB1A1A&lA&#AA0D0D&lR&#990000&lD&8]"
+    PERMISSION: "economycore.tag.tryhard"
+
+  sweaty:
+    MATERIAL: WATER_BUCKET
+    DISPLAY: "&8[&#7FE7FF&lS&#66DAFE&lW&#4CCCFE&lE&#33BFFD&lA&#19B1FD&lT&#00A4FC&lY&8]"
+    PERMISSION: "economycore.tag.sweaty"
+
+  clutch:
+    MATERIAL: TOTEM_OF_UNDYING
+    DISPLAY: "&8[&#FCE300&lC&#FCCB00&lL&#FCB300&lU&#FC9A00&lT&#FC8200&lC&#FC6A00&lH&8]"
+    PERMISSION: "economycore.tag.clutch"
+
+  ez:
+    MATERIAL: CAKE
+    DISPLAY: "&8[&#00FC00&lE&#00A86B&lZ&8]"
+    PERMISSION: "economycore.tag.ez"
+
+  gg:
+    MATERIAL: FIREWORK_ROCKET
+    DISPLAY: "&8[&#FFFFFF&lG&#00A4FC&lG&8]"
+    PERMISSION: "economycore.tag.gg"
+
+  rizz:
+    MATERIAL: ROSE_BUSH
+    DISPLAY: "&8[&#FF6EC7&lR&#E04AD8&lI&#C227E8&lZ&#A303F9&lZ&8]"
+    PERMISSION: "economycore.tag.rizz"
+
+  sigma:
+    MATERIAL: ARMOR_STAND
+    DISPLAY: "&8[&#C0C0C0&lS&#9C9C9C&lI&#787878&lG&#545454&lM&#303030&lA&8]"
+    PERMISSION: "economycore.tag.sigma"
+
+  based:
+    MATERIAL: BOOK
+    DISPLAY: "&8[&#FFB86B&lB&#FFA268&lA&#FF8C65&lS&#FF7562&lE&#FF5F5F&lD&8]"
+    PERMISSION: "economycore.tag.based"
+
+  vibe:
+    MATERIAL: JUKEBOX
+    DISPLAY: "&8[&#FF9AE0&lV&#D885EA&lI&#B171F5&lB&#8A5CFF&lE&8]"
+    PERMISSION: "economycore.tag.vibe"
+
+  slay:
+    MATERIAL: NETHERITE_SWORD
+    DISPLAY: "&8[&#FF5FA2&lS&#FF7A9B&lL&#FF9495&lA&#FFAF8E&lY&8]"
+    PERMISSION: "economycore.tag.slay"
+
+  goated:
+    MATERIAL: GOAT_SPAWN_EGG
+    DISPLAY: "&8[&#FFE259&lG&#FFD657&lO&#FFCA56&lA&#FFBF54&lT&#FFB353&lE&#FFA751&lD&8]"
+    PERMISSION: "economycore.tag.goated"
+
+  menace:
+    MATERIAL: TNT
+    DISPLAY: "&8[&#FF0000&lM&#DE0000&lE&#BD0000&lN&#9C0000&lA&#7B0000&lC&#5A0000&lE&8]"
+    PERMISSION: "economycore.tag.menace"
+
+  chaos:
+    MATERIAL: CREEPER_HEAD
+    DISPLAY: "&8[&#FF00C8&lC&#FF1896&lH&#FF2F64&lA&#FF4632&lO&#FF5E00&lS&8]"
+    PERMISSION: "economycore.tag.chaos"
+
+  feral:
+    MATERIAL: BONE
+    DISPLAY: "&8[&#9BE15D&lF&#74D360&lE&#4EC464&lR&#27B668&lA&#00A86B&lL&8]"
+    PERMISSION: "economycore.tag.feral"
+
+  savage:
+    MATERIAL: IRON_AXE
+    DISPLAY: "&8[&#FF4500&lS&#E83700&lA&#D12900&lV&#B91C00&lA&#A20E00&lG&#8B0000&lE&8]"
+    PERMISSION: "economycore.tag.savage"
+
+  beast:
+    MATERIAL: RAVAGER_SPAWN_EGG
+    DISPLAY: "&8[&#B3B3B3&lB&#9A8686&lE&#805A5A&lA&#662D2D&lS&#4D0000&lT&8]"
+    PERMISSION: "economycore.tag.beast"
+
+  wolf:
+    MATERIAL: WOLF_SPAWN_EGG
+    DISPLAY: "&8[&#DDE6F0&lW&#B7C2CE&lO&#929EAB&lL&#6C7A89&lF&8]"
+    PERMISSION: "economycore.tag.wolf"
+
+  fox:
+    MATERIAL: FOX_SPAWN_EGG
+    DISPLAY: "&8[&#FFA94D&lF&#F4812C&lO&#E8590C&lX&8]"
+    PERMISSION: "economycore.tag.fox"
+
+  bear:
+    MATERIAL: POLAR_BEAR_SPAWN_EGG
+    DISPLAY: "&8[&#C48B5A&lB&#A17046&lE&#7F5532&lA&#5C3A1E&lR&8]"
+    PERMISSION: "economycore.tag.bear"
+
+  shark:
+    MATERIAL: PUFFERFISH
+    DISPLAY: "&8[&#9EC9FF&lS&#81AEE7&lH&#6494CE&lA&#487AB6&lR&#2B5F9E&lK&8]"
+    PERMISSION: "economycore.tag.shark"
+
+  viper:
+    MATERIAL: POISONOUS_POTATO
+    DISPLAY: "&8[&#A8FF60&lV&#86DE50&lI&#63BC3F&lP&#409B2E&lE&#1E7A1E&lR&8]"
+    PERMISSION: "economycore.tag.viper"
+
+  raven:
+    MATERIAL: INK_SAC
+    DISPLAY: "&8[&#8C8CA6&lR&#717188&lA&#56566A&lV&#3A3A4C&lE&#1F1F2E&lN&8]"
+    PERMISSION: "economycore.tag.raven"
+
+  owl:
+    MATERIAL: PARROT_SPAWN_EGG
+    DISPLAY: "&8[&#E6CBA8&lO&#B99670&lW&#8C6239&lL&8]"
+    PERMISSION: "economycore.tag.owl"
+
+  panda:
+    MATERIAL: PANDA_SPAWN_EGG
+    DISPLAY: "&8[&#FFFFFF&lP&#CECECE&lA&#9C9C9C&lN&#6B6B6B&lD&#3A3A3A&lA&8]"
+    PERMISSION: "economycore.tag.panda"
+
+  bunny:
+    MATERIAL: RABBIT_FOOT
+    DISPLAY: "&8[&#FFD1E8&lB&#FFC0E0&lU&#FFB0D8&lN&#FFA0D0&lN&#FF8FC8&lY&8]"
+    PERMISSION: "economycore.tag.bunny"
+
+  bee:
+    MATERIAL: HONEYCOMB
+    DISPLAY: "&8[&#FFE600&lB&#958816&lE&#2B2B2B&lE&8]"
+    PERMISSION: "economycore.tag.bee"
+
+  frog:
+    MATERIAL: FROG_SPAWN_EGG
+    DISPLAY: "&8[&#8CFF8C&lF&#6DD87A&lR&#4DB269&lO&#2E8B57&lG&8]"
+    PERMISSION: "economycore.tag.frog"
+
+  axolotl:
+    MATERIAL: AXOLOTL_BUCKET
+    DISPLAY: "&8[&#FFB3D9&lA&#FFA6D2&lX&#FF99CC&lO&#FF8CC6&lL&#FF80BF&lO&#FF73B8&lT&#FF66B2&lL&8]"
+    PERMISSION: "economycore.tag.axolotl"
+
+  dolphin:
+    MATERIAL: DOLPHIN_SPAWN_EGG
+    DISPLAY: "&8[&#8FD3FF&lD&#7FC5F7&lO&#6FB7F0&lL&#5FA9E8&lP&#4F9BE0&lH&#3F8DD9&lI&#2F7FD1&lN&8]"
+    PERMISSION: "economycore.tag.dolphin"
+
+  tiger:
+    MATERIAL: OCELOT_SPAWN_EGG
+    DISPLAY: "&8[&#FFB000&lT&#FF9900&lI&#FF8200&lG&#FF6B00&lE&#FF5400&lR&8]"
+    PERMISSION: "economycore.tag.tiger"
+
+  lion:
+    MATERIAL: CAT_SPAWN_EGG
+    DISPLAY: "&8[&#FFD580&lL&#EDB75D&lI&#DB9A39&lO&#C97C16&lN&8]"
+    PERMISSION: "economycore.tag.lion"
+
+  wizard:
+    MATERIAL: BLAZE_ROD
+    DISPLAY: "&8[&#B98CFF&lW&#A376EB&lI&#8D60D6&lZ&#774AC2&lA&#6134AD&lR&#4B1E99&lD&8]"
+    PERMISSION: "economycore.tag.wizard"
+
+  knight:
+    MATERIAL: IRON_HELMET
+    DISPLAY: "&8[&#D9E1EA&lK&#C4CDD8&lN&#AEBAC6&lI&#99A6B5&lG&#8393A3&lH&#6E7F91&lT&8]"
+    PERMISSION: "economycore.tag.knight"
+
+  samurai:
+    MATERIAL: GOLDEN_SWORD
+    DISPLAY: "&8[&#FF3D3D&lS&#DC3333&lA&#B82929&lM&#951E1E&lU&#721414&lR&#4E0A0A&lA&#2B0000&lI&8]"
+    PERMISSION: "economycore.tag.samurai"
+
+  viking:
+    MATERIAL: STONE_AXE
+    DISPLAY: "&8[&#C8A27A&lV&#B3977A&lI&#9E8C79&lK&#888179&lI&#737678&lN&#5E6B78&lG&8]"
+    PERMISSION: "economycore.tag.viking"
+
+  ronin:
+    MATERIAL: STONE_SWORD
+    DISPLAY: "&8[&#E0E0E0&lR&#CBA8A8&lO&#B67070&lN&#A03838&lI&#8B0000&lN&8]"
+    PERMISSION: "economycore.tag.ronin"
+
+  archer:
+    MATERIAL: ARROW
+    DISPLAY: "&8[&#9FD86B&lA&#8EC55E&lR&#7EB251&lC&#6DA044&lH&#5D8D37&lE&#4C7A2A&lR&8]"
+    PERMISSION: "economycore.tag.archer"
+
+  rogue:
+    MATERIAL: FLINT
+    DISPLAY: "&8[&#6A6A80&lR&#56566A&lO&#424253&lG&#2E2E3C&lU&#1A1A26&lE&8]"
+    PERMISSION: "economycore.tag.rogue"
+
+  paladin:
+    MATERIAL: SHIELD
+    DISPLAY: "&8[&#FFF1A8&lP&#FAE68C&lA&#F5DB70&lL&#F0D054&lA&#EAC638&lD&#E5BB1C&lI&#E0B000&lN&8]"
+    PERMISSION: "economycore.tag.paladin"
+
+  mage:
+    MATERIAL: ENCHANTED_BOOK
+    DISPLAY: "&8[&#7FD4FF&lM&#83ACFF&lA&#8684FF&lG&#8A5CFF&lE&8]"
+    PERMISSION: "economycore.tag.mage"
+
+  assassin:
+    MATERIAL: BLACK_BANNER
+    DISPLAY: "&8[&#5A5A5A&lA&#674D4D&lS&#734040&lS&#803333&lA&#8D2727&lS&#9A1A1A&lS&#A60D0D&lI&#B30000&lN&8]"
+    PERMISSION: "economycore.tag.assassin"
+
+  cosmic:
+    MATERIAL: ECHO_SHARD
+    DISPLAY: "&8[&#FF6EC7&lC&#D861D2&lO&#B153DD&lS&#8946E9&lM&#6238F4&lI&#3B2BFF&lC&8]"
+    PERMISSION: "economycore.tag.cosmic"
+
+  nebula:
+    MATERIAL: PURPLE_DYE
+    DISPLAY: "&8[&#C77DFF&lN&#AE8CFC&lE&#969BF9&lB&#7DABF6&lU&#65BAF3&lL&#4CC9F0&lA&8]"
+    PERMISSION: "economycore.tag.nebula"
+
+  comet:
+    MATERIAL: GLOWSTONE_DUST
+    DISPLAY: "&8[&#FFFFFF&lC&#DEF0FF&lO&#BEE2FF&lM&#9DD3FF&lE&#7CC4FF&lT&8]"
+    PERMISSION: "economycore.tag.comet"
+
+  meteor:
+    MATERIAL: MAGMA_BLOCK
+    DISPLAY: "&8[&#FFB347&lM&#E89739&lE&#D17A2B&lT&#B95E1C&lE&#A2410E&lO&#8B2500&lR&8]"
+    PERMISSION: "economycore.tag.meteor"
+
+  eclipse:
+    MATERIAL: CRYING_OBSIDIAN
+    DISPLAY: "&8[&#FFD700&lE&#D9B804&lC&#B39809&lL&#8C780D&lI&#665911&lP&#403A16&lS&#1A1A1A&lE&8]"
+    PERMISSION: "economycore.tag.eclipse"
+
+  solar:
+    MATERIAL: SUNFLOWER
+    DISPLAY: "&8[&#FFF200&lS&#FFD400&lO&#FFB600&lL&#FF9800&lA&#FF7A00&lR&8]"
+    PERMISSION: "economycore.tag.solar"
+
+  lunar:
+    MATERIAL: END_STONE
+    DISPLAY: "&8[&#E8ECF2&lL&#D0D6E0&lU&#B9C0CD&lN&#A2ABBA&lA&#8A95A8&lR&8]"
+    PERMISSION: "economycore.tag.lunar"
+
+  stellar:
+    MATERIAL: BEACON
+    DISPLAY: "&8[&#FFFFFF&lS&#FFF8E1&lT&#FFF2C3&lE&#FFECA4&lL&#FFE586&lL&#FFDE68&lA&#FFD84A&lR&8]"
+    PERMISSION: "economycore.tag.stellar"
+
+  orbit:
+    MATERIAL: COMPASS
+    DISPLAY: "&8[&#00E5FF&lO&#1FB8FD&lR&#3E8AFB&lB&#5C5CF9&lI&#7B2FF7&lT&8]"
+    PERMISSION: "economycore.tag.orbit"
+
+  quasar:
+    MATERIAL: END_ROD
+    DISPLAY: "&8[&#00FFD5&lQ&#23CCDD&lU&#4699E6&lA&#6A66EE&lS&#8D33F7&lA&#B000FF&lR&8]"
+    PERMISSION: "economycore.tag.quasar"
+
+  thunder:
+    MATERIAL: LIGHTNING_ROD
+    DISPLAY: "&8[&#FFF59D&lT&#FFEA83&lH&#FFDF69&lU&#FFD44E&lN&#FFC934&lD&#FFBE1A&lE&#FFB300&lR&8]"
+    PERMISSION: "economycore.tag.thunder"
+
+  blizzard:
+    MATERIAL: POWDER_SNOW_BUCKET
+    DISPLAY: "&8[&#FFFFFF&lB&#EDF9FF&lL&#DAF3FF&lI&#C8EDFF&lZ&#B6E6FF&lZ&#A4E0FF&lA&#91DAFF&lR&#7FD4FF&lD&8]"
+    PERMISSION: "economycore.tag.blizzard"
+
+  tsunami:
+    MATERIAL: CONDUIT
+    DISPLAY: "&8[&#00E5FF&lT&#00C7F6&lS&#00AAEE&lU&#008CE6&lN&#006EDD&lA&#0051D4&lM&#0033CC&lI&8]"
+    PERMISSION: "economycore.tag.tsunami"
+
+  tornado:
+    MATERIAL: WIND_CHARGE
+    DISPLAY: "&8[&#D0D5DB&lT&#BDC3CA&lO&#AAB2BA&lR&#98A0AA&lN&#858E99&lA&#727D88&lD&#5F6B78&lO&8]"
+    PERMISSION: "economycore.tag.tornado"
+
+  volcano:
+    MATERIAL: BASALT
+    DISPLAY: "&8[&#FF9A00&lV&#E48200&lO&#C86A00&lL&#AC5200&lC&#913A00&lA&#762200&lN&#5A0A00&lO&8]"
+    PERMISSION: "economycore.tag.volcano"
+
+  aurora:
+    MATERIAL: GLOW_BERRIES
+    DISPLAY: "&8[&#00FFA3&lA&#19D5B4&lU&#31ACC5&lR&#4A82D5&lO&#6259E6&lR&#7B2FF7&lA&8]"
+    PERMISSION: "economycore.tag.aurora"
+
+  mist:
+    MATERIAL: COBWEB
+    DISPLAY: "&8[&#E3E8EE&lM&#CBD2DA&lI&#B2BBC5&lS&#9AA5B1&lT&8]"
+    PERMISSION: "economycore.tag.mist"
+
+  ember:
+    MATERIAL: CAMPFIRE
+    DISPLAY: "&8[&#FFB347&lE&#FF9635&lM&#FF7824&lB&#FF5A12&lE&#FF3D00&lR&8]"
+    PERMISSION: "economycore.tag.ember"
+
+  glacier:
+    MATERIAL: PACKED_ICE
+    DISPLAY: "&8[&#DFF6FF&lG&#CAECFB&lL&#B4E1F7&lA&#9FD7F4&lC&#8ACDF0&lI&#74C2EC&lE&#5FB8E8&lR&8]"
+    PERMISSION: "economycore.tag.glacier"
+
+  jungle:
+    MATERIAL: JUNGLE_SAPLING
+    DISPLAY: "&8[&#7CFF6B&lJ&#69DF5C&lU&#55BF4D&lN&#429E3E&lG&#2E7E2F&lL&#1B5E20&lE&8]"
+    PERMISSION: "economycore.tag.jungle"
+
+  crystal:
+    MATERIAL: AMETHYST_SHARD
+    DISPLAY: "&8[&#E0FFFF&lC&#D4F9FF&lR&#C9F2FF&lY&#BDECFF&lS&#B1E6FF&lT&#A6DFFF&lA&#9AD9FF&lL&8]"
+    PERMISSION: "economycore.tag.crystal"
+
+  amethyst:
+    MATERIAL: AMETHYST_BLOCK
+    DISPLAY: "&8[&#E2B0FF&lA&#D59FFF&lM&#C98FFF&lE&#BC7EFF&lT&#B06DFF&lH&#A35CFF&lY&#974CFF&lS&#8A3BFF&lT&8]"
+    PERMISSION: "economycore.tag.amethyst"
+
+  sapphire:
+    MATERIAL: LAPIS_LAZULI
+    DISPLAY: "&8[&#7FB2FF&lS&#6DA0F3&lA&#5B8EE7&lP&#497CDB&lP&#3669CE&lH&#2457C2&lI&#1245B6&lR&#0033AA&lE&8]"
+    PERMISSION: "economycore.tag.sapphire"
+
+  topaz:
+    MATERIAL: RAW_GOLD
+    DISPLAY: "&8[&#FFE08A&lT&#FFD06E&lO&#FFC053&lP&#FFAF38&lA&#FF9F1C&lZ&8]"
+    PERMISSION: "economycore.tag.topaz"
+
+  onyx:
+    MATERIAL: COAL
+    DISPLAY: "&8[&#5C5C5C&lO&#424242&lN&#272727&lY&#0D0D0D&lX&8]"
+    PERMISSION: "economycore.tag.onyx"
+
+  jade:
+    MATERIAL: EMERALD_BLOCK
+    DISPLAY: "&8[&#8CFFC1&lJ&#5DD79F&lA&#2FAF7C&lD&#00875A&lE&8]"
+    PERMISSION: "economycore.tag.jade"
+
+  pearl:
+    MATERIAL: NAUTILUS_SHELL
+    DISPLAY: "&8[&#FFFFFF&lP&#FCF9FF&lE&#F8F2FF&lA&#F5ECFF&lR&#F2E6FF&lL&8]"
+    PERMISSION: "economycore.tag.pearl"
+
+  obsidian:
+    MATERIAL: OBSIDIAN
+    DISPLAY: "&8[&#6B4C9A&lO&#5E4388&lB&#523977&lS&#453065&lI&#382654&lD&#2B1D42&lI&#1F1331&lA&#120A1F&lN&8]"
+    PERMISSION: "economycore.tag.obsidian"
+
+  copper:
+    MATERIAL: COPPER_INGOT
+    DISPLAY: "&8[&#FFB07A&lC&#F19F6B&lO&#E38E5C&lP&#D47E4C&lP&#C66D3D&lE&#B85C2E&lR&8]"
+    PERMISSION: "economycore.tag.copper"
+
+  netherite:
+    MATERIAL: NETHERITE_INGOT
+    DISPLAY: "&8[&#7A6F6F&lN&#706666&lE&#665C5C&lT&#5C5353&lH&#524A4A&lE&#494040&lR&#3F3737&lI&#352D2D&lT&#2B2424&lE&8]"
+    PERMISSION: "economycore.tag.netherite"
+
+  pixel:
+    MATERIAL: PAINTING
+    DISPLAY: "&8[&#FF00E3&lP&#BF29E9&lI&#8052F0&lX&#407BF6&lE&#00A4FC&lL&8]"
+    PERMISSION: "economycore.tag.pixel"
+
+  glitch:
+    MATERIAL: SCULK_SENSOR
+    DISPLAY: "&8[&#00FF9C&lG&#33CCAA&lL&#6699B8&lI&#9966C7&lT&#CC33D5&lC&#FF00E3&lH&8]"
+    PERMISSION: "economycore.tag.glitch"
+
+  retro:
+    MATERIAL: MUSIC_DISC_13
+    DISPLAY: "&8[&#FF6B6B&lR&#FF8660&lE&#FFA254&lT&#FFBE48&lR&#FFD93D&lO&8]"
+    PERMISSION: "economycore.tag.retro"
+
+  arcade:
+    MATERIAL: NOTE_BLOCK
+    DISPLAY: "&8[&#00F0FF&lA&#33C0F9&lR&#6690F4&lC&#9960EE&lA&#CC30E9&lD&#FF00E3&lE&8]"
+    PERMISSION: "economycore.tag.arcade"
+
+  bot:
+    MATERIAL: DISPENSER
+    DISPLAY: "&8[&#B0BEC5&lB&#7A8C94&lO&#455A64&lT&8]"
+    PERMISSION: "economycore.tag.bot"
+
+  vapor:
+    MATERIAL: GLASS_BOTTLE
+    DISPLAY: "&8[&#FF71CE&lV&#C088DA&lA&#809FE6&lP&#40B6F2&lO&#01CDFE&lR&8]"
+    PERMISSION: "economycore.tag.vapor"
+
+  laser:
+    MATERIAL: REDSTONE_TORCH
+    DISPLAY: "&8[&#FF0055&lL&#FF0080&lA&#FF00AA&lS&#FF00D4&lE&#FF00FF&lR&8]"
+    PERMISSION: "economycore.tag.laser"
+
+  matrix:
+    MATERIAL: GREEN_STAINED_GLASS
+    DISPLAY: "&8[&#66FF66&lM&#52D652&lA&#3DAD3D&lT&#298529&lR&#145C14&lI&#003300&lX&8]"
+    PERMISSION: "economycore.tag.matrix"
+
+  turbo:
+    MATERIAL: SUGAR
+    DISPLAY: "&8[&#FCE300&lT&#FCAA00&lU&#FC7200&lR&#FC3900&lB&#FC0000&lO&8]"
+    PERMISSION: "economycore.tag.turbo"
+
+  nitro:
+    MATERIAL: GUNPOWDER
+    DISPLAY: "&8[&#00FFFF&lN&#00D4FF&lI&#00AAFF&lT&#0080FF&lR&#0055FF&lO&8]"
+    PERMISSION: "economycore.tag.nitro"
+
+  cookie:
+    MATERIAL: COOKIE
+    DISPLAY: "&8[&#E8B67A&lC&#D5A46A&lO&#C3915A&lO&#B07F4B&lK&#9E6C3B&lI&#8B5A2B&lE&8]"
+    PERMISSION: "economycore.tag.cookie"
+
+  taco:
+    MATERIAL: BREAD
+    DISPLAY: "&8[&#FFD166&lT&#FAA369&lA&#F4756C&lC&#EF476F&lO&8]"
+    PERMISSION: "economycore.tag.taco"
+
+  donut:
+    MATERIAL: PUMPKIN_PIE
+    DISPLAY: "&8[&#FF9AD5&lD&#F196B6&lO&#E29297&lN&#D48F78&lU&#C68B59&lT&8]"
+    PERMISSION: "economycore.tag.donut"
+
+  pizza:
+    MATERIAL: MUSHROOM_STEW
+    DISPLAY: "&8[&#FFCC4D&lP&#F9A74B&lI&#F2824A&lZ&#EC5E48&lZ&#E63946&lA&8]"
+    PERMISSION: "economycore.tag.pizza"
+
+  boba:
+    MATERIAL: HONEY_BOTTLE
+    DISPLAY: "&8[&#D9B38C&lB&#AF8B68&lO&#866245&lB&#5C3A21&lA&8]"
+    PERMISSION: "economycore.tag.boba"
+
+  mango:
+    MATERIAL: ORANGE_DYE
+    DISPLAY: "&8[&#FFD000&lM&#FFBA00&lA&#FFA500&lN&#FF9000&lG&#FF7A00&lO&8]"
+    PERMISSION: "economycore.tag.mango"
+
+  cherry:
+    MATERIAL: CHERRY_LEAVES
+    DISPLAY: "&8[&#FF8FC8&lC&#F477AF&lH&#E95F96&lE&#DF487C&lR&#D43063&lR&#C9184A&lY&8]"
+    PERMISSION: "economycore.tag.cherry"
+
+  lemon:
+    MATERIAL: YELLOW_DYE
+    DISPLAY: "&8[&#FFFF8A&lL&#F9F168&lE&#F2E345&lM&#ECD522&lO&#E6C700&lN&8]"
+    PERMISSION: "economycore.tag.lemon"
+
+  mint:
+    MATERIAL: KELP
+    DISPLAY: "&8[&#C1FFE4&lM&#90F2CE&lI&#5FE5B9&lN&#2ED8A3&lT&8]"
+    PERMISSION: "economycore.tag.mint"
+
+  grape:
+    MATERIAL: CHORUS_FRUIT
+    DISPLAY: "&8[&#C69CFF&lG&#AB7BE6&lR&#905ACC&lA&#7539B3&lP&#5A189A&lE&8]"
+    PERMISSION: "economycore.tag.grape"
+
+  # Given automatically after the first login on the website/app (ChickenSMPApp verify-commands)
+  verified:
+    MATERIAL: LIME_DYE
+    DISPLAY: "&8[&#00FC00&l✔ &#00FC00&lV&#1CFC2A&lE&#38FC55&lR&#55FC7F&lI&#71FCAA&lF&#8DFCD4&lI&#AAFCFF&lE&#8DE6FF&lD&8]"
+    PERMISSION: "economycore.tag.verified"
