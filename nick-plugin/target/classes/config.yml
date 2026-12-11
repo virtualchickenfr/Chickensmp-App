@@ -1,0 +1,46 @@
+# ChickenSMPNick
+prefix: "&#00A4FC&lNICK &r&7» &f"
+min-length: 3
+max-length: 16
+# Seconds between nickname changes (bypass: chickensmp.nick.bypass)
+cooldown-seconds: 300
+# Put in front of every nickname so players can tell it is a nickname ("" = nothing)
+marker: ""
+# Show "Real name: X" when hovering a nickname in chat
+chat-hover: true
+# Parts that may not appear in a nickname (case-insensitive, checked without _ and digits replaced)
+blocked-words:
+  - admin
+  - owner
+  - staff
+  - moderator
+  - console
+  - server
+  - nigg
+  - fuck
+  - hitler
+  - nazi
+  - cunt
+  - whore
+  - rape
+# Colours in the style menu (EconomyCore palette)
+colors:
+  white: { name: White, hex: "#FFFFFF", item: WHITE_DYE }
+  gray: { name: Gray, hex: "#AAAAAA", item: LIGHT_GRAY_DYE }
+  yellow: { name: Yellow, hex: "#FCE300", item: YELLOW_DYE }
+  orange: { name: Orange, hex: "#F97603", item: ORANGE_DYE }
+  red: { name: Red, hex: "#FC0000", item: RED_DYE }
+  pink: { name: Pink, hex: "#FC00E3", item: PINK_DYE }
+  purple: { name: Purple, hex: "#A303F9", item: PURPLE_DYE }
+  blue: { name: Blue, hex: "#00A4FC", item: LIGHT_BLUE_DYE }
+  aqua: { name: Aqua, hex: "#1EB8E9", item: CYAN_DYE }
+  mint: { name: Mint, hex: "#00FC99", item: LIME_DYE }
+  green: { name: Green, hex: "#00FC00", item: GREEN_DYE }
+gradients:
+  sunset: { name: Sunset, from: "#FCE300", to: "#FC0000", item: ORANGE_STAINED_GLASS }
+  ocean: { name: Ocean, from: "#1EB8E9", to: "#A303F9", item: LIGHT_BLUE_STAINED_GLASS }
+  candy: { name: Candy, from: "#FC00E3", to: "#00A4FC", item: PINK_STAINED_GLASS }
+  toxic: { name: Toxic, from: "#00FC00", to: "#FCE300", item: LIME_STAINED_GLASS }
+  frost: { name: Frost, from: "#FFFFFF", to: "#00A4FC", item: WHITE_STAINED_GLASS }
+  royal: { name: Royal, from: "#A303F9", to: "#FCE300", item: PURPLE_STAINED_GLASS }
+  lava: { name: Lava, from: "#FC0000", to: "#F97603", item: RED_STAINED_GLASS }

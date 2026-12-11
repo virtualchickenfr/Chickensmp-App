@@ -1,0 +1,39 @@
+name: ChickenSMPNick
+version: ${project.version}
+main: net.chickensmp.nick.NickPlugin
+api-version: '1.21'
+author: ChickenSMP
+description: Nicknames with colours, gradients and a style menu.
+softdepend: [PlaceholderAPI, LuckPerms]
+commands:
+  nick:
+    description: Set or style your nickname.
+    usage: /nick [name|off]
+    aliases: [nickname]
+    permission: chickensmp.nick.use
+  realname:
+    description: Show the real name behind a nickname.
+    usage: /realname <nick>
+    aliases: [whois]
+permissions:
+  chickensmp.nick.use:
+    description: Set a nickname (plain)
+    default: op
+  chickensmp.nick.color:
+    description: Colour your nickname
+    default: op
+  chickensmp.nick.gradient:
+    description: Gradient nicknames
+    default: op
+  chickensmp.nick.format:
+    description: Bold / italic nicknames
+    default: op
+  chickensmp.nick.others:
+    description: Set or remove other players' nicknames, /nick list
+    default: op
+  chickensmp.nick.bypass:
+    description: No cooldown, no name checks
+    default: op
+  chickensmp.nick.admin:
+    description: /nick reload
+    default: op
