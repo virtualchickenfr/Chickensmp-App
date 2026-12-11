@@ -1,0 +1,8 @@
+run 48738704760 – rk2
+
+[07:43:48] server state: offline, ram 0.0 GB, disk 38.9 GB
+[07:43:49] saved /plugins/EconomyCore/economy/menus/ranks.yml (6775 bytes) -> files/plugins__EconomyCore__economy__menus__ranks.yml
+[07:43:49] saved /plugins/EconomyCore/economy/menus/rankplus.yml (1291 bytes) -> files/plugins__EconomyCore__economy__menus__rankplus.yml
+[07:43:49] saved /plugins/EconomyCore/economy/menus/rankelite.yml (1677 bytes) -> files/plugins__EconomyCore__economy__menus__rankelite.yml
+[07:43:50] saved /plugins/EconomyCore/economy/menus/ranksupreme.yml (2109 bytes) -> files/plugins__EconomyCore__economy__menus__ranksupreme.yml
+[07:43:50] saved /plugins/EconomyCore/economy/menus/rankprestige.yml (2492 bytes) -> files/plugins__EconomyCore__economy__menus__rankprestige.yml

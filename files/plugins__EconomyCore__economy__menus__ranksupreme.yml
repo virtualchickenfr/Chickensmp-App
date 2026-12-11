@@ -1,0 +1,55 @@
+# Rank preview: SUPREME (opened by the rank NPC at spawn). One item, perks stack with the ranks below. Format: see discord.yml.
+command:
+  - ranksupreme
+title: "&f\uEAF0\uEA83"
+rows: 3
+open-sound: "minecraft:block.note_block.pling|0.7|1.2"
+
+items:
+
+  rank:
+    SLOT: 13
+    MATERIAL: BLAZE_POWDER
+    TITLE: "&#FF6943&lSUPREME RANK"
+    LORE:
+      - "&7Rank"
+      - ""
+      - "&#52B4FF&lPLUS PERKS"
+      - "&#52B4FF▪ &fPLUS ✧ prefix in chat and tab"
+      - "&#52B4FF▪ &f4 homes"
+      - "&#52B4FF▪ &fNo /rtp cooldown"
+      - "&#52B4FF▪ &fShards everywhere"
+      - "&#52B4FF▪ &fPlus kit every 24h"
+      - "&#52B4FF▪ &f2 item signatures (/sign) a day"
+      - "&#52B4FF▪ &fAll common kill effects"
+      - ""
+      - "&#1FD37C&lELITE PERKS"
+      - "&#1FD37C▪ &fELITE ✦ prefix in chat and tab"
+      - "&#1FD37C▪ &f6 homes"
+      - "&#1FD37C▪ &f/craft /anvil /smithing & more"
+      - "&#1FD37C▪ &f3 chat tags: Gold, Fire, Ocean"
+      - "&#1FD37C▪ &fElite kit every 24h"
+      - "&#1FD37C▪ &f4 item signatures a day"
+      - "&#1FD37C▪ &fAll uncommon kill effects"
+      - ""
+      - "&#FF6943&lSUPREME PERKS"
+      - "&#FF6943▪ &fSUPREME ❖ prefix in chat and tab"
+      - "&#FF6943▪ &f8 homes"
+      - "&#FF6943▪ &f/glow"
+      - "&#FF6943▪ &fEnder chest anywhere"
+      - "&#FF6943▪ &f4 more tags: King, Legend, Dragon, Galaxy"
+      - "&#FF6943▪ &fSupreme kit every 24h"
+      - "&#FF6943▪ &f6 item signatures a day"
+      - "&#FF6943▪ &fAll rare kill effects"
+      - ""
+      - "&fPrice: &#00FC00€5.99 &7(one-time, keep forever)"
+      - ""
+      - "&#FF6943▶ &#FF6943&l&nCLICK&r &#FF6943to get the link"
+    ACTIONS:
+      - "[sound] minecraft:ui.button.click volume=1 pitch=1"
+      - "[close]"
+      - "[msg]              &#FF6943&lSUPREME RANK"
+      - "[msg] "
+      - "[msg] &fGet &#FF6943Supreme &ffor &#00FC00€5.99 &fand keep it forever."
+      - "[msg] "
+      - "[msg]       &#00FC00<click:open_url:'https://store.chickensmp.net'><hover:show_text:'&fClick to open the &#00FC00store'>▶ store.chickensmp.net ◀</hover></click>  "
