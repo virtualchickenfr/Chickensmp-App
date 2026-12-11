@@ -1,7 +1,7 @@
 # Rank preview: PRESTIGE (opened by the rank NPC at spawn). One item, perks stack with the ranks below. Format: see discord.yml.
 command:
   - rankprestige
-title: "&8ᴘʀᴇꜱᴛɪɢᴇ ʀᴀɴᴋ"
+title: "&f\uEAF0\uEA84"
 rows: 3
 open-sound: "minecraft:block.note_block.pling|0.7|1.2"
 
@@ -22,6 +22,7 @@ items:
       - "&#52B4FF▪ &fPlus kit every 24h"
       - "&#52B4FF▪ &f2 item signatures (/sign) a day"
       - "&#52B4FF▪ &fAll common kill effects"
+      - "&#52B4FF▪ &fHost 1 event a month (/event host)"
       - ""
       - "&#1FD37C&lELITE PERKS"
       - "&#1FD37C▪ &fELITE ✦ prefix in chat and tab"
@@ -31,6 +32,7 @@ items:
       - "&#1FD37C▪ &fElite kit every 24h"
       - "&#1FD37C▪ &f4 item signatures a day"
       - "&#1FD37C▪ &fAll uncommon kill effects"
+      - "&#1FD37C▪ &fHost 2 events a month"
       - ""
       - "&#FF6943&lSUPREME PERKS"
       - "&#FF6943▪ &fSUPREME ❖ prefix in chat and tab"
@@ -41,6 +43,7 @@ items:
       - "&#FF6943▪ &fSupreme kit every 24h"
       - "&#FF6943▪ &f6 item signatures a day"
       - "&#FF6943▪ &fAll rare kill effects"
+      - "&#FF6943▪ &fHost 3 events a month"
       - ""
       - "&#A058FF&lPRESTIGE PERKS"
       - "&#A058FF▪ &fPRESTIGE ⚜ prefix in chat and tab"
@@ -49,6 +52,7 @@ items:
       - "&#A058FF▪ &fEvery utility command"
       - "&#A058FF▪ &fUnlimited item signatures"
       - "&#A058FF▪ &fAll epic & legendary kill effects"
+      - "&#A058FF▪ &fHost 5 events a month"
       - "&#A058FF▪ &fMore shards everywhere"
       - ""
       - "&fPrice: &#00FC00€9.99 &7(one-time, keep forever)"

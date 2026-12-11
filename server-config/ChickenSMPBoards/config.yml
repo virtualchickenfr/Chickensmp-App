@@ -477,6 +477,37 @@ npc-animations:
       particle-color: '#A303F9'
       particles: true
       sound: true
+  eventhost:
+    wave-every-ticks: 100000000 # waving disabled
+    title: EVENT HOST
+    title-style: '&l'
+    color: '&#F97603'
+    light-color: '&#FFB36B'
+    shine-color: '&#FFFFFF'
+    subtitle: |-
+      &7ꜱᴇʀᴠᴇʀ ɴᴘᴄ
+
+      &#FFB36B&lInformation
+      &f⚑ Command: &#F97603/event host
+
+      &#F97603&l▶ &n&lCLICK&r &#F97603&l◀
+    label-height: 2.35 # blocks above the NPC location (standing NPC)
+    label-bob: 0.08
+    label-scale: 1.3
+    label-background-alpha: 0
+    look:
+      enabled: true
+      range: 8.0
+      grow: 1.2
+      grow-ticks: 8
+      shrink-ticks: 10
+      radius: 0.7
+      center-height: 1.0
+      glow: true
+      glow-color: gold
+      particle-color: '#F97603'
+      particles: true
+      sound: true
 
 # GUI textures animated by cycling title glyphs (resource pack frames are consecutive chars)
 animated-guis:
@@ -485,21 +516,13 @@ animated-guis:
     frames: 16
     ticks-per-frame: 2
     loops: 1
-  tags:
-    first-char: EA70 # EconomyCore tags/gui/main.yml title = &f\uEAF0\uEA70
-    frames: 16
-    ticks-per-frame: 2
-    loops: 1
+  # tags: animation removed 2026-12-11 (owner) - the title refresh hid the menu items
   discord:
     first-char: EA21 # EconomyCore menus/discord.yml title = &f\uEAF0\uEA21
     frames: 16
     ticks-per-frame: 2
     loops: 1 # play once on open, then stay still (0 = loop forever, items blink)
-  media:
-    first-char: EA49 # EconomyCore menus/media.yml title = &f\uEAF0\uEA49
-    frames: 16
-    ticks-per-frame: 2
-    loops: 1 # play once on open, then stay still (0 = loop forever, items blink)
+  # media: animation removed 2026-12-11 (owner) - the title refresh hid the menu items
   store:
     first-char: EA5A # EconomyCore menus/store.yml title = &f\uEAF0\uEA5A
     frames: 16
