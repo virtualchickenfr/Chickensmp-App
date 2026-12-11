@@ -1,0 +1,6 @@
+run 48737674133 – rd3
+
+[07:36:21] server state: offline, ram 0.0 GB, disk 38.9 GB
+[07:36:21] saved /plugins/EconomyCore/economy/menus/discord.yml (2843 bytes) -> files/plugins__EconomyCore__economy__menus__discord.yml
+[07:36:21] saved /plugins/EconomyCore/economy/menus/rules.yml (3270 bytes) -> files/plugins__EconomyCore__economy__menus__rules.yml
+[07:36:22] saved /plugins/EconomyCore/economy/tags/gui/main.yml (3527 bytes) -> files/plugins__EconomyCore__economy__tags__gui__main.yml

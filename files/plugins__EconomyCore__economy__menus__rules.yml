@@ -1,0 +1,82 @@
+# ============================================================================
+#  Menu: Rules
+# ============================================================================
+#  See discord.yml for the full format and the list of available actions.
+# ============================================================================
+
+command:
+  - rules
+title: "&8ʀᴜʟᴇꜱ"
+rows: 3
+
+items:
+
+  server:
+    SLOT: 11
+    MATERIAL: BOOK
+    TITLE: "&#00A4FC&lSERVER RULES"
+    LORE:
+      - "&7Rules"
+      - ""
+      - "&#00A4FCInformation"
+      - "&#00A4FC&l| &r&fNo Hacked Clients"
+      - "&#00A4FC&l| &r&fNo Movement Mods"
+      - "&#00A4FC&l| &r&fNo Inventory Mods"
+      - "&#00A4FC&l| &r&fNo Health Indicators"
+      - "&#00A4FC&l| &r&fNo Radar"
+      - "&#00A4FC&l| &r&fNo Freecam"
+      - "&#00A4FC&l| &r&fNo Auto Place"
+      - "&#00A4FC&l| &r&fNo Easy Place"
+      - "&#00A4FC&l| &r&fNo Auto Clicker"
+      - "&#00A4FC&l| &r&fNo Macros or Scripts"
+      - "&#00A4FC&l| &r&fNo Bug Abusing"
+      - "&#00A4FC&l| &r&fNo Duping Methods"
+      - "&#00A4FC&l| &r&fNo IRL Trading"
+      - "&#00A4FC&l| &r&fNo Cross-Server Trading"
+      - "&#00A4FC&l| &r&fNo Seed Finding/Using"
+      - "&#00A4FC&l| &r&fMax 5 Accounts per player"
+      - "&#00A4FC&l| &r&fNo Mouse Tweaks / Scrollers"
+      - "&#00A4FC&l| &r&fNo Crafting Modifications"
+      - "&#00A4FC&l| &r&fNo Staff Impersonation"
+      - ""
+      - "&#00A4FC▶ &#00A4FC&l&nCLICK&r &#00A4FCto view"
+    ACTIONS:
+      - "[sound] minecraft:ui.button.click volume=1 pitch=1"
+      - "[close]"
+      - "[msg]            &#00A4FC&lSERVER RULES"
+      - "[msg] "
+      - "[msg] &fPlay fair, no &#00A4FCcheating&f. &#00A4FCGriefing &fand &#00A4FCscamming &fare allowed."
+      - "[msg] &fUse only the mods allowed above."
+      - "[msg] &fBreaking these rules leads to &#00A4FCpunishment&f."
+      - "[msg] "
+      - "[msg]   &#00A4FC<click:open_url:'https://store.chickensmp.net'><hover:show_text:'&fClick to read all rules'>▶ All rules: store.chickensmp.net ◀</hover></click>  "
+
+  chat:
+    SLOT: 15
+    MATERIAL: BOOK
+    TITLE: "&#00A4FC&lCHAT RULES"
+    LORE:
+      - "&7Rules"
+      - ""
+      - "&#00A4FCInformation"
+      - "&#00A4FC&l| &r&fNo Spamming or forcing spam"
+      - "&#00A4FC&l| &r&fNo Harassing"
+      - "&#00A4FC&l| &r&fNo Advertising or Promotion"
+      - "&#00A4FC&l| &r&fNo Discrimination / Hate Speech"
+      - "&#00A4FC&l| &r&fNo Death Threats"
+      - "&#00A4FC&l| &r&fNo Sharing Private Info"
+      - "&#00A4FC&l| &r&fNo Impersonating others"
+      - "&#00A4FC&l| &r&fNo Ban Evasion"
+      - "&#00A4FC&l| &r&fNo Lying to Staff"
+      - ""
+      - "&#00A4FC▶ &#00A4FC&l&nCLICK&r &#00A4FCto view"
+    ACTIONS:
+      - "[sound] minecraft:ui.button.click volume=1 pitch=1"
+      - "[close]"
+      - "[msg]             &#00A4FC&lCHAT RULES"
+      - "[msg] "
+      - "[msg] &fKeep chat &#00A4FCfriendly &fand &#00A4FCrespectful &fto everyone."
+      - "[msg] &fNo &#00A4FCspam&f, &#00A4FCharassment &for &#00A4FCadvertising&f."
+      - "[msg] &fBreaking these rules leads to &#00A4FCpunishment&f."
+      - "[msg] "
+      - "[msg]   &#00A4FC<click:open_url:'https://store.chickensmp.net'><hover:show_text:'&fClick to read all rules'>▶ All rules: store.chickensmp.net ◀</hover></click>  "

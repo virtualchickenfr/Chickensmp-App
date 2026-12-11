@@ -1,0 +1,63 @@
+# ============================================================================
+#  Menu: Discord
+# ============================================================================
+#  A custom menu (like command panels). Add more menus by dropping another
+#  .yml into this folder; each file is one menu with its own command.
+#
+#  command : opens this menu with /<command>. Write a single name or a list of
+#            aliases (first is primary). No tab-completion is offered.
+#  title   : the inventory title (small-caps + &8 is the house style).
+#  rows    : 1-6.
+#  open-sound : optional sound when the menu opens (key|volume|pitch).
+#
+#  Each item under "items" sets a SLOT, a MATERIAL and its TITLE / LORE.
+#  Clickable items list ACTIONS, run top to bottom on click:
+#    - "[close]"                              close the menu
+#    - "[sound] <key> volume=1 pitch=1"       play a sound for the clicker
+#    - "[msg] <text>"                         send a chat line (stack for multi-line)
+#
+#  MiniMessage is supported in TITLE, LORE and [msg], on top of the usual &
+#  codes (both may be mixed in one line). Useful tags:
+#    <gradient:#5865F2:#ffffff>text</gradient>
+#    <rainbow>text</rainbow>
+#    <click:open_url:'https://example.com'>text</click>
+#    <click:run_command:'/spawn'>text</click>
+#    <click:copy_to_clipboard:'IP'>text</click>
+#    <hover:show_text:'&7Tooltip'>text</hover>
+#  click and hover only work in chat, so only in [msg]. The client ignores
+#  them in TITLE and LORE, where the text is still shown but does nothing.
+#  A line without any < is parsed exactly as before, so nothing you already
+#  wrote changes. Inside a line that has a tag, an & colour no longer clears
+#  bold/italic; close those with </bold> or start over with <reset>.
+# ============================================================================
+
+command:
+  - discord
+title: "&f\uEAF0\uEA21"
+rows: 3
+open-sound: "minecraft:block.note_block.pling|0.7|1.2"
+
+items:
+
+  info:
+    SLOT: 13
+    MATERIAL: LIGHT_BLUE_CANDLE
+    TITLE: "&#5865F2&lDISCORD"
+    LORE:
+      - "&7Community"
+      - ""
+      - "&#5865F2Information"
+      - "&fJoin our &#5865F2Discord &fto chat with"
+      - "&fthe community and get support."
+      - ""
+      - "&#5865F2▶ &#5865F2&l&nCLICK&r &#5865F2to get the link"
+    ACTIONS:
+      - "[sound] minecraft:ui.button.click volume=1 pitch=1"
+      - "[close]"
+      - "[msg]            &#5865F2&lDISCORD"
+      - "[msg] "
+      - "[msg] &fJoin our &#5865F2Discord &fto chat with the community."
+      - "[msg] &fGet &#5865F2support &fand hear about &#5865F2events &ffirst."
+      - "[msg] &fEveryone is welcome, come say hi!"
+      - "[msg] "
+      - "[msg]         &#5865F2<click:open_url:'https://store.chickensmp.net'><hover:show_text:'&fClick to join our &#5865F2Discord'>▶ Click to join ◀</hover></click>  "
