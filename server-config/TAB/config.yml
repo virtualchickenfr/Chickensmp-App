@@ -132,11 +132,11 @@ layout:
       fixed-slots:
         - '1|<#FF6B6B>&l☬ ꜱᴛᴀꜰꜰ</#FC0000>'
         - '11|&r'
-        - '12|<#E2B0FF>&l⚜ ᴘʀᴇꜱᴛɪɢᴇ</#8A3BFF>'
-        - '21|<#FFC48A>&l❖ ꜱᴜᴘʀᴇᴍᴇ</#FF4B2B>'
+        - '12|<#FFB0F6>&l⚜ ᴘʀᴇꜱᴛɪɢᴇ</#6B47FF>'
+        - '21|<#FFE775>&l♛ ꜱᴜᴘʀᴇᴍᴇ</#FF4433>'
         - '31|&r'
-        - '32|<#7CFFB2>&l✦ ᴇʟɪᴛᴇ</#00C46A>'
-        - '41|<#7FE7FF>&l✧ ᴘʟᴜꜱ</#3B9BFF>'
+        - '32|<#B4FFB8>&l❂ ᴇʟɪᴛᴇ</#0E9F57>'
+        - '41|<#8AF1FF>&l✦ ᴘʟᴜꜱ</#3A86FF>'
         - '51|&r'
         - '52|<#DDDDDD>&l● ᴍᴇᴍʙᴇʀꜱ</#AAAAAA>'
       groups:
@@ -145,19 +145,19 @@ layout:
           slots:
             - 2-10
         prestige:
-          display-condition: "%luckperms_primary_group_name%=prestige|%luckperms_primary_group_name%=media|%luckperms_primary_group_name%=servermedia"
+          display-condition: "permission:group.prestige"
           slots:
             - 13-20
         supreme:
-          display-condition: "%luckperms_primary_group_name%=titan"
+          display-condition: "permission:group.titan"
           slots:
             - 22-30
         elite:
-          display-condition: "%luckperms_primary_group_name%=elite|%luckperms_primary_group_name%=booster"
+          display-condition: "permission:group.elite"
           slots:
             - 33-40
         plus:
-          display-condition: "%luckperms_primary_group_name%=hero"
+          display-condition: "permission:group.hero"
           slots:
             - 42-50
         members:

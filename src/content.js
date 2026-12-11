@@ -219,10 +219,10 @@ const DE = {
 export const STRINGS = { en: EN, de: DE };
 
 export const RANKS = [
-  { name: 'Plus', tag: '[PLUS]', color: '#3b9bff', price: '€1.99', per: 'once', desc: 'pHero', perks: ['hPrefix', 'hHomes', 'hRtp', 'hShards', 'hKit', 'hSign', 'hFx', 'hEv'], art: 'crown' },
-  { name: 'Elite', tag: '[ELITE]', color: '#1fd37c', price: '€3.99', per: 'once', desc: 'pElite', perks: ['eAll', 'ePrefix', 'eHomes', 'eCraft', 'eTags', 'eKit', 'eSign', 'eFx', 'eEv'], art: 'crown' },
-  { name: 'Supreme', tag: '[SUPREME]', color: '#ff6943', price: '€5.99', per: 'once', desc: 'pTitan', popular: true, perks: ['tAll', 'tPrefix', 'tHomes', 'tGlow', 'tEc', 'tTags', 'tKit', 'tSign', 'tFx', 'tEv'], art: 'crown' },
-  { name: 'Prestige', tag: '[PRESTIGE]', color: '#a058ff', price: '€9.99', per: 'once', desc: 'pPrestige', perks: ['xAll', 'xPrefix', 'xHomes', 'xTags', 'xUtil', 'xSign', 'xFx', 'xEv'], art: 'crown' },
+  { name: 'Plus', tag: '[PLUS]', color: '#5ab8ff', price: '€1.99', per: 'once', desc: 'pHero', perks: ['hPrefix', 'hHomes', 'hRtp', 'hShards', 'hKit', 'hSign', 'hFx', 'hEv'], art: 'crown' },
+  { name: 'Elite', tag: '[ELITE]', color: '#2edb7a', price: '€3.99', per: 'once', desc: 'pElite', perks: ['eAll', 'ePrefix', 'eHomes', 'eCraft', 'eTags', 'eKit', 'eSign', 'eFx', 'eEv'], art: 'crown' },
+  { name: 'Supreme', tag: '[SUPREME]', color: '#ff8a1f', price: '€5.99', per: 'once', desc: 'pTitan', popular: true, perks: ['tAll', 'tPrefix', 'tHomes', 'tGlow', 'tEc', 'tTags', 'tKit', 'tSign', 'tFx', 'tEv'], art: 'crown' },
+  { name: 'Prestige', tag: '[PRESTIGE]', color: '#b25cff', price: '€9.99', per: 'once', desc: 'pPrestige', perks: ['xAll', 'xPrefix', 'xHomes', 'xTags', 'xUtil', 'xSign', 'xFx', 'xEv'], art: 'crown' },
 ];
 
 export const KEYS = [
