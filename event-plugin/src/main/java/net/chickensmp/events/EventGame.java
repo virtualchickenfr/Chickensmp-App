@@ -47,6 +47,8 @@ final class EventGame {
     boolean rankHost;
     private boolean charged;
     World world;
+    /** Land spot of a spare world (already generated), or null. */
+    int[] presetSpot;
     Mode mode;
     State state = State.BUILDING;
     Intro intro;
@@ -88,7 +90,14 @@ final class EventGame {
         String name = Worlds.PREFIX + Long.toString(System.currentTimeMillis(), 36);
         long t0 = System.nanoTime();
         boolean natural = (s.type == GameType.TEAMS || s.type == GameType.FFA) && !s.arena;
-        world = natural ? Worlds.createNatural(name) : Worlds.create(name);
+        if (natural) {
+            World spare = plugin.spare.take();
+            if (spare != null) {
+                world = spare;
+                name = spare.getName();
+                presetSpot = plugin.spare.spot();
+            } else world = Worlds.createNatural(name);
+        } else world = Worlds.create(name);
         if (natural) lobbyY = 300;
         if (world == null) return false;
         long t1 = System.nanoTime();

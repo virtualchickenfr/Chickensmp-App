@@ -79,6 +79,11 @@ final class FightMode extends Mode {
     @Override
     void prepareTerrain(Runnable done) {
         if (arena) { done.run(); return; }
+        if (g.presetSpot != null) {
+            g.plugin.getLogger().info("Event arena at " + g.presetSpot[0] + " " + g.presetSpot[1] + " (spare world, already generated), loading the area...");
+            loadArea(g.presetSpot[0], g.presetSpot[1], done);
+            return;
+        }
         Location sp = g.world.getSpawnLocation();
         int step = r * 3;
         int[][] offs = {{0, 0}, {step, 0}, {-step, 0}, {0, step}, {0, -step}, {step, step}, {-step, -step}, {step, -step}};
@@ -135,7 +140,7 @@ final class FightMode extends Mode {
         done.run();
     }
 
-    private static boolean bad(Block b) {
+    static boolean bad(Block b) {
         Material m = b.getType();
         return b.isLiquid() || m == Material.WATER || m == Material.LAVA || m == Material.ICE || m == Material.PACKED_ICE
             || m == Material.BLUE_ICE || m == Material.KELP || m == Material.SEAGRASS || m == Material.TALL_SEAGRASS || m == Material.BUBBLE_COLUMN;

@@ -81,3 +81,8 @@ pvp-optimizer:
   fast-crystals: true
   fast-anchors: true
   crystal-reach: 6.0
+
+# Keep one vanilla world generated in advance (made after each event, paused while people fight),
+# so the next Team Fight / FFA on a vanilla world opens in seconds
+spare-world:
+  enabled: true

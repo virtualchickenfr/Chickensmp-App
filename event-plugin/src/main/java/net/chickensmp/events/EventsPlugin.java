@@ -25,6 +25,7 @@ public final class EventsPlugin extends JavaPlugin {
     Layouts layouts;
     HostQuota quota;
     PvpBoost pvp;
+    Spare spare;
     EventGame current;
     private final Set<UUID> teleportOk = new HashSet<>();
     private final Map<String, Integer> pendingDelete = new HashMap<>();
@@ -44,6 +45,8 @@ public final class EventsPlugin extends JavaPlugin {
         lobby = new Lobby(this);
         getServer().getPluginManager().registerEvents(lobby, this);
         pvp = new PvpBoost(this);
+        spare = new Spare(this);
+        spare.schedule(20L * 60);
         getServer().getPluginManager().registerEvents(pvp, this);
         // after a /reload: put back anyone who is still saved
         for (Player p : Bukkit.getOnlinePlayers()) if (store.has(p.getUniqueId())) {
@@ -58,6 +61,7 @@ public final class EventsPlugin extends JavaPlugin {
     @Override
     public void onDisable() {
         if (pvp != null) pvp.disable();
+        if (spare != null) spare.discard();
         if (current != null) {
             EventGame g = current;
             g.cancel("The server is restarting.");
@@ -108,6 +112,7 @@ public final class EventsPlugin extends JavaPlugin {
 
     void ended(EventGame g) {
         if (current == g) current = null;
+        if (spare != null) spare.schedule(20L * 10); // make the next vanilla world right away
     }
 
     /** Moves everyone out, unloads the world and deletes its folder. */
@@ -356,6 +361,7 @@ public final class EventsPlugin extends JavaPlugin {
     private void status(CommandSender s) {
         EventGame g = current;
         if (pvp != null) Text.msg(s, "PvP optimizer: " + pvp.status());
+        if (spare != null) Text.msg(s, "Spare world: &f" + spare.status());
         if (g == null) { Text.msg(s, "No event. Pending restores: " + store.all().size()); return; }
         Text.msg(s, "Event " + g.s.type.id + " state=" + g.state + " players=" + g.countPlaying() + " alive=" + g.alive().size()
             + " watchers=" + g.watchers.size() + " world=" + g.world.getName() + (g.paused ? " paused" : "") + (g.locked ? " locked" : "")
