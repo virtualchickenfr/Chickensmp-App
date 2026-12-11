@@ -1,0 +1,36 @@
+# ============================================================================
+#  Menu: Store
+# ============================================================================
+#  See discord.yml for the full format and the list of available actions.
+# ============================================================================
+
+command:
+  - store
+title: "&f\uEAF0\uEA5A"
+rows: 3
+open-sound: "minecraft:block.note_block.pling|0.7|1.2"
+
+items:
+
+  info:
+    SLOT: 13
+    MATERIAL: LIGHT_BLUE_CANDLE
+    TITLE: "&#00FC00&lSTORE"
+    LORE:
+      - "&7Support"
+      - ""
+      - "&#00FC00Information"
+      - "&fGrab &#00FC00ranks&f, &#00FC00keys &fand more."
+      - "&fEvery purchase keeps us &#00FC00online&f."
+      - ""
+      - "&#00FC00▶ &#00FC00&l&nCLICK&r &#00FC00to get the link"
+    ACTIONS:
+      - "[sound] minecraft:ui.button.click volume=1 pitch=1"
+      - "[close]"
+      - "[msg]              &#00FC00&lSTORE"
+      - "[msg] "
+      - "[msg] &fSupport the server and grab &#00FC00ranks&f, &#00FC00keys &fand more."
+      - "[msg] &fEvery purchase keeps the server &#00FC00online&f."
+      - "[msg] &fCrate keys start at just &#00FC00€0.29&f. Thank you!"
+      - "[msg] "
+      - "[msg]       &#00FC00<click:open_url:'https://store.chickensmp.net'><hover:show_text:'&fClick to open the &#00FC00store'>▶ store.chickensmp.net ◀</hover></click>  "

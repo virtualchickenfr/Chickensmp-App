@@ -1,0 +1,22 @@
+# Tags: a cosmetic suffix a player can equip. The equipped tag is exposed to
+# PlaceholderAPI as %economy_tag% and is empty when nothing is equipped.
+#
+# The feature as a whole is toggled in config/config.yml under features.tags.
+
+# A player owns a tag when they hold the tag's own "permission" from tags.yml OR when an
+# admin granted it with /tagsmanager give. Losing both unequips the tag automatically.
+
+# Which order the /tags menu opens on. OWNED (owned tags first), A_Z or Z_A.
+default-sort: "OWNED"
+
+# Minimum length of a search query in the /tags menu.
+search-min-length: 3
+
+# How %economy_tag% renders. %tag% is replaced with the equipped tag as defined in
+# tags.yml. Use this to add spacing or brackets without editing every tag, e.g.
+# format: " %tag%" to keep a space between the name and the tag.
+# %economy_tag_raw% always ignores this and returns the tag exactly as configured.
+placeholder:
+  format: " %tag%"
+  # Used for both placeholders when the player has no tag equipped.
+  empty: ""

@@ -1,0 +1,9 @@
+run 48737593956 – rd2
+
+[07:35:43] server state: offline, ram 0.0 GB, disk 38.9 GB
+[07:35:44] ls /plugins/EconomyCore/economy/tags/gui
+            3527  2026-11-23T11:18  main.yml
+            3525  2026-11-22T19:13  main.yml.bak
+            3527  2026-11-23T11:18  main.yml.bak2
+[07:35:44] saved /plugins/EconomyCore/economy/tags/config.yml (1007 bytes) -> files/plugins__EconomyCore__economy__tags__config.yml
+[07:35:44] saved /plugins/EconomyCore/economy/menus/store.yml (1362 bytes) -> files/plugins__EconomyCore__economy__menus__store.yml
